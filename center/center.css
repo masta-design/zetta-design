@@ -29,50 +29,43 @@
 }
 
 /* =========================================================================
-   ХИРО: раскладка — shared (.z-hero); карточка «После визита» на фото
+   ХИРО: раскладка — shared (.z-hero); подпись «После визита» на фото
    ========================================================================= */
 
 .z-hero--intro .ctr-hero__eyebrow { animation: z-intro-soft .63s cubic-bezier(.22, 1, .36, 1) backwards; }
 @media (prefers-reduced-motion: reduce) {
 	.z-hero--intro .ctr-hero__eyebrow,
-	.z-hero--intro .ctr-hero__card { animation: none; }
+	.z-hero--intro .ctr-hero__caption { animation: none; }
 }
 /* текст и кнопки — по нижней линии заголовка */
 .ctr-hero .z-hero__aside { align-self: end; }
 
-/* стекло — один в один карточки-«мысли» хиро главной (home.css: .home-hero__thought-link, -title, -text) */
-.ctr-hero__card {
+/* подпись на фото — как в Дизайн-студии (std-hero__caption): затемнение слева и снизу + текст в левом нижнем углу */
+.ctr-hero__media::after {
+	content: '';
 	position: absolute;
-	right: 32px;
-	bottom: 32px;
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	width: 248px;
-	padding: 16px;
-	border: 1px solid rgba(255, 255, 255, .5);
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: rgba(242, 243, 245, .82);
-	-webkit-backdrop-filter: blur(24px) saturate(1.4);
-	backdrop-filter: blur(24px) saturate(1.4);
-	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 12px 32px -16px rgba(5, 30, 80, .24);
+	inset: 0;
+	background:
+		linear-gradient(to right, rgba(22, 24, 28, .62), rgba(22, 24, 28, 0) 62%),
+		linear-gradient(to bottom, rgba(22, 24, 28, 0) 45%, rgba(22, 24, 28, .5));
+	pointer-events: none;
 }
-.z-hero--intro .ctr-hero__card { animation: ctr-intro-card .7s cubic-bezier(.22, 1, .36, 1) .7s backwards; }
-@keyframes ctr-intro-card {
-	from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.96); filter: blur(6px); }
-	to   { opacity: 1; transform: none; filter: none; }
+.ctr-hero__caption {
+	position: absolute;
+	z-index: 1;
+	left: 40px;
+	bottom: 36px;
+	max-width: 420px;
+	color: #fff;
 }
-.ctr-hero__card-title {
-	font-size: 16px;
-	line-height: 16px;
-	font-weight: 600;
-}
-.ctr-hero__card-text {
+.ctr-hero__caption-title { color: inherit; } /* размер, как у заголовка карточки (z-h3) */
+.ctr-hero__caption .ctr-hero__caption-note { /* селектор длиннее: иначе сброс margin у p в .z-page его перебивает */
+	margin-top: 12px;
 	font-size: 14px;
-	line-height: 16px;
-	font-weight: 500;
-	color: rgba(2, 18, 45, .72); /* text&icon/neutral/medium, плотнее — читается поверх фото */
+	line-height: 20px;
+	color: rgba(255, 255, 255, .72);
 }
+.z-hero--intro .ctr-hero__caption { animation: z-intro-soft .7s cubic-bezier(.22, 1, .36, 1) .6s backwards; }
 
 /* =========================================================================
    ПОДБОРКА, ПУТЬ ВИЗИТА
@@ -649,12 +642,8 @@
    АДАПТИВ
    ========================================================================= */
 
-@media (max-width: 1439px) {
-	.ctr-hero__card { width: 224px; }
-}
-
 @media (max-width: 1023px) {
-	.ctr-hero__card { right: 24px; bottom: 24px; width: 200px; padding: 14px; }
+	.ctr-hero__caption { left: 32px; bottom: 28px; }
 
 	.ctr-visit .z-journey__step:not(.z-journey__step--1),
 	.ctr-before .z-journey__step:not(.z-journey__step--1) { padding-top: 28px; }
@@ -690,23 +679,10 @@
 }
 
 @media (max-width: 767px) {
-	/* телефон: фото квадратное во всю ширину (shared), карточка наезжает снизу — как «мысли» на главной */
-	.ctr-hero__card {
-		position: relative;
-		z-index: 1;
-		right: auto;
-		bottom: auto;
-		width: auto;
-		margin: -60px 8px 0;
-		padding: 12px;
-		border-color: transparent;
-		background: var(--z-surface-island);
-		-webkit-backdrop-filter: none;
-		backdrop-filter: none;
-		box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 8px 24px -10px rgba(5, 30, 80, .22);
-	}
-	.ctr-hero__card-title { font-size: 15px; line-height: 16px; }
-	.ctr-hero__card-text { font-size: 13px; line-height: 15px; }
+	/* телефон: фото квадратное, подпись под ним (как в Студии) */
+	.ctr-hero__media::after { display: none; }
+	.ctr-hero__caption { position: static; max-width: none; color: var(--z-text-strong); }
+		.ctr-hero__caption .ctr-hero__caption-note { margin-top: 4px; color: var(--z-text-medium); }
 
 	.ctr-visit .z-journey__step:not(.z-journey__step--1),
 	.ctr-before .z-journey__step:not(.z-journey__step--1) { padding-top: 16px; }
