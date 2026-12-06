@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZETTA HOME — Центр интерьерных решений (в работе)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- preview.css только для локального просмотра: эмулирует базу шаблона fresh-house (.container, шрифт, сброс) -->
+<link rel="stylesheet" href="../preview/preview.css">
+<!-- общий слой ZETTA, затем стили страницы -->
+<link rel="stylesheet" href="../shared/tokens.css?v=1">
+<link rel="stylesheet" href="../shared/base.css?v=1">
+<link rel="stylesheet" href="../shared/components.css?v=2">
+<link rel="stylesheet" href="center.css?v=3">
+<!-- до первой отрисовки прячем блоки ниже первого экрана, пока z-reveal.js не расставит появление; страховка — 3 с -->
+<script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
+</head>
+<body>
+
+<!-- Хэдер сайта -->
+
+<main class="z-page ctr">
+
+	<!-- ===================== ХИРО: как на главной; на фото — карточка «После визита» ===================== -->
+	<section class="z-hero z-hero--intro ctr-hero">
+		<div class="container">
+			<div class="z-hero__head z-grid">
+				<div class="z-hero__title z-heading">
+					<p class="z-eyebrow ctr-hero__eyebrow">Центр интерьерных решений ZETTA&nbsp;HOME</p>
+					<h1 class="z-h1"><span class="z-hero__line">За&nbsp;один визит&nbsp;—</span><br><span class="z-hero__line">решения для</span><br><span class="z-hero__line">вашей квартиры</span></h1>
+				</div>
+				<div class="z-hero__aside">
+					<p class="z-text-md z-muted">Подготовим подборку под&nbsp;выбранные интерьеры или&nbsp;ваш дизайн-проект. В&nbsp;Центре вы&nbsp;посмотрите мебель и&nbsp;материалы вживую, обсудите решения с&nbsp;экспертами и&nbsp;получите предварительную смету.</p>
+					<div class="z-btns">
+						<a href="#ctr-form" class="z-btn z-btn--accent">Записаться в&nbsp;Интерьерный центр</a>
+						<a href="#ctr-place" class="z-btn z-btn--neutral">Как добраться</a>
+					</div>
+					<p class="z-text-sm z-muted ctr-hero__note">Подбор мебели и&nbsp;материалов&nbsp;— бесплатно</p>
+				</div>
+			</div>
+
+			<div class="z-hero__media ctr-hero__media">
+				<!-- заглушка: фото экспозиции Центра пришлёт клиент (широкое ≈21:9 и квадратное для телефона) -->
+				<div class="z-hero__img ctr-ph" role="img" aria-label="Экспозиция Центра интерьерных решений"><span class="ctr-ph__label">Фото экспозиции Центра</span></div>
+				<div class="ctr-hero__card">
+					<p class="z-eyebrow ctr-hero__card-eyebrow">После визита</p>
+					<p class="ctr-hero__card-title">Решения, с&nbsp;которыми можно двигаться дальше</p>
+					<ul class="ctr-checks ctr-checks--compact">
+						<li>Подборка под&nbsp;вашу квартиру</li>
+						<li>Предварительная смета</li>
+						<li>Согласованный следующий шаг</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ПОДБОРКА: как «Как это работает» на главной, без видео, 3 колонки ===================== -->
+	<section class="z-section ctr-picks">
+		<div class="container z-grid">
+			<div class="z-split-head z-split-head--end">
+				<div class="z-heading">
+					<p class="z-eyebrow">Персональная подборка</p>
+					<h2 class="z-h2">Подборка под&nbsp;ваши идеи, квартиру и&nbsp;бюджет</h2>
+				</div>
+				<p class="z-split-head__text z-text-md z-muted">К&nbsp;вашему приходу подготовим предложения. На&nbsp;встрече поможем сравнить варианты и&nbsp;определиться.</p>
+			</div>
+			<ol class="z-steps z-steps--3 ctr-picks__steps">
+				<li class="z-steps__item">
+					<span class="z-steps__num z-h3">01.</span>
+					<div class="z-steps__body">
+						<h3 class="z-steps__title z-h3">Под&nbsp;ваши идеи</h3>
+						<p class="z-text-md z-muted">Подбираем мебель, отделочные материалы и&nbsp;декор под&nbsp;сохранённые интерьеры или&nbsp;загруженный дизайн-проект.</p>
+					</div>
+				</li>
+				<li class="z-steps__item">
+					<span class="z-steps__num z-h3">02.</span>
+					<div class="z-steps__body">
+						<h3 class="z-steps__title z-h3">Под&nbsp;вашу квартиру</h3>
+						<p class="z-text-md z-muted">Учитываем планировку, размеры и&nbsp;пожелания. Обсуждаем расположение мебели и&nbsp;решения для&nbsp;нужных помещений.</p>
+					</div>
+				</li>
+				<li class="z-steps__item">
+					<span class="z-steps__num z-h3">03.</span>
+					<div class="z-steps__body">
+						<h3 class="z-steps__title z-h3">Под&nbsp;ваш бюджет</h3>
+						<p class="z-text-md z-muted">Сравниваем базовый, оптимальный и&nbsp;комфортный варианты. Подбираем замены и&nbsp;смотрим, как они меняют стоимость.</p>
+					</div>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="z-section z-section--pt0">
+		<div class="container">
+			<div class="z-plaque">
+				<div class="z-plaque__title">
+					<p class="z-eyebrow">Сопровождение</p>
+					<h3 class="z-h3">Персональный менеджер подготовит подборку и&nbsp;будет сопровождать ваш проект</h3>
+				</div>
+				<div class="z-plaque__body">
+					<p class="z-text-md z-muted">Он&nbsp;знает, какие интерьеры вы&nbsp;выбрали, уточняет пожелания и&nbsp;помогает связать решения в&nbsp;один проект квартиры. На&nbsp;встрече подключаются эксперты по&nbsp;мебели, отделочным материалам и&nbsp;технологии ремонта.</p>
+					<a href="#ctr-form" class="z-btn z-btn--secondary z-btn--lg">Записаться в&nbsp;Интерьерный центр</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== КАК ПРОЙДЁТ ВИЗИТ: три колонки из секции «Центр» главной ===================== -->
+	<section class="z-section ctr-visit" id="ctr-visit">
+		<div class="container z-grid">
+			<div class="z-split-head z-split-head--end">
+				<div class="z-heading">
+					<p class="z-eyebrow">Путь визита</p>
+					<h2 class="z-h2">Как пройдёт ваш визит</h2>
+				</div>
+				<p class="z-split-head__text z-text-md z-muted">От&nbsp;понравившегося образа&nbsp;— к&nbsp;конкретной подборке, предварительной смете и&nbsp;следующему шагу.</p>
+			</div>
+
+			<div class="z-journey__step z-journey__step--1">
+				<p class="z-eyebrow z-journey__stage">До&nbsp;визита</p>
+				<h3 class="z-h3">Соберите подборку сами</h3>
+				<p class="z-text-md z-muted">Отмечайте <span class="z-journey__heart" role="img" aria-label="сердечком"></span> интерьеры, мебель и&nbsp;материалы, которые нравятся. Подборка сразу сохраняется в&nbsp;«Моих идеях», её&nbsp;можно дополнять в&nbsp;любой момент. Если у&nbsp;вас уже есть дизайн-проект, приходите с&nbsp;ним.</p>
+			</div>
+			<div class="z-journey__step z-journey__step--2">
+				<p class="z-eyebrow z-journey__stage">В&nbsp;Центре</p>
+				<h3 class="z-h3">Посмотрите, сравните и&nbsp;выберите вживую</h3>
+				<p class="z-text-md z-muted">Менеджер пройдёт с&nbsp;вами по&nbsp;вашей подборке: проверим сочетания мебели и&nbsp;материалов, предложим замены, обсудим технологию ремонта и&nbsp;бюджет. Эксперты помогут определиться с&nbsp;выбором.</p>
+			</div>
+			<div class="z-journey__step z-journey__step--3">
+				<p class="z-eyebrow z-journey__stage">После визита</p>
+				<h3 class="z-h3">Понятно, что выбрано и&nbsp;сколько это стоит</h3>
+				<div class="z-text-md z-muted">
+					<ol class="z-journey__list">
+						<li>Согласованный состав мебели и&nbsp;материалов</li>
+						<li>Предварительная смета</li>
+						<li>Следующий шаг: замер и&nbsp;цифровой паспорт ремонта</li>
+					</ol>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="z-section z-section--pt0">
+		<div class="container">
+			<div class="z-plaque">
+				<div class="z-plaque__title">
+					<p class="z-eyebrow">Можно без подборки</p>
+					<h3 class="z-h3">Ещё определяетесь с&nbsp;интерьером?</h3>
+				</div>
+				<div class="z-plaque__body">
+					<p class="z-text-md z-muted">Запишитесь&nbsp;— поможем выбрать направление в&nbsp;Центре. Предварительный выбор необязателен.</p>
+					<a href="#ctr-form" class="z-btn z-btn--secondary z-btn--lg">Записаться на&nbsp;встречу</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ГАЛЕРЕЯ: мозаика из 5 фото, как на главной ===================== -->
+	<section class="z-section ctr-gallery">
+		<div class="container z-grid">
+			<div class="z-split-head z-split-head--end">
+				<div class="z-heading">
+					<p class="z-eyebrow">Экспозиция Центра</p>
+					<h2 class="z-h2">Посмотрите пространство и&nbsp;образцы</h2>
+				</div>
+				<p class="z-split-head__text z-text-md z-muted">Мебель, кухни, системы хранения и&nbsp;образцы отделки&nbsp;— в&nbsp;одном месте, чтобы сравнить вживую.</p>
+			</div>
+			<!-- фото — те же, что в галерее главной; клик по фото — лайтбокс (подключим позже) -->
+			<div class="z-gallery" data-z-gallery data-total="33">
+				<div class="z-gallery__track">
+					<button type="button" class="z-gallery__item z-gallery__item--main" aria-label="Открыть фото 1 из 33"><img src="images/center-main.jpg" alt="Шоурум Центра интерьерных решений: диваны и журнальные столики" width="1280" height="960" loading="lazy"></button>
+					<button type="button" class="z-gallery__item" aria-label="Открыть фото 2 из 33"><img src="images/center-1.jpg" alt="Зона кухни и столовой в Центре" width="960" height="1280" loading="lazy"></button>
+					<button type="button" class="z-gallery__item" aria-label="Открыть фото 3 из 33"><img src="images/center-2.jpg" alt="Стенд с образцами отделочных материалов" width="1280" height="960" loading="lazy"></button>
+					<button type="button" class="z-gallery__item" aria-label="Открыть фото 4 из 33"><img src="images/center-3.jpg" alt="Образцы стеновых панелей" width="960" height="1280" loading="lazy"></button>
+					<button type="button" class="z-gallery__item" aria-label="Открыть фото 5 из 33"><img src="images/center-4.jpg" alt="Стенд с образцами напольных покрытий" width="1280" height="960" loading="lazy"></button>
+				</div>
+				<button type="button" class="z-gallery__all" aria-label="Смотреть ещё 33 фото Центра">
+					<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor"/></svg>
+					Ещё 33
+				</button>
+				<span class="z-gallery__counter" aria-hidden="true"><span data-z-gallery-current>1</span> / 33</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ЧТО ВХОДИТ В ПОДБОР ===================== -->
+	<section class="z-section z-section--pt0 ctr-include">
+		<div class="container z-grid">
+			<div class="z-split-head z-split-head--end">
+				<div class="z-heading">
+					<p class="z-eyebrow">Условия</p>
+					<h2 class="z-h2">Что входит в&nbsp;подбор</h2>
+				</div>
+				<p class="z-split-head__text z-text-md z-muted">Сначала согласуем решения и&nbsp;предварительный бюджет. Дополнительные услуги обсуждаем по&nbsp;вашей задаче.</p>
+			</div>
+			<div class="ctr-include__card ctr-include__card--free">
+				<h3 class="z-h3">Бесплатно</h3>
+				<ul class="ctr-checks">
+					<li>Подбор мебели, материалов и&nbsp;декора</li>
+					<li>Консультации по&nbsp;подготовленной подборке</li>
+					<li>Предварительный расчёт стоимости</li>
+				</ul>
+				<p class="z-text-sm z-muted ctr-include__note">Под&nbsp;выбранные идеи или&nbsp;ваш дизайн-проект.</p>
+			</div>
+			<div class="ctr-include__card ctr-include__card--extra">
+				<h3 class="z-h3">Дополнительные услуги</h3>
+				<ul class="ctr-checks ctr-checks--plus">
+					<li>Цифровой паспорт ремонта&nbsp;— ЦПР</li>
+					<li>Индивидуальный дизайн-проект</li>
+					<li>Адвокат качества и&nbsp;другие услуги</li>
+				</ul>
+				<p class="z-text-sm z-muted ctr-include__note">Состав, стоимость и&nbsp;условия обсудим отдельно до&nbsp;заказа. <a href="#" class="z-link">Подробнее о&nbsp;ремонте и&nbsp;реализации</a></p>
+			</div>
+		</div>
+	</section>
+
+	<section class="z-section z-section--pt0">
+		<div class="container">
+			<div class="z-plaque">
+				<div class="z-plaque__title">
+					<p class="z-eyebrow">Собственная дизайн-студия ZETTA HOME</p>
+					<h3 class="z-h3">Для&nbsp;индивидуальных решений&nbsp;— наша дизайн-студия</h3>
+				</div>
+				<div class="z-plaque__body">
+					<p class="z-text-md z-muted">Автоматический подбор и&nbsp;предварительный расчёт остаются бесплатными. Если нужно изменить проект или&nbsp;проработать вашу планировку с&nbsp;дизайнером, согласуем отдельную услугу.</p>
+					<a href="#" class="z-btn z-btn--secondary z-btn--lg">Подробнее о&nbsp;студии</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== С ЧЕГО НАЧАТЬ ИМЕННО ВАМ? (помощник) ===================== -->
+	<section class="z-section ctr-start">
+		<div class="container z-grid">
+			<div class="z-split-head z-split-head--end">
+				<div class="z-heading">
+					<p class="z-eyebrow">Помощь с&nbsp;выбором</p>
+					<h2 class="z-h2">С&nbsp;чего начать именно вам?</h2>
+				</div>
+				<div class="z-split-head__text ctr-start__aside">
+					<p class="z-text-md z-muted">Помощник уточнит задачу, предложит направления и&nbsp;соберёт пожелания для&nbsp;встречи.</p>
+					<a href="#" class="z-btn z-btn--secondary">Открыть помощника</a>
+					<p class="z-text-sm z-muted">Необязательно для&nbsp;записи.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ПРИХОДИТЕ ПОСМОТРЕТЬ ВЖИВУЮ: адрес, маршрут, фото входа ===================== -->
+	<section class="z-section z-section--pt0 ctr-place" id="ctr-place">
+		<div class="container z-grid">
+			<figure class="ctr-place__media">
+				<!-- заглушка: фото входа в Центр пришлёт клиент -->
+				<div class="ctr-place__img ctr-ph" role="img" aria-label="Вход в Центр интерьерных решений ZETTA HOME"><span class="ctr-ph__label">Фото входа в&nbsp;Центр</span></div>
+				<figcaption class="z-text-sm z-muted">Вход в&nbsp;Центр&nbsp;— ориентируйтесь на&nbsp;вывеску ZETTA&nbsp;HOME.</figcaption>
+			</figure>
+			<div class="ctr-place__info">
+				<div class="z-heading">
+					<p class="z-eyebrow">Запись и&nbsp;маршрут</p>
+					<h2 class="z-h2">Приходите посмотреть решения вживую</h2>
+				</div>
+				<dl class="ctr-place__list">
+					<div>
+						<dt class="z-text-sm z-muted">Адрес</dt>
+						<dd class="z-text-md">Москва, Аминьевское шоссе,&nbsp;6<br><span class="z-muted">ТЦ&nbsp;«Квартал», 2&nbsp;этаж, бесплатная парковка</span></dd>
+					</div>
+					<div>
+						<dt class="z-text-sm z-muted">Телефон</dt>
+						<dd class="z-text-md"><a href="tel:+74951387338" class="ctr-place__phone">+7&nbsp;(495)&nbsp;138-73-38</a></dd>
+					</div>
+					<div>
+						<dt class="z-text-sm z-muted">Визит</dt>
+						<dd class="z-text-md">Около 2–3 часов на&nbsp;обсуждение и&nbsp;выбор. Удобное время подтвердит менеджер.</dd>
+					</div>
+				</dl>
+				<div class="z-btns z-btns--wrap">
+					<a href="#" class="z-btn z-btn--neutral">Построить маршрут</a>
+					<a href="tel:+74951387338" class="z-btn z-btn--neutral">Позвонить в&nbsp;Центр</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ФОРМА ЗАПИСИ (демо, не отправляется) ===================== -->
+	<section class="z-section z-section--gray ctr-form" id="ctr-form">
+		<div class="container z-grid">
+			<div class="ctr-form__intro">
+				<div class="z-heading">
+					<p class="z-eyebrow">Запись в&nbsp;Центр</p>
+					<h2 class="z-h2">Записаться в&nbsp;Интерьерный центр</h2>
+				</div>
+				<p class="z-text-md z-muted">Оставьте контакты&nbsp;— менеджер позвонит и&nbsp;подтвердит время. Регистрация не&nbsp;нужна.</p>
+				<div class="ctr-form__why">
+					<p class="ctr-form__why-title">Почему по&nbsp;записи?</p>
+					<p class="z-text-md z-muted">Заранее изучим ваши идеи или&nbsp;дизайн-проект и&nbsp;подготовим подборку. Персональный менеджер выделит время для&nbsp;работы именно с&nbsp;вашей квартирой.</p>
+				</div>
+			</div>
+			<form class="ctr-form__card" action="#" onsubmit="return false" novalidate>
+				<label class="ctr-field">
+					<span class="ctr-field__label">Ваше имя</span>
+					<input class="ctr-input" type="text" name="name" autocomplete="name" placeholder="Как к&nbsp;вам обращаться">
+				</label>
+				<label class="ctr-field">
+					<span class="ctr-field__label">Телефон</span>
+					<input class="ctr-input" type="tel" name="phone" autocomplete="tel" placeholder="+7 ___ ___-__-__">
+				</label>
+				<label class="ctr-field ctr-field--wide">
+					<span class="ctr-field__label">Пожелания <span class="z-muted">· необязательно</span></span>
+					<textarea class="ctr-input ctr-input--area" name="comment" rows="4" placeholder="Помещения, пожелания, ориентир по бюджету — если уже определились"></textarea>
+				</label>
+				<div class="ctr-field ctr-field--wide ctr-upload">
+					<label class="ctr-upload__btn">
+						<input type="file" name="project" multiple accept=".pdf,.jpg,.jpeg,.png,.zip,.rar,.7z">
+						<span class="ctr-upload__icon" aria-hidden="true"></span>
+						Добавить дизайн-проект
+					</label>
+					<p class="ctr-upload__hint">Необязательно. PDF, JPG, PNG или&nbsp;архив ZIP, RAR, 7z&nbsp;— если файлов много, соберите их&nbsp;в&nbsp;один архив.</p>
+				</div>
+				<label class="ctr-check ctr-field--wide">
+					<input type="checkbox" name="agree">
+					<span class="ctr-check__mark" aria-hidden="true"></span>
+					<span>Соглашаюсь с&nbsp;<a href="#" class="z-link">обработкой персональных данных</a></span>
+				</label>
+				<button type="submit" class="z-btn z-btn--accent z-btn--lg z-btn--block ctr-field--wide">Записаться в&nbsp;Интерьерный центр</button>
+			</form>
+		</div>
+	</section>
+
+	<!-- ===================== ПЕРЕД ВИЗИТОМ: три коротких раздела + фото ===================== -->
+	<section class="z-section ctr-before">
+		<div class="container z-grid">
+			<div class="ctr-before__media">
+				<!-- заглушка: фото (например, менеджер с подборкой или стол с образцами) пришлёт клиент -->
+				<div class="ctr-before__img ctr-ph" role="img" aria-label="Встреча с менеджером в Центре"><span class="ctr-ph__label">Фото встречи в&nbsp;Центре</span></div>
+			</div>
+			<div class="ctr-before__content">
+				<div class="z-heading">
+					<p class="z-eyebrow">Перед визитом</p>
+					<h2 class="z-h2">Что важно знать заранее</h2>
+				</div>
+				<div class="ctr-before__item">
+					<h3 class="z-h3">Можно приехать без&nbsp;выбранного интерьера</h3>
+					<p class="z-text-md z-muted">Запишитесь на&nbsp;встречу&nbsp;— в&nbsp;Центре поможем определить направление и&nbsp;обсудить вашу задачу. Если выберете идеи заранее, подготовим подборку к&nbsp;вашему приходу.</p>
+				</div>
+				<div class="ctr-before__item">
+					<h3 class="z-h3">Что подготовить к&nbsp;встрече</h3>
+					<p class="z-text-md z-muted">Если есть планировка, добавьте её&nbsp;к&nbsp;записи. Пригодятся пожелания по&nbsp;помещениям и&nbsp;бюджету. Сохранённые интерьеры можно выбрать из&nbsp;избранного&nbsp;— до&nbsp;пяти для&nbsp;подготовки подборки.</p>
+				</div>
+				<div class="ctr-before__item">
+					<h3 class="z-h3">Можно прийти со&nbsp;своим дизайн-проектом</h3>
+					<p class="z-text-md z-muted">Загрузите файлы заранее, чтобы мы&nbsp;изучили проект и&nbsp;подготовили предварительный расчёт до&nbsp;встречи. В&nbsp;Центре обсудим мебель, отделочные материалы и&nbsp;реализацию.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<!-- Футер сайта. Ниже — заглушка только для превью; при переносе в Битрикс удалить -->
+<footer class="preview-footer-stub" aria-hidden="true">
+	<div class="container">
+		<div class="preview-footer-stub__cols"><span></span><span></span><span></span><span></span></div>
+		<p>Футер сайта (заглушка для превью)</p>
+	</div>
+</footer>
+
+<script src="center.js?v=1" defer></script>
+<script src="../shared/js/z-gallery.js?v=1" defer></script>
+<!-- временная навигация по страницам макета (только превью; в вёрстку не переносится) -->
+<script src="../preview/nav.js?v=1" defer></script>
+<script src="../shared/js/z-reveal.js?v=1" defer></script>
+</body>
+</html>

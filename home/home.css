@@ -1,12 +1,6 @@
 /* ZETTA HOME — главная: стили страницы. Подключать после shared/tokens.css, base.css, components.css.
    Классы страницы — с префиксом home-, общие — z- (shared). */
 
-/* Нумерованные шаги */
-.home-steps__num {
-	flex: none;
-	width: 40px;
-	color: var(--z-text-weak);
-}
 .z-radio input,
 .home-offer input,
 .home-segment input {
@@ -23,38 +17,6 @@
    HERO
    ========================================================================= */
 
-.home-hero { padding-top: 48px; }
-
-.home-hero__head {
-	row-gap: 32px;
-	margin-bottom: 32px;
-}
-.home-hero__title { grid-column: 1 / span 6; align-self: end; }
-.home-hero__aside {
-	grid-column: 8 / span 5;
-	display: flex;
-	flex-direction: column;
-	gap: 24px;
-}
-
-.home-hero__media {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	height: 720px;
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	overflow: hidden;
-	background: #d9d2c7;
-}
-.home-hero__img {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	object-position: 50% 68.75%;
-}
 .home-hero__top {
 	position: relative;
 	padding: 32px;
@@ -189,34 +151,6 @@
 	gap: 16px;
 }
 .home-how__video { aspect-ratio: 704 / 469; }
-.home-how__steps {
-	grid-column: 8 / span 5;
-	display: flex;
-	flex-direction: column;
-	gap: 32px;
-}
-.home-steps__item {
-	display: flex;
-	align-items: flex-start;
-	gap: 16px;
-}
-.home-steps__body {
-	flex: 1 1 0;
-	min-width: 0;
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-}
-.home-steps__title {
-	align-self: flex-start;
-	--z-a: var(--z-text-strong);
-	text-decoration: underline;
-	text-decoration-color: rgba(22, 24, 28, .3);
-	text-decoration-thickness: 1px;
-	text-underline-offset: 5px;
-	transition: text-decoration-color .2s;
-}
-.home-steps__title:hover { text-decoration-color: currentColor; }
 
 /* =========================================================================
    КАРТОЧКА КОНЦЕПЦИИ (идеи интерьера)
@@ -569,17 +503,6 @@
 .home-center__tile--more:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 .home-center__tile--more span { position: relative; z-index: 1; }
 
-.home-center__step {
-	grid-column: span 4;
-	display: flex;
-	flex-direction: column;
-	padding-top: 48px;
-}
-.home-center__step--1 { grid-column: 1 / span 4; }
-.home-center__step .z-h3:not(.home-steps__num) { padding-bottom: 12px; }
-.home-center__step p + ol { margin-top: 8px; }
-.home-center__list { padding-left: 24px; }
-.home-center__list > li { list-style: decimal; }
 
 /* Почему по записи / Индивидуальный заказ */
 .home-visit .z-grid { row-gap: 48px; }
@@ -1060,7 +983,6 @@
    ========================================================================= */
 
 @media (max-width: 1439px) {
-	.home-hero__media { height: 640px; }
 	.home-hero__bottom { padding-top: 120px; }
 	.home-about__value { font-size: 80px; line-height: 84px; }
 }
@@ -1069,7 +991,6 @@
 @media (max-width: 1023px) {
 
 	/* Большинство колонок — на всю ширину */
-	.home-hero__title, .home-hero__aside,
 	.home-start__head, .home-start__cards,
 	.home-how__heading, .home-how__media, .home-how__steps,
 	.home-ideas__intro, .home-ideas__main,
@@ -1087,10 +1008,6 @@
 
 	.home-start .z-grid,
 	.home-repair .z-grid { row-gap: 40px; }
-	.home-hero__head { row-gap: 24px; }
-	.home-hero__title { align-self: start; }
-
-	.home-hero__media { height: auto; min-height: 640px; }
 	.home-hero__bottom {
 		flex-direction: column;
 		align-items: stretch;
@@ -1105,8 +1022,6 @@
 	}
 	.home-hero__step:nth-child(2n) { border-right: 0; }
 	.home-hero__top { padding: 24px; }
-
-	.home-how__steps { max-width: 640px; }
 
 	.home-cta__title--from3, .home-cta__title--from5 { grid-column: 1 / span 6; }
 	.home-cta__body--from7, .home-cta__body--from7-4, .home-cta__body--from9 { grid-column: 7 / span 6; }
@@ -1133,8 +1048,6 @@
 	.home-center .z-grid { row-gap: 20px; }
 	.home-center__grid { grid-template-rows: none; }
 	.home-center__tile { aspect-ratio: 4 / 3; }
-	.home-center__step,
-	.home-center__step--1 { grid-column: 1 / -1; padding-top: 28px; }
 
 	.home-calc { min-height: 0; }
 	.home-calc__result { gap: 24px; }
@@ -1160,10 +1073,6 @@
 /* ---------- Мобильные ---------- */
 @media (max-width: 767px) {
 
-	.home-hero { padding-top: 24px; }
-	.home-hero__head { margin-bottom: 20px; }
-	.home-hero__media { min-height: 0; border-radius: calc(var(--z-radius) * var(--z-rk, 1)); }
-	.home-hero__img { object-position: 50% 30%; }
 	.home-hero__top { padding: 16px; }
 	.home-hero__bottom {
 		padding: 200px 16px 16px;
@@ -1199,8 +1108,6 @@
 	.home-category__media { height: 260px; }
 
 	.home-center__grid { gap: 12px; }
-	.home-center__step,
-	.home-center__step--1 { padding-top: 16px; }
 
 	.home-calc { display: flex; flex-direction: column; }
 	.home-calc__params {
@@ -1248,40 +1155,11 @@
 	.home-about__person { max-width: 360px; }
 }
 
-/* ---------- Хиро: высота фото на 100px меньше, чем в v1 ---------- */
-
-.home-hero__media { height: 620px; }
-/* новое фото снято под широкий баннер: девушка по центру с запасом над головой */
-.home-hero__img { object-position: 50% 45%; }
-@media (max-width: 1439px) {
-	.home-hero__media { height: 540px; }
-}
-@media (max-width: 1023px) {
-	.home-hero__media { height: 520px; min-height: 0; }
-}
-@media (max-width: 767px) {
-	.home-hero__media { height: auto; }
-}
 
 /* ---------- Хиро: постановка появления при загрузке (CSS, один раз за загрузку; темп ×0.7) ----------
-   fill-mode: backwards — до старта элемент скрыт, после окончания стили снимаются (без filter/transform). */
+   fill-mode: backwards — до старта элемент скрыт, после окончания стили снимаются (без filter/transform).
+   Заголовок, текст и фото — в shared (.z-hero--intro), здесь — «мысли» и CTA. */
 
-@keyframes home-intro-text {
-	from { opacity: 0; transform: translate3d(0, 32px, 0); filter: blur(14px); }
-	to   { opacity: 1; transform: none; filter: none; }
-}
-@keyframes home-intro-soft {
-	from { opacity: 0; transform: translate3d(0, 16px, 0); filter: blur(8px); }
-	to   { opacity: 1; transform: none; filter: none; }
-}
-@keyframes home-intro-media {
-	from { opacity: 0; transform: translate3d(0, 40px, 0); filter: blur(12px); }
-	to   { opacity: 1; transform: none; filter: none; }
-}
-@keyframes home-intro-zoom {
-	from { transform: scale(1.08); }
-	to   { transform: none; }
-}
 @keyframes home-intro-pill {
 	from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.96); filter: blur(8px); }
 	to   { opacity: 1; transform: none; filter: none; }
@@ -1291,17 +1169,6 @@
 	to   { opacity: 1; transform: none; filter: none; }
 }
 
-.home-hero--intro .home-hero__line {
-	display: inline-block;
-	animation: home-intro-text .77s cubic-bezier(.22, 1, .36, 1) backwards;
-}
-.home-hero--intro .home-hero__line:nth-of-type(2) { animation-delay: .084s; }
-
-.home-hero--intro .home-hero__aside > p { animation: home-intro-soft .63s cubic-bezier(.22, 1, .36, 1) .21s backwards; }
-.home-hero--intro .home-hero__aside > .z-btns { animation: home-intro-soft .63s cubic-bezier(.22, 1, .36, 1) .294s backwards; }
-
-.home-hero--intro .home-hero__media { animation: home-intro-media .91s cubic-bezier(.22, 1, .36, 1) .14s backwards; }
-.home-hero--intro .home-hero__img { animation: home-intro-zoom 1.4s cubic-bezier(.22, 1, .36, 1) .14s backwards; }
 
 /* кнопка видео — после фото */
 
@@ -1318,10 +1185,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.home-hero--intro .home-hero__line,
-	.home-hero--intro .home-hero__aside > *,
-	.home-hero--intro .home-hero__media,
-	.home-hero--intro .home-hero__img,
 	.home-hero--intro .home-hero__thought,
 	.home-hero--intro .home-hero__cta { animation: none; }
 }
@@ -1329,7 +1192,6 @@
 /* ---------- Хиро: «мысли девушки» — карточки на светлых подложках вокруг неё ----------
    Позиции — в % от фото (центр девушки ≈ 50%, голова ≈ 12% сверху). Карточки неподвижны, двигаются только от курсора (параллакс, наклон). */
 
-.home-hero__media { display: block; }
 .home-hero__thoughts {
 	position: absolute;
 	inset: 0;
@@ -1435,13 +1297,6 @@
 
 /* телефон: «мысли» — сеткой 2×2 под фото, внизу кнопка */
 @media (max-width: 767px) {
-	.home-hero__media {
-		display: flex;
-		flex-direction: column;
-		justify-content: flex-end;
-		gap: 16px;
-		padding: 260px 24px 24px;
-	}
 	.home-hero__thoughts {
 		position: relative;
 		inset: auto;
@@ -1456,26 +1311,6 @@
 }
 /* телефон: фото квадратное, во всю ширину экрана, со скруглением; «мысли» наезжают на фото на ~половину высоты, ниже CTA */
 @media (max-width: 767px) {
-	.home-hero__media {
-		gap: 12px;
-		padding: 0;
-		border-radius: 0;
-		overflow: visible;
-		background: none;
-	}
-	.home-hero__img {
-		position: relative;
-		inset: auto;
-		/* до краёв экрана: выходим за поля .container (16px на телефоне); 100vw не используем —
-		   с видимой полосой прокрутки он даёт горизонтальный скролл */
-		width: calc(100% + 32px);
-		max-width: none;
-		margin: 0 -16px;
-		height: auto;
-		aspect-ratio: 1 / 1;
-		border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-		object-position: 50% 50%;
-	}
 	.home-hero__media .home-hero__thoughts { /* специфичность выше сброса .home ul { margin: 0 } */
 		z-index: 1;
 		gap: 8px;
@@ -1496,8 +1331,6 @@
 	.home-hero__thought-icon { top: 11px; right: 10px; }
 	.home-hero__bottom { flex-direction: column; align-items: stretch; }
 }
-/* до запуска home-reveal.js (класс ставит инлайн-скрипт в <head>) — всё ниже хиро скрыто, без мелькания */
-.z-reveal-pending main.home > :not(.home-hero) { opacity: 0; }
 
 /* ---------- «С чего начнём?»: анимация раскрытия (Apple-like) ----------
    Высоту анимирует home.js (FLIP), здесь — фон и каскадное появление контента. */
@@ -1527,17 +1360,8 @@
 
 /* Номер шага — на одной линии с заголовком, а не с подписью главы над ним
    (подпись 16px + зазор 12px − 8px = 20px) */
-.home-how .home-steps__num { margin-top: 20px; }
 
 /* Подпись главы над шагом «Как это работает» */
-.home-steps__chapter {
-	margin-bottom: -8px;
-	font-size: 12px;
-	line-height: 16px;
-	font-weight: 500;
-	text-transform: uppercase;
-	color: var(--z-accent);
-}
 
 /* ЛК: верхняя линия больше не нужна — главу отмечает метка */
 .home-manage--v2 .home-manage__inner {
@@ -1730,11 +1554,6 @@
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 24px;
-}
-/* «До визита / В Центре / После визита» вместо номеров */
-.home-center__step .home-center__stage {
-	margin-bottom: 12px;
-	color: var(--z-accent);
 }
 
 /* ---------- Подборка: товары под фото — кнопки; ховер — белая подложка, выбранный — белая карточка с акцентной рамкой ----------
@@ -2134,96 +1953,7 @@
 .home-final__btn svg { flex: none; transition: transform .4s cubic-bezier(.32, .72, 0, 1); }
 .home-final__btn:hover svg { transform: translate(2px, -2px); }
 
-/* ---------- Галерея Центра: единая мозаика ---------- */
 
-.home-gallery {
-	grid-column: 1 / -1;
-	position: relative;
-}
-.home-gallery__track {
-	display: grid;
-	grid-template-columns: 2fr 1fr 1fr;
-	grid-template-rows: repeat(2, minmax(0, 1fr));
-	gap: 8px;
-	aspect-ratio: 3 / 1;
-}
-.home-gallery__item {
-	position: relative;
-	display: block;
-	min-height: 0;
-	padding: 0;
-	border: 0;
-	border-radius: calc(4px * var(--z-rk, 1));
-	overflow: hidden;
-	background: #dfe2e7;
-	cursor: zoom-in;
-}
-.home-gallery__item img {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	transition: transform .7s cubic-bezier(.32, .72, 0, 1);
-}
-@media (hover: hover) {
-	.home-gallery__item:hover img { transform: scale(1.03); }
-}
-.home-gallery__item:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
-/* Скругление 16px — только по внешним углам мозаики */
-.home-gallery__item--main {
-	grid-row: 1 / span 2;
-	border-top-left-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	border-bottom-left-radius: calc(var(--z-radius) * var(--z-rk, 1));
-}
-.home-gallery__item:nth-child(3) { border-top-right-radius: calc(var(--z-radius) * var(--z-rk, 1)); }
-.home-gallery__item:nth-child(5) { border-bottom-right-radius: calc(var(--z-radius) * var(--z-rk, 1)); }
-
-/* Стеклянная пилюля «Все фото» — в стиле меток глав */
-.home-gallery__all {
-	position: absolute;
-	z-index: 2;
-	right: 16px;
-	bottom: 16px;
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 9px 16px;
-	border: 1px solid rgba(242, 243, 245, .14);
-	border-radius: 999px; corner-shape: round;
-	/* тёмное стекло — контрастно и на светлых, и на пёстрых фото */
-	background: rgba(22, 24, 28, .78);
-	-webkit-backdrop-filter: blur(12px) saturate(1.4);
-	backdrop-filter: blur(12px) saturate(1.4);
-	box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
-	color: var(--z-text-invert);
-	font-size: 14px;
-	line-height: 20px;
-	font-weight: 500;
-	cursor: pointer;
-	transition: background-color .2s;
-}
-.home-gallery__all:hover { background: rgba(22, 24, 28, .92); }
-.home-gallery__all:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
-
-/* Счётчик — только в мобильной ленте */
-.home-gallery__counter {
-	position: absolute;
-	z-index: 2;
-	top: 12px;
-	left: 12px;
-	display: none;
-	padding: 4px 10px;
-	border-radius: 999px; corner-shape: round;
-	background: rgba(22, 24, 28, .55);
-	-webkit-backdrop-filter: blur(8px);
-	backdrop-filter: blur(8px);
-	color: var(--z-text-invert);
-	font-size: 12px;
-	line-height: 16px;
-	font-weight: 500;
-	font-variant-numeric: tabular-nums;
-}
 
 /* ---------- Категории: обёртка (карусель на мобильном) ---------- */
 
@@ -2264,8 +1994,6 @@
    ========================================================================= */
 
 @media (max-width: 1023px) {
-	.home-gallery__track { aspect-ratio: 2 / 1; }
-
 	.home-vs__label { grid-column: 1 / -1; padding: 8px 0 8px; }
 	.home-vs__row--head .home-vs__label { display: none; }
 	.home-vs__self { grid-column: 1 / span 6; }
@@ -2329,30 +2057,6 @@
 	.home-final__actions { margin-top: 32px; }
 	.home-final__btn { padding: 16px 20px; }
 
-	/* Галерея Центра — лента со снапом, следующее фото видно краем */
-	.home-gallery__track {
-		display: flex;
-		gap: 8px;
-		aspect-ratio: auto;
-		margin: 0 -16px;
-		padding: 0 16px;
-		overflow-x: auto;
-		scroll-snap-type: x mandatory;
-		scroll-padding-left: 16px;
-		scrollbar-width: none;
-		-webkit-overflow-scrolling: touch;
-	}
-	.home-gallery__track::-webkit-scrollbar { display: none; }
-	.home-gallery__item,
-	.home-gallery__item--main,
-	.home-gallery__item:nth-child(n) {
-		flex: 0 0 85%;
-		aspect-ratio: 4 / 3;
-		border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-		scroll-snap-align: start;
-	}
-	.home-gallery__all { display: none; }
-	.home-gallery__counter { display: block; }
 
 	/* Категории — горизонтальная карусель со снапом */
 	.home-furnish__list {
@@ -2499,46 +2203,16 @@
 }
 .home-how .home-how__media { grid-column: 1 / -1; }
 .home-how .home-how__video { aspect-ratio: 21 / 9; }
-.home-how .home-how__steps {
-	grid-column: 1 / -1;
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 32px var(--z-gap);
-	max-width: none;
-}
-.home-how .home-steps__item { gap: 12px; }
-.home-how .home-steps__num { width: auto; }
 
 @media (max-width: 1023px) {
 	.home-how .home-how__heading,
 	.home-how__lead { grid-column: 1 / -1; }
 	.home-how .home-how__video { aspect-ratio: 16 / 9; }
-	.home-how .home-how__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
 	.home-how .home-how__video { aspect-ratio: 4 / 3; }
-	.home-how .home-how__steps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 
-/* ---------- «Как это работает»: шаги — крупный номер сверху; глава, заголовок, текст столбиком ---------- */
-.home-how .home-steps--a .home-steps__item {
-	flex-direction: column;
-	gap: 20px;
-}
-.home-how .home-steps--a .home-steps__num {
-	margin-top: 0;
-	font-size: 56px;
-	line-height: 56px;
-	font-weight: 400;
-	letter-spacing: -0.04em;
-	color: var(--z-text-weak);
-}
-.home-how .home-steps--a .home-steps__body { gap: 8px; }
-.home-how .home-steps--a .home-steps__chapter { margin-bottom: 0; }
-.home-how .home-steps--a .home-steps__title { font-size: 20px; line-height: 28px; }
-@media (max-width: 767px) {
-	.home-how .home-steps--a .home-steps__num { font-size: 44px; line-height: 44px; }
-}
 
 /* ---------- «Как это работает»: видео-заставка и полное видео по клику (home.js, data-z-video) ---------- */
 .home-how__video video.z-video__img { display: block; }
@@ -2573,27 +2247,6 @@
    визуально столько же, сколько у плашки «Дизайн и вдохновение» до серой «Подборки» (её отступ + отступ следующей секции). */
 .home-furnish-plaque { padding-bottom: calc(var(--z-section) * 2); }
 
-/* Центр, «До визита»: сердечко в тексте — мини-копия кнопки избранного с карточек
-   (кружок + закрашенное сердце в цвет темы), чтобы сразу было понятно, что нажимать */
-.home-center__heart {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 26px;
-	height: 26px;
-	margin: -4px 2px 0;
-	vertical-align: middle;
-	border-radius: 50%; corner-shape: round;
-	background: var(--z-accent-invert);
-}
-.home-center__heart::before {
-	content: '';
-	width: 14px;
-	height: 14px;
-	background: var(--z-accent);
-	-webkit-mask: url("icons/heart-solid.svg") center / contain no-repeat;
-	mask: url("icons/heart-solid.svg") center / contain no-repeat;
-}
 
 /* ---------- Центр: плашка «Почему по записи?» с адресом вместо карты (карта — на странице Центра) ---------- */
 .home-visit-plaque__copy { display: flex; flex-direction: column; gap: 8px; }

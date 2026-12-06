@@ -13,8 +13,8 @@
 <!-- общий слой ZETTA, затем стили страницы -->
 <link rel="stylesheet" href="../shared/tokens.css?v=1">
 <link rel="stylesheet" href="../shared/base.css?v=1">
-<link rel="stylesheet" href="../shared/components.css?v=1">
-<link rel="stylesheet" href="home.css?v=155">
+<link rel="stylesheet" href="../shared/components.css?v=2">
+<link rel="stylesheet" href="home.css?v=156">
 <!-- до первой отрисовки прячем всё ниже хиро, пока z-reveal.js не расставит анимацию появления (иначе на больших экранах
      первый блок под хиро мелькает: виден → скрыт → проявляется). Страховка: через 3 с класс снимается в любом случае -->
 <script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
@@ -26,11 +26,11 @@
 <main class="z-page home">
 
 	<!-- ===================== HERO ===================== -->
-	<section class="home-hero home-hero--intro">
+	<section class="z-hero z-hero--intro home-hero home-hero--intro">
 		<div class="container">
-			<div class="home-hero__head z-grid">
-				<h1 class="home-hero__title z-h1"><span class="home-hero__line">Ваша квартира.</span><br><span class="home-hero__line">Все решения <span class="z-accent">вместе.</span></span></h1>
-				<div class="home-hero__aside">
+			<div class="z-hero__head z-grid">
+				<h1 class="z-hero__title z-h1"><span class="z-hero__line">Ваша квартира.</span><br><span class="z-hero__line">Все решения <span class="z-accent">вместе.</span></span></h1>
+				<div class="z-hero__aside">
 					<p class="z-text-md z-muted">Подберём мебель и&nbsp;материалы, рассчитаем ремонт и&nbsp;организуем реализацию вашей квартиры. Персональный менеджер свяжет решения, закупки и&nbsp;работы в&nbsp;один проект&nbsp;— вы&nbsp;выбираете, насколько участвовать сами.</p>
 					<div class="z-btns">
 						<a href="#" class="z-btn z-btn--secondary">Найти свой интерьер</a>
@@ -39,11 +39,11 @@
 				</div>
 			</div>
 
-			<div class="home-hero__media" data-home-parallax>
+			<div class="z-hero__media home-hero__media" data-home-parallax>
 				<!-- фото хиро: десктоп и планшет — hero-new-desktop (2800×1182, ≈21:9), телефон (до 767px) — hero-new-mobile (1:1) -->
 				<picture>
 					<source media="(max-width: 767px)" srcset="images/hero-new-mobile.jpg?v=2" width="1000" height="1000">
-					<img class="home-hero__img" src="images/hero-new-desktop.jpg?v=2" alt="Девушка с планшетом на диване в светлой гостиной с кухней" width="2800" height="1182" fetchpriority="high">
+					<img class="z-hero__img home-hero__img" src="images/hero-new-desktop.jpg?v=2" alt="Девушка с планшетом на диване в светлой гостиной с кухней" width="2800" height="1182" fetchpriority="high">
 				</picture>
 				<!-- «мысли девушки»: карточки на светлых подложках вокруг неё -->
 				<ul class="home-hero__thoughts" data-home-tilt>
@@ -166,36 +166,36 @@
 					</span>
 				</button>
 			</div>
-			<ol class="home-steps home-how__steps home-steps--a">
-				<li class="home-steps__item">
-					<span class="home-steps__num z-h3">01.</span>
-					<div class="home-steps__body">
-						<span class="home-steps__chapter">Идея</span>
-						<a href="#ch-idea" class="home-steps__title z-h3">Собираете идеи</a>
+			<ol class="z-steps home-how__steps">
+				<li class="z-steps__item">
+					<span class="z-steps__num z-h3">01.</span>
+					<div class="z-steps__body">
+						<span class="z-steps__chapter">Идея</span>
+						<a href="#ch-idea" class="z-steps__title z-h3">Собираете идеи</a>
 						<p class="z-text-md z-muted">Сохраняете понравившиеся интерьеры и&nbsp;записываетесь в&nbsp;Центр. Можно прийти со&nbsp;своим дизайн-проектом.</p>
 					</div>
 				</li>
-				<li class="home-steps__item">
-					<span class="home-steps__num z-h3">02.</span>
-					<div class="home-steps__body">
-						<span class="home-steps__chapter">Комплектация</span>
-						<a href="#ch-furnish" class="home-steps__title z-h3">Подбираем решение в&nbsp;Центре</a>
+				<li class="z-steps__item">
+					<span class="z-steps__num z-h3">02.</span>
+					<div class="z-steps__body">
+						<span class="z-steps__chapter">Комплектация</span>
+						<a href="#ch-furnish" class="z-steps__title z-h3">Подбираем решение в&nbsp;Центре</a>
 						<p class="z-text-md z-muted">К&nbsp;вашему приходу подберём мебель и&nbsp;отделочные материалы. В&nbsp;Центре посмотрите подборку вживую и&nbsp;определитесь с&nbsp;выбором.</p>
 					</div>
 				</li>
-				<li class="home-steps__item">
-					<span class="home-steps__num z-h3">03.</span>
-					<div class="home-steps__body">
-						<span class="home-steps__chapter">Ремонт</span>
-						<a href="#ch-repair" class="home-steps__title z-h3">Уточняем решения и&nbsp;бюджет</a>
+				<li class="z-steps__item">
+					<span class="z-steps__num z-h3">03.</span>
+					<div class="z-steps__body">
+						<span class="z-steps__chapter">Ремонт</span>
+						<a href="#ch-repair" class="z-steps__title z-h3">Уточняем решения и&nbsp;бюджет</a>
 						<p class="z-text-md z-muted">Уточняем планировку и&nbsp;пожелания. Подбираем технологию ремонта. Согласуем решения и&nbsp;предварительную смету.</p>
 					</div>
 				</li>
-				<li class="home-steps__item">
-					<span class="home-steps__num z-h3">04.</span>
-					<div class="home-steps__body">
-						<span class="home-steps__chapter">Управление</span>
-						<a href="#ch-manage" class="home-steps__title z-h3">Реализуем и&nbsp;контролируем</a>
+				<li class="z-steps__item">
+					<span class="z-steps__num z-h3">04.</span>
+					<div class="z-steps__body">
+						<span class="z-steps__chapter">Управление</span>
+						<a href="#ch-manage" class="z-steps__title z-h3">Реализуем и&nbsp;контролируем</a>
 						<p class="z-text-md z-muted">Выбираете подрядчика на&nbsp;аукционе. Следите за&nbsp;работами и&nbsp;принимаете этапы в&nbsp;личном кабинете.</p>
 					</div>
 				</li>
@@ -477,37 +477,37 @@
 			</div>
 
 			<!-- v2: галерея — единая мозаика (на мобильном лента со снапом). Клик по фото — лайтбокс (подключим позже) -->
-			<div class="home-gallery" data-home-gallery data-total="33">
-				<div class="home-gallery__track">
-					<button type="button" class="home-gallery__item home-gallery__item--main" aria-label="Открыть фото 1 из 33"><img src="images/center-main.jpg" alt="Шоурум Центра интерьерных решений: диваны и журнальные столики" width="1280" height="960" loading="lazy"></button>
-					<button type="button" class="home-gallery__item" aria-label="Открыть фото 2 из 33"><img src="images/center-1.jpg" alt="Зона кухни и столовой в Центре" width="960" height="1280" loading="lazy"></button>
-					<button type="button" class="home-gallery__item" aria-label="Открыть фото 3 из 33"><img src="images/center-2.jpg" alt="Стенд с образцами отделочных материалов" width="1280" height="960" loading="lazy"></button>
-					<button type="button" class="home-gallery__item" aria-label="Открыть фото 4 из 33"><img src="images/center-3.jpg" alt="Образцы стеновых панелей" width="960" height="1280" loading="lazy"></button>
-					<button type="button" class="home-gallery__item" aria-label="Открыть фото 5 из 33"><img src="images/center-4.jpg" alt="Стенд с образцами напольных покрытий" width="1280" height="960" loading="lazy"></button>
+			<div class="z-gallery" data-z-gallery data-total="33">
+				<div class="z-gallery__track">
+					<button type="button" class="z-gallery__item z-gallery__item--main" aria-label="Открыть фото 1 из 33"><img src="images/center-main.jpg" alt="Шоурум Центра интерьерных решений: диваны и журнальные столики" width="1280" height="960" loading="lazy"></button>
+					<button type="button" class="z-gallery__item" aria-label="Открыть фото 2 из 33"><img src="images/center-1.jpg" alt="Зона кухни и столовой в Центре" width="960" height="1280" loading="lazy"></button>
+					<button type="button" class="z-gallery__item" aria-label="Открыть фото 3 из 33"><img src="images/center-2.jpg" alt="Стенд с образцами отделочных материалов" width="1280" height="960" loading="lazy"></button>
+					<button type="button" class="z-gallery__item" aria-label="Открыть фото 4 из 33"><img src="images/center-3.jpg" alt="Образцы стеновых панелей" width="960" height="1280" loading="lazy"></button>
+					<button type="button" class="z-gallery__item" aria-label="Открыть фото 5 из 33"><img src="images/center-4.jpg" alt="Стенд с образцами напольных покрытий" width="1280" height="960" loading="lazy"></button>
 				</div>
-				<button type="button" class="home-gallery__all" aria-label="Смотреть ещё 33 фото Центра">
+				<button type="button" class="z-gallery__all" aria-label="Смотреть ещё 33 фото Центра">
 					<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor"/></svg>
 					Ещё 33
 				</button>
-				<span class="home-gallery__counter" aria-hidden="true"><span data-home-gallery-current>1</span> / 33</span>
+				<span class="z-gallery__counter" aria-hidden="true"><span data-z-gallery-current>1</span> / 33</span>
 			</div>
 
 			<!-- v2: путь визита — До визита → В Центре → После визита -->
-			<div class="home-center__step home-center__step--1">
-				<p class="z-eyebrow home-center__stage">До&nbsp;визита</p>
+			<div class="z-journey__step z-journey__step--1">
+				<p class="z-eyebrow z-journey__stage">До&nbsp;визита</p>
 				<h3 class="z-h3">Соберите подборку сами</h3>
-				<p class="z-text-md z-muted">Отмечайте <span class="home-center__heart" role="img" aria-label="сердечком"></span> интерьеры, мебель и&nbsp;материалы, которые нравятся. Подборка сразу сохраняется в&nbsp;«Моих идеях», её&nbsp;можно дополнять в&nbsp;любой момент. Если у&nbsp;вас уже есть дизайн-проект, приходите с&nbsp;ним.</p>
+				<p class="z-text-md z-muted">Отмечайте <span class="z-journey__heart" role="img" aria-label="сердечком"></span> интерьеры, мебель и&nbsp;материалы, которые нравятся. Подборка сразу сохраняется в&nbsp;«Моих идеях», её&nbsp;можно дополнять в&nbsp;любой момент. Если у&nbsp;вас уже есть дизайн-проект, приходите с&nbsp;ним.</p>
 			</div>
-			<div class="home-center__step home-center__step--2">
-				<p class="z-eyebrow home-center__stage">В&nbsp;Центре</p>
+			<div class="z-journey__step z-journey__step--2">
+				<p class="z-eyebrow z-journey__stage">В&nbsp;Центре</p>
 				<h3 class="z-h3">Посмотрите, сравните и&nbsp;выберите вживую</h3>
 				<p class="z-text-md z-muted">Менеджер пройдёт с&nbsp;вами по&nbsp;вашей подборке: проверим сочетания мебели и&nbsp;материалов, предложим замены, обсудим технологию ремонта и&nbsp;бюджет. Эксперты помогут определиться с&nbsp;выбором.</p>
 			</div>
-			<div class="home-center__step home-center__step--3">
-				<p class="z-eyebrow home-center__stage">После визита</p>
+			<div class="z-journey__step z-journey__step--3">
+				<p class="z-eyebrow z-journey__stage">После визита</p>
 				<h3 class="z-h3">Понятно, что выбрано и&nbsp;сколько это стоит</h3>
 				<div class="z-text-md z-muted">
-					<ol class="home-center__list">
+					<ol class="z-journey__list">
 						<li>Согласованный состав мебели и&nbsp;материалов</li>
 						<li>Предварительная смета</li>
 						<li>Следующий шаг: замер и&nbsp;цифровой паспорт ремонта</li>
@@ -978,11 +978,14 @@
 	</div>
 </footer>
 
-<script src="home.js?v=43" defer></script>
+<script src="home.js?v=44" defer></script>
 <script src="../shared/js/z-faq.js?v=1" defer></script>
 <script src="../shared/js/z-video.js?v=1" defer></script>
 <script src="../shared/js/z-fav.js?v=1" defer></script>
 <script src="../shared/js/z-dots.js?v=1" defer></script>
+<script src="../shared/js/z-gallery.js?v=1" defer></script>
+<!-- временная навигация по страницам макета (только превью; в вёрстку не переносится) -->
+<script src="../preview/nav.js?v=1" defer></script>
 <script src="../shared/js/z-reveal.js?v=1" defer></script>
 </body>
 </html>

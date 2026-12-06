@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **1** (2026-12-06; вынесено из главной, внешний вид главной не изменился).
+Версия: **2** (2026-12-06; хиро, шаги, путь визита, галерея — для страницы Центра).
 Список изменений — внизу. Номер версии поднимаем при каждом изменении, которое затрагивает страницы.
 
 ## Подключение
@@ -10,7 +10,7 @@
 
 <link rel="stylesheet" href="../shared/tokens.css?v=1">
 <link rel="stylesheet" href="../shared/base.css?v=1">
-<link rel="stylesheet" href="../shared/components.css?v=1">
+<link rel="stylesheet" href="../shared/components.css?v=2">
 <link rel="stylesheet" href="<страница>.css?v=1">
 
 <!-- в <head>: прячет блоки ниже первого экрана, пока z-reveal.js не расставит появление -->
@@ -22,6 +22,7 @@
 <script src="../shared/js/z-video.js?v=1" defer></script>   <!-- если есть видео с заставкой -->
 <script src="../shared/js/z-fav.js?v=1" defer></script>     <!-- если есть «Избранное» -->
 <script src="../shared/js/z-dots.js?v=1" defer></script>    <!-- если есть точечная сетка -->
+<script src="../shared/js/z-gallery.js?v=1" defer></script> <!-- если есть галерея z-gallery -->
 <script src="../shared/js/z-reveal.js?v=1" defer></script>  <!-- появление при прокрутке, последним -->
 ```
 
@@ -107,6 +108,29 @@
 **Точечная сетка** (`js/z-dots.js`): секция `data-z-dots`, внутри `<div class="z-dots" aria-hidden="true"></div>`;
 центр подсветки — `--gx`, `--gy`, цвет — `--z-dots-color`, яркость — `--z-dots-opacity`.
 
+**Хиро** (v2): заголовок слева, текст и кнопки справа, ниже фото во всю ширину контейнера (620/540/520 px,
+на телефоне квадрат до краёв экрана). `z-hero--intro` — появление при загрузке (строки `z-hero__line`, текст, фото).
+Что лежит на фото (карточки, CTA) — делает страница. Всё ниже хиро до старта z-reveal скрыто (`.z-reveal-pending`).
+```html
+<section class="z-hero z-hero--intro"><div class="container">
+  <div class="z-hero__head z-grid">
+    <h1 class="z-hero__title z-h1"><span class="z-hero__line">…</span><br><span class="z-hero__line">…</span></h1>
+    <div class="z-hero__aside"><p class="z-text-md z-muted">…</p><div class="z-btns">…</div></div>
+  </div>
+  <div class="z-hero__media"><img class="z-hero__img" src="…" alt="…"> … </div>
+</div></section>
+```
+
+**Шаги колонками** (v2): `<ol class="z-steps">` (4 колонки) или `z-steps z-steps--3`; пункт — `z-steps__item` >
+`span.z-steps__num.z-h3` + `div.z-steps__body` > (`z-steps__chapter`) + `z-steps__title.z-h3` + текст.
+Заголовок-ссылка — `a.z-steps__title` (подчёркнут). На ≤1023 — 2 колонки, на телефоне — 1.
+
+**Путь визита** (v2): в `z-grid` три блока `div.z-journey__step` (первый — `z-journey__step--1`) >
+`p.z-eyebrow.z-journey__stage` + `h3.z-h3` + текст; список — `ol.z-journey__list`; сердечко в тексте — `span.z-journey__heart`.
+
+**Галерея** (v2, `js/z-gallery.js`): мозаика 5 фото (`z-gallery__item--main` + 4), пилюля «Ещё N» `z-gallery__all`;
+на телефоне лента со снапом и счётчик `[data-z-gallery-current]`. Корень — `div.z-gallery[data-z-gallery]` > `.z-gallery__track`.
+
 **Радио-кружок:** `<label class="z-radio"><input type="radio" name="…"><span class="z-radio__mark"></span>Текст</label>`.
 
 **Появление при прокрутке** (`js/z-reveal.js`): страница перечисляет крупные блоки до подключения модуля:
@@ -126,4 +150,7 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 
 ## Изменения
 
+- **2** — 2026-12-06. Из главной вынесены хиро (`home-hero` → `z-hero`, интро `z-intro-*`), шаги «Как это работает»
+  (`home-steps` → `z-steps`), путь визита (`home-center__step` → `z-journey__step`), галерея (`home-gallery` → `z-gallery`,
+  JS → `js/z-gallery.js`). Главная: compare.html — 0 видимых различий на 1920/1440/1024/768/360.
 - **1** — 2026-12-06. Первый выпуск: вынесено из главной (`home-*` → `z-*`), главная переведена на общий слой.

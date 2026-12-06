@@ -10,7 +10,7 @@ window.Z_REVEAL = {
 		'.z-split-head',
 		'.home-picks__scene', '.home-picks__product', '.home-picks__list', '.home-picks__auto-title', '.home-picks__auto-text',
 		'.home-furnish__intro', '.home-furnish .home-category',
-		'.home-gallery', '.home-center__step',
+		'.z-gallery', '.z-journey__step',
 		'.home-calc__params', '.home-calc__result', // калькулятор — два острова, появляются каскадом
 		'.home-contractor__media', '.home-offers', '.home-vs',
 		'.home-manage__text', '.home-manage__demo',
@@ -487,26 +487,6 @@ window.Z_REVEAL = {
 				activate(tabs[(i + dir + tabs.length) % tabs.length], true);
 			});
 		});
-	});
-
-	/* Галерея Центра (v2): счётчик «N / всего» в мобильной ленте */
-	document.querySelectorAll('[data-home-gallery]').forEach(function (gallery) {
-		var track = gallery.querySelector('.home-gallery__track');
-		var current = gallery.querySelector('[data-home-gallery-current]');
-		if (!track || !current) return;
-		var items = track.children;
-		var ticking = false;
-		function update() {
-			ticking = false;
-			var first = items[0];
-			if (!first) return;
-			var step = first.getBoundingClientRect().width + 8; // ширина фото + зазор
-			var index = Math.round(track.scrollLeft / step);
-			current.textContent = String(Math.min(index, items.length - 1) + 1);
-		}
-		track.addEventListener('scroll', function () {
-			if (!ticking) { ticking = true; requestAnimationFrame(update); }
-		}, { passive: true });
 	});
 
 	/* «Подборка к интерьеру» — точки на фото переключают карточку товара */

@@ -1,0 +1,416 @@
+/* ZETTA HOME — Центр интерьерных решений: стили страницы.
+   Подключать после shared/tokens.css, base.css, components.css.
+   Классы страницы — с префиксом ctr-, общие — z- (shared/README.md). Токены — только var(--z-*).
+   Скругления — calc(Rpx * var(--z-rk, 1)); круги и пилюли — corner-shape: round.
+   Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
+
+/* ---------- Заглушка фото (картинки пришлёт клиент) ---------- */
+
+.ctr-ph {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background:
+		repeating-linear-gradient(135deg, rgba(5, 30, 80, .035) 0 12px, transparent 12px 24px),
+		#e4e6ea;
+}
+.ctr-ph__label {
+	padding: 6px 12px;
+	border-radius: 999px; corner-shape: round;
+	background: rgba(255, 255, 255, .7);
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+	color: var(--z-text-medium);
+}
+
+/* ---------- Список с галочками / плюсами ---------- */
+
+.ctr-checks > li {
+	position: relative;
+	padding: 16px 0 16px 32px;
+	border-top: 1px solid var(--z-border-weak);
+	font-size: 16px;
+	line-height: 24px;
+}
+.ctr-checks > li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 20px;
+	width: 16px;
+	height: 16px;
+	background: var(--z-accent);
+	-webkit-mask: url(icons/check.svg) center / contain no-repeat;
+	mask: url(icons/check.svg) center / contain no-repeat;
+}
+.ctr-checks--plus > li::before {
+	-webkit-mask-image: url(icons/plus.svg);
+	mask-image: url(icons/plus.svg);
+}
+.ctr-checks--compact > li {
+	padding: 6px 0 6px 26px;
+	border-top: 0;
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+	color: rgba(2, 18, 45, .72); /* как текст карточек хиро на главной — плотнее поверх фото */
+}
+.ctr-checks--compact > li::before { top: 8px; }
+
+/* =========================================================================
+   ХИРО: раскладка — shared (.z-hero); карточка «После визита» на фото
+   ========================================================================= */
+
+.z-hero--intro .ctr-hero__eyebrow { animation: z-intro-soft .63s cubic-bezier(.22, 1, .36, 1) backwards; }
+@media (prefers-reduced-motion: reduce) {
+	.z-hero--intro .ctr-hero__eyebrow,
+	.z-hero--intro .ctr-hero__card { animation: none; }
+}
+.ctr-hero__note { margin-top: -8px; }
+
+/* стекло — как карточки-«мысли» хиро главной */
+.ctr-hero__card {
+	position: absolute;
+	right: 32px;
+	bottom: 32px;
+	width: 340px;
+	padding: 20px 24px 14px;
+	border: 1px solid rgba(255, 255, 255, .5);
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: rgba(242, 243, 245, .82);
+	-webkit-backdrop-filter: blur(24px) saturate(1.4);
+	backdrop-filter: blur(24px) saturate(1.4);
+	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 12px 32px -16px rgba(5, 30, 80, .24);
+}
+.z-hero--intro .ctr-hero__card { animation: ctr-intro-card .7s cubic-bezier(.22, 1, .36, 1) .7s backwards; }
+@keyframes ctr-intro-card {
+	from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.96); filter: blur(6px); }
+	to   { opacity: 1; transform: none; filter: none; }
+}
+.ctr-hero__card .ctr-hero__card-eyebrow { color: var(--z-accent); }
+.ctr-hero__card-title {
+	margin: 8px 0 8px;
+	font-size: 20px;
+	line-height: 26px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+
+/* =========================================================================
+   ПОДБОРКА, ПУТЬ ВИЗИТА
+   ========================================================================= */
+
+/* шаги пути сразу под шапкой секции: верхний отступ даёт сама шапка */
+.ctr-visit .z-journey__step { padding-top: 0; }
+
+/* =========================================================================
+   ЧТО ВХОДИТ В ПОДБОР
+   ========================================================================= */
+
+.ctr-include .z-grid { row-gap: var(--z-gap); }
+.ctr-include__card {
+	grid-column: span 6;
+	display: flex;
+	flex-direction: column;
+	padding: 40px;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+}
+.ctr-include__card .z-h3 { margin-bottom: 24px; }
+.ctr-include__card .ctr-checks > li:last-child { border-bottom: 1px solid var(--z-border-weak); }
+.ctr-include__card--free { background: var(--z-bg-gray); }
+.ctr-include__card--extra { border: 1px solid var(--z-border-weak); }
+.ctr-include__note { margin-top: auto; padding-top: 20px; }
+
+/* =========================================================================
+   С ЧЕГО НАЧАТЬ, ПРИХОДИТЕ ВЖИВУЮ
+   ========================================================================= */
+
+.ctr-start { padding-bottom: 48px; }
+.ctr-start__aside {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+}
+.ctr-start__aside > .z-btn { margin-top: 8px; }
+
+.ctr-place .z-grid { row-gap: 32px; }
+.ctr-place__media {
+	grid-column: 1 / span 6;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.ctr-place__img {
+	aspect-ratio: 4 / 3;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+}
+.ctr-place__info {
+	grid-column: 8 / span 5;
+	align-self: center;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 32px;
+}
+.ctr-place__list {
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+}
+.ctr-place__list > div {
+	display: grid;
+	grid-template-columns: 120px minmax(0, 1fr);
+	gap: 16px;
+	padding: 16px 0;
+	border-top: 1px solid var(--z-border-weak);
+}
+.ctr-place__list > div:last-child { border-bottom: 1px solid var(--z-border-weak); }
+.ctr-place__list dt { padding-top: 2px; }
+.ctr-place__phone {
+	--z-a: var(--z-text-strong);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+/* =========================================================================
+   ФОРМА ЗАПИСИ (демо)
+   ========================================================================= */
+
+.ctr-form__intro {
+	grid-column: 1 / span 5;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+}
+.ctr-form__why {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 16px;
+	padding-top: 24px;
+	border-top: 1px solid var(--z-border-weak);
+}
+.ctr-form__why-title {
+	font-size: 20px;
+	line-height: 28px;
+	font-weight: 600;
+}
+.ctr-form__card {
+	grid-column: 7 / span 6;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px 16px;
+	padding: 40px;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-surface-island);
+}
+.ctr-field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+.ctr-field--wide { grid-column: 1 / -1; }
+.ctr-field__label {
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+}
+.ctr-input {
+	width: 100%;
+	height: 56px;
+	padding: 0 16px;
+	border: 1px solid var(--z-border-weak);
+	border-radius: calc(12px * var(--z-rk, 1));
+	background: #fff;
+	font: inherit;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: normal;
+	color: var(--z-text-strong);
+	transition: border-color .2s, box-shadow .2s;
+}
+.ctr-input::placeholder { color: var(--z-text-weak); opacity: 1; }
+.ctr-input:hover { border-color: var(--z-border-default); }
+.ctr-input:focus {
+	outline: none;
+	border-color: var(--z-accent);
+	box-shadow: 0 0 0 3px var(--z-accent-invert);
+}
+.ctr-input--area {
+	height: auto;
+	min-height: 120px;
+	padding: 16px;
+	resize: vertical;
+}
+
+/* загрузка проекта: кнопка + подсказка по форматам */
+.ctr-upload {
+	align-items: flex-start;
+	gap: 10px;
+}
+.ctr-upload__btn {
+	position: relative;
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 20px;
+	border: 1px dashed var(--z-border-default);
+	border-radius: calc(12px * var(--z-rk, 1));
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: border-color .2s, background-color .2s;
+}
+.ctr-upload__btn:hover { border-color: var(--z-text-medium); background: var(--z-bg-gray); }
+.ctr-upload__btn input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+.ctr-upload__btn:focus-within { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+.ctr-upload__icon {
+	width: 20px;
+	height: 20px;
+	background: currentColor;
+	-webkit-mask: url(icons/upload.svg) center / contain no-repeat;
+	mask: url(icons/upload.svg) center / contain no-repeat;
+}
+.ctr-upload__hint {
+	font-size: 13px;
+	line-height: 18px;
+	color: var(--z-text-medium);
+}
+
+/* согласие: квадратный флажок в стиле z-radio */
+.ctr-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--z-text-medium);
+	cursor: pointer;
+}
+.ctr-check input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+.ctr-check__mark {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	margin-top: 1px;
+	border: 1px solid var(--z-border-default);
+	border-radius: calc(4px * var(--z-rk, 1));
+	background: #fff center / 14px 14px no-repeat;
+	transition: background-color .15s, border-color .15s;
+}
+.ctr-check:hover .ctr-check__mark { border-color: var(--z-accent); }
+.ctr-check input:checked + .ctr-check__mark {
+	border-color: var(--z-accent);
+	background-color: var(--z-accent);
+	/* белая галочка — data-URI, чтобы не держать отдельный файл ради цвета */
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.ctr-check input:focus-visible + .ctr-check__mark { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+
+/* =========================================================================
+   ПЕРЕД ВИЗИТОМ
+   ========================================================================= */
+
+.ctr-before__media { grid-column: 1 / span 5; }
+.ctr-before__img {
+	position: sticky;
+	top: calc(var(--z-sticky-top, 0px) + 32px);
+	aspect-ratio: 4 / 5;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+}
+.ctr-before__content {
+	grid-column: 7 / span 6;
+	display: flex;
+	flex-direction: column;
+}
+.ctr-before__content > .z-heading { margin-bottom: 40px; }
+.ctr-before__item {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 32px 0;
+	border-top: 1px solid var(--z-border-weak);
+}
+.ctr-before__item:last-child { padding-bottom: 0; }
+
+/* =========================================================================
+   АДАПТИВ
+   ========================================================================= */
+
+@media (max-width: 1439px) {
+	.ctr-hero__card { width: 300px; }
+}
+
+@media (max-width: 1023px) {
+	.ctr-hero__card { right: 24px; bottom: 24px; }
+
+	.ctr-visit .z-journey__step:not(.z-journey__step--1) { padding-top: 28px; }
+
+	.ctr-include__card { grid-column: 1 / -1; padding: 32px; }
+
+	.ctr-place__media, .ctr-place__info,
+	.ctr-form__intro, .ctr-form__card,
+	.ctr-before__media, .ctr-before__content { grid-column: 1 / -1; }
+	.ctr-place__info { gap: 24px; }
+
+	.ctr-form .z-grid { row-gap: 40px; }
+	.ctr-form__card { padding: 32px; }
+
+	.ctr-before .z-grid { row-gap: 40px; }
+	.ctr-before__media { order: 2; }
+	.ctr-before__img { position: static; aspect-ratio: 16 / 9; }
+}
+
+@media (max-width: 767px) {
+	/* телефон: фото квадратное во всю ширину (shared), карточка наезжает снизу — как «мысли» на главной */
+	.ctr-hero__card {
+		position: relative;
+		z-index: 1;
+		right: auto;
+		bottom: auto;
+		width: auto;
+		margin: -60px 8px 0;
+		padding: 16px 16px 10px;
+		border-color: transparent;
+		background: var(--z-surface-island);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 8px 24px -10px rgba(5, 30, 80, .22);
+	}
+	.ctr-hero__card-title { font-size: 18px; line-height: 24px; }
+	.ctr-hero__note { margin-top: 0; }
+
+	.ctr-visit .z-journey__step:not(.z-journey__step--1) { padding-top: 16px; }
+
+	.ctr-include__card { padding: 24px 20px; }
+	.ctr-checks > li { padding: 12px 0 12px 28px; font-size: 15px; line-height: 22px; }
+	.ctr-checks > li::before { top: 15px; }
+	.ctr-checks--compact > li { padding: 5px 0 5px 24px; font-size: 14px; line-height: 20px; }
+	.ctr-checks--compact > li::before { top: 7px; }
+
+	.ctr-start { padding-bottom: 32px; }
+
+	.ctr-place__list > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
+
+	.ctr-form__card { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 24px 20px; }
+
+	.ctr-before__content > .z-heading { margin-bottom: 24px; }
+	.ctr-before__item { padding: 24px 0; }
+	.ctr-before__img { aspect-ratio: 4 / 3; }
+}

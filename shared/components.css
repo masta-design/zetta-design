@@ -571,3 +571,323 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	from { opacity: 0; }
 	to   { opacity: 1; }
 }
+
+/* =========================================================================
+   v2 (2026-12-06): вынесено из главной для страницы Центра — хиро, шаги, путь визита, галерея
+   ========================================================================= */
+
+/* ---------- Хиро: заголовок слева, текст и кнопки справа, ниже фото во всю ширину контейнера ----------
+   На телефоне фото квадратное, до краёв экрана; то, что лежит на фото, страница ставит под ним с наездом. */
+.z-hero { padding-top: 48px; }
+.z-hero__head {
+	row-gap: 32px;
+	margin-bottom: 32px;
+}
+.z-hero__title { grid-column: 1 / span 6; align-self: end; }
+.z-hero__aside {
+	grid-column: 8 / span 5;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+.z-hero__media {
+	position: relative;
+	display: block;
+	height: 620px;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	overflow: hidden;
+	background: #d9d2c7;
+}
+.z-hero__img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 45%;
+}
+
+/* появление при загрузке (CSS, один раз): строки заголовка, текст, кнопки, фото */
+@keyframes z-intro-text {
+	from { opacity: 0; transform: translate3d(0, 32px, 0); filter: blur(14px); }
+	to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes z-intro-soft {
+	from { opacity: 0; transform: translate3d(0, 16px, 0); filter: blur(8px); }
+	to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes z-intro-media {
+	from { opacity: 0; transform: translate3d(0, 40px, 0); filter: blur(12px); }
+	to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes z-intro-zoom {
+	from { transform: scale(1.08); }
+	to   { transform: none; }
+}
+.z-hero--intro .z-hero__line {
+	display: inline-block;
+	animation: z-intro-text .77s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+.z-hero--intro .z-hero__line:nth-of-type(2) { animation-delay: .084s; }
+.z-hero--intro .z-hero__line:nth-of-type(3) { animation-delay: .168s; }
+.z-hero--intro .z-hero__aside > :first-child { animation: z-intro-soft .63s cubic-bezier(.22, 1, .36, 1) .21s backwards; }
+.z-hero--intro .z-hero__aside > :nth-child(n+2) { animation: z-intro-soft .63s cubic-bezier(.22, 1, .36, 1) .294s backwards; }
+.z-hero--intro .z-hero__media { animation: z-intro-media .91s cubic-bezier(.22, 1, .36, 1) .14s backwards; }
+.z-hero--intro .z-hero__img { animation: z-intro-zoom 1.4s cubic-bezier(.22, 1, .36, 1) .14s backwards; }
+@media (prefers-reduced-motion: reduce) {
+	.z-hero--intro .z-hero__line,
+	.z-hero--intro .z-hero__aside > *,
+	.z-hero--intro .z-hero__media,
+	.z-hero--intro .z-hero__img { animation: none; }
+}
+/* до запуска z-reveal.js (класс ставит инлайн-скрипт в <head>) — всё ниже хиро скрыто, без мелькания */
+.z-reveal-pending main.z-page > :not(.z-hero) { opacity: 0; }
+
+/* ---------- Шаги колонками: крупный номер сверху; метка, заголовок, текст столбиком ----------
+   <ol class="z-steps"> (4 колонки) или z-steps--3; заголовок-ссылка — a.z-steps__title (подчёркнут) */
+.z-steps {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 32px var(--z-gap);
+}
+.z-steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.z-steps__item {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 20px;
+}
+.z-steps__num {
+	flex: none;
+	font-size: 56px;
+	line-height: 56px;
+	font-weight: 400;
+	letter-spacing: -0.04em;
+	color: var(--z-text-weak);
+}
+.z-steps__body {
+	flex: 1 1 0;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.z-steps__chapter {
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 500;
+	text-transform: uppercase;
+	color: var(--z-accent);
+}
+.z-steps__title {
+	align-self: flex-start;
+	font-size: 20px;
+	line-height: 28px;
+}
+a.z-steps__title {
+	--z-a: var(--z-text-strong);
+	text-decoration: underline;
+	text-decoration-color: rgba(22, 24, 28, .3);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 5px;
+	transition: text-decoration-color .2s;
+}
+a.z-steps__title:hover { text-decoration-color: currentColor; }
+
+/* ---------- Путь визита: «До визита / В Центре / После визита» в 3 колонки ---------- */
+.z-journey__step {
+	grid-column: span 4;
+	display: flex;
+	flex-direction: column;
+	padding-top: 48px;
+}
+.z-journey__step--1 { grid-column: 1 / span 4; }
+.z-journey__step .z-h3 { padding-bottom: 12px; }
+.z-journey__step .z-journey__stage {
+	margin-bottom: 12px;
+	color: var(--z-accent);
+}
+.z-journey__list { padding-left: 24px; }
+.z-journey__list > li { list-style: decimal; }
+/* сердечко в тексте — мини-копия кнопки избранного (кружок + закрашенное сердце) */
+.z-journey__heart {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	margin: -4px 2px 0;
+	vertical-align: middle;
+	border-radius: 50%; corner-shape: round;
+	background: var(--z-accent-invert);
+}
+.z-journey__heart::before {
+	content: '';
+	width: 14px;
+	height: 14px;
+	background: var(--z-accent);
+	-webkit-mask: url("icons/heart-solid.svg") center / contain no-repeat;
+	mask: url("icons/heart-solid.svg") center / contain no-repeat;
+}
+
+/* ---------- Галерея: мозаика из 5 фото (большое слева + 4), на ≤767 — лента со снапом (js/z-gallery.js) ---------- */
+.z-gallery {
+	grid-column: 1 / -1;
+	position: relative;
+}
+.z-gallery__track {
+	display: grid;
+	grid-template-columns: 2fr 1fr 1fr;
+	grid-template-rows: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+	aspect-ratio: 3 / 1;
+}
+.z-gallery__item {
+	position: relative;
+	display: block;
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	border-radius: calc(4px * var(--z-rk, 1));
+	overflow: hidden;
+	background: #dfe2e7;
+	cursor: zoom-in;
+}
+.z-gallery__item img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform .7s cubic-bezier(.32, .72, 0, 1);
+}
+@media (hover: hover) {
+	.z-gallery__item:hover img { transform: scale(1.03); }
+}
+.z-gallery__item:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+/* скругление 16px — только по внешним углам мозаики */
+.z-gallery__item--main {
+	grid-row: 1 / span 2;
+	border-top-left-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	border-bottom-left-radius: calc(var(--z-radius) * var(--z-rk, 1));
+}
+.z-gallery__item:nth-child(3) { border-top-right-radius: calc(var(--z-radius) * var(--z-rk, 1)); }
+.z-gallery__item:nth-child(5) { border-bottom-right-radius: calc(var(--z-radius) * var(--z-rk, 1)); }
+/* стеклянная пилюля «Ещё N» — в стиле меток глав */
+.z-gallery__all {
+	position: absolute;
+	z-index: 2;
+	right: 16px;
+	bottom: 16px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 16px;
+	border: 1px solid rgba(242, 243, 245, .14);
+	border-radius: 999px; corner-shape: round;
+	background: rgba(22, 24, 28, .78);
+	-webkit-backdrop-filter: blur(12px) saturate(1.4);
+	backdrop-filter: blur(12px) saturate(1.4);
+	box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+	color: var(--z-text-invert);
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color .2s;
+}
+.z-gallery__all:hover { background: rgba(22, 24, 28, .92); }
+.z-gallery__all:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+/* счётчик — только в мобильной ленте */
+.z-gallery__counter {
+	position: absolute;
+	z-index: 2;
+	top: 12px;
+	left: 12px;
+	display: none;
+	padding: 4px 10px;
+	border-radius: 999px; corner-shape: round;
+	background: rgba(22, 24, 28, .55);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	color: var(--z-text-invert);
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1439px) {
+	.z-hero__media { height: 540px; }
+}
+@media (max-width: 1023px) {
+	.z-hero__head { row-gap: 24px; }
+	.z-hero__title { align-self: start; }
+	.z-hero__title, .z-hero__aside { grid-column: 1 / -1; }
+	.z-hero__media { height: 520px; min-height: 0; }
+
+	.z-steps, .z-steps--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+	.z-journey__step,
+	.z-journey__step--1 { grid-column: 1 / -1; padding-top: 28px; }
+
+	.z-gallery__track { aspect-ratio: 2 / 1; }
+}
+@media (max-width: 767px) {
+	.z-hero { padding-top: 24px; }
+	.z-hero__head { margin-bottom: 20px; }
+	.z-hero__media {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		gap: 12px;
+		height: auto;
+		padding: 0;
+		border-radius: 0;
+		overflow: visible;
+		background: none;
+	}
+	/* фото до краёв экрана: выходим за поля .container (16px); 100vw не используем — с полосой прокрутки даёт скролл */
+	.z-hero__img {
+		position: relative;
+		inset: auto;
+		width: calc(100% + 32px);
+		max-width: none;
+		margin: 0 -16px;
+		height: auto;
+		aspect-ratio: 1 / 1;
+		border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+		object-position: 50% 50%;
+	}
+
+	.z-steps, .z-steps--3 { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+	.z-steps__num { font-size: 44px; line-height: 44px; }
+
+	.z-journey__step,
+	.z-journey__step--1 { padding-top: 16px; }
+
+	.z-gallery__track {
+		display: flex;
+		gap: 8px;
+		aspect-ratio: auto;
+		margin: 0 -16px;
+		padding: 0 16px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding-left: 16px;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+	.z-gallery__track::-webkit-scrollbar { display: none; }
+	.z-gallery__item,
+	.z-gallery__item--main,
+	.z-gallery__item:nth-child(n) {
+		flex: 0 0 85%;
+		aspect-ratio: 4 / 3;
+		border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+		scroll-snap-align: start;
+	}
+	.z-gallery__all { display: none; }
+	.z-gallery__counter { display: block; }
+}
