@@ -53,7 +53,7 @@ a:not(.btn):hover { color: #FF6B35; }
 }
 
 /* В превью нет хэдера сайта — липкие метки глав v2 прижимаем ближе к верху */
-body .home { --home-sticky-top: 16px; }
+body .z-page { --z-sticky-top: 16px; }
 
 @media (max-width: 767px) {
 	.container { padding-left: 16px; padding-right: 16px; }

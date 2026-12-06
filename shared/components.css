@@ -1,0 +1,566 @@
+/* ZETTA — общий слой: компоненты (кнопки, шапка секции, видео-заставка, метки глав, плашки, FAQ,
+   появление при прокрутке, точечная сетка, избранное). */
+/* ---------- Кнопки ---------- */
+
+.z-btns {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+.z-btns--wrap { flex-wrap: wrap; }
+
+.z-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 112px;
+	padding: 16px 24px;
+	border: 0;
+	border-radius: calc(8px * var(--z-rk, 1));
+	font-size: 14px;
+	line-height: 16px;
+	font-weight: 400;
+	text-align: center;
+	text-decoration: none;
+	white-space: nowrap;
+	color: var(--z-a);
+	cursor: pointer;
+	transition: background-color .2s, color .2s;
+}
+.z-btn:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+.z-btn img { flex: none; }
+
+.z-btn--lg {
+	padding: 16px 32px;
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 500;
+}
+.z-btn--sm {
+	min-width: 80px;
+	padding: 10px 16px;
+	gap: 4px;
+}
+.z-btn--block { width: 100%; }
+
+.z-btn--accent { --z-a: var(--z-accent-invert); background: var(--z-accent); }
+.z-btn--accent:hover { background: var(--z-accent-strong); }
+.z-btn--secondary { --z-a: var(--z-text-invert); background: var(--z-surface-secondary); }
+.z-btn--secondary:hover { background: var(--z-surface-secondary-hover); }
+.z-btn--neutral { --z-a: var(--z-text-strong); background: var(--z-surface-neutral); }
+.z-btn--neutral:hover { background: var(--z-surface-neutral-hover); }
+
+/* ---------- Общие блоки ---------- */
+
+/* Заголовок секции слева + текст справа по нижней линии */
+.z-split-head {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: var(--z-gap);
+	row-gap: 24px;
+	padding-bottom: 48px;
+}
+.z-split-head > .z-heading { grid-column: 1 / span 6; align-self: start; }
+.z-split-head__text { grid-column: 8 / span 5; align-self: end; }
+.z-split-head--end > .z-heading { align-self: end; }
+
+/* Видео-превью с кнопкой play */
+.z-video {
+	position: relative;
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	overflow: hidden;
+	background: #ddd;
+	cursor: pointer;
+}
+.z-video__img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.z-video::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, .2);
+	transition: background-color .2s;
+}
+.z-video__play {
+	position: absolute;
+	z-index: 1;
+	top: 50%;
+	left: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 64px;
+	height: 64px;
+	border-radius: 50%; corner-shape: round;
+	background: #fff;
+	transform: translate(-50%, -50%);
+	transition: transform .2s;
+}
+.z-video:hover::after { background: rgba(0, 0, 0, .3); }
+.z-video:hover .z-video__play { transform: translate(-50%, -50%) scale(1.08); }
+.z-video:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+
+/* Кружок радио (используется в калькуляторе и аукционе) */
+.z-radio {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	font-size: 16px;
+	line-height: 20px;
+	color: var(--z-text-strong);
+	cursor: pointer;
+}
+.z-radio__mark {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	margin-top: 2px;
+	border: 1px solid var(--z-border-default);
+	border-radius: 50%; corner-shape: round;
+	background: #fff center / 16px 16px no-repeat;
+	transition: background-color .15s, border-color .15s;
+}
+input:checked + .z-radio__mark {
+	border-color: var(--z-accent);
+	background-color: var(--z-accent);
+	background-image: url(icons/check.svg);
+}
+input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+.z-fav {
+	position: absolute;
+	z-index: 2;
+	top: 12px;
+	right: 12px;
+	display: flex;
+	padding: 14px;
+	border: 0;
+	border-radius: 50%; corner-shape: round;
+	background: rgba(255, 255, 255, .9);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 4px 6px rgba(0, 0, 0, .1);
+	cursor: pointer;
+	transition: background-color .2s;
+}
+.z-fav:hover { background: #fff; }
+.z-fav:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+
+/* =========================================================================
+   FAQ
+   ========================================================================= */
+
+.z-faq .z-grid { row-gap: 48px; }
+.z-faq__intro {
+	grid-column: 1 / span 5;
+	display: flex;
+	flex-direction: column;
+	gap: 48px;
+}
+.z-faq__text {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+.z-faq__list {
+	grid-column: 7 / span 6;
+	align-self: start;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-surface-island);
+	overflow: hidden;
+}
+.z-faq__item { border-bottom: 1px solid var(--z-border-weak); }
+.z-faq__item:last-child { border-bottom: 0; }
+.z-faq__item summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 24px;
+	font-weight: 600;
+	list-style: none;
+	cursor: pointer;
+	transition: background-color .2s;
+}
+.z-faq__item summary::-webkit-details-marker { display: none; }
+.z-faq__item summary::after {
+	content: '';
+	flex: none;
+	width: 16px;
+	height: 16px;
+	background: url(icons/chevron-down-16.svg) center / 16px 16px no-repeat;
+	transition: transform .2s;
+}
+.z-faq__item summary:hover { background: rgba(5, 30, 80, .03); }
+.z-faq__item summary:focus-visible { outline: 2px solid var(--z-accent); outline-offset: -2px; }
+.z-faq__item[open] summary::after { transform: rotate(180deg); }
+.z-faq__answer {
+	padding: 0 24px 20px;
+	color: var(--z-text-medium);
+}
+
+/* ---------- Мобильные ---------- */
+@media (max-width: 767px) {
+
+	/* Всё в одну колонку */
+	.z-grid > *,
+	.z-split-head > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+	.z-split-head { padding-bottom: 32px; row-gap: 16px; }
+
+	.z-btns { flex-wrap: wrap; }
+	.z-btns > .z-btn { flex: 1 1 auto; }
+	.z-btn { white-space: normal; }
+
+	.z-faq__intro { gap: 24px; }
+	.z-faq__item summary { padding: 16px; }
+	.z-faq__answer { padding: 0 16px 16px; }
+}
+
+/* ---------- Хиро: кнопка видео — стеклянная пилюля с play ---------- */
+
+.z-video-pill {
+	--z-a: var(--z-text-invert);
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	padding: 6px 22px 6px 6px;
+	border: 1px solid rgba(255, 255, 255, .22);
+	border-radius: 999px; corner-shape: round;
+	background: rgba(22, 24, 28, .42);
+	-webkit-backdrop-filter: blur(16px) saturate(1.5);
+	backdrop-filter: blur(16px) saturate(1.5);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, .18);
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color .3s cubic-bezier(.32, .72, 0, 1);
+}
+.z-video-pill__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%; corner-shape: round;
+	background: #fff;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+	transition: transform .4s cubic-bezier(.32, .72, 0, 1);
+}
+/* треугольник в самой иконке уже смещён вправо (x 4–19 из 20) — доп. сдвиг не нужен */
+.z-video-pill__icon img { margin-left: 0; }
+.z-video-pill:hover { background: rgba(22, 24, 28, .58); }
+.z-video-pill:hover .z-video-pill__icon { transform: scale(1.08); }
+.z-video-pill:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 767px) {
+	.z-video-pill { gap: 10px; padding: 4px 18px 4px 4px; font-size: 14px; line-height: 20px; }
+	.z-video-pill__icon { width: 36px; height: 36px; }
+}
+
+/* ---------- Появление крупных блоков при прокрутке (js/z-reveal.js) ----------
+   Классы ставит JS, без JS всё видно сразу. После анимации классы снимаются. */
+
+.z-reveal {
+	opacity: 0;
+	transform: translate3d(0, 24px, 0);
+	filter: blur(8px);
+	transition:
+		opacity .9s cubic-bezier(.22, 1, .36, 1),
+		transform 1.1s cubic-bezier(.22, 1, .36, 1),
+		filter .9s cubic-bezier(.22, 1, .36, 1);
+	will-change: opacity, transform, filter;
+}
+.z-reveal.is-revealed {
+	opacity: 1;
+	transform: none;
+	filter: blur(0);
+}
+.z-chapter--spaced { padding-top: var(--z-section); }
+.z-chapter--gray { background: var(--z-bg-gray); }
+.z-chapter__sticky {
+	position: sticky;
+	top: var(--z-sticky-top);
+	z-index: 20;
+	padding-bottom: 40px;
+	pointer-events: none; /* прозрачная зона под меткой не перекрывает клики по контенту */
+	scroll-margin-top: var(--z-sticky-top);
+}
+.z-chapter__bar {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	padding: 5px 19px 5px 5px; /* −1px под рамку */
+	border: 1px solid rgba(5, 34, 91, .1);
+	border-radius: 999px; corner-shape: round;
+	background: rgba(255, 255, 255, .82);
+	-webkit-backdrop-filter: blur(12px) saturate(1.6);
+	backdrop-filter: blur(12px) saturate(1.6);
+	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 2px 8px rgba(5, 30, 80, .06);
+	pointer-events: auto;
+}
+.z-chapter__num {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%; corner-shape: round;
+	background: var(--z-accent);
+	color: var(--z-accent-invert);
+	font-size: 14px;
+	line-height: 16px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.z-chapter__name {
+	font-size: 18px;
+	line-height: 24px;
+	font-weight: 500;
+	letter-spacing: -0.2px;
+}
+
+/* ---------- Единая CTA-плашка ---------- */
+
+.z-plaque {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 24px var(--z-gap);
+	padding: 48px;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-bg-gray);
+}
+.z-plaque__title {
+	grid-column: 1 / span 5;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.z-plaque__body {
+	grid-column: 7 / span 6;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+}
+[data-z-dots] {
+	--gx: 72%;
+	--gy: 40%;
+	--z-dots-color: #fff;
+	--z-dots-opacity: .9;
+	position: relative;
+	isolation: isolate;
+}
+.z-dots {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-image: radial-gradient(circle, var(--z-dots-color) 1.2px, transparent 1.6px);
+	background-size: 24px 24px;
+	background-position: center;
+	opacity: var(--z-dots-opacity);
+	-webkit-mask-image: radial-gradient(420px circle at var(--gx) var(--gy), #000, transparent 100%);
+	mask-image: radial-gradient(420px circle at var(--gx) var(--gy), #000, transparent 100%);
+	transition: opacity .6s cubic-bezier(.32, .72, 0, 1);
+}
+/* курсор вне секции — подсветка тише */
+[data-z-dots]:not(.is-pointer) .z-dots { opacity: calc(var(--z-dots-opacity) * .5); }
+
+/* без курсора (тач) — подсветка сетки медленно гуляет сама */
+@keyframes z-dots-walk {
+	0%   { --gx: 20%; --gy: 30%; }
+	50%  { --gx: 80%; --gy: 60%; }
+	100% { --gx: 45%; --gy: 85%; }
+}
+@media (hover: none) {
+	[data-z-dots] { animation: z-dots-walk 14s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-z-dots] { animation: none; }
+}
+
+/* ---------- FAQ: аккордеон карточками, кнопка «+» → «×», плавное раскрытие (js/z-faq.js, data-z-faq) ---------- */
+
+/* левая колонка залипает, пока прокручивается список */
+.z-faq--v2 .z-faq__intro {
+	position: sticky;
+	top: var(--z-sticky-top);
+	align-self: start;
+}
+.z-faq__phone {
+	--z-a: var(--z-text-strong);
+	font-weight: 500;
+	white-space: nowrap;
+	text-decoration: underline;
+	text-decoration-color: rgba(22, 24, 28, .25);
+	text-underline-offset: 3px;
+	transition: text-decoration-color .3s;
+}
+.z-faq__phone:hover { text-decoration-color: currentColor; }
+
+.z-faq__list--v2 {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	border-radius: 0;
+	background: transparent;
+	overflow: visible;
+}
+.z-faq__list--v2 .z-faq__item {
+	border-bottom: 0;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-surface-island);
+	overflow: hidden;
+}
+.z-faq__list--v2 .z-faq__item summary {
+	padding: 20px 20px 20px 24px;
+	font-size: 18px;
+	line-height: 26px;
+	font-weight: 400;
+	letter-spacing: -0.2px;
+}
+.z-faq__list--v2 .z-faq__item summary:hover { background: transparent; }
+/* круглая кнопка: «+», при открытии поворачивается в «×» и становится красной */
+.z-faq__list--v2 .z-faq__item summary::after {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%; corner-shape: round;
+	color: var(--z-text-strong);
+	background:
+		linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+		linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat,
+		var(--z-surface-neutral);
+	transition: transform .45s cubic-bezier(.32, .72, 0, 1), background-color .3s, color .3s;
+}
+.z-faq__list--v2 .z-faq__item summary:hover::after { background-color: var(--z-surface-neutral-hover); }
+.z-faq__list--v2 .z-faq__item[open]:not(.is-closing) summary::after {
+	transform: rotate(45deg);
+	color: #fff;
+	background:
+		linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+		linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat,
+		var(--z-accent);
+}
+.z-faq__list--v2 .z-faq__answer {
+	padding: 0 76px 24px 24px;
+	font-size: 16px;
+	line-height: 24px;
+}
+
+/* =========================================================================
+   АДАПТИВ
+   ========================================================================= */
+
+@media (max-width: 1023px) {
+
+	.z-plaque { padding: 32px; }
+	.z-plaque__title,
+	.z-plaque__body { grid-column: 1 / -1; }
+}
+
+@media (max-width: 767px) {
+
+	.z-chapter__sticky { padding-bottom: 24px; }
+	.z-chapter__num { width: 32px; height: 32px; font-size: 13px; }
+	.z-chapter__name { font-size: 16px; }
+
+	.z-plaque { padding: 24px 20px; gap: 16px; }
+
+	.z-faq--v2 .z-faq__intro { position: static; }
+	.z-faq__list--v2 .z-faq__item summary { padding: 16px 16px 16px 20px; font-size: 16px; line-height: 24px; }
+	.z-faq__list--v2 .z-faq__answer { padding: 0 20px 20px; }
+}
+
+/* ---------- Избранное (v2): сердце наполняется снизу вверх, пульс с кольцом, отклик карточки (js/z-fav.js, data-z-fav) ---------- */
+.z-fav[data-z-fav] { overflow: visible; }
+.z-fav[data-z-fav] > img { position: relative; }
+/* красное сердце поверх контура: проявляется снизу вверх */
+.z-fav__fill {
+	position: absolute;
+	top: 14px;
+	left: 14px;
+	width: 20px;
+	height: 20px;
+	background: var(--z-accent);
+	-webkit-mask: url("icons/heart-solid.svg") center / contain no-repeat;
+	mask: url("icons/heart-solid.svg") center / contain no-repeat;
+	opacity: 0;
+	clip-path: inset(100% 0 0 0);
+	/* снятие: плавно гаснет, затем незаметно «опускается» обратно */
+	transition: opacity .3s ease-out, clip-path 0s .3s;
+	pointer-events: none;
+}
+.z-fav[aria-pressed="true"] .z-fav__fill {
+	opacity: 1;
+	clip-path: inset(0 0 0 0);
+	transition: opacity .1s, clip-path .5s cubic-bezier(.32, .72, 0, 1);
+}
+/* расходящееся кольцо */
+.z-fav__ring {
+	position: absolute;
+	inset: 0;
+	border: 2px solid var(--z-accent);
+	border-radius: 50%; corner-shape: round;
+	opacity: 0;
+	pointer-events: none;
+}
+.z-fav.is-pop { animation: z-fav-pop .55s cubic-bezier(.22, 1, .36, 1); }
+.z-fav.is-pop .z-fav__ring { animation: z-fav-ring .6s cubic-bezier(.22, 1, .36, 1); }
+@keyframes z-fav-pop {
+	0%   { transform: scale(1); }
+	25%  { transform: scale(.84); }
+	60%  { transform: scale(1.14); }
+	100% { transform: scale(1); }
+}
+@keyframes z-fav-ring {
+	0%   { opacity: .9; transform: scale(.9); }
+	100% { opacity: 0;  transform: scale(1.5); } /* не шире поля до края фото */
+}
+@keyframes z-fav-sigh {
+	0%   { transform: scale(1); }
+	35%  { transform: scale(.975); }
+	100% { transform: scale(1); }
+}
+@keyframes z-fav-glare {
+	0%   { opacity: 1; transform: translate(-50%, -50%) scale(0); }
+	60%  { opacity: .9; }
+	100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.z-fav[aria-pressed="true"] .z-fav__fill { transition: opacity .2s; }
+}
+/* во время просмотра — без затемнения и курсора-руки, видео целиком на чёрном */
+.z-video.is-playing { background: #000; cursor: auto; }
+.z-video.is-playing::after { display: none; }
+.z-video.is-playing .z-video__img { object-fit: contain; }
+
+/* возврат к заставке после просмотра — мягкое проявление */
+.z-video.is-returning { animation: z-fade .6s cubic-bezier(.22, 1, .36, 1); }
+@media (prefers-reduced-motion: reduce) {
+	.z-video.is-returning { animation: none; }
+}
+/* снизу обычный отступ: дальше глава «03 Ремонт» на сером фоне со своим верхним отступом
+   (как плашка «Дизайн и вдохновение» перед серой «Подборкой») */
+
+/* ---------- Серые главы: 03 — метка и калькулятор (секция «Одинаковая задача…» — белая), 04 — «Управление» целиком ---------- */
+.z-chapter--gray {
+	padding-top: var(--z-section);
+	background: var(--z-bg-gray);
+}
+
+/* общее проявление (заставка видео, вкладки страниц) */
+@keyframes z-fade {
+	from { opacity: 0; }
+	to   { opacity: 1; }
+}

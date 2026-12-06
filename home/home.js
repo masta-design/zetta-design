@@ -1,4 +1,25 @@
-/* ZETTA HOME — главная: интерактив блоков */
+/* ZETTA HOME — главная: интерактив блоков страницы (общие модули — в shared/js) */
+/* Блоки главной, которые проявляются при прокрутке (shared/js/z-reveal.js) */
+window.Z_REVEAL = {
+	selectors: [
+		// хиро анимируется отдельно — CSS-интро .home-hero--intro
+		'.home-start__head', '.home-start__cards',
+		'.home-how__heading', '.home-how__lead', '.home-how__media', '.home-how__steps',
+		'.home-ideas__intro', '.home-ideas__main', '.home-concepts__title', '.home-concepts .home-concept', '.home-concepts__more',
+		'.z-plaque',
+		'.z-split-head',
+		'.home-picks__scene', '.home-picks__product', '.home-picks__list', '.home-picks__auto-title', '.home-picks__auto-text',
+		'.home-furnish__intro', '.home-furnish .home-category',
+		'.home-gallery', '.home-center__step',
+		'.home-calc__params', '.home-calc__result', // калькулятор — два острова, появляются каскадом
+		'.home-contractor__media', '.home-offers', '.home-vs',
+		'.home-manage__text', '.home-manage__demo',
+		'.home-about2__media', '.home-about2__content',
+		'.z-faq__intro', '.z-faq__list', '.home-final__text', '.home-final__actions'
+	],
+	groups: ['.home-furnish__list'] // мобильная лента категорий — целиком
+};
+
 (function () {
 	'use strict';
 
@@ -51,57 +72,6 @@
 					card.classList.remove('is-revealing');
 					if (prev) prev.classList.remove('is-collapsing');
 				}, 900);
-			});
-		});
-	});
-
-	/* FAQ (v2): плавное раскрытие, открыт только один вопрос.
-	   Анимируется высота всей карточки (от высоты вопроса до полной) — без скачка в конце. */
-	document.querySelectorAll('[data-home-faq]').forEach(function (list) {
-		var items = Array.prototype.slice.call(list.querySelectorAll('details'));
-		var canAnimate = !reduceMotion && !!Element.prototype.animate;
-
-		function run(item, from, to, done) {
-			if (item._faqAnim) item._faqAnim.cancel();
-			var answer = item.querySelector('.home-faq__answer');
-			var opening = to > from;
-			var a = item.animate([{ height: from + 'px' }, { height: to + 'px' }],
-				{ duration: opening ? 480 : 380, easing: EASE });
-			answer.animate([{ opacity: opening ? 0 : 1 }, { opacity: opening ? 1 : 0 }],
-				{ duration: opening ? 420 : 220, delay: opening ? 80 : 0, easing: 'ease-out', fill: 'backwards' });
-			item._faqAnim = a;
-			a.onfinish = function () { item._faqAnim = null; if (done) done(); };
-		}
-
-		function close(item) {
-			if (!item.open || item.classList.contains('is-closing')) return;
-			if (!canAnimate) { item.open = false; return; }
-			item.classList.add('is-closing'); // иконка сразу возвращается в «+»
-			var from = item.getBoundingClientRect().height;
-			var to = item.querySelector('summary').getBoundingClientRect().height;
-			run(item, from, to, function () {
-				item.style.height = to + 'px'; // держим высоту, пока снимаем open, — без мигания
-				item.open = false;
-				item.classList.remove('is-closing');
-				item.style.height = '';
-			});
-		}
-
-		function open(item) {
-			items.forEach(function (other) { if (other !== item) close(other); });
-			if (!canAnimate) { item.open = true; return; }
-			var from = item.getBoundingClientRect().height;
-			item.classList.remove('is-closing');
-			item.open = true;
-			var to = item.getBoundingClientRect().height;
-			run(item, from, to);
-		}
-
-		items.forEach(function (item) {
-			item.querySelector('summary').addEventListener('click', function (e) {
-				e.preventDefault();
-				if (item.open && !item.classList.contains('is-closing')) close(item);
-				else open(item);
 			});
 		});
 	});
@@ -465,63 +435,6 @@
 		if (img.complete) resize(); else img.addEventListener('load', resize);
 	});
 
-	/* Избранное (v2): переключение, пульс сердца с кольцом и отклик карточки */
-	document.querySelectorAll('[data-home-fav]').forEach(function (btn) {
-		var fill = document.createElement('span');
-		fill.className = 'home-fav__fill';
-		var ring = document.createElement('span');
-		ring.className = 'home-fav__ring';
-		btn.appendChild(fill);
-		btn.appendChild(ring);
-		var card = btn.closest('.home-concept');
-
-		function restart(el, cls) {
-			el.classList.remove(cls);
-			void el.offsetWidth; // перезапуск CSS-анимации при быстрых повторных кликах
-			el.classList.add(cls);
-		}
-		btn.addEventListener('animationend', function (e) { if (e.target === btn) btn.classList.remove('is-pop'); });
-		if (card) card.addEventListener('animationend', function (e) {
-			if (e.animationName === 'home-fav-glare') card.classList.remove('is-saved');
-		});
-
-		btn.addEventListener('click', function (e) {
-			e.preventDefault();
-			e.stopPropagation(); // карточка целиком — ссылка
-			var on = btn.getAttribute('aria-pressed') !== 'true';
-			btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-			btn.setAttribute('aria-label', on ? 'Убрать из избранного' : 'Добавить в избранное');
-			if (!on) return; // снятие — без эффектов, сердце просто гаснет
-			restart(btn, 'is-pop');
-			if (card) restart(card, 'is-saved');
-		});
-	});
-
-	/* Точечная сетка (финальный CTA): подсветка следует за курсором */
-	document.querySelectorAll('[data-home-dots]').forEach(function (section) {
-		if (!window.matchMedia('(hover: hover)').matches) return;
-		var cs = getComputedStyle(section);
-		var x0 = parseFloat(cs.getPropertyValue('--gx')) / 100 || .72, y0 = parseFloat(cs.getPropertyValue('--gy')) / 100 || .4;
-		var target = { x: x0, y: y0 }, cur = { x: x0, y: y0 }, raf = null;
-		var k = reduceMotion ? 1 : .18;
-		function tick() {
-			cur.x += (target.x - cur.x) * k;
-			cur.y += (target.y - cur.y) * k;
-			section.style.setProperty('--gx', (cur.x * 100).toFixed(2) + '%');
-			section.style.setProperty('--gy', (cur.y * 100).toFixed(2) + '%');
-			raf = Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) > .0005 ? requestAnimationFrame(tick) : null;
-		}
-		var dots = section.querySelector('.home-dots') || section;
-		section.addEventListener('pointermove', function (e) {
-			var r = dots.getBoundingClientRect(); // координаты — относительно сетки (она может лежать в карточке)
-			target.x = (e.clientX - r.left) / r.width;
-			target.y = (e.clientY - r.top) / r.height;
-			section.classList.add('is-pointer');
-			if (!raf) raf = requestAnimationFrame(tick);
-		});
-		section.addEventListener('pointerleave', function () { section.classList.remove('is-pointer'); });
-	});
-
 	/* Макет личного кабинета (v2): вкладки «Ход проекта / Документы / Заказы» */
 	document.querySelectorAll('[data-home-lk]').forEach(function (lk) {
 		var tabs = Array.prototype.slice.call(lk.querySelectorAll('[role="tab"]'));
@@ -572,62 +485,6 @@
 				if (!dir) return;
 				e.preventDefault();
 				activate(tabs[(i + dir + tabs.length) % tabs.length], true);
-			});
-		});
-	});
-
-	/* Видео с заставкой (v2): пока не нажали play — беззвучная петля; по клику — полное видео со звуком и управлением.
-	   Возврат к петле: когда видео досмотрели до конца или оно стоит на паузе 10 с без действий пользователя. */
-	document.querySelectorAll('[data-home-video]').forEach(function (btn) {
-		var teaser = btn.querySelector('video');
-		var IDLE_MS = 10000;
-		// беззвучная петля не нужна тем, кто просит меньше движения
-		if (teaser && reduceMotion) { teaser.removeAttribute('autoplay'); teaser.pause(); }
-
-		btn.addEventListener('click', function () {
-			if (teaser) teaser.pause(); // петля не крутится в фоне, пока смотрят полное видео
-			var box = document.createElement('div');
-			box.className = btn.className + ' is-playing';
-			var full = document.createElement('video');
-			full.className = 'home-video__img';
-			full.src = btn.getAttribute('data-home-video');
-			if (teaser && teaser.poster) full.poster = teaser.poster;
-			full.controls = true;
-			full.playsInline = true;
-			full.autoplay = true;
-			full.setAttribute('aria-label', btn.getAttribute('aria-label').replace('Смотреть видео: ', ''));
-			box.appendChild(full);
-			btn.replaceWith(box);
-			var p = full.play();
-			if (p && p.catch) p.catch(function () {}); // браузер может не дать стартовать со звуком — останутся кнопки управления
-			full.focus();
-
-			var idle = null;
-			function stopIdle() { clearTimeout(idle); idle = null; }
-			// пауза — ждём 10 с; любое действие с видео (перемотка, громкость, клик, клавиши) начинает отсчёт заново
-			function armIdle() { stopIdle(); if (full.paused && !full.ended) idle = setTimeout(restore, IDLE_MS); }
-
-			function restore() {
-				stopIdle();
-				full.pause();
-				full.removeAttribute('src'); // освобождаем полное видео — браузер перестаёт его докачивать
-				full.load();
-				box.replaceWith(btn);
-				btn.classList.add('is-returning'); // мягкое проявление заставки
-				setTimeout(function () { btn.classList.remove('is-returning'); }, 700);
-				if (teaser && !reduceMotion) {
-					teaser.currentTime = 0;
-					var tp = teaser.play();
-					if (tp && tp.catch) tp.catch(function () {});
-				}
-			}
-
-			full.addEventListener('ended', restore);
-			full.addEventListener('pause', armIdle);
-			full.addEventListener('play', stopIdle);
-			['seeked', 'volumechange', 'ratechange'].forEach(function (ev) { full.addEventListener(ev, armIdle); });
-			['pointerdown', 'pointermove', 'keydown', 'wheel'].forEach(function (ev) {
-				box.addEventListener(ev, armIdle, { passive: true });
 			});
 		});
 	});

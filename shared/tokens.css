@@ -1,0 +1,80 @@
+/* ZETTA — общий слой: токены дизайн-системы (цвета, размеры, суперэллипс).
+   Контейнер страницы: <main class="z-page <страница>">. Подключать первым. */
+/* =========================================================================
+   ZETTA HOME — главная страница (новый дизайн)
+   Все классы с префиксом home-, чтобы не пересекаться со стилями шаблона.
+   Сетка и контейнер — .container шаблона (1504px, поля 32/20/16).
+   Брейкпоинты шаблона: 1439 / 1023 / 767.
+   ========================================================================= */
+
+.z-page {
+	/* Токены из Figma (ZETTA home | 1Б) */
+	--z-text-strong: #16181c;          /* text&icon/neutral/strong */
+	--z-text-medium: rgba(2, 18, 45, .6); /* text&icon/neutral/medium */
+	--z-text-weak: rgba(6, 32, 72, .35);  /* text&icon/neutral/weak */
+	--z-text-invert: #f2f3f5;          /* text&icon/neutral/strong-invert */
+	--z-accent: #e84330;               /* surface/accent/default, text&icon/accent/default */
+	--z-accent-strong: #d63611;        /* text&icon/accent/strong — также hover акцентной кнопки */
+	--z-accent-invert: #fff2ed;        /* text&icon/accent/strong-invert */
+	--z-surface-neutral: rgba(5, 30, 80, .08);   /* surface/neutral/medium/default */
+	--z-surface-neutral-hover: rgba(5, 34, 91, .14);
+	--z-surface-secondary: #16181c;    /* surface/secondary/default */
+	--z-surface-secondary-hover: #2e3138;
+	--z-surface-island: #fff;          /* surface/neutral/island/default */
+	--z-border-weak: rgba(5, 34, 91, .14);     /* border/neutral/weak */
+	--z-border-default: rgba(3, 33, 81, .23);  /* border/neutral/default */
+	--z-bg-gray: #f2f3f5;              /* background/page/default */
+
+	--z-gap: 32px;
+	--z-section: 96px;
+	--z-radius: 16px;
+
+	font-family: 'Inter', Arial, sans-serif;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: normal;
+	color: var(--z-text-strong);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Планшет ---------- */
+@media (max-width: 1023px) {
+	.z-page {
+		--z-gap: 20px;
+		--z-section: 72px;
+	}
+}
+
+/* ---------- Мобильные ---------- */
+@media (max-width: 767px) {
+	.z-page {
+		--z-gap: 16px;
+		--z-section: 56px;
+		--z-radius: 12px;
+	}
+}/* =========================================================================
+   ZETTA HOME — главная, версия 2.
+   Подключается ПОСЛЕ home.css: только новые блоки и точечные переопределения.
+   ========================================================================= */
+
+/* ---------- Скругления: суперэллипс (corner-shape) с компенсацией радиуса ----------
+   Все скругления в px и var(--z-radius) записаны как calc(R * var(--z-rk, 1)).
+   При той же величине радиуса суперэллипс визуально «меньше» круглого угла, поэтому радиус увеличиваем:
+   у squircle (superellipse(2), |x|⁴+|y|⁴=1) срез угла ≈ 0.073·R², у круга ≈ 0.215·r² → R ≈ 1.7·r.
+   Браузер без corner-shape видит обычные круглые углы с исходными радиусами — визуально как раньше.
+   Круги и пилюли (50%, 999px) остаются круглыми (corner-shape: round). */
+.z-page { --z-rk: 1; --z-corner: round; } /* нулевая специфичность — круги и пилюли перекрывают своим corner-shape: round */
+@supports (corner-shape: squircle) {
+	.z-page { --z-rk: 1.7; --z-corner: squircle; }
+}
+
+/* ---------- Главы страницы: липкая метка-«пилюля» ----------
+   .z-chapter — обёртка всей главы (метка + её секции).
+   Метка липнет к верху экрана, пока видна её глава, и уезжает вместе
+   с концом главы — следующая глава приносит свою метку. */
+
+.z-page {
+	/* Отступ липкой метки от верха экрана: высота липкого хэдера шаблона (81px) + 16px */
+	--z-sticky-top: 97px;
+}
