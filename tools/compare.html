@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Сравнение версий страницы</title>
+<!--
+  Сравнивает вычисленные стили и размеры всех элементов страницы: «было» (_cmp/orig/<страница>/) и «стало» (<страница>/).
+  Нужен после правок shared и рефакторинга, когда внешне ничего не должно измениться.
+  1) экспорт «было»:  rm -rf _cmp && mkdir -p _cmp/orig && git archive HEAD | tar -x -C _cmp/orig   (или другой ref)
+  2) python preview/serve.py 8090  →  http://localhost:8090/tools/compare.html?page=home
+     параметры: page (обязательно), w — ширины через запятую (по умолчанию 1920,1440,1024,768,360)
+  Пути в url() сравниваются по имени файла (переезд иконки в shared — не разница).
+  Ховеры не проверяются — их смотреть глазами.
+-->
+<style>
+	body { margin: 0; font: 14px/1.5 system-ui, sans-serif; }
+	#log { padding: 16px; white-space: pre-wrap; }
+	iframe { border: 0; height: 900px; position: absolute; left: -10000px; top: 0; }
+</style>
+<div id="log">…</div>
+<iframe id="a"></iframe><iframe id="b"></iframe>
+<script>
+const q = new URLSearchParams(location.search);
+const page = q.get('page');
+const widths = (q.get('w') || '1920,1440,1024,768,360').split(',').map(Number);
+const log = document.getElementById('log');
+const KILL = '*,*::before,*::after{animation:none!important;transition:none!important}';
+const norm = s => s.replace(/url\("?[^")]*\/([^/")]+)"?\)/g, 'url($1)');
+
+function load(fr, src, w) {
+	return new Promise(r => { fr.style.width = w + 'px'; fr.onload = () => setTimeout(r, 2500); fr.src = src + '?' + Math.random(); });
+}
+function snap(doc) {
+	const st = doc.createElement('style'); st.textContent = KILL; doc.head.appendChild(st);
+	doc.documentElement.classList.remove('z-reveal-pending', 'home-reveal-pending');
+	doc.querySelectorAll('.z-reveal,.home-reveal,.is-revealed').forEach(e => { e.classList.remove('z-reveal', 'home-reveal', 'is-revealed'); e.style.transitionDelay = ''; });
+	const win = doc.defaultView;
+	return [...doc.body.querySelectorAll('*')].filter(e => !['SCRIPT', 'STYLE', 'LINK', 'CANVAS'].includes(e.tagName)) /* размер canvas задаёт JS — зависит от момента */.map(e => {
+		const o = { tag: e.tagName, cls: typeof e.className === 'string' ? e.className : '' };
+		for (const p of [null, '::before', '::after']) {
+			const cs = win.getComputedStyle(e, p), d = {};
+			for (let i = 0; i < cs.length; i++) { const k = cs[i]; if (!k.startsWith('--')) d[k] = norm(cs.getPropertyValue(k)); }
+			o[p || 'self'] = d;
+		}
+		const r = e.getBoundingClientRect();
+		o.rect = [r.x, r.y, r.width, r.height].map(v => Math.round(v * 10) / 10).join(',');
+		return o;
+	});
+}
+async function run(w) {
+	const A = document.getElementById('a'), B = document.getElementById('b');
+	await Promise.all([load(A, '../_cmp/orig/' + page + '/index.html', w), load(B, '../' + page + '/index.html', w)]);
+	const a = snap(A.contentDocument), b = snap(B.contentDocument), d = [];
+	if (a.length !== b.length) d.push('число элементов: ' + a.length + ' → ' + b.length);
+	for (let i = 0; i < Math.min(a.length, b.length); i++) {
+		if (a[i].tag !== b[i].tag) { d.push('#' + i + ' другой тег — структура разошлась'); break; }
+		if (a[i].rect !== b[i].rect) d.push('#' + i + ' .' + b[i].cls + ' размер/положение ' + a[i].rect + ' → ' + b[i].rect);
+		for (const p of ['self', '::before', '::after'])
+			for (const k in a[i][p]) if (a[i][p][k] !== b[i][p][k]) d.push('#' + i + ' .' + b[i].cls + ' ' + (p === 'self' ? '' : p + ' ') + k + ': ' + a[i][p][k] + ' → ' + b[i][p][k]);
+	}
+	return { w, n: a.length, d };
+}
+(async () => {
+	if (!page) { log.textContent = 'Укажите ?page=<страница>'; return; }
+	const out = [];
+	for (const w of widths) {
+		log.textContent = out.join('\n') + '\n' + w + ' px…';
+		const r = await run(w);
+		out.push(w + ' px: элементов ' + r.n + ', различий ' + r.d.length + (r.d.length ? '\n  ' + r.d.slice(0, 30).join('\n  ') : ''));
+	}
+	log.textContent = out.join('\n');
+	window.RESULT = out;
+})();
+</script>
+</html>

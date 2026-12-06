@@ -1,0 +1,129 @@
+# shared — общий слой страниц ZETTA
+
+Версия: **1** (2026-12-06; вынесено из главной, внешний вид главной не изменился).
+Список изменений — внизу. Номер версии поднимаем при каждом изменении, которое затрагивает страницы.
+
+## Подключение
+
+```html
+<main class="z-page <страница>"> … </main>
+
+<link rel="stylesheet" href="../shared/tokens.css?v=1">
+<link rel="stylesheet" href="../shared/base.css?v=1">
+<link rel="stylesheet" href="../shared/components.css?v=1">
+<link rel="stylesheet" href="<страница>.css?v=1">
+
+<!-- в <head>: прячет блоки ниже первого экрана, пока z-reveal.js не расставит появление -->
+<script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
+
+<!-- в конце body: сначала скрипт страницы (задаёт window.Z_REVEAL), потом модули -->
+<script src="<страница>.js?v=1" defer></script>
+<script src="../shared/js/z-faq.js?v=1" defer></script>     <!-- если есть FAQ -->
+<script src="../shared/js/z-video.js?v=1" defer></script>   <!-- если есть видео с заставкой -->
+<script src="../shared/js/z-fav.js?v=1" defer></script>     <!-- если есть «Избранное» -->
+<script src="../shared/js/z-dots.js?v=1" defer></script>    <!-- если есть точечная сетка -->
+<script src="../shared/js/z-reveal.js?v=1" defer></script>  <!-- появление при прокрутке, последним -->
+```
+
+## Токены (`tokens.css`, на `.z-page`)
+
+Цвета: `--z-text-strong / medium / weak / invert`, `--z-accent`, `--z-accent-strong`, `--z-accent-invert`,
+`--z-surface-neutral(-hover)`, `--z-surface-secondary(-hover)`, `--z-surface-island`, `--z-border-weak / default`,
+`--z-bg-gray`. (`--z-footer-bg` пока задаёт главная в своём CSS.)
+Размеры: `--z-gap` (32/20/16), `--z-section` (96/72/56), `--z-radius` (16, на телефоне 12), `--z-sticky-top` (97px).
+Суперэллипс: радиус — `calc(Rpx * var(--z-rk, 1))`; `--z-rk` и `--z-corner` выставляются сами (`@supports`).
+Цвет ссылок — через `--z-a` (перебивает hover шаблона).
+
+## База (`base.css`)
+
+| Класс | Что это |
+| --- | --- |
+| `z-grid` | сетка 12 колонок с `--z-gap` (на `.container`) |
+| `z-section`, `--pt0`, `--pb64`, `--gray` | секция с вертикальными отступами `--z-section` |
+| `z-h1`, `z-h2`, `z-h3` | заголовки 60/48/24 (адаптивные) |
+| `z-text-md`, `z-text-sm`, `z-muted`, `z-accent` | тексты 16/24, 14/20; серый; акцентный цвет |
+| `z-eyebrow` | надзаголовок 12px капсом |
+| `z-heading` | столбик «eyebrow + заголовок» с отступом 16 |
+| `z-link` | текстовая ссылка с подчёркиванием |
+| `z-visually-hidden` | скрыть, оставив для скринридеров |
+
+## Компоненты (`components.css`)
+
+**Кнопки:** `z-btns` (`--wrap`) — ряд; `z-btn` + цвет `--accent | --secondary | --neutral` + размер `--lg | --sm`, `--block`.
+
+**Шапка секции «заголовок слева, текст справа»:**
+```html
+<div class="container z-grid">
+  <div class="z-split-head">            <!-- --end: заголовок по нижней линии -->
+    <div class="z-heading"><p class="z-eyebrow">…</p><h2 class="z-h2">…</h2></div>
+    <p class="z-split-head__text z-text-md z-muted">…</p>
+  </div>
+</div>
+```
+
+**Метка главы** (липнет к верху, пока видна глава): обёртка всей главы.
+```html
+<div class="z-chapter">                  <!-- --spaced, --gray -->
+  <div class="z-chapter__sticky" id="ch-…"><div class="container"><div class="z-chapter__bar">
+    <span class="z-chapter__num">01</span><span class="z-chapter__name">Идея</span>
+  </div></div></div>
+  … секции главы …
+</div>
+```
+
+**Плашка-CTA:**
+```html
+<section class="z-section z-section--pt0"><div class="container"><div class="z-plaque">
+  <div class="z-plaque__title"><p class="z-eyebrow">…</p><h3 class="z-h3">…</h3></div>
+  <div class="z-plaque__body"><p class="z-text-md z-muted">…</p><a href="#" class="z-btn z-btn--secondary z-btn--lg">…</a></div>
+</div></div></section>
+```
+
+**Видео с заставкой** (`js/z-video.js`): беззвучная петля, по клику — полное видео со звуком.
+```html
+<button type="button" class="z-video" aria-label="Смотреть видео: …" data-z-video="video/full.mp4">
+  <video class="z-video__img" src="video/loop.mp4" poster="video/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <span class="z-video-pill"><span class="z-video-pill__icon"><img src="../shared/icons/play-20.svg" alt="" width="20" height="20"></span>Подпись</span>
+</button>
+```
+Пропорции и размеры кнопки задаёт страница.
+
+**FAQ** (`js/z-faq.js`): левая колонка залипает, справа аккордеон.
+```html
+<section class="z-section z-section--gray z-faq z-faq--v2"><div class="container z-grid">
+  <div class="z-faq__intro"><div class="z-faq__text">
+    <div class="z-heading"><p class="z-eyebrow">…</p><h2 class="z-h2">Остались вопросы?</h2></div>
+    <p class="z-text-md z-muted">…</p>
+  </div></div>
+  <div class="z-faq__list z-faq__list--v2" data-z-faq>
+    <details class="z-faq__item" open><summary>Вопрос</summary><div class="z-faq__answer">Ответ</div></details>
+  </div>
+</div></section>
+```
+
+**Избранное** (`js/z-fav.js`): `<button type="button" class="z-fav" aria-pressed="false" aria-label="Добавить в избранное" data-z-fav><img src="../shared/icons/heart-outline.svg" alt="" width="20" height="20"></button>`.
+Отклик карточки — у предка с `data-z-fav-card` (анимацию карточки пишет страница, keyframes `z-fav-sigh`, `z-fav-glare`).
+
+**Точечная сетка** (`js/z-dots.js`): секция `data-z-dots`, внутри `<div class="z-dots" aria-hidden="true"></div>`;
+центр подсветки — `--gx`, `--gy`, цвет — `--z-dots-color`, яркость — `--z-dots-opacity`.
+
+**Радио-кружок:** `<label class="z-radio"><input type="radio" name="…"><span class="z-radio__mark"></span>Текст</label>`.
+
+**Появление при прокрутке** (`js/z-reveal.js`): страница перечисляет крупные блоки до подключения модуля:
+```js
+window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], groups: ['.page-carousel'] };
+```
+`groups` — карусели, которые проявляются целиком. Хиро и первый экран в список не включать.
+
+**Анимации:** `@keyframes z-fade` (проявление), `z-dots-walk`, `z-fav-*`.
+
+## Правила
+
+- Новый компонент сначала делаем в странице (префикс страницы). В `shared` переносим, когда он понадобился второй странице.
+- Правка `shared` затрагивает все страницы: после неё сравнить каждую страницу с версией до правки
+  (`tools/compare.html`, см. `CLAUDE.md`) и посмотреть глазами на 1440 и 360.
+- Иконки, которые используют общие стили, лежат в `shared/icons/`.
+
+## Изменения
+
+- **1** — 2026-12-06. Первый выпуск: вынесено из главной (`home-*` → `z-*`), главная переведена на общий слой.

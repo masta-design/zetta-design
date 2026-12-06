@@ -122,6 +122,13 @@
 	color: var(--z-text-strong);
 	cursor: pointer;
 }
+.z-radio input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+}
 .z-radio__mark {
 	flex: none;
 	width: 16px;

@@ -1,3 +1,6 @@
+/* ZETTA HOME — главная: стили страницы. Подключать после shared/tokens.css, base.css, components.css.
+   Классы страницы — с префиксом home-, общие — z- (shared). */
+
 /* Нумерованные шаги */
 .home-steps__num {
 	flex: none;

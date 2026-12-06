@@ -58,3 +58,17 @@ body .z-page { --z-sticky-top: 16px; }
 @media (max-width: 767px) {
 	.container { padding-left: 16px; padding-right: 16px; }
 }
+
+/* Заглушка футера сайта для новых страниц (только превью; на сайте — шаблонные) */
+.preview-footer-stub {
+	padding: 56px 0 40px;
+	background: #16181c;
+	color: rgba(242, 243, 245, .4);
+	font: 12px/16px 'Inter', Arial, sans-serif;
+}
+.preview-footer-stub__cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-bottom: 40px; }
+.preview-footer-stub__cols span {
+	height: 72px;
+	border-radius: 8px;
+	background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .08) 0 8px, transparent 8px 20px);
+}
