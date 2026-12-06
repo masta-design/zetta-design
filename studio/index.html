@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="../shared/tokens.css?v=1">
 <link rel="stylesheet" href="../shared/base.css?v=2">
 <link rel="stylesheet" href="../shared/components.css?v=8">
-<link rel="stylesheet" href="studio.css?v=2">
+<link rel="stylesheet" href="studio.css?v=15">
 <!-- до первой отрисовки прячем блоки ниже первого экрана, пока z-reveal.js не расставит появление; страховка — 3 с -->
 <script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
 </head>
@@ -38,16 +38,15 @@
 						<a href="#std-final" class="z-btn z-btn--accent">Обсудить мою квартиру</a>
 						<a href="#std-plans" class="z-btn z-btn--neutral">Что входит в&nbsp;проект</a>
 					</div>
-					<p class="z-text-sm z-muted std-hero__note">Первая консультация&nbsp;— бесплатно. Работу дизайнера заказываете отдельно, после согласования задачи и&nbsp;стоимости.</p>
 				</div>
 			</div>
 
 			<div class="z-hero__media std-hero__media">
-				<!-- временное фото из макета Figma (1118×830): для хиро нужно широкое ≈21:9 и квадратное для телефона -->
-				<img class="z-hero__img std-hero__img" src="images/hero.jpg" alt="Кухня-гостиная в светлых тонах: образ интерьера из каталога ZETTA HOME" width="1118" height="830" fetchpriority="high">
+				<!-- фото 1800×1227 (рендер кухни, Bosko Korda); на десктопе режется до ≈2.4:1, на телефоне до 1:1 — кадр задаёт object-position в studio.css -->
+				<img class="z-hero__img std-hero__img" src="images/hero.jpg" alt="Кухня-гостиная: фасады из шпона ореха, чёрный камень и мраморный обеденный стол" width="1800" height="1227" fetchpriority="high">
 				<div class="std-hero__caption">
-					<p class="std-hero__caption-title">Планировка. Ваш стиль. Конкретные решения.</p>
-					<p class="std-hero__caption-note">Образ интерьера из&nbsp;каталога ZETTA&nbsp;HOME</p>
+					<p class="std-hero__caption-title z-h3">Планировка. Ваш стиль. Конкретные решения.</p>
+					<p class="std-hero__caption-note">Первая консультация бесплатная. Работу дизайнера заказывайте отдельно.</p>
 				</div>
 			</div>
 		</div>
@@ -62,16 +61,16 @@
 			</div>
 			<div class="std-help__list">
 				<article class="std-help__card">
-					<p class="z-eyebrow std-help__tag">Бесплатно · автоматически</p>
+					<p class="z-eyebrow std-help__tag">Бесплатно и&nbsp;автоматически</p>
 					<h3 class="z-h3">Мебель, материалы и&nbsp;предварительный расчёт</h3>
 					<p class="z-text-md z-muted">Система готовит подборку по&nbsp;нашим референсам или&nbsp;загруженному вами проекту. Рассчитывает предварительную стоимость и&nbsp;предлагает связанные технологии ремонта. Подборку можно подготовить к&nbsp;визиту в&nbsp;Центр интерьерных решений.</p>
 					<a href="#" class="z-btn z-btn--neutral">Выбрать интерьер</a>
 				</article>
 				<article class="std-help__card std-help__card--designer">
-					<p class="z-eyebrow std-help__tag">Отдельная услуга · работа дизайнера</p>
+					<p class="z-eyebrow std-help__tag">Работа дизайнера: отдельная услуга</p>
 					<h3 class="z-h3">Планировка, изменения и&nbsp;индивидуальный интерьер</h3>
 					<p class="z-text-md z-muted">Дизайнер подключается, когда нужно учесть особенности вашей квартиры, изменить выбранный образ или&nbsp;создать новый. Состав проекта и&nbsp;стоимость согласуем до&nbsp;начала работы.</p>
-					<a href="#std-final" class="z-btn z-btn--secondary">Помогите определить задачу</a>
+					<a href="#std-final" class="z-btn z-btn--neutral">Помогите определить задачу</a>
 				</article>
 			</div>
 		</div>
@@ -95,8 +94,8 @@
 					</button>
 					<div class="z-choice__body" id="std-start-1">
 						<div class="z-choice__copy">
-							<p class="z-choice__lead">Нужно адаптировать под&nbsp;мою квартиру. Сохраним то, что нравится, учтём вашу планировку.</p>
-							<p class="z-text-md z-muted">Дизайнер проработает расстановку, размеры и&nbsp;необходимые изменения под&nbsp;конкретную квартиру. Если подходит стандартное решение, начнём с&nbsp;бесплатного автоматического подбора.</p>
+							<p class="z-choice__lead">Адаптируем образ под&nbsp;вашу квартиру: сохраним то, что нравится, и&nbsp;учтём планировку.</p>
+							<p class="z-text-md z-muted">Дизайнер проработает расстановку, размеры и&nbsp;нужные изменения. Если хватит стандартного решения, начнём с&nbsp;бесплатного автоматического подбора.</p>
 						</div>
 						<a href="#std-final" class="z-btn z-btn--secondary">Обсудить адаптацию</a>
 					</div>
@@ -108,8 +107,8 @@
 					</button>
 					<div class="z-choice__body" id="std-start-2" hidden>
 						<div class="z-choice__copy">
-							<p class="z-choice__lead">Нужен индивидуальный интерьер. Начнём с&nbsp;вашей жизни, привычек и&nbsp;пожеланий.</p>
-							<p class="z-text-md z-muted">Дизайнер предложит планировочное и&nbsp;визуальное решение с&nbsp;нуля. После согласования подберём конкретную мебель и&nbsp;материалы, подготовим документы выбранного пакета.</p>
+							<p class="z-choice__lead">Начнём с&nbsp;вашей жизни, привычек и&nbsp;пожеланий и&nbsp;разработаем индивидуальный интерьер.</p>
+							<p class="z-text-md z-muted">Дизайнер предложит планировку и&nbsp;образ с&nbsp;нуля. После согласования подберём мебель и&nbsp;материалы и&nbsp;подготовим документы выбранного пакета.</p>
 						</div>
 						<a href="#std-final" class="z-btn z-btn--secondary">Обсудить мою квартиру</a>
 					</div>
@@ -121,8 +120,8 @@
 					</button>
 					<div class="z-choice__body" id="std-start-3" hidden>
 						<div class="z-choice__copy">
-							<p class="z-choice__lead">Хочу изменить или&nbsp;доработать проект. Сначала определим, что именно нужно изменить.</p>
-							<p class="z-text-md z-muted">Для&nbsp;автоматического подбора по&nbsp;вашему проекту работа дизайнера не&nbsp;обязательна. Если нужны новая планировка, изменения стилистики или&nbsp;индивидуальная доработка, согласуем отдельное задание.</p>
+							<p class="z-choice__lead">Сначала определим, что в&nbsp;проекте нужно изменить или&nbsp;доработать.</p>
+							<p class="z-text-md z-muted">Для&nbsp;автоматического подбора по&nbsp;вашему проекту дизайнер не&nbsp;нужен. Если нужны новая планировка, другая стилистика или&nbsp;индивидуальная доработка, согласуем отдельное задание.</p>
 						</div>
 						<a href="#" class="z-btn z-btn--secondary">Загрузить дизайн-проект</a>
 					</div>
@@ -142,25 +141,45 @@
 				<p class="z-split-head__text z-text-md z-muted">Планировка, образ и&nbsp;конкретное наполнение согласуются между собой. Состав документов зависит от&nbsp;выбранного пакета.</p>
 			</div>
 
-			<figure class="std-result__item std-result__item--plan">
-				<div class="std-result__media std-result__media--plan"><img src="images/plan.jpg" alt="Пример планировки квартиры с расстановкой мебели" width="1200" height="849" loading="lazy"></div>
-				<figcaption class="std-result__caption"><span class="std-result__num">01</span>Планировка и&nbsp;размеры</figcaption>
-			</figure>
-			<figure class="std-result__item std-result__item--look">
-				<div class="std-result__media"><img src="images/look.jpg" alt="Пример визуального направления интерьера" width="960" height="716" loading="lazy"></div>
-				<figcaption class="std-result__caption"><span class="std-result__num">02</span>Образ, материалы и&nbsp;сочетания</figcaption>
-			</figure>
-			<div class="std-result__item std-result__fill">
-				<p class="z-eyebrow">03 · Конкретное наполнение</p>
-				<h3 class="z-h3">Товары и&nbsp;материалы с&nbsp;понятной стоимостью</h3>
-				<ul class="std-result__products">
-					<li><img src="images/product-furniture.jpg" alt="Диван из каталога" width="360" height="270" loading="lazy"></li>
-					<li><img src="images/product-floor.jpg" alt="Напольное покрытие" width="257" height="193" loading="lazy"></li>
-					<li><img src="images/product-light.jpg" alt="Подвесной светильник" width="360" height="270" loading="lazy"></li>
-				</ul>
-				<p class="z-text-sm z-muted">Позиции, количества и&nbsp;варианты замен. Предварительный расчёт и&nbsp;связанные технологии ремонта.</p>
+			<!-- стол сверху: предметы ложатся на стол по очереди при прокрутке; курсор их сдвигает, и они остаются на новом месте;
+			     наведение на подпись 01–03 поднимает предметы своей группы (data-g). На телефоне — колода из трёх групп,
+			     листается свайпом, касанием или точками; под ней подпись текущей группы (studio.js) -->
+			<div class="std-desk" data-std-desk>
+				<div class="std-desk__item std-desk__item--plan1" data-g="1">
+					<img src="images/desk-plan-1.jpg" alt="Лист проекта: план помещения с размерами" width="1000" height="707" loading="lazy">
+					<img class="std-desk__sticker std-desk__sticker--1" src="images/desk-sticker-1.webp" alt="Стикер дизайнера: «Гардеробная вместо кладовки»" width="300" height="311" loading="lazy">
+				</div>
+				<div class="std-desk__item std-desk__item--plan2" data-g="1">
+					<img src="images/desk-plan-2.jpg" alt="Лист проекта: развёртки стен и спецификация отделки" width="1000" height="706" loading="lazy">
+					<img class="std-desk__sticker std-desk__sticker--2" src="images/desk-sticker-2.webp" alt="Стикер дизайнера: «Розетки над столешницей: 4 шт»" width="300" height="305" loading="lazy">
+				</div>
+				<img class="std-desk__item std-desk__item--plan3" data-g="2" src="images/desk-plan-3.jpg" alt="Лист проекта: визуализация гостевого санузла" width="1000" height="706" loading="lazy">
+				<img class="std-desk__item std-desk__item--room" data-g="2" src="images/desk-room.jpg" alt="Визуализация кухни-гостиной" width="520" height="355" loading="lazy">
+				<img class="std-desk__item std-desk__item--cut std-desk__item--materials" data-g="2" src="images/desk-materials.webp" alt="Образцы материалов: веер выкрасок, шпон ореха, травертин, лён и латунная ручка" width="507" height="512" loading="lazy">
+				<img class="std-desk__item std-desk__item--armchair" data-g="3" src="images/desk-armchair.jpg" alt="Кресло из каталога" width="280" height="280" loading="lazy">
+				<img class="std-desk__item std-desk__item--sofa" data-g="3" src="images/desk-sofa.jpg" alt="Диван из каталога" width="280" height="280" loading="lazy">
+				<img class="std-desk__item std-desk__item--tv" data-g="3" src="images/desk-tv.jpg" alt="Тумба под телевизор из каталога" width="280" height="280" loading="lazy">
 			</div>
-			<p class="z-text-sm z-muted std-result__note">Показан пример состава услуги. Планировка и&nbsp;решения вашего проекта разрабатываются по&nbsp;согласованному заданию.</p>
+			<div class="std-result__dots" role="group" aria-label="Что показано на столе">
+				<button type="button" class="std-result__dot" data-g="1" aria-label="01. Планировка и размеры"></button>
+				<button type="button" class="std-result__dot" data-g="2" aria-label="02. Образ, материалы и сочетания"></button>
+				<button type="button" class="std-result__dot" data-g="3" aria-label="03. Конкретное наполнение"></button>
+			</div>
+			<div class="std-result__item" data-g="1">
+				<span class="z-steps__num std-result__num">01.</span>
+				<h3 class="z-h3">Планировка и&nbsp;размеры</h3>
+				<p class="z-text-md z-muted">Как расставить мебель и&nbsp;разделить квартиру на&nbsp;зоны, с&nbsp;точными размерами каждой комнаты.</p>
+			</div>
+			<div class="std-result__item" data-g="2">
+				<span class="z-steps__num std-result__num">02.</span>
+				<h3 class="z-h3">Образ, материалы и&nbsp;сочетания</h3>
+				<p class="z-text-md z-muted">Стиль интерьера, отделка и&nbsp;цвета, которые сочетаются друг с&nbsp;другом.</p>
+			</div>
+			<div class="std-result__item" data-g="3">
+				<span class="z-steps__num std-result__num">03.</span>
+				<h3 class="z-h3">Конкретное наполнение</h3>
+				<p class="z-text-md z-muted">Напольное покрытие, мебель, свет и&nbsp;другие товары: что купить и&nbsp;сколько это стоит.</p>
+			</div>
 		</div>
 	</section>
 
@@ -176,11 +195,9 @@
 			</div>
 
 			<article class="std-plan">
-				<p class="std-plan__num z-h3">01.</p>
-				<h3 class="std-plan__name">Дизайн и&nbsp;комплектация</h3>
+				<h3 class="std-plan__name z-h3">Дизайн и&nbsp;комплектация</h3>
 				<p class="z-text-md z-muted std-plan__goal">Согласовать планировку и&nbsp;будущий интерьер.</p>
-				<!-- стоимость: пришлёт клиент -->
-				<p class="std-plan__price"><span class="std-plan__price-value">от&nbsp;— ₽</span><span class="std-plan__price-unit">за&nbsp;м²</span></p>
+				<!-- стоимость примерная, уточнит клиент -->
 				<ul class="std-plan__list">
 					<li>Бриф и&nbsp;анализ исходных данных</li>
 					<li>Планировочное решение</li>
@@ -188,15 +205,14 @@
 					<li>Спецификация мебели и&nbsp;отделки</li>
 					<li>Технологии и&nbsp;предварительный расчёт</li>
 				</ul>
+				<p class="std-plan__price"><span class="std-plan__price-value">от&nbsp;1&nbsp;500&nbsp;₽</span><span class="std-plan__price-unit">за&nbsp;м²</span></p>
+				<a href="#std-final" class="z-btn z-btn--neutral z-btn--block">Обсудить состав</a>
 				<p class="z-text-sm z-muted std-plan__note">Рабочие строительные чертежи в&nbsp;этот пакет не&nbsp;входят.</p>
-				<a href="#std-final" class="z-btn z-btn--neutral z-btn--lg z-btn--block">Обсудить состав</a>
 			</article>
-			<article class="std-plan std-plan--main">
-				<p class="std-plan__num z-h3">02.</p>
-				<span class="std-plan__badge">Рекомендуем</span>
-				<h3 class="std-plan__name">Готов к&nbsp;ремонту</h3>
+			<article class="std-plan std-plan--main" data-z-dots>
+				<div class="z-dots" aria-hidden="true"></div>
+				<h3 class="std-plan__name z-h3">Готов к&nbsp;ремонту</h3>
 				<p class="z-text-md z-muted std-plan__goal">Передать согласованные решения исполнителю.</p>
-				<p class="std-plan__price"><span class="std-plan__price-value">от&nbsp;— ₽</span><span class="std-plan__price-unit">за&nbsp;м²</span></p>
 				<ul class="std-plan__list">
 					<li>Всё из&nbsp;«Дизайн и&nbsp;комплектация»</li>
 					<li>Базовый альбом рабочих чертежей</li>
@@ -204,14 +220,13 @@
 					<li>Ведомости материалов и&nbsp;работ</li>
 					<li>Цифровой паспорт ремонта для&nbsp;аукциона</li>
 				</ul>
+				<p class="std-plan__price"><span class="std-plan__price-value">от&nbsp;2&nbsp;500&nbsp;₽</span><span class="std-plan__price-unit">за&nbsp;м²</span></p>
+				<a href="#std-final" class="z-btn z-btn--accent z-btn--block">Обсудить состав</a>
 				<p class="z-text-sm z-muted std-plan__note">Специальные инженерные проекты и&nbsp;согласование перепланировки&nbsp;— отдельно.</p>
-				<a href="#std-final" class="z-btn z-btn--accent z-btn--lg z-btn--block">Обсудить состав</a>
 			</article>
 			<article class="std-plan">
-				<p class="std-plan__num z-h3">03.</p>
-				<h3 class="std-plan__name">Полный проект с&nbsp;3D</h3>
+				<h3 class="std-plan__name z-h3">Полный проект с&nbsp;3D</h3>
 				<p class="z-text-md z-muted std-plan__goal">Подробно увидеть согласованный интерьер.</p>
-				<p class="std-plan__price"><span class="std-plan__price-value">от&nbsp;— ₽</span><span class="std-plan__price-unit">за&nbsp;м²</span></p>
 				<ul class="std-plan__list">
 					<li>Всё из&nbsp;«Готов к&nbsp;ремонту»</li>
 					<li>Фотореалистичные 3D-визуализации</li>
@@ -219,8 +234,9 @@
 					<li>Расширенная ведомость комплектации</li>
 					<li>Объединённый электронный альбом</li>
 				</ul>
+				<p class="std-plan__price"><span class="std-plan__price-value">от&nbsp;3&nbsp;500&nbsp;₽</span><span class="std-plan__price-unit">за&nbsp;м²</span></p>
+				<a href="#std-final" class="z-btn z-btn--neutral z-btn--block">Обсудить состав</a>
 				<p class="z-text-sm z-muted std-plan__note">Дополнительные ракурсы и&nbsp;изменения утверждённых решений согласуются отдельно.</p>
-				<a href="#std-final" class="z-btn z-btn--neutral z-btn--lg z-btn--block">Обсудить состав</a>
 			</article>
 		</div>
 	</section>
@@ -232,8 +248,8 @@
 				<div class="z-heading">
 					<p class="z-eyebrow">Как будем работать</p>
 					<h2 class="z-h2">Каждое решение согласуем с&nbsp;вами</h2>
+						<p class="z-text-md z-muted">Автоматический подбор можно использовать как отправную точку. Дизайнер отвечает за&nbsp;индивидуальные решения в&nbsp;согласованном объёме.</p>
 				</div>
-				<p class="z-split-head__text z-text-md z-muted">Автоматический подбор можно использовать как отправную точку. Дизайнер отвечает за&nbsp;индивидуальные решения в&nbsp;согласованном объёме.</p>
 			</div>
 			<ol class="z-steps std-steps__list">
 				<li class="z-steps__item">
@@ -272,8 +288,7 @@
 	<section class="z-section std-show">
 		<div class="container z-grid">
 			<div class="std-show__media">
-				<!-- заглушка: фото нового Центра пришлёт клиент -->
-				<div class="std-show__img z-ph" role="img" aria-label="Шоу-рум ZETTA HOME в Центре интерьерных решений"><span class="z-ph__label">Фото нового Центра</span></div>
+				<img class="std-show__img" src="images/center.jpg" alt="Шоу-рум ZETTA HOME в Центре интерьерных решений" width="1280" height="960" loading="lazy">
 				<div class="std-show__badge">
 					<span class="std-show__badge-title">Собственный шоу-рум ZETTA&nbsp;HOME</span>
 					<span class="std-show__badge-text">Москва, Аминьевское шоссе,&nbsp;6</span>
@@ -286,19 +301,15 @@
 				</div>
 				<p class="z-text-md z-muted">На&nbsp;встрече можно обсудить будущий проект и&nbsp;посмотреть образцы мебели и&nbsp;отделки вживую&nbsp;— в&nbsp;нашем собственном шоу-руме.</p>
 				<ul class="std-team">
-					<!-- заглушки: фото сотрудников пришлёт клиент -->
 					<li class="std-team__item">
-						<span class="std-team__photo z-ph" role="img" aria-label="Фото дизайнера"><span class="std-team__ph">Фото</span></span>
 						<span class="std-team__role">Дизайнер</span>
 						<span class="std-team__text z-text-sm z-muted">Планировка, образ интерьера и&nbsp;согласование индивидуальных решений.</span>
 					</li>
 					<li class="std-team__item">
-						<span class="std-team__photo z-ph" role="img" aria-label="Фото дизайн-директора"><span class="std-team__ph">Фото</span></span>
 						<span class="std-team__role">Дизайн-директор</span>
 						<span class="std-team__text z-text-sm z-muted">Проверка эстетики, эргономики и&nbsp;качества дизайн-части.</span>
 					</li>
 					<li class="std-team__item">
-						<span class="std-team__photo z-ph" role="img" aria-label="Фото технического специалиста"><span class="std-team__ph">Фото</span></span>
 						<span class="std-team__role">Технические специалисты</span>
 						<span class="std-team__text z-text-sm z-muted">Рабочие чертежи, технологии и&nbsp;техническая часть цифрового паспорта ремонта.</span>
 					</li>
@@ -360,7 +371,7 @@
 	</div>
 </footer>
 
-<script src="studio.js?v=1" defer></script>
+<script src="studio.js?v=7" defer></script>
 <script src="../shared/js/z-choice.js?v=1" defer></script>
 <script src="../shared/js/z-faq.js?v=1" defer></script>
 <script src="../shared/js/z-dots.js?v=1" defer></script>

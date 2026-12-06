@@ -9,14 +9,18 @@
    ========================================================================= */
 
 .z-hero--intro .std-hero__eyebrow { animation: z-intro-soft .63s cubic-bezier(.22, 1, .36, 1) backwards; }
-.std-hero__note { margin-top: -8px; max-width: 420px; }
 
-/* затемнение снизу — под подписью */
+/* кадр: на широком — стол и фасады без потолка, на телефоне (1:1) — стол по центру */
+.std-hero__media .std-hero__img { object-position: 50% 62%; }
+
+/* затемнение слева и снизу — под подписью */
 .std-hero__media::after {
 	content: '';
 	position: absolute;
-	inset: 45% 0 0;
-	background: linear-gradient(to bottom, rgba(22, 24, 28, 0), rgba(22, 24, 28, .55));
+	inset: 0;
+	background:
+		linear-gradient(to right, rgba(22, 24, 28, .62), rgba(22, 24, 28, 0) 62%),
+		linear-gradient(to bottom, rgba(22, 24, 28, 0) 45%, rgba(22, 24, 28, .5));
 	pointer-events: none;
 }
 .std-hero__caption {
@@ -27,17 +31,16 @@
 	max-width: 420px;
 	color: #fff;
 }
-.std-hero__caption-title {
-	font-size: 32px;
-	line-height: 38px;
-	font-weight: 400;
-	letter-spacing: -0.03em;
-}
-.std-hero__caption-note {
-	margin-top: 16px;
+.std-hero__caption-title { color: inherit; } /* размер, как у заголовка карточки (z-h3) */
+.std-hero__caption .std-hero__caption-note { /* селектор длиннее: иначе сброс margin у p в .z-page его перебивает */
+	margin-top: 12px;
 	font-size: 14px;
 	line-height: 20px;
 	color: rgba(255, 255, 255, .72);
+}
+/* правый блок (текст, кнопки) — по нижней границе заголовка */
+@media (min-width: 1024px) {
+	.std-hero .z-hero__aside { align-self: end; }
 }
 .z-hero--intro .std-hero__caption { animation: z-intro-soft .7s cubic-bezier(.22, 1, .36, 1) .6s backwards; }
 @media (prefers-reduced-motion: reduce) {
@@ -68,128 +71,183 @@
 	gap: 16px;
 	padding: 40px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: var(--z-surface-neutral);
-}
-.std-help__card > .z-btn { margin-top: 8px; }
-/* работа дизайнера — главный вариант на этой странице: белый остров с рамкой, метка акцентом */
-.std-help__card--designer {
 	background: var(--z-surface-island);
 	box-shadow: inset 0 0 0 1px var(--z-border-weak);
 }
-.std-help__card--designer .std-help__tag { color: var(--z-accent); }
+.std-help__card > .z-btn { margin-top: 8px; }
 
 /* =========================================================================
    ЧТО ВЫ ПОЛУЧАЕТЕ: планировка, образ, наполнение
    ========================================================================= */
 
-.std-result .z-grid { row-gap: var(--z-gap); }
-.std-result__item { margin: 0; }
-.std-result__item--plan { grid-column: 1 / span 4; }
-.std-result__item--look { grid-column: 5 / span 5; }
-.std-result__media {
-	height: 340px;
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	overflow: hidden;
-	background: var(--z-surface-island);
-}
-.std-result__media img {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-}
-.std-result__media--plan { padding: 20px; }
-.std-result__media--plan img { object-fit: contain; }
-.std-result__caption {
-	display: flex;
-	gap: 12px;
-	margin-top: 16px;
-	font-size: 16px;
-	line-height: 24px;
-	font-weight: 500;
-}
-.std-result__num { color: var(--z-accent); font-variant-numeric: tabular-nums; }
+.std-result .z-grid { row-gap: 40px; }
 
-.std-result__fill {
-	grid-column: 10 / span 3;
+/* стол сверху: размеры в % ширины стола — пропорции листов сохраняются на любой ширине.
+   Листы проекта самые крупные, фото Боско вдвое меньше, мебель вдвое меньше фото.
+   Стол — 70% ширины контейнера, по центру; раскладка нарочно неровная.
+   Сдвиг предмета: --dx/--dy (толчок курсором), --lift/--s (подъём группы), --mx (уход в колоде на телефоне) */
+.std-desk {
+	grid-column: 1 / -1;
+	position: relative;
+	width: 70%;
+	margin: 0 auto 8px;
+	aspect-ratio: 1376 / 700;
+}
+.std-desk__item {
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	z-index: var(--z, 1);
+	width: var(--w);
+	height: auto;
+	display: block;
+	background: #fff;
+	border-radius: calc(var(--br, 4px) * var(--z-rk, 1));
+	/* тень бумаги на столе: тонкий край, плотная контактная тень и мягкая полутень; свет сверху слева — тень вниз и чуть вправо */
+	box-shadow: var(--shadow);
+	--shadow: 0 0 0 .5px rgba(22, 24, 28, .07), 0 1px 1px rgba(22, 24, 28, .14), 1px 2px 3px -1px rgba(22, 24, 28, .14), 2px 6px 10px -4px rgba(22, 24, 28, .16), 4px 14px 24px -12px rgba(22, 24, 28, .18);
+	transform: translate(calc(var(--dx, 0px) + var(--mx, 0px)), calc(var(--dy, 0px) + var(--lift, 0px))) rotate(var(--r, 0deg)) scale(var(--s, 1));
+	transition: transform .9s cubic-bezier(.22, 1, .36, 1), opacity .45s ease-out, box-shadow .6s ease-out;
+	/* без will-change: иначе браузер держит предмет готовой картинкой и повёрнутые листы мылятся */
+	user-select: none;
+	-webkit-user-drag: none;
+}
+.std-desk__item > img { display: block; width: 100%; height: auto; border-radius: inherit; -webkit-user-drag: none; }
+/* вырезанные по контуру (материалы): без подложки и рамки, жёсткая тень по форме */
+.std-desk__item--cut {
+	background: none;
+	border-radius: 0;
+	box-shadow: none;
+	filter: drop-shadow(0 1px 1px rgba(22, 24, 28, .2)) drop-shadow(2px 5px 6px rgba(22, 24, 28, .16));
+}
+
+/* стикеры дизайнера — приклеены к листам и двигаются вместе с ними */
+.std-desk .std-desk__sticker {
+	position: absolute;
+	height: auto;
+	border-radius: 0;
+	filter: drop-shadow(0 1px 1px rgba(22, 24, 28, .16)) drop-shadow(1px 3px 4px rgba(22, 24, 28, .12));
+	transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .3s ease-out;
+	pointer-events: none;
+}
+.std-desk .std-desk__sticker--1 { left: -7%; top: 30%; width: 28%; transform: rotate(11deg); }
+.std-desk .std-desk__sticker--2 { left: 4%; top: 50%; width: 26%; transform: rotate(-8deg); }
+
+/* появление: предметы по очереди «падают» на стол сверху (studio.js ставит is-pending, потом is-laid).
+   Без JS и при reduced-motion — сразу на месте. Селекторы с .std-result — сильнее правил колоды на телефоне */
+.std-result .std-desk.is-pending .std-desk__item,
+.std-result .std-desk.is-pending .std-desk__sticker { opacity: 0; }
+/* предметы съезжаются к центру стола с краёв: --fx/--fy задают, откуда (у каждого своё направление), --fk — дальность */
+.std-result { overflow: clip; } /* уехавшие за край предметы не дают горизонтальной прокрутки */
+.std-result .std-desk.is-pending .std-desk__item {
+	transform: translate(calc(var(--fx, 0px) * var(--fk, 1)), calc(var(--fy, -40px) * var(--fk, 1))) rotate(calc(var(--r, 0deg) + var(--fr, 8deg))) scale(1.04);
+	box-shadow: 0 0 0 .5px rgba(22, 24, 28, .06), 0 24px 40px -12px rgba(22, 24, 28, .28);
+}
+.std-result .std-desk.is-pending .std-desk__item--cut { box-shadow: none; }
+.std-result .std-desk.is-pending .std-desk__sticker--1 { transform: translate(0, -16px) rotate(22deg) scale(1.15); }
+.std-result .std-desk.is-pending .std-desk__sticker--2 { transform: translate(0, -16px) rotate(-18deg) scale(1.15); }
+.std-desk.is-laid .std-desk__item {
+	transition: transform 1.2s cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 70ms),
+		opacity .5s ease-out calc(var(--i, 0) * 70ms),
+		box-shadow 1.2s cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 70ms);
+}
+.std-desk.is-laid .std-desk__sticker--1 { transition-delay: 1s; }
+.std-desk.is-laid .std-desk__sticker--2 { transition-delay: 1.2s; }
+/* откуда приезжает каждый предмет */
+.std-desk__item--plan1 { --fx: -320px; --fy: -20px;  --fr: -10deg; }  /* слева */
+.std-desk__item--plan2 { --fx: -40px;  --fy: -260px; --fr: 8deg; }    /* сверху */
+.std-desk__item--plan3 { --fx: 340px;  --fy: 30px;   --fr: 10deg; }   /* справа */
+.std-desk__item--room { --fx: -260px; --fy: 240px;  --fr: -12deg; }   /* снизу слева */
+.std-desk__item--materials { --fx: 280px; --fy: -240px; --fr: 14deg; } /* сверху справа */
+.std-desk__item--armchair { --fx: 20px; --fy: 300px;  --fr: -16deg; } /* снизу */
+.std-desk__item--sofa { --fx: 300px;  --fy: 260px;  --fr: 14deg; }    /* снизу справа */
+.std-desk__item--tv { --fx: -340px;  --fy: 160px;  --fr: -12deg; }    /* слева снизу */
+.std-desk.is-instant .std-desk__item { transition: none; }
+
+.std-desk__item--plan1 { --x: 1%;  --y: 12%; --w: 46%; --r: -7deg; --br: 2px; --z: 1; --i: 0; }
+.std-desk__item--plan2 { --x: 31%; --y: 1%;  --w: 46%; --r: 4deg;  --br: 2px; --z: 2; --i: 1; }
+.std-desk__item--plan3 { --x: 51%; --y: 31%; --w: 46%; --r: -2deg; --br: 2px; --z: 3; --i: 2; }
+.std-desk__item--room { --x: 15%; --y: 62%; --w: 23%; --r: 6deg; --br: 6px; --z: 4; --i: 3; }
+/* фото на плотной бумаге и карточки мебели — толще листа, тень чуть глубже */
+.std-desk__item--room, .std-desk__item--armchair, .std-desk__item--sofa, .std-desk__item--tv {
+	--shadow: 0 0 0 .5px rgba(22, 24, 28, .07), 0 1px 1px rgba(22, 24, 28, .16), 1px 3px 4px -1px rgba(22, 24, 28, .16), 3px 8px 14px -5px rgba(22, 24, 28, .18), 6px 18px 30px -14px rgba(22, 24, 28, .2);
+}
+.std-desk__item--materials { --x: 72%; --y: -4%; --w: 27%; --r: 7deg; --z: 5; --i: 4; }
+.std-desk__item--armchair { --x: 41%; --y: 64%; --w: 11.5%; --r: -11deg; --br: 6px; --z: 6; --i: 5; }
+.std-desk__item--sofa { --x: 62%; --y: 74%; --w: 11.5%; --r: 9deg; --br: 6px; --z: 6; --i: 6; }
+.std-desk__item--tv { --x: 3%; --y: 70%; --w: 11.5%; --r: -5deg; --br: 6px; --z: 7; --i: 7; }
+
+/* наведение на подпись 01–03 (studio.js ставит data-focus у секции): предметы группы приподнимаются и выходят наверх,
+   остальные бледнеют, соседние подписи тоже */
+.std-result[data-focus] .std-desk__item { opacity: .3; }
+.std-result[data-focus="1"] .std-desk__item[data-g="1"],
+.std-result[data-focus="2"] .std-desk__item[data-g="2"],
+.std-result[data-focus="3"] .std-desk__item[data-g="3"] {
+	opacity: 1; z-index: calc(var(--z, 1) + 20); --lift: -10px; --s: 1.03;
+	/* приподнятый лист: тень длиннее и мягче, контактная почти исчезает */
+	--shadow: 0 0 0 .5px rgba(22, 24, 28, .06), 2px 6px 10px -4px rgba(22, 24, 28, .14), 6px 18px 28px -10px rgba(22, 24, 28, .22), 10px 32px 48px -20px rgba(22, 24, 28, .2);
+}
+.std-result__item { transition: opacity .3s ease-out; }
+.std-result[data-focus] .std-result__item { opacity: .45; }
+.std-result[data-focus="1"] .std-result__item[data-g="1"],
+.std-result[data-focus="2"] .std-result__item[data-g="2"],
+.std-result[data-focus="3"] .std-result__item[data-g="3"] { opacity: 1; }
+
+/* точки колоды — только на телефоне */
+.std-result__dots { display: none; }
+
+/* подписи под столом: у всех трёх один стиль и одинаковые отступы */
+.std-result__item {
+	grid-column: span 4;
 	display: flex;
 	flex-direction: column;
-	gap: 16px;
-	padding: 28px;
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: var(--z-surface-island);
-}
-.std-result__products {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: flex-start;
 	gap: 8px;
-	margin: auto 0 0;
-	padding: 0;
-	list-style: none;
 }
-.z-page .std-result__products > li { margin: 0; padding: 0; }
-.std-result__products > li::before { content: none; }
-.std-result__products img {
-	display: block;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 1;
-	object-fit: cover;
-	border-radius: calc(8px * var(--z-rk, 1));
-	box-shadow: inset 0 0 0 1px var(--z-border-weak);
-	background: #fff;
-}
-.std-result__note { grid-column: 1 / span 5; }
+.std-result__num { margin-bottom: 12px; } /* крупный серый номер, как в «Как будем работать» (z-steps__num) */
 
 /* =========================================================================
    ТРИ УРОВНЯ: тарифы, центральный выделен
    ========================================================================= */
 
-.std-plans .z-grid { align-items: stretch; }
+.std-plans .z-grid { align-items: stretch; column-gap: 8px; } /* тарифы через 8 px, как карточки «Когда нужен дизайнер» */
+/* шапка → тарифы вдвое больше типового (48 → 96 px) — по просьбе клиента */
+.std-plans .z-split-head { padding-bottom: 96px; }
 .std-plan {
 	grid-column: span 4;
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	padding: 40px 32px 32px;
+	padding: 40px 32px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 	background: var(--z-surface-neutral);
 }
-.std-plan__num { color: var(--z-text-weak); font-variant-numeric: tabular-nums; }
-.std-plan__name {
-	margin-top: 16px;
-	font-size: 32px;
-	line-height: 36px;
-	font-weight: 400;
-	letter-spacing: -0.035em;
-}
-.std-plan__goal { margin-top: 12px; min-height: 48px; }
-.std-plan__price {
+.std-plan__name { color: inherit; } /* размер — z-h3, как у заголовков карточек */
+.z-page .std-plan__goal { margin-top: 12px; min-height: 48px; }
+.z-page .std-plan__price {
 	display: flex;
 	align-items: baseline;
 	gap: 8px;
-	margin-top: 32px;
-	padding-top: 24px;
-	border-top: 1px solid var(--z-border-weak);
+	margin-bottom: 24px;
 }
 .std-plan__price-value {
-	font-size: 32px;
-	line-height: 36px;
+	font-size: 24px; /* как z-h3 */
+	line-height: 32px;
 	font-weight: 500;
-	letter-spacing: -0.03em;
+	letter-spacing: -0.025em;
 	white-space: nowrap;
 }
 .std-plan__price-unit { font-size: 14px; line-height: 20px; color: var(--z-text-medium); }
-.std-plan__list {
-	margin: 24px 0 0;
+.z-page .std-plan__list {
+	flex: 1;
+	margin: 40px 0 40px;
 	padding: 0;
 	list-style: none;
 }
 .z-page .std-plan__list > li {
 	position: relative;
 	margin: 0;
-	padding: 12px 0 12px 28px;
-	border-top: 1px solid var(--z-border-weak);
+	padding: 6px 0 6px 28px;
 	font-size: 16px;
 	line-height: 24px;
 }
@@ -197,7 +255,7 @@
 	content: '';
 	position: absolute;
 	left: 0;
-	top: 16px;
+	top: 10px;
 	width: 16px;
 	height: 16px;
 	background: var(--z-accent);
@@ -205,28 +263,24 @@
 	mask: url(icons/check.svg) center / contain no-repeat;
 }
 .std-plan__list > li:first-child::before { background: var(--z-text-weak); } /* «Всё из …» — серым */
-.std-plan__note { margin: 16px 0 32px; }
-.std-plan > .z-btn { margin-top: auto; }
+.z-page .std-plan__note { margin: 24px 0 0; min-height: 40px; } /* под кнопкой; одинаковая высота — кнопки на одной линии */
 
-/* выделенный тариф: белый остров с акцентной рамкой и меткой */
+/* главный тариф выше остальных на 24 px сверху и снизу (только в ряд, от 1024) */
+@media (min-width: 1024px) { .std-plan--main { margin: -24px 0; } }
+
+/* главный тариф: тёмный, с точками и оранжевым свечением, как «Можно начать с разговора» (z-dots) */
 .std-plan--main {
-	background: var(--z-surface-island);
-	box-shadow: inset 0 0 0 2px var(--z-accent), 0 24px 48px -24px rgba(5, 30, 80, .24);
+	--z-dots-color: #ffb4a6;
+	--z-dots-opacity: .35;
+	overflow: hidden;
+	background:
+		radial-gradient(70% 70% at 100% 100%, rgba(232, 67, 48, .32), rgba(232, 67, 48, 0) 70%),
+		#16181c;
+	color: #fff;
 }
-.std-plan--main .std-plan__num { color: var(--z-accent); }
-.std-plan__badge {
-	position: absolute;
-	top: 40px;
-	right: 32px;
-	padding: 4px 12px;
-	border-radius: 999px; corner-shape: round;
-	background: var(--z-accent);
-	color: var(--z-accent-invert);
-	font-size: 12px;
-	line-height: 16px;
-	font-weight: 500;
-	text-transform: uppercase;
-}
+.std-plan--main .z-muted,
+.std-plan--main .std-plan__price-unit { color: rgba(242, 243, 245, .6); }
+.std-plan--main .std-plan__list > li:first-child::before { background: rgba(242, 243, 245, .5); }
 
 /* =========================================================================
    ШОУ-РУМ И КОМАНДА
@@ -238,6 +292,9 @@
 	position: relative;
 }
 .std-show__img {
+	display: block;
+	width: 100%;
+	object-fit: cover;
 	height: 640px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 }
@@ -287,40 +344,21 @@
 	list-style: none;
 }
 .z-page .std-team__item {
-	display: grid;
-	grid-template-columns: 56px minmax(0, 1fr);
-	column-gap: 16px;
-	row-gap: 2px;
-	align-items: center;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
 	margin: 0;
-	padding: 16px 0;
-	border-top: 1px solid var(--z-border-weak);
+	padding: 12px 0;
 }
 .std-team__item::before { content: none; }
-.std-team__item:last-child { border-bottom: 1px solid var(--z-border-weak); }
-.std-team__photo {
-	grid-row: span 2;
-	width: 56px;
-	height: 56px;
-	border-radius: 50%; corner-shape: round;
-}
-.std-team__ph { font-size: 11px; line-height: 14px; color: var(--z-text-medium); }
-.std-team__role { align-self: end; font-size: 16px; line-height: 24px; font-weight: 500; }
-.std-team__text { align-self: start; }
+.std-team__role { font-size: 16px; line-height: 24px; font-weight: 500; }
 
 /* =========================================================================
    АДАПТИВ
    ========================================================================= */
 
 @media (max-width: 1439px) {
-	.std-result__item--plan { grid-column: 1 / span 6; }
-	.std-result__item--look { grid-column: 7 / span 6; }
-	.std-result__fill { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--z-gap); }
-	.std-result__fill > .z-eyebrow, .std-result__fill > .z-h3 { grid-column: 1; }
-	.std-result__fill > .std-result__products { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
-	.std-result__fill > .z-text-sm { grid-column: 1; }
-	.std-plan { padding: 32px 24px 24px; }
-	.std-plan__badge { top: 32px; right: 24px; }
+	.std-plan { padding: 32px 24px; }
 }
 
 @media (max-width: 1023px) {
@@ -328,11 +366,12 @@
 	.std-help__head { position: static; margin-bottom: 40px; }
 	.std-help__card { padding: 32px; }
 
-	.std-result__note { grid-column: 1 / -1; }
+	.std-result__item { grid-column: 1 / -1; }
+	.std-desk { width: 100%; }
 
-	.std-plans .z-grid { row-gap: var(--z-gap); }
+	.std-plans .z-grid { row-gap: 8px; }
 	.std-plan { grid-column: 1 / -1; }
-	.std-plan__goal { min-height: 0; }
+	.std-plan__goal, .std-plan__note { min-height: 0; }
 
 	.std-show .z-grid { row-gap: 40px; }
 	.std-show__media, .std-show__content { grid-column: 1 / -1; }
@@ -344,22 +383,66 @@
 @media (max-width: 767px) {
 	.std-hero__media::after { display: none; }
 	.std-hero__caption { position: static; max-width: none; color: var(--z-text-strong); }
-	.std-hero__caption-title { font-size: 20px; line-height: 26px; }
-	.std-hero__caption-note { margin-top: 4px; color: var(--z-text-medium); }
+		.std-hero__caption .std-hero__caption-note { margin-top: 4px; color: var(--z-text-medium); }
+
+	.std-plans .z-split-head { padding-bottom: 64px; }
 
 	.std-help__head { margin-bottom: 24px; }
 	.std-help__card { padding: 24px; }
 
-	.std-result__item--plan, .std-result__item--look { grid-column: 1 / -1; }
-	.std-result__media { height: 260px; }
-	.std-result__fill { display: flex; padding: 24px; }
-	.std-result__fill > .std-result__products { margin: 0; }
+	.std-desk { --fk: .45; } /* на узком экране предметы приезжают с меньшего расстояния */
+	/* колода: на столе одна группа (data-show у секции ставит studio.js), остальные уходят в сторону (--hx) */
+	.std-result .z-grid { row-gap: 24px; }
+	.std-desk { aspect-ratio: 328 / 400; margin-bottom: 0; touch-action: pan-y; cursor: pointer; }
+	.std-desk__item--plan1 { --x: 2%;  --y: 4%;  --w: 84%; --r: -4deg; }
+	.std-desk__item--plan2 { --x: 13%; --y: 42%; --w: 84%; --r: 3deg; }
+	.std-desk__item--plan3 { --x: 3%;  --y: 4%;  --w: 84%; --r: -3deg; }
+	.std-desk__item--room { --x: 52%; --y: 56%; --w: 45%; --r: 5deg; }
+	.std-desk__item--materials { --x: 1%; --y: 46%; --w: 56%; --r: -6deg; }
+	.std-desk__item--armchair { --x: 4%;  --y: 4%;  --w: 46%; --r: -6deg; }
+	.std-desk__item--sofa { --x: 50%; --y: 22%; --w: 46%; --r: 5deg; }
+	.std-desk__item--tv { --x: 20%; --y: 56%; --w: 46%; --r: -3deg; }
+	.std-desk .std-desk__sticker--1 { left: 64%; top: 8%; width: 32%; }
+	.std-desk .std-desk__sticker--2 { left: -4%; top: 46%; width: 32%; }
 
-	.std-plan { padding: 24px; }
-	.std-plan__badge { top: 24px; right: 24px; }
-	.std-plan__name { font-size: 28px; line-height: 32px; }
-	.std-plan__price-value { font-size: 28px; line-height: 32px; }
+	.std-result[data-show] .std-desk__item { opacity: 0; pointer-events: none; --mx: var(--hx, 48px); }
+	.std-result[data-show="1"] .std-desk__item[data-g="1"],
+	.std-result[data-show="2"] .std-desk__item[data-g="2"],
+	.std-result[data-show="3"] .std-desk__item[data-g="3"] { opacity: 1; pointer-events: auto; --mx: 0px; }
+
+	.std-result[data-show] .std-result__dots { grid-column: 1 / -1; display: flex; justify-content: center; gap: 0; }
+	.std-result__dot {
+		height: 24px;
+		padding: 0 4px;
+		border: 0;
+		background: none;
+		cursor: pointer;
+	}
+	.std-result__dot::before {
+		content: "";
+		display: block;
+		width: 8px;
+		height: 8px;
+		margin: auto;
+		border-radius: 50%;
+		background: var(--z-border-default);
+		transition: width .3s, background-color .3s;
+	}
+	.std-result[data-show="1"] .std-result__dot[data-g="1"]::before,
+	.std-result[data-show="2"] .std-result__dot[data-g="2"]::before,
+	.std-result[data-show="3"] .std-result__dot[data-g="3"]::before { width: 24px; border-radius: 999px; background: var(--z-text-strong); }
+
+	.std-result[data-show] .std-result__item { display: none; }
+	.std-result[data-show="1"] .std-result__item[data-g="1"],
+	.std-result[data-show="2"] .std-result__item[data-g="2"],
+	.std-result[data-show="3"] .std-result__item[data-g="3"] { display: flex; animation: std-cap .45s ease-out; }
+
 
 	.std-show__img { height: 360px; }
 	.std-show__badge { left: 16px; right: 16px; bottom: 16px; }
 }
+
+@keyframes std-cap { from { opacity: 0; transform: translateY(8px); } }
+
+/* «Как будем работать»: текст под заголовком */
+.std-steps .z-heading > .z-text-md { max-width: 560px; }
