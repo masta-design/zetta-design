@@ -319,7 +319,7 @@
 	display: flex;
 	flex-direction: column;
 }
-.ctr-before__content > .z-heading { margin-bottom: 40px; }
+.ctr-before__content > .z-h2 { margin-bottom: 40px; }
 .ctr-before__item {
 	display: flex;
 	flex-direction: column;
@@ -390,7 +390,7 @@
 
 	.ctr-form__card { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 24px 20px; }
 
-	.ctr-before__content > .z-heading { margin-bottom: 24px; }
+	.ctr-before__content > .z-h2 { margin-bottom: 24px; }
 	.ctr-before__item { padding: 24px 0; }
 	.ctr-before__img { aspect-ratio: 4 / 3; }
 }
