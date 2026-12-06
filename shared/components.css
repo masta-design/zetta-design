@@ -51,6 +51,44 @@
 .z-btn--neutral { --z-a: var(--z-text-strong); background: var(--z-surface-neutral); }
 .z-btn--neutral:hover { background: var(--z-surface-neutral-hover); }
 
+/* ---------- Переключатель-сегменты: radio в подписях, равные доли ----------
+   <fieldset|div class="z-seg" role="radiogroup"> > label.z-seg__item > input[type=radio] + span */
+.z-seg {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: 4px;
+	padding: 4px;
+	border-radius: calc(12px * var(--z-rk, 1));
+	background: var(--z-surface-neutral);
+}
+.z-seg__item { position: relative; min-width: 0; cursor: pointer; }
+.z-seg__item input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+}
+.z-seg__item span {
+	display: block;
+	padding: 10px 12px;
+	border-radius: calc(8px * var(--z-rk, 1));
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+	text-align: center;
+	color: var(--z-text-medium);
+	transition: background-color .25s, color .25s, box-shadow .25s;
+}
+.z-seg__item:hover span { color: var(--z-text-strong); }
+.z-seg__item input:checked + span {
+	background: #fff;
+	color: var(--z-text-strong);
+	box-shadow: 0 1px 2px rgba(5, 30, 80, .08), 0 2px 8px -2px rgba(5, 30, 80, .12);
+}
+.z-seg__item input:focus-visible + span { outline: 2px solid var(--z-accent); outline-offset: 1px; }
+
 /* ---------- Общие блоки ---------- */
 
 /* Заголовок секции слева + текст справа по нижней линии */
@@ -703,6 +741,10 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	padding-top: 48px;
 }
 .z-journey__step--1 { grid-column: 1 / span 4; }
+/* промежутки между колонками шире сетки на 24px: поля внутри колонок, ширина текста у всех трёх одинаковая */
+.z-journey__step--1 { padding-right: 16px; }
+.z-journey__step--2 { padding-left: 8px; padding-right: 8px; }
+.z-journey__step--3 { padding-left: 16px; }
 .z-journey__step .z-h3 { padding-bottom: 12px; }
 .z-journey__step .z-journey__stage {
 	margin-bottom: 12px;
@@ -830,7 +872,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	.z-steps, .z-steps--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 	.z-journey__step,
-	.z-journey__step--1 { grid-column: 1 / -1; padding-top: 28px; }
+	.z-journey__step--1 { grid-column: 1 / -1; padding-top: 28px; padding-left: 0; padding-right: 0; }
 
 	.z-gallery__track { aspect-ratio: 2 / 1; }
 }
@@ -1074,6 +1116,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	gap: 24px;
 }
 .z-final__title {
+	text-wrap: balance;
 	font-size: 64px;
 	line-height: 68px;
 	font-weight: 400;
@@ -1119,6 +1162,8 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	.z-final__title { font-size: 48px; line-height: 52px; }
 }
 @media (max-width: 767px) {
+	.z-seg { gap: 2px; padding: 2px; }
+	.z-seg__item span { padding: 12px 2px; font-size: 13px; }
 	.z-final__title { font-size: 36px; line-height: 40px; letter-spacing: -0.04em; }
 	.z-final__actions { margin-top: 32px; }
 	.z-final__btn { padding: 16px 20px; }

@@ -12,9 +12,9 @@
 <link rel="stylesheet" href="../preview/preview.css">
 <!-- общий слой ZETTA, затем стили страницы -->
 <link rel="stylesheet" href="../shared/tokens.css?v=1">
-<link rel="stylesheet" href="../shared/base.css?v=1">
-<link rel="stylesheet" href="../shared/components.css?v=3">
-<link rel="stylesheet" href="home.css?v=157">
+<link rel="stylesheet" href="../shared/base.css?v=2">
+<link rel="stylesheet" href="../shared/components.css?v=8">
+<link rel="stylesheet" href="home.css?v=160">
 <!-- до первой отрисовки прячем всё ниже хиро, пока z-reveal.js не расставит анимацию появления (иначе на больших экранах
      первый блок под хиро мелькает: виден → скрыт → проявляется). Страховка: через 3 с класс снимается в любом случае -->
 <script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
@@ -320,7 +320,7 @@
 				</div>
 				<div class="z-plaque__body">
 					<p class="z-text-md z-muted">Стандартное решение можно подобрать автоматически. Для&nbsp;индивидуальной адаптации интерьера подключается дизайнер.</p>
-					<a href="#" class="z-btn z-btn--secondary z-btn--lg">Подробнее о&nbsp;студии</a>
+					<a href="#" class="z-btn z-btn--secondary">Подробнее о&nbsp;студии</a>
 				</div>
 			</div>
 		</div>
@@ -453,7 +453,7 @@
 				</div>
 				<div class="z-plaque__body">
 					<p class="z-text-md z-muted">Подберём мебель, кухню, отделочные материалы и&nbsp;сантехнику под&nbsp;выбранную концепцию или&nbsp;ваш дизайн-проект.</p>
-					<a href="#" class="z-btn z-btn--secondary z-btn--lg">Помочь с&nbsp;подбором</a>
+					<a href="#" class="z-btn z-btn--secondary">Помочь с&nbsp;подбором</a>
 				</div>
 			</div>
 		</div>
@@ -600,11 +600,11 @@
 
 				<div class="home-calc__result">
 					<div class="home-calc__top">
-						<fieldset class="home-segment">
+						<fieldset class="z-seg">
 							<legend class="z-visually-hidden">Ценовой сегмент</legend>
-							<label><input type="radio" name="calc-segment" value="base" checked><span>Базовый</span></label>
-							<label><input type="radio" name="calc-segment" value="optimal"><span>Оптимальный</span></label>
-							<label><input type="radio" name="calc-segment" value="comfort"><span>Комфортный</span></label>
+							<label class="z-seg__item"><input type="radio" name="calc-segment" value="base" checked><span>Базовый</span></label>
+							<label class="z-seg__item"><input type="radio" name="calc-segment" value="optimal"><span>Оптимальный</span></label>
+							<label class="z-seg__item"><input type="radio" name="calc-segment" value="comfort"><span>Комфортный</span></label>
 						</fieldset>
 						<dl class="home-calc__rows">
 							<div><dt>Работы</dt><dd>1&nbsp;068&nbsp;000&nbsp;₽</dd></div>
@@ -916,7 +916,7 @@
 				</div>
 				<div class="z-plaque__body">
 					<p class="z-text-md z-muted">Индивидуальный дизайн-проект, «Адвокат качества» и&nbsp;генподряд можно заказать отдельно. Состав, условия и&nbsp;стоимость согласуем до&nbsp;начала оказания услуг.</p>
-					<a href="#" class="z-btn z-btn--accent z-btn--lg">Обсудить услуги</a>
+					<a href="#" class="z-btn z-btn--accent">Обсудить услуги</a>
 				</div>
 			</div>
 		</div>

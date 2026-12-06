@@ -2,8 +2,7 @@
    Классы страницы — с префиксом home-, общие — z- (shared). */
 
 .z-radio input,
-.home-offer input,
-.home-segment input {
+.home-offer input {
 	position: absolute;
 	opacity: 0;
 	width: 1px;
@@ -557,32 +556,6 @@
 	flex-direction: column;
 	gap: 16px;
 }
-.home-segment {
-	display: flex;
-	padding: 2px;
-	border-radius: calc(10px * var(--z-rk, 1));
-	background: var(--z-surface-neutral);
-}
-.home-segment label {
-	position: relative;
-	flex: 1 1 0;
-	min-width: 0;
-	cursor: pointer;
-}
-.home-segment span {
-	display: block;
-	padding: 18px 12px;
-	border-radius: calc(8px * var(--z-rk, 1));
-	font-size: 14px;
-	line-height: 16px;
-	font-weight: 500;
-	text-align: center;
-	color: var(--z-text-strong);
-	transition: background-color .2s;
-}
-.home-segment label:hover span { background: rgba(255, 255, 255, .5); }
-.home-segment input:checked + span { background: #fff; }
-.home-segment input:focus-visible + span { outline: 2px solid var(--z-accent); outline-offset: -2px; }
 .home-calc__rows > div {
 	display: flex;
 	justify-content: space-between;
@@ -1043,7 +1016,6 @@
 		padding: 24px 16px;
 	}
 	.home-calc__result { padding: 24px 16px; }
-	.home-segment span { padding: 14px 4px; }
 	.home-calc__total { font-size: 28px; line-height: 36px; }
 
 	.home-repair .z-grid { row-gap: 32px; }
@@ -1143,7 +1115,7 @@
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
+	gap: 8px;
 	padding: 16px 44px 16px 16px;
 	border: 1px solid rgba(255, 255, 255, .5);
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
@@ -1156,7 +1128,7 @@
 }
 .home-hero__thought-title {
 	font-size: 16px;
-	line-height: 24px;
+	line-height: 16px;
 	font-weight: 600;
 	transition: color .5s cubic-bezier(.22, 1, .36, 1);
 }
@@ -1244,7 +1216,7 @@
 	}
 	/* белая карточка проекта (surface/island) с мягкой тенью — читается и на фото, и на белом фоне */
 	.home-hero__thought-link {
-		gap: 4px;
+		gap: 8px;
 		padding: 12px;
 		border-color: transparent;
 		background: var(--z-surface-island);
@@ -1252,7 +1224,7 @@
 		backdrop-filter: none;
 		box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 8px 24px -10px rgba(5, 30, 80, .22);
 	}
-	.home-hero__thought-title { padding-right: 24px; font-size: 15px; line-height: 18px; } /* место под иконку только у заголовка */
+	.home-hero__thought-title { padding-right: 24px; font-size: 15px; line-height: 16px; } /* место под иконку только у заголовка */
 	.home-hero__thought-text { font-size: 13px; line-height: 15px; }
 	.home-hero__thought-icon { top: 11px; right: 10px; }
 	.home-hero__bottom { flex-direction: column; align-items: stretch; }

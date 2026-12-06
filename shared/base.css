@@ -69,6 +69,9 @@
 	font-weight: 400;
 	letter-spacing: -0.025em;
 }
+/* заголовки: строки одинаковой длины, без «висящего» слова в последней строке (без поддержки — обычный перенос) */
+.z-h1, .z-h2, .z-h3 { text-wrap: balance; }
+
 .z-text-md { font-size: 16px; line-height: 24px; }
 .z-text-sm { font-size: 14px; line-height: 20px; }
 .z-eyebrow {
