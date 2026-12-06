@@ -103,6 +103,9 @@
    ЧТО ВХОДИТ В ПОДБОР
    ========================================================================= */
 
+/* плашка «Сопровождение» → «Экспозиция» → «Как пройдёт визит»: одинарный отступ (--z-section), без удвоения */
+.ctr-gallery, .ctr-visit { padding-top: 0; }
+
 /* до плашки студии — столько же, сколько между карточками */
 .ctr-include { padding-bottom: var(--z-gap); }
 
@@ -349,8 +352,12 @@
 
 /* фото Центра под текстом слева (заглушка) */
 .ctr-form__img {
+	display: block;
 	align-self: stretch;
-	aspect-ratio: 4 / 3;
+	width: 100%;
+	height: auto;
+	object-fit: cover;
+	aspect-ratio: 4 / 3; /* как у фото Центра (1280×960) */
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 }
 

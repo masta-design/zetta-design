@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="../shared/tokens.css?v=1">
 <link rel="stylesheet" href="../shared/base.css?v=2">
 <link rel="stylesheet" href="../shared/components.css?v=8">
-<link rel="stylesheet" href="center.css?v=18">
+<link rel="stylesheet" href="center.css?v=20">
 <!-- до первой отрисовки прячем блоки ниже первого экрана, пока z-reveal.js не расставит появление; страховка — 3 с -->
 <script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
 </head>
@@ -42,8 +42,9 @@
 			</div>
 
 			<div class="z-hero__media ctr-hero__media">
-				<!-- заглушка: фото экспозиции Центра пришлёт клиент (широкое ≈21:9 и квадратное для телефона) -->
-				<div class="z-hero__img z-ph" role="img" aria-label="Экспозиция Центра интерьерных решений"><span class="z-ph__label">Фото экспозиции Центра</span></div>
+				<!-- видео: склейка из нескольких вертикальных роликов Центра без зазоров; на широком экране 3 колонки (hero-wide, 1920×826),
+				     на телефоне квадрат из 2 колонок (hero-square, 800×800). Файл выбирает center.js, чтобы не грузить оба. Без звука, зациклено -->
+				<video class="z-hero__img" poster="video/hero-wide-poster.jpg?v=2" data-ctr-hero-video data-wide="video/hero-wide.mp4?v=2" data-wide-poster="video/hero-wide-poster.jpg?v=2" data-square="video/hero-square.mp4?v=2" data-square-poster="video/hero-square-poster.jpg?v=2" width="1920" height="826" autoplay muted loop playsinline preload="auto" aria-label="Экспозиция Центра интерьерных решений"></video>
 				<div class="ctr-hero__card">
 					<p class="ctr-hero__card-title">После визита у&nbsp;вас будут решения, с&nbsp;которыми можно двигаться дальше</p>
 					<p class="ctr-hero__card-text">Подборка под&nbsp;вашу квартиру и&nbsp;предварительная смета</p>
@@ -244,17 +245,17 @@
 			<!-- стена фото Центра: 7 вертикальных снимков в 3 колонки (2 + 3 + 2) вразброс; фото временные, из галереи и главной -->
 			<div class="ctr-wall" aria-label="Фото Центра интерьерных решений" role="group">
 				<div class="ctr-wall__col">
-					<img src="images/wall-01.jpg" alt="Кухня и столовая в Центре" width="480" height="640" loading="lazy">
-					<img src="images/wall-02.jpg" alt="Диваны и журнальные столики в шоуруме" width="480" height="720" loading="lazy">
+					<img src="images/wall-01.jpg?v=2" alt="Обеденная зона в экспозиции Центра" width="448" height="597" loading="lazy">
+					<img src="images/wall-02.jpg?v=2" alt="Кухня с островом" width="448" height="672" loading="lazy">
 				</div>
 				<div class="ctr-wall__col">
-					<img src="images/wall-03.jpg" alt="Мебель в экспозиции" width="480" height="720" loading="lazy">
-					<img src="images/wall-04.jpg" alt="Образцы отделочных материалов" width="480" height="600" loading="lazy">
-					<img src="images/wall-05.jpg" alt="Интерьер гостиной" width="480" height="640" loading="lazy">
+					<img src="images/wall-03.jpg?v=2" alt="Гостиная с модульной стеной и диваном" width="448" height="672" loading="lazy">
+					<img src="images/wall-04.jpg?v=2" alt="Диван и кухня в экспозиции" width="448" height="560" loading="lazy">
+					<img src="images/wall-05.jpg?v=2" alt="Обеденный стол и кухня" width="448" height="597" loading="lazy">
 				</div>
 				<div class="ctr-wall__col">
-					<img src="images/wall-06.jpg" alt="Образцы стеновых панелей" width="480" height="720" loading="lazy">
-					<img src="images/wall-07.jpg" alt="Ванная комната" width="480" height="640" loading="lazy">
+					<img src="images/wall-06.jpg?v=2" alt="ТВ-зона с декоративной стеной" width="448" height="672" loading="lazy">
+					<img src="images/wall-07.jpg?v=2" alt="Кухня с тёмными фасадами" width="448" height="597" loading="lazy">
 				</div>
 			</div>
 
@@ -302,8 +303,8 @@
 					<h3 class="z-h3">Почему по&nbsp;записи?</h3>
 					<p class="z-text-md z-muted">Заранее изучим ваши идеи или&nbsp;дизайн-проект и&nbsp;подготовим подборку. Персональный менеджер выделит время для&nbsp;работы именно с&nbsp;вашей квартирой.</p>
 				</div>
-				<!-- заглушка: фото Центра интерьерных решений пришлёт клиент -->
-				<div class="ctr-form__img z-ph" role="img" aria-label="Центр интерьерных решений ZETTA HOME"><span class="z-ph__label">Фото Центра</span></div>
+				<!-- фото Центра (вход в шоурум), 4:3 -->
+				<img class="ctr-form__img" src="images/center-photo.jpg" alt="Вход в Центр интерьерных решений ZETTA HOME" width="1280" height="960" loading="lazy">
 			</div>
 
 			<!-- форма — демо: проверка полей, маска телефона, файлы и экран «Заявка отправлена» только показывают состояния (center.js);
@@ -421,7 +422,7 @@
 	</div>
 </footer>
 
-<script src="center.js?v=7" defer></script>
+<script src="center.js?v=8" defer></script>
 <script src="../shared/js/z-gallery.js?v=1" defer></script>
 <!-- временная навигация по страницам макета (только превью; в вёрстку не переносится) -->
 <script src="../preview/nav.js?v=2" defer></script>

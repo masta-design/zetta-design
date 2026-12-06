@@ -12,6 +12,24 @@ window.Z_REVEAL = {
 	groups: [] // карусели, которые проявляются целиком
 };
 
+/* Хиро: видео-склейка. Широкий файл — от 768px, квадратный — на телефоне; грузится только нужный, при смене ширины переключается. */
+(function () {
+	var v = document.querySelector('[data-ctr-hero-video]');
+	if (!v) return;
+	var mq = window.matchMedia('(max-width: 767px)');
+	function pick() {
+		var k = mq.matches ? 'square' : 'wide';
+		if (v.getAttribute('data-cur') === k) return;
+		v.setAttribute('data-cur', k);
+		v.poster = v.getAttribute('data-' + k + '-poster');
+		v.src = v.getAttribute('data-' + k);
+		var p = v.play();
+		if (p && p.catch) p.catch(function () {});
+	}
+	pick();
+	if (mq.addEventListener) mq.addEventListener('change', pick);
+})();
+
 /* Помощник: в пузыре по очереди «печатаются» фразы — «…» → набор → пауза → стирание → следующая.
    Запускается, когда пузырь виден; при prefers-reduced-motion — первая фраза сразу целиком. */
 (function () {
