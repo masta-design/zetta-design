@@ -9,10 +9,10 @@
 <!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- preview.css только для локального просмотра: эмулирует базу шаблона fresh-house (.container, шрифт, сброс) -->
-<link rel="stylesheet" href="preview/preview.css">
-<link rel="stylesheet" href="home/home.css?v=2">
+<link rel="stylesheet" href="../preview/preview.css">
+<link rel="stylesheet" href="home.css?v=2">
 <!-- дополнения и переопределения поверх базового home.css -->
-<link rel="stylesheet" href="home/home-v2.css?v=154">
+<link rel="stylesheet" href="home-v2.css?v=154">
 <!-- до первой отрисовки прячем всё ниже хиро, пока home-reveal.js не расставит анимацию появления (иначе на больших экранах
      первый блок под хиро мелькает: виден → скрыт → проявляется). Страховка: через 3 с класс снимается в любом случае -->
 <script>(function(d){d.classList.add('home-reveal-pending');setTimeout(function(){d.classList.remove('home-reveal-pending');},3000);})(document.documentElement);</script>
@@ -40,8 +40,8 @@
 			<div class="home-hero__media" data-home-parallax>
 				<!-- фото хиро: десктоп и планшет — hero-new-desktop (2800×1182, ≈21:9), телефон (до 767px) — hero-new-mobile (1:1) -->
 				<picture>
-					<source media="(max-width: 767px)" srcset="home/images/hero-new-mobile.jpg?v=2" width="1000" height="1000">
-					<img class="home-hero__img" src="home/images/hero-new-desktop.jpg?v=2" alt="Девушка с планшетом на диване в светлой гостиной с кухней" width="2800" height="1182" fetchpriority="high">
+					<source media="(max-width: 767px)" srcset="images/hero-new-mobile.jpg?v=2" width="1000" height="1000">
+					<img class="home-hero__img" src="images/hero-new-desktop.jpg?v=2" alt="Девушка с планшетом на диване в светлой гостиной с кухней" width="2800" height="1182" fetchpriority="high">
 				</picture>
 				<!-- «мысли девушки»: карточки на светлых подложках вокруг неё -->
 				<ul class="home-hero__thoughts" data-home-tilt>
@@ -155,11 +155,11 @@
 			</div>
 			<p class="home-text-md home-muted home-how__lead">Короткое видео о&nbsp;том, как из&nbsp;сохранённой идеи получается проект квартиры, а&nbsp;из&nbsp;проекта&nbsp;— готовый результат</p>
 			<div class="home-how__media">
-				<button type="button" class="home-video home-how__video" aria-label="Смотреть видео: как из идеи получается готовая квартира" data-home-video="home/video/how-it-works.mp4">
+				<button type="button" class="home-video home-how__video" aria-label="Смотреть видео: как из идеи получается готовая квартира" data-home-video="video/how-it-works.mp4">
 					<!-- заставка: 9 с без звука, обрезана сверху/снизу (без логотипа и субтитров), по кругу; по клику — полное видео со звуком -->
-					<video class="home-video__img" src="home/video/how-it-works-loop.mp4" poster="home/video/how-it-works-poster.jpg" width="1280" height="536" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+					<video class="home-video__img" src="video/how-it-works-loop.mp4" poster="video/how-it-works-poster.jpg" width="1280" height="536" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
 					<span class="home-video-pill home-how__pill">
-						<span class="home-video-pill__icon"><img src="home/icons/play-20.svg" alt="" width="20" height="20"></span>
+						<span class="home-video-pill__icon"><img src="icons/play-20.svg" alt="" width="20" height="20"></span>
 						Как работает система
 					</span>
 				</button>
@@ -227,8 +227,8 @@
 			</div>
 			<article class="home-concept home-ideas__main">
 				<div class="home-concept__media">
-					<img class="home-concept__img" src="home/images/idea-sage.jpg" alt="Кухня-столовая: шалфейные фасады и терракотовые стулья" width="960" height="716" loading="lazy">
-					<button type="button" class="home-fav" aria-label="Добавить в избранное" aria-pressed="false" data-home-fav><img src="home/icons/heart-outline.svg" alt="" width="20" height="20"></button>
+					<img class="home-concept__img" src="images/idea-sage.jpg" alt="Кухня-столовая: шалфейные фасады и терракотовые стулья" width="960" height="716" loading="lazy">
+					<button type="button" class="home-fav" aria-label="Добавить в избранное" aria-pressed="false" data-home-fav><img src="icons/heart-outline.svg" alt="" width="20" height="20"></button>
 				</div>
 				<div class="home-concept__info">
 					<div class="home-concept__palette-row">
@@ -251,8 +251,8 @@
 			<h3 class="home-concepts__title">Для каждой комнаты&nbsp;— свой характер</h3>
 			<article class="home-concept">
 				<div class="home-concept__media">
-					<img class="home-concept__img" src="home/images/idea-graphite.jpg" alt="Гостиная в графитовых тонах" width="960" height="716" loading="lazy">
-					<button type="button" class="home-fav" aria-label="Добавить в избранное" aria-pressed="false" data-home-fav><img src="home/icons/heart-outline.svg" alt="" width="20" height="20"></button>
+					<img class="home-concept__img" src="images/idea-graphite.jpg" alt="Гостиная в графитовых тонах" width="960" height="716" loading="lazy">
+					<button type="button" class="home-fav" aria-label="Добавить в избранное" aria-pressed="false" data-home-fav><img src="icons/heart-outline.svg" alt="" width="20" height="20"></button>
 				</div>
 				<div class="home-concept__info">
 					<div class="home-concept__palette-row">
@@ -269,8 +269,8 @@
 			</article>
 			<article class="home-concept">
 				<div class="home-concept__media">
-					<img class="home-concept__img" src="home/images/idea-blue.jpg" alt="Кабинет с синими стенами" width="960" height="716" loading="lazy">
-					<button type="button" class="home-fav" aria-label="Добавить в избранное" aria-pressed="false" data-home-fav><img src="home/icons/heart-outline.svg" alt="" width="20" height="20"></button>
+					<img class="home-concept__img" src="images/idea-blue.jpg" alt="Кабинет с синими стенами" width="960" height="716" loading="lazy">
+					<button type="button" class="home-fav" aria-label="Добавить в избранное" aria-pressed="false" data-home-fav><img src="icons/heart-outline.svg" alt="" width="20" height="20"></button>
 				</div>
 				<div class="home-concept__info">
 					<div class="home-concept__palette-row">
@@ -287,8 +287,8 @@
 			</article>
 			<article class="home-concept">
 				<div class="home-concept__media">
-					<img class="home-concept__img" src="home/images/idea-wine.jpg" alt="Спальня в винных оттенках" width="733" height="1100" loading="lazy">
-					<button type="button" class="home-fav" aria-label="Добавить в избранное" aria-pressed="false" data-home-fav><img src="home/icons/heart-outline.svg" alt="" width="20" height="20"></button>
+					<img class="home-concept__img" src="images/idea-wine.jpg" alt="Спальня в винных оттенках" width="733" height="1100" loading="lazy">
+					<button type="button" class="home-fav" aria-label="Добавить в избранное" aria-pressed="false" data-home-fav><img src="icons/heart-outline.svg" alt="" width="20" height="20"></button>
 				</div>
 				<div class="home-concept__info">
 					<div class="home-concept__palette-row">
@@ -336,29 +336,29 @@
 			</div>
 
 			<div class="home-picks__scene" data-home-picks data-home-picks-animate>
-				<img class="home-picks__img" src="home/images/picks-room.png" alt="Гостиная в серых тонах с диваном, ковром и тумбой под ТВ" width="1898" height="1173" loading="lazy">
+				<img class="home-picks__img" src="images/picks-room.png" alt="Гостиная в серых тонах с диваном, ковром и тумбой под ТВ" width="1898" height="1173" loading="lazy">
 				<!-- Координаты точек — центр точки в % от картинки -->
 				<button type="button" data-key="sofa" class="home-hotspot is-active" style="--x:36.19%;--y:60.19%" aria-pressed="true"
-					data-name="Прямой диван Creatica LennoxCollapseDream" data-price="68 600 ₽ / шт." data-img="home/images/product-sofa.jpg" aria-label="Диван: посмотреть товар"></button>
+					data-name="Прямой диван Creatica LennoxCollapseDream" data-price="68 600 ₽ / шт." data-img="images/product-sofa.jpg" aria-label="Диван: посмотреть товар"></button>
 				<button type="button" data-key="side-table" class="home-hotspot" style="--x:12.69%;--y:75.86%" aria-pressed="false"
-					data-name="Приставной столик" data-price="8 490 ₽ / шт." data-img="home/images/product-side-table.jpg" aria-label="Приставной столик: посмотреть товар"></button>
+					data-name="Приставной столик" data-price="8 490 ₽ / шт." data-img="images/product-side-table.jpg" aria-label="Приставной столик: посмотреть товар"></button>
 				<button type="button" data-key="pendant" class="home-hotspot" style="--x:48.69%;--y:21.68%" aria-pressed="false"
-					data-name="Подвесной светильник" data-price="12 490 ₽ / шт." data-img="home/images/product-pendant.jpg" aria-label="Подвесной светильник: посмотреть товар"></button>
+					data-name="Подвесной светильник" data-price="12 490 ₽ / шт." data-img="images/product-pendant.jpg" aria-label="Подвесной светильник: посмотреть товар"></button>
 				<button type="button" data-key="armchair" class="home-hotspot" style="--x:56.81%;--y:50.04%" aria-pressed="false"
-					data-name="Кресло" data-price="32 900 ₽ / шт." data-img="home/images/product-armchair.png" aria-label="Кресло: посмотреть товар"></button>
+					data-name="Кресло" data-price="32 900 ₽ / шт." data-img="images/product-armchair.png" aria-label="Кресло: посмотреть товар"></button>
 				<button type="button" data-key="coffee-table" class="home-hotspot" style="--x:53.08%;--y:70.04%" aria-pressed="false"
-					data-name="Журнальный столик" data-price="17 900 ₽ / шт." data-img="home/images/product-coffee-table.jpg" aria-label="Журнальный столик: посмотреть товар"></button>
+					data-name="Журнальный столик" data-price="17 900 ₽ / шт." data-img="images/product-coffee-table.jpg" aria-label="Журнальный столик: посмотреть товар"></button>
 				<button type="button" data-key="rug" class="home-hotspot" style="--x:66.70%;--y:82.88%" aria-pressed="false"
-					data-name="Ковёр" data-price="14 900 ₽ / шт." data-img="home/images/product-rug.jpg" aria-label="Ковёр: посмотреть товар"></button>
+					data-name="Ковёр" data-price="14 900 ₽ / шт." data-img="images/product-rug.jpg" aria-label="Ковёр: посмотреть товар"></button>
 				<button type="button" data-key="tv-stand" class="home-hotspot" style="--x:79.48%;--y:61.38%" aria-pressed="false"
-					data-name="Тумба под ТВ" data-price="24 900 ₽ / шт." data-img="home/images/product-tv-stand.jpg" aria-label="Тумба под ТВ: посмотреть товар"></button>
+					data-name="Тумба под ТВ" data-price="24 900 ₽ / шт." data-img="images/product-tv-stand.jpg" aria-label="Тумба под ТВ: посмотреть товар"></button>
 				<button type="button" data-key="flooring" class="home-hotspot" style="--x:86.57%;--y:87.05%" aria-pressed="false"
-					data-name="Напольное покрытие" data-price="3 490 ₽ / м²" data-img="home/images/product-flooring.jpg" aria-label="Напольное покрытие: посмотреть товар"></button>
+					data-name="Напольное покрытие" data-price="3 490 ₽ / м²" data-img="images/product-flooring.jpg" aria-label="Напольное покрытие: посмотреть товар"></button>
 				<p class="home-picks__hint">Нажмите на&nbsp;точки, чтобы посмотреть примеры товаров для&nbsp;этой подборки</p>
 			</div>
 
 			<div class="home-picks__product" data-home-picks-product aria-live="polite">
-				<div class="home-picks__product-img"><img src="home/images/product-sofa.jpg" alt="" width="1024" height="1024" loading="lazy" data-field="img"></div>
+				<div class="home-picks__product-img"><img src="images/product-sofa.jpg" alt="" width="1024" height="1024" loading="lazy" data-field="img"></div>
 				<p class="home-text-md home-muted" data-field="price">68&nbsp;600&nbsp;₽ / шт.</p>
 				<p class="home-picks__product-name home-text-md" data-field="name">Прямой диван Creatica LennoxCollapseDream</p>
 				<div class="home-picks__product-btns">
@@ -372,14 +372,14 @@
 			<p class="home-picks__auto-text home-text-md home-muted">По&nbsp;нашим референсам или&nbsp;вашему проекту система подбирает мебель и&nbsp;материалы, готовит предварительный расчёт и&nbsp;связанные технологии ремонта. Индивидуальная работа дизайнера заказывается отдельно.</p>
 
 			<ul class="home-picks__list">
-				<li><button type="button" class="home-mini is-active" data-key="sofa" aria-pressed="true" aria-label="Диван: показать на фото"><span class="home-mini__img"><img src="home/images/product-sofa.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Диван</span><span class="home-muted">68&nbsp;600&nbsp;₽ / шт.</span></span></button></li>
-				<li><button type="button" class="home-mini" data-key="side-table" aria-pressed="false" aria-label="Приставной столик: показать на фото"><span class="home-mini__img"><img src="home/images/product-side-table.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Приставной столик</span><span class="home-muted">8&nbsp;490&nbsp;₽ / шт.</span></span></button></li>
-				<li><button type="button" class="home-mini" data-key="rug" aria-pressed="false" aria-label="Ковёр: показать на фото"><span class="home-mini__img"><img src="home/images/product-rug.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Ковёр</span><span class="home-muted">14&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
-				<li><button type="button" class="home-mini" data-key="coffee-table" aria-pressed="false" aria-label="Журнальный столик: показать на фото"><span class="home-mini__img"><img src="home/images/product-coffee-table.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Журнальный столик</span><span class="home-muted">17&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
-				<li><button type="button" class="home-mini" data-key="flooring" aria-pressed="false" aria-label="Напольное покрытие: показать на фото"><span class="home-mini__img"><img src="home/images/product-flooring.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Напольное покрытие</span><span class="home-muted">3&nbsp;490&nbsp;₽ / м²</span></span></button></li>
-				<li><button type="button" class="home-mini" data-key="armchair" aria-pressed="false" aria-label="Кресло: показать на фото"><span class="home-mini__img home-mini__img--cover"><img src="home/images/product-armchair.png" alt="" width="1254" height="1254" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Кресло</span><span class="home-muted">32&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
-				<li><button type="button" class="home-mini" data-key="tv-stand" aria-pressed="false" aria-label="Тумба под ТВ: показать на фото"><span class="home-mini__img"><img src="home/images/product-tv-stand.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Тумба под&nbsp;ТВ</span><span class="home-muted">24&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
-				<li><button type="button" class="home-mini" data-key="pendant" aria-pressed="false" aria-label="Подвесной светильник: показать на фото"><span class="home-mini__img"><img src="home/images/product-pendant.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Подвесной светильник</span><span class="home-muted">12&nbsp;490&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini is-active" data-key="sofa" aria-pressed="true" aria-label="Диван: показать на фото"><span class="home-mini__img"><img src="images/product-sofa.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Диван</span><span class="home-muted">68&nbsp;600&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="side-table" aria-pressed="false" aria-label="Приставной столик: показать на фото"><span class="home-mini__img"><img src="images/product-side-table.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Приставной столик</span><span class="home-muted">8&nbsp;490&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="rug" aria-pressed="false" aria-label="Ковёр: показать на фото"><span class="home-mini__img"><img src="images/product-rug.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Ковёр</span><span class="home-muted">14&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="coffee-table" aria-pressed="false" aria-label="Журнальный столик: показать на фото"><span class="home-mini__img"><img src="images/product-coffee-table.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Журнальный столик</span><span class="home-muted">17&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="flooring" aria-pressed="false" aria-label="Напольное покрытие: показать на фото"><span class="home-mini__img"><img src="images/product-flooring.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Напольное покрытие</span><span class="home-muted">3&nbsp;490&nbsp;₽ / м²</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="armchair" aria-pressed="false" aria-label="Кресло: показать на фото"><span class="home-mini__img home-mini__img--cover"><img src="images/product-armchair.png" alt="" width="1254" height="1254" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Кресло</span><span class="home-muted">32&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="tv-stand" aria-pressed="false" aria-label="Тумба под ТВ: показать на фото"><span class="home-mini__img"><img src="images/product-tv-stand.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Тумба под&nbsp;ТВ</span><span class="home-muted">24&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="pendant" aria-pressed="false" aria-label="Подвесной светильник: показать на фото"><span class="home-mini__img"><img src="images/product-pendant.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Подвесной светильник</span><span class="home-muted">12&nbsp;490&nbsp;₽ / шт.</span></span></button></li>
 			</ul>
 		</div>
 	</section>
@@ -413,27 +413,27 @@
 			<div class="home-furnish__list">
 			<!-- фото кухни — временное (интерьер «Шалфей и терракота»), заменить на furnish-kitchen.jpg -->
 			<a href="#" class="home-category home-furnish__item home-furnish__item--kitchen">
-				<span class="home-category__media"><img src="home/images/idea-sage.jpg" alt="" width="960" height="716" loading="lazy"></span>
+				<span class="home-category__media"><img src="images/idea-sage.jpg" alt="" width="960" height="716" loading="lazy"></span>
 				<span class="home-category__title home-h3">Кухни</span>
 				<span class="home-text-sm home-muted">Кухни на&nbsp;заказ под&nbsp;размеры квартиры: фасады, столешницы, фурнитура и&nbsp;техника</span>
 			</a>
 			<a href="/catalog/mebel_i_dekor/" class="home-category home-furnish__item home-furnish__item--1">
-				<span class="home-category__media"><img src="home/images/furnish-furniture.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
+				<span class="home-category__media"><img src="images/furnish-furniture.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
 				<span class="home-category__title home-h3">Мебель</span>
 				<span class="home-text-sm home-muted">Диваны, кровати, системы хранения, столы и&nbsp;стулья</span>
 			</a>
 			<a href="/catalog/finishnaya_otdelka/" class="home-category home-furnish__item home-furnish__item--2">
-				<span class="home-category__media"><img src="home/images/furnish-finishing.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
+				<span class="home-category__media"><img src="images/furnish-finishing.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
 				<span class="home-category__title home-h3">Отделочные материалы</span>
 				<span class="home-text-sm home-muted">Пол, стены, плитка и&nbsp;покрытия&nbsp;— по&nbsp;стилю и&nbsp;техническим требованиям</span>
 			</a>
 			<a href="#" class="home-category home-furnish__item home-furnish__item--3">
-				<span class="home-category__media"><img src="home/images/furnish-decor.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
+				<span class="home-category__media"><img src="images/furnish-decor.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
 				<span class="home-category__title home-h3">Аксессуары и&nbsp;декор</span>
 				<span class="home-text-sm home-muted">Зеркала, текстиль и&nbsp;детали, которые завершают интерьер</span>
 			</a>
 			<a href="/catalog/santekhnika/" class="home-category home-furnish__item home-furnish__item--4">
-				<span class="home-category__media"><img src="home/images/furnish-bath.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
+				<span class="home-category__media"><img src="images/furnish-bath.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
 				<span class="home-category__title home-h3">Сантехника и&nbsp;ванная</span>
 				<span class="home-text-sm home-muted">Сантехника, мебель, зеркала и&nbsp;комплектующие в&nbsp;едином решении</span>
 			</a>
@@ -477,11 +477,11 @@
 			<!-- v2: галерея — единая мозаика (на мобильном лента со снапом). Клик по фото — лайтбокс (подключим позже) -->
 			<div class="home-gallery" data-home-gallery data-total="33">
 				<div class="home-gallery__track">
-					<button type="button" class="home-gallery__item home-gallery__item--main" aria-label="Открыть фото 1 из 33"><img src="home/images/center-main.jpg" alt="Шоурум Центра интерьерных решений: диваны и журнальные столики" width="1280" height="960" loading="lazy"></button>
-					<button type="button" class="home-gallery__item" aria-label="Открыть фото 2 из 33"><img src="home/images/center-1.jpg" alt="Зона кухни и столовой в Центре" width="960" height="1280" loading="lazy"></button>
-					<button type="button" class="home-gallery__item" aria-label="Открыть фото 3 из 33"><img src="home/images/center-2.jpg" alt="Стенд с образцами отделочных материалов" width="1280" height="960" loading="lazy"></button>
-					<button type="button" class="home-gallery__item" aria-label="Открыть фото 4 из 33"><img src="home/images/center-3.jpg" alt="Образцы стеновых панелей" width="960" height="1280" loading="lazy"></button>
-					<button type="button" class="home-gallery__item" aria-label="Открыть фото 5 из 33"><img src="home/images/center-4.jpg" alt="Стенд с образцами напольных покрытий" width="1280" height="960" loading="lazy"></button>
+					<button type="button" class="home-gallery__item home-gallery__item--main" aria-label="Открыть фото 1 из 33"><img src="images/center-main.jpg" alt="Шоурум Центра интерьерных решений: диваны и журнальные столики" width="1280" height="960" loading="lazy"></button>
+					<button type="button" class="home-gallery__item" aria-label="Открыть фото 2 из 33"><img src="images/center-1.jpg" alt="Зона кухни и столовой в Центре" width="960" height="1280" loading="lazy"></button>
+					<button type="button" class="home-gallery__item" aria-label="Открыть фото 3 из 33"><img src="images/center-2.jpg" alt="Стенд с образцами отделочных материалов" width="1280" height="960" loading="lazy"></button>
+					<button type="button" class="home-gallery__item" aria-label="Открыть фото 4 из 33"><img src="images/center-3.jpg" alt="Образцы стеновых панелей" width="960" height="1280" loading="lazy"></button>
+					<button type="button" class="home-gallery__item" aria-label="Открыть фото 5 из 33"><img src="images/center-4.jpg" alt="Стенд с образцами напольных покрытий" width="1280" height="960" loading="lazy"></button>
 				</div>
 				<button type="button" class="home-gallery__all" aria-label="Смотреть ещё 33 фото Центра">
 					<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor"/></svg>
@@ -636,10 +636,10 @@
 
 			<!-- фото до/после покраски (2800×1200): курсор работает как валик — под ним проявляется покрашенная стена (home.js, data-home-paint).
 			     На телефоне стена прокрашивается сама, когда блок появляется на экране. Поверх — блок ЦПР -->
-			<div class="home-contractor__media" data-home-paint data-after="home/images/after.jpg">
-				<img class="home-contractor__img" src="home/images/before.jpg" alt="Маляр красит стену в шалфейный цвет в светлой квартире на этапе чистовой отделки" width="2800" height="1200" loading="lazy">
+			<div class="home-contractor__media" data-home-paint data-after="images/after.jpg">
+				<img class="home-contractor__img" src="images/before.jpg" alt="Маляр красит стену в шалфейный цвет в светлой квартире на этапе чистовой отделки" width="2800" height="1200" loading="lazy">
 				<canvas class="home-contractor__paint" aria-hidden="true"></canvas>
-				<img class="home-contractor__roller" src="home/images/roll.webp" alt="" aria-hidden="true" width="164" height="212">
+				<img class="home-contractor__roller" src="images/roll.webp" alt="" aria-hidden="true" width="164" height="212">
 				<a href="#" class="home-contractor__passport" aria-label="Цифровой паспорт ремонта: что входит">
 					<span class="home-contractor__passport-title">Цифровой паспорт ремонта</span>
 					<span class="home-contractor__passport-sub">Одна технология и&nbsp;состав работ<br>для&nbsp;всех участников</span>
@@ -665,7 +665,7 @@
 								<div><dt>Сроки</dt><dd>01.05&nbsp;–&nbsp;01.07 (8&nbsp;недель)</dd></div>
 								<div><dt>Стоимость</dt><dd>548&nbsp;000&nbsp;₽</dd></div>
 							</dl>
-							<span class="home-bid__btn home-bid__btn--accent" aria-hidden="true">Связаться<img src="home/icons/tg-16.svg" alt="" width="16" height="16"></span>
+							<span class="home-bid__btn home-bid__btn--accent" aria-hidden="true">Связаться<img src="icons/tg-16.svg" alt="" width="16" height="16"></span>
 						</li>
 						<li class="home-bid">
 							<p class="home-bid__name"><span class="home-bid__radio" aria-hidden="true"></span>«СтройМастер»</p>
@@ -745,7 +745,7 @@
 						<span class="home-h3">Обычно</span>
 					</div>
 					<div class="home-vs__zetta" role="columnheader">
-						<img class="home-vs__logo" src="home/icons/logo-zetta-home-dark.svg" alt="ZETTA HOME" width="250" height="42">
+						<img class="home-vs__logo" src="icons/logo-zetta-home-dark.svg" alt="ZETTA HOME" width="250" height="42">
 					</div>
 				</div>
 				<div class="home-vs__row" role="row">
@@ -835,8 +835,8 @@
 									<p class="home-text-sm home-muted">Подрядчик загрузил фотографии этапа. Посмотрите результат перед&nbsp;приёмкой.</p>
 									<!-- TODO: заменить на реальные фото этапа -->
 									<div class="home-lk__photos">
-										<span class="home-lk__photo"><img src="home/images/repair-workers.png" alt="" width="1536" height="1024" loading="lazy" style="object-position: 20% 40%"></span>
-										<span class="home-lk__photo"><img src="home/images/repair-workers.png" alt="" width="1536" height="1024" loading="lazy" style="object-position: 55% 60%"></span>
+										<span class="home-lk__photo"><img src="images/repair-workers.png" alt="" width="1536" height="1024" loading="lazy" style="object-position: 20% 40%"></span>
+										<span class="home-lk__photo"><img src="images/repair-workers.png" alt="" width="1536" height="1024" loading="lazy" style="object-position: 55% 60%"></span>
 									</div>
 									<div class="home-btns home-lk__btns">
 										<span class="home-btn home-btn--accent home-btn--sm">Принять этап</span>
@@ -856,9 +856,9 @@
 							<!-- Заказы -->
 							<div class="home-lk__panel" id="lk-orders" role="tabpanel" aria-labelledby="lk-tab-orders" hidden>
 								<ul class="home-lk__list">
-									<li><span class="home-lk__thumb"><img src="home/images/product-sofa.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-lk__item-name">Прямой диван Creatica<span class="home-text-sm home-muted">Гостиная</span></span><span class="home-lk__status is-ok">Доставлено</span></li>
-									<li><span class="home-lk__thumb"><img src="home/images/product-armchair.png" alt="" width="1254" height="1254" loading="lazy"></span><span class="home-lk__item-name">Кресло<span class="home-text-sm home-muted">Кабинет</span></span><span class="home-lk__status is-way">В&nbsp;пути</span></li>
-									<li><span class="home-lk__thumb"><img src="home/images/product-pendant.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-lk__item-name">Подвесной светильник<span class="home-text-sm home-muted">Гостиная</span></span><span class="home-lk__status is-way">В&nbsp;пути</span></li>
+									<li><span class="home-lk__thumb"><img src="images/product-sofa.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-lk__item-name">Прямой диван Creatica<span class="home-text-sm home-muted">Гостиная</span></span><span class="home-lk__status is-ok">Доставлено</span></li>
+									<li><span class="home-lk__thumb"><img src="images/product-armchair.png" alt="" width="1254" height="1254" loading="lazy"></span><span class="home-lk__item-name">Кресло<span class="home-text-sm home-muted">Кабинет</span></span><span class="home-lk__status is-way">В&nbsp;пути</span></li>
+									<li><span class="home-lk__thumb"><img src="images/product-pendant.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-lk__item-name">Подвесной светильник<span class="home-text-sm home-muted">Гостиная</span></span><span class="home-lk__status is-way">В&nbsp;пути</span></li>
 								</ul>
 							</div>
 						</div>
@@ -876,11 +876,11 @@
 		<div class="container home-grid">
 			<!-- v2: «лицо + рассказ» — видео руководителя слева (1–5), весь текст одной колонкой справа (7–12) -->
 			<div class="home-about2__media">
-				<button type="button" class="home-video home-about2__video" aria-label="Смотреть видео: обращение руководителя ZETTA HOME" data-home-video="home/video/about-address.mp4">
+				<button type="button" class="home-video home-about2__video" aria-label="Смотреть видео: обращение руководителя ZETTA HOME" data-home-video="video/about-address.mp4">
 					<!-- заставка: то же видео (9,6 с) без звука, по кругу, под полупрозрачным чёрным; по клику — со звуком, в конце — обратно к заставке (home.js) -->
-					<video class="home-video__img home-about2__img" src="home/video/about-address-loop.mp4" poster="home/video/about-address-poster.jpg" width="720" height="1280" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+					<video class="home-video__img home-about2__img" src="video/about-address-loop.mp4" poster="video/about-address-poster.jpg" width="720" height="1280" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
 					<span class="home-about2__overlay">
-						<span class="home-video-pill home-about2__pill"><span class="home-video-pill__icon"><img src="home/icons/play-20.svg" alt="" width="20" height="20"></span>Смотреть обращение</span>
+						<span class="home-video-pill home-about2__pill"><span class="home-video-pill__icon"><img src="icons/play-20.svg" alt="" width="20" height="20"></span>Смотреть обращение</span>
 						<span class="home-about2__person">
 							<span class="home-about2__name">Валерий Наврузбеков</span>
 							<span class="home-about2__role">Руководитель ZETTA HOME</span>
@@ -976,7 +976,7 @@
 	</div>
 </footer>
 
-<script src="home/home.js?v=42" defer></script>
-<script src="home/home-reveal.js?v=13" defer></script>
+<script src="home.js?v=42" defer></script>
+<script src="home-reveal.js?v=13" defer></script>
 </body>
 </html>
