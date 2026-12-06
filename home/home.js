@@ -3,7 +3,7 @@
 window.Z_REVEAL = {
 	selectors: [
 		// хиро анимируется отдельно — CSS-интро .home-hero--intro
-		'.home-start__head', '.home-start__cards',
+		'.z-choice__head', '.z-choice__cards',
 		'.home-how__heading', '.home-how__lead', '.home-how__media', '.home-how__steps',
 		'.home-ideas__intro', '.home-ideas__main', '.home-concepts__title', '.home-concepts .home-concept', '.home-concepts__more',
 		'.z-plaque',
@@ -15,7 +15,7 @@ window.Z_REVEAL = {
 		'.home-contractor__media', '.home-offers', '.home-vs',
 		'.home-manage__text', '.home-manage__demo',
 		'.home-about2__media', '.home-about2__content',
-		'.z-faq__intro', '.z-faq__list', '.home-final__text', '.home-final__actions'
+		'.z-faq__intro', '.z-faq__list', '.z-final__text', '.z-final__actions'
 	],
 	groups: ['.home-furnish__list'] // мобильная лента категорий — целиком
 };
@@ -23,58 +23,9 @@ window.Z_REVEAL = {
 (function () {
 	'use strict';
 
-	/* «С чего начнём?» — карточки-табы: открыта всегда одна */
-	/* data-home-tabs-animate — плавная смена высоты карточек (FLIP) + каскадное появление контента (v2) */
-	var EASE = 'cubic-bezier(.32, .72, 0, 1)';
 	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-	document.querySelectorAll('[data-home-tabs]').forEach(function (root) {
-		var cards = Array.prototype.slice.call(root.querySelectorAll('.home-start__card'));
-		var animate = root.hasAttribute('data-home-tabs-animate') && !reduceMotion && !!Element.prototype.animate;
-
-		cards.forEach(function (card) {
-			var toggle = card.querySelector('.home-start__toggle');
-			toggle.addEventListener('click', function () {
-				if (card.classList.contains('is-active')) return;
-
-				// First: высоты до переключения
-				var before = animate ? cards.map(function (c) { return c.getBoundingClientRect().height; }) : null;
-				var prev = root.querySelector('.home-start__card.is-active');
-
-				cards.forEach(function (other) {
-					var isCurrent = other === card;
-					other.classList.toggle('is-active', isCurrent);
-					other.querySelector('.home-start__toggle').setAttribute('aria-expanded', String(isCurrent));
-					other.querySelector('.home-start__body').hidden = !isCurrent;
-				});
-
-				if (!animate) return;
-
-				// Last + Invert + Play: анимируем высоту от старой к новой
-				cards.forEach(function (c, i) {
-					var after = c.getBoundingClientRect().height;
-					if (Math.abs(after - before[i]) < 1) return;
-					c.classList.add('is-animating');
-					var anim = c.animate(
-						[{ height: before[i] + 'px' }, { height: after + 'px' }],
-						{ duration: 560, easing: EASE }
-					);
-					anim.onfinish = anim.oncancel = function () { c.classList.remove('is-animating'); };
-				});
-
-				// Каскадное появление контента и «Подробнее» у свернувшейся карточки
-				card.classList.remove('is-revealing');
-				if (prev) prev.classList.remove('is-collapsing');
-				void card.offsetWidth; // перезапуск CSS-анимации
-				card.classList.add('is-revealing');
-				if (prev) prev.classList.add('is-collapsing');
-				setTimeout(function () {
-					card.classList.remove('is-revealing');
-					if (prev) prev.classList.remove('is-collapsing');
-				}, 900);
-			});
-		});
-	});
+	var EASE = 'cubic-bezier(.32, .72, 0, 1)';
 
 	/* Хиро: параллакс от курсора. Фото (задний план) смещается против курсора,
 	   карточки и CTA (передний план) — за ним. Значения --px/--py от −1 до 1, плавно догоняют курсор. */

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZETTA HOME — Дизайн-студия (в работе)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- preview.css только для локального просмотра: эмулирует базу шаблона fresh-house (.container, шрифт, сброс) -->
+<link rel="stylesheet" href="../preview/preview.css">
+<!-- общий слой ZETTA, затем стили страницы -->
+<link rel="stylesheet" href="../shared/tokens.css?v=1">
+<link rel="stylesheet" href="../shared/base.css?v=1">
+<link rel="stylesheet" href="../shared/components.css?v=3">
+<link rel="stylesheet" href="studio.css?v=2">
+<!-- до первой отрисовки прячем блоки ниже первого экрана, пока z-reveal.js не расставит появление; страховка — 3 с -->
+<script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
+</head>
+<body>
+
+<!-- Хэдер сайта -->
+
+<main class="z-page std">
+
+	<!-- ===================== ХИРО: как на главной; на фото — подпись к образу ===================== -->
+	<section class="z-hero z-hero--intro std-hero">
+		<div class="container">
+			<div class="z-hero__head z-grid">
+				<div class="z-hero__title z-heading">
+					<p class="z-eyebrow std-hero__eyebrow">Собственная дизайн-студия ZETTA&nbsp;HOME</p>
+					<h1 class="z-h1"><span class="z-hero__line">Интерьер, созданный</span><br><span class="z-hero__line">под&nbsp;<span class="z-accent">вашу жизнь</span></span></h1>
+				</div>
+				<div class="z-hero__aside">
+					<p class="z-text-md z-muted">Адаптируем понравившуюся идею под&nbsp;вашу планировку, изменим готовый проект или&nbsp;разработаем индивидуальный интерьер.</p>
+					<div class="z-btns">
+						<a href="#std-final" class="z-btn z-btn--accent">Обсудить мою квартиру</a>
+						<a href="#std-plans" class="z-btn z-btn--neutral">Что входит в&nbsp;проект</a>
+					</div>
+					<p class="z-text-sm z-muted std-hero__note">Первая консультация&nbsp;— бесплатно. Работу дизайнера заказываете отдельно, после согласования задачи и&nbsp;стоимости.</p>
+				</div>
+			</div>
+
+			<div class="z-hero__media std-hero__media">
+				<!-- временное фото из макета Figma (1118×830): для хиро нужно широкое ≈21:9 и квадратное для телефона -->
+				<img class="z-hero__img std-hero__img" src="images/hero.jpg" alt="Кухня-гостиная в светлых тонах: образ интерьера из каталога ZETTA HOME" width="1118" height="830" fetchpriority="high">
+				<div class="std-hero__caption">
+					<p class="std-hero__caption-title">Планировка. Ваш стиль. Конкретные решения.</p>
+					<p class="std-hero__caption-note">Образ интерьера из&nbsp;каталога ZETTA&nbsp;HOME</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== СИСТЕМА ПОДБИРАЕТ / ДИЗАЙНЕР СОЗДАЁТ: заголовок слева, два варианта помощи справа ===================== -->
+	<section class="z-section std-help">
+		<div class="container z-grid">
+			<div class="z-heading std-help__head">
+				<p class="z-eyebrow">Выбираете нужную помощь</p>
+				<h2 class="z-h2">Система подбирает. Дизайнер создаёт решение для&nbsp;вас.</h2>
+			</div>
+			<div class="std-help__list">
+				<article class="std-help__card">
+					<p class="z-eyebrow std-help__tag">Бесплатно · автоматически</p>
+					<h3 class="z-h3">Мебель, материалы и&nbsp;предварительный расчёт</h3>
+					<p class="z-text-md z-muted">Система готовит подборку по&nbsp;нашим референсам или&nbsp;загруженному вами проекту. Рассчитывает предварительную стоимость и&nbsp;предлагает связанные технологии ремонта. Подборку можно подготовить к&nbsp;визиту в&nbsp;Центр интерьерных решений.</p>
+					<a href="#" class="z-btn z-btn--neutral">Выбрать интерьер</a>
+				</article>
+				<article class="std-help__card std-help__card--designer">
+					<p class="z-eyebrow std-help__tag">Отдельная услуга · работа дизайнера</p>
+					<h3 class="z-h3">Планировка, изменения и&nbsp;индивидуальный интерьер</h3>
+					<p class="z-text-md z-muted">Дизайнер подключается, когда нужно учесть особенности вашей квартиры, изменить выбранный образ или&nbsp;создать новый. Состав проекта и&nbsp;стоимость согласуем до&nbsp;начала работы.</p>
+					<a href="#std-final" class="z-btn z-btn--secondary">Помогите определить задачу</a>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ОТПРАВНАЯ ТОЧКА: карточки-табы «С чего начнём?» главной (shared z-choice), 3 в ряд ===================== -->
+	<section class="z-section z-section--pt0 z-choice z-choice--wide std-start">
+		<div class="container z-grid">
+			<div class="z-split-head z-split-head--end">
+				<div class="z-heading">
+					<p class="z-eyebrow">Когда нужен дизайнер</p>
+					<h2 class="z-h2">Отправная точка может быть разной</h2>
+				</div>
+				<p class="z-split-head__text z-text-md z-muted">Вам достаточно рассказать о&nbsp;квартире и&nbsp;пожеланиях. На&nbsp;встрече поможем определить, какая работа нужна.</p>
+			</div>
+			<div class="z-choice__cards" data-z-choice data-z-choice-animate>
+				<div class="z-choice__card is-active">
+					<button type="button" class="z-choice__toggle" aria-expanded="true" aria-controls="std-start-1">
+						<span class="z-choice__title"><span class="z-choice__num z-h3">01.</span><span class="z-h3">Есть понравившаяся идея</span></span>
+						<span class="z-choice__more">Подробнее</span>
+					</button>
+					<div class="z-choice__body" id="std-start-1">
+						<div class="z-choice__copy">
+							<p class="z-choice__lead">Нужно адаптировать под&nbsp;мою квартиру. Сохраним то, что нравится, учтём вашу планировку.</p>
+							<p class="z-text-md z-muted">Дизайнер проработает расстановку, размеры и&nbsp;необходимые изменения под&nbsp;конкретную квартиру. Если подходит стандартное решение, начнём с&nbsp;бесплатного автоматического подбора.</p>
+						</div>
+						<a href="#std-final" class="z-btn z-btn--secondary">Обсудить адаптацию</a>
+					</div>
+				</div>
+				<div class="z-choice__card">
+					<button type="button" class="z-choice__toggle" aria-expanded="false" aria-controls="std-start-2">
+						<span class="z-choice__title"><span class="z-choice__num z-h3">02.</span><span class="z-h3">Хочется своего</span></span>
+						<span class="z-choice__more">Подробнее</span>
+					</button>
+					<div class="z-choice__body" id="std-start-2" hidden>
+						<div class="z-choice__copy">
+							<p class="z-choice__lead">Нужен индивидуальный интерьер. Начнём с&nbsp;вашей жизни, привычек и&nbsp;пожеланий.</p>
+							<p class="z-text-md z-muted">Дизайнер предложит планировочное и&nbsp;визуальное решение с&nbsp;нуля. После согласования подберём конкретную мебель и&nbsp;материалы, подготовим документы выбранного пакета.</p>
+						</div>
+						<a href="#std-final" class="z-btn z-btn--secondary">Обсудить мою квартиру</a>
+					</div>
+				</div>
+				<div class="z-choice__card">
+					<button type="button" class="z-choice__toggle" aria-expanded="false" aria-controls="std-start-3">
+						<span class="z-choice__title"><span class="z-choice__num z-h3">03.</span><span class="z-h3">Проект уже есть</span></span>
+						<span class="z-choice__more">Подробнее</span>
+					</button>
+					<div class="z-choice__body" id="std-start-3" hidden>
+						<div class="z-choice__copy">
+							<p class="z-choice__lead">Хочу изменить или&nbsp;доработать проект. Сначала определим, что именно нужно изменить.</p>
+							<p class="z-text-md z-muted">Для&nbsp;автоматического подбора по&nbsp;вашему проекту работа дизайнера не&nbsp;обязательна. Если нужны новая планировка, изменения стилистики или&nbsp;индивидуальная доработка, согласуем отдельное задание.</p>
+						</div>
+						<a href="#" class="z-btn z-btn--secondary">Загрузить дизайн-проект</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ЧТО ВЫ ПОЛУЧАЕТЕ: планировка, образ, наполнение ===================== -->
+	<section class="z-section z-section--gray std-result">
+		<div class="container z-grid">
+			<div class="z-split-head z-split-head--end">
+				<div class="z-heading">
+					<p class="z-eyebrow">Что вы получаете</p>
+					<h2 class="z-h2">От&nbsp;красивой идеи&nbsp;— к&nbsp;проекту вашей квартиры</h2>
+				</div>
+				<p class="z-split-head__text z-text-md z-muted">Планировка, образ и&nbsp;конкретное наполнение согласуются между собой. Состав документов зависит от&nbsp;выбранного пакета.</p>
+			</div>
+
+			<figure class="std-result__item std-result__item--plan">
+				<div class="std-result__media std-result__media--plan"><img src="images/plan.jpg" alt="Пример планировки квартиры с расстановкой мебели" width="1200" height="849" loading="lazy"></div>
+				<figcaption class="std-result__caption"><span class="std-result__num">01</span>Планировка и&nbsp;размеры</figcaption>
+			</figure>
+			<figure class="std-result__item std-result__item--look">
+				<div class="std-result__media"><img src="images/look.jpg" alt="Пример визуального направления интерьера" width="960" height="716" loading="lazy"></div>
+				<figcaption class="std-result__caption"><span class="std-result__num">02</span>Образ, материалы и&nbsp;сочетания</figcaption>
+			</figure>
+			<div class="std-result__item std-result__fill">
+				<p class="z-eyebrow">03 · Конкретное наполнение</p>
+				<h3 class="z-h3">Товары и&nbsp;материалы с&nbsp;понятной стоимостью</h3>
+				<ul class="std-result__products">
+					<li><img src="images/product-furniture.jpg" alt="Диван из каталога" width="360" height="270" loading="lazy"></li>
+					<li><img src="images/product-floor.jpg" alt="Напольное покрытие" width="257" height="193" loading="lazy"></li>
+					<li><img src="images/product-light.jpg" alt="Подвесной светильник" width="360" height="270" loading="lazy"></li>
+				</ul>
+				<p class="z-text-sm z-muted">Позиции, количества и&nbsp;варианты замен. Предварительный расчёт и&nbsp;связанные технологии ремонта.</p>
+			</div>
+			<p class="z-text-sm z-muted std-result__note">Показан пример состава услуги. Планировка и&nbsp;решения вашего проекта разрабатываются по&nbsp;согласованному заданию.</p>
+		</div>
+	</section>
+
+	<!-- ===================== ТРИ УРОВНЯ: тарифы, центральный выделен; место под стоимость ===================== -->
+	<section class="z-section std-plans" id="std-plans">
+		<div class="container z-grid">
+			<div class="z-split-head z-split-head--end">
+				<div class="z-heading">
+					<p class="z-eyebrow">Объём работы выбираете вы</p>
+					<h2 class="z-h2">Три уровня подготовки проекта</h2>
+				</div>
+				<p class="z-split-head__text z-text-md z-muted">Можно начать с&nbsp;дизайн-решения и&nbsp;продолжить до&nbsp;рабочих чертежей и&nbsp;3D. При&nbsp;неизменном задании переход на&nbsp;следующий пакет&nbsp;— с&nbsp;доплатой разницы.</p>
+			</div>
+
+			<article class="std-plan">
+				<p class="std-plan__num z-h3">01.</p>
+				<h3 class="std-plan__name">Дизайн и&nbsp;комплектация</h3>
+				<p class="z-text-md z-muted std-plan__goal">Согласовать планировку и&nbsp;будущий интерьер.</p>
+				<!-- стоимость: пришлёт клиент -->
+				<p class="std-plan__price"><span class="std-plan__price-value">от&nbsp;— ₽</span><span class="std-plan__price-unit">за&nbsp;м²</span></p>
+				<ul class="std-plan__list">
+					<li>Бриф и&nbsp;анализ исходных данных</li>
+					<li>Планировочное решение</li>
+					<li>Палитра, коллажи и&nbsp;визуальные эскизы</li>
+					<li>Спецификация мебели и&nbsp;отделки</li>
+					<li>Технологии и&nbsp;предварительный расчёт</li>
+				</ul>
+				<p class="z-text-sm z-muted std-plan__note">Рабочие строительные чертежи в&nbsp;этот пакет не&nbsp;входят.</p>
+				<a href="#std-final" class="z-btn z-btn--neutral z-btn--lg z-btn--block">Обсудить состав</a>
+			</article>
+			<article class="std-plan std-plan--main">
+				<p class="std-plan__num z-h3">02.</p>
+				<span class="std-plan__badge">Рекомендуем</span>
+				<h3 class="std-plan__name">Готов к&nbsp;ремонту</h3>
+				<p class="z-text-md z-muted std-plan__goal">Передать согласованные решения исполнителю.</p>
+				<p class="std-plan__price"><span class="std-plan__price-value">от&nbsp;— ₽</span><span class="std-plan__price-unit">за&nbsp;м²</span></p>
+				<ul class="std-plan__list">
+					<li>Всё из&nbsp;«Дизайн и&nbsp;комплектация»</li>
+					<li>Базовый альбом рабочих чертежей</li>
+					<li>Планы света, розеток и&nbsp;сантехнических точек</li>
+					<li>Ведомости материалов и&nbsp;работ</li>
+					<li>Цифровой паспорт ремонта для&nbsp;аукциона</li>
+				</ul>
+				<p class="z-text-sm z-muted std-plan__note">Специальные инженерные проекты и&nbsp;согласование перепланировки&nbsp;— отдельно.</p>
+				<a href="#std-final" class="z-btn z-btn--accent z-btn--lg z-btn--block">Обсудить состав</a>
+			</article>
+			<article class="std-plan">
+				<p class="std-plan__num z-h3">03.</p>
+				<h3 class="std-plan__name">Полный проект с&nbsp;3D</h3>
+				<p class="z-text-md z-muted std-plan__goal">Подробно увидеть согласованный интерьер.</p>
+				<p class="std-plan__price"><span class="std-plan__price-value">от&nbsp;— ₽</span><span class="std-plan__price-unit">за&nbsp;м²</span></p>
+				<ul class="std-plan__list">
+					<li>Всё из&nbsp;«Готов к&nbsp;ремонту»</li>
+					<li>Фотореалистичные 3D-визуализации</li>
+					<li>До&nbsp;двух основных ракурсов на&nbsp;помещение</li>
+					<li>Расширенная ведомость комплектации</li>
+					<li>Объединённый электронный альбом</li>
+				</ul>
+				<p class="z-text-sm z-muted std-plan__note">Дополнительные ракурсы и&nbsp;изменения утверждённых решений согласуются отдельно.</p>
+				<a href="#std-final" class="z-btn z-btn--neutral z-btn--lg z-btn--block">Обсудить состав</a>
+			</article>
+		</div>
+	</section>
+
+	<!-- ===================== КАК БУДЕМ РАБОТАТЬ: шаги, как «Как это работает» на главной ===================== -->
+	<section class="z-section z-section--pt0 std-steps">
+		<div class="container z-grid">
+			<div class="z-split-head z-split-head--end">
+				<div class="z-heading">
+					<p class="z-eyebrow">Как будем работать</p>
+					<h2 class="z-h2">Каждое решение согласуем с&nbsp;вами</h2>
+				</div>
+				<p class="z-split-head__text z-text-md z-muted">Автоматический подбор можно использовать как отправную точку. Дизайнер отвечает за&nbsp;индивидуальные решения в&nbsp;согласованном объёме.</p>
+			</div>
+			<ol class="z-steps std-steps__list">
+				<li class="z-steps__item">
+					<span class="z-steps__num z-h3">01.</span>
+					<div class="z-steps__body">
+						<h3 class="z-steps__title z-h3">Знакомимся с&nbsp;задачей</h3>
+						<p class="z-text-md z-muted">Обсуждаем квартиру, референсы и&nbsp;пожелания. Определяем, требуется ли работа дизайнера.</p>
+					</div>
+				</li>
+				<li class="z-steps__item">
+					<span class="z-steps__num z-h3">02.</span>
+					<div class="z-steps__body">
+						<h3 class="z-steps__title z-h3">Согласуем объём</h3>
+						<p class="z-text-md z-muted">Фиксируем состав проекта, стоимость, сроки и&nbsp;исходные данные. После этого начинаем работу.</p>
+					</div>
+				</li>
+				<li class="z-steps__item">
+					<span class="z-steps__num z-h3">03.</span>
+					<div class="z-steps__body">
+						<h3 class="z-steps__title z-h3">Прорабатываем интерьер</h3>
+						<p class="z-text-md z-muted">Согласуем планировку, образ и&nbsp;конкретные решения. Затем готовим документы выбранного пакета.</p>
+					</div>
+				</li>
+				<li class="z-steps__item">
+					<span class="z-steps__num z-h3">04.</span>
+					<div class="z-steps__body">
+						<h3 class="z-steps__title z-h3">Передаём проект</h3>
+						<p class="z-text-md z-muted">Вы&nbsp;получаете согласованный результат. Закупки, выбор исполнителя и&nbsp;сопровождение можно обсудить отдельно.</p>
+					</div>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<!-- ===================== ДИЗАЙН И МАТЕРИАЛЫ РЯДОМ: собственный шоу-рум, команда ===================== -->
+	<section class="z-section std-show">
+		<div class="container z-grid">
+			<div class="std-show__media">
+				<!-- заглушка: фото нового Центра пришлёт клиент -->
+				<div class="std-show__img z-ph" role="img" aria-label="Шоу-рум ZETTA HOME в Центре интерьерных решений"><span class="z-ph__label">Фото нового Центра</span></div>
+				<div class="std-show__badge">
+					<span class="std-show__badge-title">Собственный шоу-рум ZETTA&nbsp;HOME</span>
+					<span class="std-show__badge-text">Москва, Аминьевское шоссе,&nbsp;6</span>
+				</div>
+			</div>
+			<div class="std-show__content">
+				<div class="z-heading">
+					<p class="z-eyebrow">Обсудим в&nbsp;Центре интерьерных решений</p>
+					<h2 class="z-h2">Дизайн и&nbsp;реальные материалы&nbsp;— рядом</h2>
+				</div>
+				<p class="z-text-md z-muted">На&nbsp;встрече можно обсудить будущий проект и&nbsp;посмотреть образцы мебели и&nbsp;отделки вживую&nbsp;— в&nbsp;нашем собственном шоу-руме.</p>
+				<ul class="std-team">
+					<!-- заглушки: фото сотрудников пришлёт клиент -->
+					<li class="std-team__item">
+						<span class="std-team__photo z-ph" role="img" aria-label="Фото дизайнера"><span class="std-team__ph">Фото</span></span>
+						<span class="std-team__role">Дизайнер</span>
+						<span class="std-team__text z-text-sm z-muted">Планировка, образ интерьера и&nbsp;согласование индивидуальных решений.</span>
+					</li>
+					<li class="std-team__item">
+						<span class="std-team__photo z-ph" role="img" aria-label="Фото дизайн-директора"><span class="std-team__ph">Фото</span></span>
+						<span class="std-team__role">Дизайн-директор</span>
+						<span class="std-team__text z-text-sm z-muted">Проверка эстетики, эргономики и&nbsp;качества дизайн-части.</span>
+					</li>
+					<li class="std-team__item">
+						<span class="std-team__photo z-ph" role="img" aria-label="Фото технического специалиста"><span class="std-team__ph">Фото</span></span>
+						<span class="std-team__role">Технические специалисты</span>
+						<span class="std-team__text z-text-sm z-muted">Рабочие чертежи, технологии и&nbsp;техническая часть цифрового паспорта ремонта.</span>
+					</li>
+				</ul>
+				<div class="z-btns z-btns--wrap">
+					<a href="#std-final" class="z-btn z-btn--accent">Обсудить квартиру на&nbsp;встрече</a>
+					<a href="../center/" class="z-btn z-btn--neutral">О&nbsp;Центре</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== FAQ: как на главной (shared z-faq) ===================== -->
+	<section class="z-section z-section--gray z-faq z-faq--v2">
+		<div class="container z-grid">
+			<div class="z-faq__intro">
+				<div class="z-faq__text">
+					<div class="z-heading">
+						<p class="z-eyebrow">Перед обращением</p>
+						<h2 class="z-h2">О&nbsp;проекте и&nbsp;формате работы</h2>
+					</div>
+					<p class="z-text-md z-muted">Не&nbsp;нашли ответ? Позвоните нам по&nbsp;телефону:<br><a href="tel:+74992291915" class="z-faq__phone">+7&nbsp;(499)&nbsp;229-19-15</a>, ежедневно 10:00–21:00</p>
+				</div>
+			</div>
+			<div class="z-faq__list z-faq__list--v2" data-z-faq>
+				<details class="z-faq__item" open><summary>Нужно ли сразу заказывать дизайн-проект?</summary><div class="z-faq__answer">Нет. Начать можно с&nbsp;бесплатного автоматического подбора и&nbsp;предварительного расчёта. На&nbsp;встрече уточним, подходит ли стандартное решение и&nbsp;требуется ли индивидуальная работа дизайнера.</div></details>
+				<details class="z-faq__item"><summary>Адаптация выбранной идеи&nbsp;— всегда платная?</summary><div class="z-faq__answer">Автоматический подбор мебели и&nbsp;материалов по&nbsp;референсу остаётся бесплатным. Если нужно индивидуально изменить планировку, расстановку или&nbsp;образ интерьера, согласуем отдельную работу дизайнера.</div></details>
+				<details class="z-faq__item"><summary>Что делать, если у&nbsp;меня уже есть проект?</summary><div class="z-faq__answer">Загрузите его заранее. Для&nbsp;автоматического подбора мебели, материалов и&nbsp;предварительного расчёта это бесплатно. Изменение самого проекта и&nbsp;его индивидуальная доработка&nbsp;— отдельная задача дизайн-студии. <a href="#" class="z-link">Загрузить дизайн-проект</a></div></details>
+				<details class="z-faq__item"><summary>Ремонт и&nbsp;сопровождение входят в&nbsp;дизайн-проект?</summary><div class="z-faq__answer">Выполнение ремонта, поставки, доставка, монтаж и&nbsp;сопровождение обсуждаются отдельно. Для&nbsp;ремонта через ZETTA&nbsp;HOME исполнителя выбирают на&nbsp;аукционе после замера и&nbsp;подготовки единого задания. <a href="#" class="z-link">Как организован ремонт</a></div></details>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ФИНАЛЬНЫЙ CTA: как на главной (shared z-final) ===================== -->
+	<section class="z-section z-final" id="std-final" data-z-dots>
+		<div class="container">
+			<div class="z-final__card z-grid">
+				<div class="z-dots" aria-hidden="true"></div>
+				<div class="z-final__text">
+					<p class="z-eyebrow">Можно начать с&nbsp;разговора</p>
+					<h2 class="z-final__title">Расскажите о&nbsp;квартире. Определим нужную помощь.</h2>
+					<p class="z-text-md">Необязательно заранее знать, какой пакет вам нужен.</p>
+				</div>
+				<div class="z-final__actions">
+					<a href="../center/" class="z-final__btn z-final__btn--primary">Записаться в&nbsp;Интерьерный центр <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+					<a href="#" class="z-final__btn z-final__btn--dark">У&nbsp;меня уже есть дизайн-проект <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<!-- Футер сайта. Ниже — заглушка только для превью; при переносе в Битрикс удалить -->
+<footer class="preview-footer-stub" aria-hidden="true">
+	<div class="container">
+		<div class="preview-footer-stub__cols"><span></span><span></span><span></span><span></span></div>
+		<p>Футер сайта (заглушка для превью)</p>
+	</div>
+</footer>
+
+<script src="studio.js?v=1" defer></script>
+<script src="../shared/js/z-choice.js?v=1" defer></script>
+<script src="../shared/js/z-faq.js?v=1" defer></script>
+<script src="../shared/js/z-dots.js?v=1" defer></script>
+<!-- временная навигация по страницам макета (только превью; в вёрстку не переносится) -->
+<script src="../preview/nav.js?v=2" defer></script>
+<script src="../shared/js/z-reveal.js?v=1" defer></script>
+</body>
+</html>

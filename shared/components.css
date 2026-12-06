@@ -891,3 +891,235 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	.z-gallery__all { display: none; }
 	.z-gallery__counter { display: block; }
 }
+
+/* ---------- Заглушка фото (v3): место под фото, которое пришлёт клиент ---------- */
+
+.z-ph {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background:
+		repeating-linear-gradient(135deg, rgba(5, 30, 80, .035) 0 12px, transparent 12px 24px),
+		#e4e6ea;
+}
+.z-ph__label {
+	padding: 6px 12px;
+	border-radius: 999px; corner-shape: round;
+	background: rgba(255, 255, 255, .7);
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+	color: var(--z-text-medium);
+}
+
+/* ---------- Выбор ситуации (v3, «С чего начнём?» главной; js/z-choice.js, data-z-choice) ----------
+   Карточки-табы: открыта всегда одна. data-z-choice-animate — плавная смена высоты (FLIP) и каскад контента.
+   Раскладка: шапка слева (4 колонки), карточки 2×2 справа; z-choice--wide — шапка сверху, карточки в ряд на всю ширину. */
+
+.z-choice__head {
+	grid-column: 1 / span 4;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+.z-choice__cards {
+	grid-column: 5 / span 8;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+.z-choice--wide .z-choice__cards {
+	grid-column: 1 / -1;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.z-choice__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: 160px;
+	padding: 32px;
+	border: 1px solid var(--z-border-weak);
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	transition: background-color .2s, border-color .2s;
+}
+.z-choice__card:not(.is-active):hover { border-color: var(--z-border-default); }
+.z-choice__card.is-active {
+	background: var(--z-surface-neutral);
+	border-color: transparent;
+}
+.z-choice__toggle {
+	flex: 1 0 auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 0;
+	border: 0;
+	background: none;
+	text-align: left;
+	cursor: pointer;
+}
+/* вся карточка кликабельна */
+.z-choice__toggle::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+.z-choice__toggle:focus-visible { outline: none; }
+.z-choice__toggle:focus-visible::after { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+.z-choice__more {
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--z-text-medium);
+}
+.z-choice__card.is-active .z-choice__toggle { flex: none; cursor: default; }
+.z-choice__card.is-active .z-choice__toggle::after { display: none; }
+.z-choice__card.is-active .z-choice__more { display: none; }
+.z-choice__body {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 20px;
+	margin-top: 12px;
+}
+.z-choice__body[hidden] { display: none; }
+/* номер слева от заголовка, тем же кеглем, серым — как в шагах z-steps */
+.z-choice__title {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+}
+.z-choice__num {
+	flex: none;
+	font-variant-numeric: tabular-nums;
+	color: var(--z-text-weak);
+	transition: color .5s cubic-bezier(.32, .72, 0, 1);
+}
+.z-choice__copy {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.z-choice .z-choice__lead {
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 500;
+	letter-spacing: -0.2px;
+	color: var(--z-text-strong);
+}
+
+/* анимация раскрытия: высоту анимирует z-choice.js (FLIP), здесь — фон и каскадное появление контента */
+[data-z-choice-animate] .z-choice__card {
+	transition: background-color .5s cubic-bezier(.32, .72, 0, 1), border-color .5s cubic-bezier(.32, .72, 0, 1);
+}
+.z-choice__card.is-animating { overflow: hidden; }
+@keyframes z-choice-reveal {
+	from { opacity: 0; transform: translateY(10px); }
+	to   { opacity: 1; transform: none; }
+}
+.z-choice__card.is-revealing .z-choice__body > * {
+	animation: z-choice-reveal .6s cubic-bezier(.32, .72, 0, 1) both;
+}
+.z-choice__card.is-revealing .z-choice__body > :nth-child(1) { animation-delay: .08s; }
+.z-choice__card.is-revealing .z-choice__body > :nth-child(2) { animation-delay: .16s; }
+.z-choice__card.is-collapsing .z-choice__more {
+	animation: z-fade .5s cubic-bezier(.32, .72, 0, 1) .12s both;
+}
+@media (prefers-reduced-motion: reduce) {
+	.z-choice__card.is-revealing .z-choice__body > *,
+	.z-choice__card.is-collapsing .z-choice__more { animation: none; }
+}
+
+@media (max-width: 1023px) {
+	.z-choice__head, .z-choice__cards { grid-column: 1 / -1; }
+	.z-choice .z-grid { row-gap: 40px; }
+}
+@media (max-width: 767px) {
+	.z-choice .z-grid { row-gap: 24px; }
+	.z-choice__cards,
+	.z-choice--wide .z-choice__cards { grid-template-columns: minmax(0, 1fr); }
+	.z-choice__card { min-height: 0; padding: 24px; }
+	.z-choice .z-choice__lead { line-height: 22px; }
+}
+
+/* ---------- Финальный CTA (v3, с главной): графит футера с тёплым свечением, точечная сетка под курсором ----------
+   Секция: section.z-section.z-final[data-z-dots] > .container > .z-final__card.z-grid
+   (.z-dots + .z-final__text + .z-final__actions). Модуль js/z-dots.js. */
+
+/* плавное движение подсветки сетки */
+@property --gx { syntax: '<percentage>'; inherits: true; initial-value: 72%; }
+@property --gy { syntax: '<percentage>'; inherits: true; initial-value: 40%; }
+
+.z-final {
+	--z-footer-bg: #16181c; /* цвет тёмного футера сайта */
+	--z-dots-color: #ffb4a6;
+	--z-dots-opacity: .35;
+	position: relative;
+	overflow: hidden;
+	padding: calc(var(--z-section) * 1.25) 0;
+	background:
+		radial-gradient(70% 90% at 100% 100%, rgba(232, 67, 48, .32), rgba(232, 67, 48, 0) 70%),
+		radial-gradient(50% 60% at 0% 0%, rgba(232, 67, 48, .08), rgba(232, 67, 48, 0) 70%),
+		var(--z-footer-bg);
+	box-shadow: inset 0 -1px rgba(255, 255, 255, .08); /* тонкая линия на стыке с футером */
+	color: var(--z-text-invert);
+	isolation: isolate;
+}
+.z-final__text {
+	grid-column: 1 / span 7;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+}
+.z-final__title {
+	font-size: 64px;
+	line-height: 68px;
+	font-weight: 400;
+	letter-spacing: -0.045em;
+	color: inherit;
+}
+.z-final__actions {
+	grid-column: 9 / span 4;
+	align-self: end;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.z-final__btn {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 24px;
+	border-radius: calc(8px * var(--z-rk, 1));
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color .3s cubic-bezier(.32, .72, 0, 1), border-color .3s;
+}
+.z-final__btn svg { flex: none; transition: transform .4s cubic-bezier(.32, .72, 0, 1); }
+.z-final__btn:hover svg { transform: translate(2px, -2px); }
+.z-final__text > .z-text-md { max-width: 480px; }
+.z-final .z-final__title { color: #fff; }
+.z-final .z-final__text .z-eyebrow { color: rgba(242, 243, 245, .55); }
+.z-final .z-final__text > .z-text-md { color: rgba(242, 243, 245, .72); }
+/* акцент — только в главной кнопке */
+.z-final__btn--primary { --z-a: var(--z-accent-invert); background: var(--z-accent); }
+.z-final__btn--primary:hover { background: var(--z-accent-strong); }
+.z-final__btn--dark { --z-a: #fff; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.z-final__btn--dark:hover { background: rgba(255, 255, 255, .14); }
+.z-final__btn:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 3px; }
+
+@media (max-width: 1023px) {
+	.z-final__text { grid-column: 1 / -1; }
+	.z-final__actions { grid-column: 1 / span 7; margin-top: 40px; }
+	.z-final__title { font-size: 48px; line-height: 52px; }
+}
+@media (max-width: 767px) {
+	.z-final__title { font-size: 36px; line-height: 40px; letter-spacing: -0.04em; }
+	.z-final__actions { margin-top: 32px; }
+	.z-final__btn { padding: 16px 20px; }
+}

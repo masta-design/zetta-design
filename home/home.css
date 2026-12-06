@@ -68,75 +68,6 @@
 }
 .home-hero__cta { flex: none; }
 
-/* =========================================================================
-   С ЧЕГО НАЧНЁМ
-   ========================================================================= */
-
-.home-start__head {
-	grid-column: 1 / span 4;
-	display: flex;
-	flex-direction: column;
-	gap: 24px;
-}
-.home-start__cards {
-	grid-column: 5 / span 8;
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 8px;
-}
-.home-start__card {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	min-height: 160px;
-	padding: 32px;
-	border: 1px solid var(--z-border-weak);
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	transition: background-color .2s, border-color .2s;
-}
-.home-start__card:not(.is-active):hover { border-color: var(--z-border-default); }
-.home-start__card.is-active {
-	background: var(--z-surface-neutral);
-	border-color: transparent;
-}
-.home-start__toggle {
-	flex: 1 0 auto;
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	gap: 16px;
-	padding: 0;
-	border: 0;
-	background: none;
-	text-align: left;
-	cursor: pointer;
-}
-/* вся карточка кликабельна */
-.home-start__toggle::after {
-	content: '';
-	position: absolute;
-	inset: 0;
-	border-radius: inherit;
-}
-.home-start__toggle:focus-visible { outline: none; }
-.home-start__toggle:focus-visible::after { outline: 2px solid var(--z-accent); outline-offset: 2px; }
-.home-start__more {
-	font-size: 14px;
-	line-height: 20px;
-	color: var(--z-text-medium);
-}
-.home-start__card.is-active .home-start__toggle { flex: none; cursor: default; }
-.home-start__card.is-active .home-start__toggle::after { display: none; }
-.home-start__card.is-active .home-start__more { display: none; }
-.home-start__body {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 20px;
-	margin-top: 12px;
-}
-.home-start__body[hidden] { display: none; }
-.home-start__lead { font-weight: 600; color: var(--z-text-strong); }
 
 /* =========================================================================
    КАК ЭТО РАБОТАЕТ
@@ -991,7 +922,6 @@
 @media (max-width: 1023px) {
 
 	/* Большинство колонок — на всю ширину */
-	.home-start__head, .home-start__cards,
 	.home-how__heading, .home-how__media, .home-how__steps,
 	.home-ideas__intro, .home-ideas__main,
 	.home-picks__scene, .home-picks__product, .home-picks__auto-title, .home-picks__auto-text,
@@ -1006,7 +936,6 @@
 		grid-column: 1 / -1;
 	}
 
-	.home-start .z-grid,
 	.home-repair .z-grid { row-gap: 40px; }
 	.home-hero__bottom {
 		flex-direction: column;
@@ -1083,9 +1012,6 @@
 	.home-hero__step-text { font-size: 13px; }
 	.home-hero__cta { width: 100%; }
 
-	.home-start .z-grid { row-gap: 24px; }
-	.home-start__cards { grid-template-columns: minmax(0, 1fr); }
-	.home-start__card { min-height: 0; padding: 24px; }
 
 	.home-how .z-grid { row-gap: 32px; }
 	.home-ideas .z-grid,
@@ -1332,31 +1258,6 @@
 	.home-hero__bottom { flex-direction: column; align-items: stretch; }
 }
 
-/* ---------- «С чего начнём?»: анимация раскрытия (Apple-like) ----------
-   Высоту анимирует home.js (FLIP), здесь — фон и каскадное появление контента. */
-
-[data-home-tabs-animate] .home-start__card {
-	transition: background-color .5s cubic-bezier(.32, .72, 0, 1), border-color .5s cubic-bezier(.32, .72, 0, 1);
-}
-.home-start__card.is-animating { overflow: hidden; }
-
-@keyframes home-reveal {
-	from { opacity: 0; transform: translateY(10px); }
-	to   { opacity: 1; transform: none; }
-}
-.home-start__card.is-revealing .home-start__body > * {
-	animation: home-reveal .6s cubic-bezier(.32, .72, 0, 1) both;
-}
-.home-start__card.is-revealing .home-start__body > :nth-child(1) { animation-delay: .08s; }
-.home-start__card.is-revealing .home-start__body > :nth-child(2) { animation-delay: .16s; }
-.home-start__card.is-collapsing .home-start__more {
-	animation: z-fade .5s cubic-bezier(.32, .72, 0, 1) .12s both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.home-start__card.is-revealing .home-start__body > *,
-	.home-start__card.is-collapsing .home-start__more { animation: none; }
-}
 
 /* Номер шага — на одной линии с заголовком, а не с подписью главы над ним
    (подпись 16px + зазор 12px − 8px = 20px) */
@@ -1897,61 +1798,6 @@
 .home-about2__note { max-width: 520px; }
 
 
-/* ---------- Финальный CTA: однородный акцентный фон + точечная сетка под курсором ---------- */
-
-.home-final {
-	--z-footer-bg: #16181c; /* цвет тёмного футера сайта */
-	position: relative;
-	overflow: hidden;
-	padding: calc(var(--z-section) * 1.25) 0;
-	background: var(--z-footer-bg);
-	color: var(--z-text-invert);
-	isolation: isolate;
-}
-
-/* Точечная сетка (финальный CTA): точки видны только вокруг курсора и к краю круга
-   полностью растворяются. Позиция — --gx/--gy на секции (home.js, data-z-dots). */
-@property --gx { syntax: '<percentage>'; inherits: true; initial-value: 72%; }
-@property --gy { syntax: '<percentage>'; inherits: true; initial-value: 40%; }
-/* на тёмном — сдержаннее */
-
-.home-final__text {
-	grid-column: 1 / span 7;
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 24px;
-}
-.home-final__title {
-	font-size: 64px;
-	line-height: 68px;
-	font-weight: 400;
-	letter-spacing: -0.045em;
-	color: inherit;
-}
-
-.home-final__actions {
-	grid-column: 9 / span 4;
-	align-self: end;
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-}
-.home-final__btn {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
-	padding: 20px 24px;
-	border-radius: calc(8px * var(--z-rk, 1));
-	font-size: 16px;
-	line-height: 24px;
-	font-weight: 500;
-	text-decoration: none;
-	transition: background-color .3s cubic-bezier(.32, .72, 0, 1), border-color .3s;
-}
-.home-final__btn svg { flex: none; transition: transform .4s cubic-bezier(.32, .72, 0, 1); }
-.home-final__btn:hover svg { transform: translate(2px, -2px); }
 
 
 
@@ -2004,9 +1850,6 @@
 	.home-about2__content { grid-column: 6 / span 7; }
 	.home-about2__value { font-size: 72px; line-height: 72px; }
 
-	.home-final__text { grid-column: 1 / -1; }
-	.home-final__actions { grid-column: 1 / span 7; margin-top: 40px; }
-	.home-final__title { font-size: 48px; line-height: 52px; }
 
 	.home-visit .home-visit__main,
 	.home-place__map { grid-column: 1 / -1; }
@@ -2053,9 +1896,6 @@
 	.home-about2__value { font-size: 64px; line-height: 64px; }
 	.home-about2__fact { gap: 16px; margin: 0; }
 
-	.home-final__title { font-size: 36px; line-height: 40px; letter-spacing: -0.04em; }
-	.home-final__actions { margin-top: 32px; }
-	.home-final__btn { padding: 16px 20px; }
 
 
 	/* Категории — горизонтальная карусель со снапом */
@@ -2166,34 +2006,6 @@
 	.home-hero__thought-glare { display: none; }
 }
 
-/* ---------- «С чего начнём?»: номер ситуации, подзаголовок и текст в раскрытой карточке ---------- */
-/* номер слева от заголовка, тем же кеглем, серым — как в шагах «Как это работает» */
-.home-start__title {
-	display: flex;
-	align-items: baseline;
-	gap: 6px;
-}
-.home-start__num {
-	flex: none;
-	font-variant-numeric: tabular-nums;
-	color: var(--z-text-weak);
-	transition: color .5s cubic-bezier(.32, .72, 0, 1);
-}
-.home-start__copy {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-}
-.home-start .home-start__lead {
-	font-size: 16px;
-	line-height: 24px;
-	font-weight: 500;
-	letter-spacing: -0.2px;
-	color: var(--z-text-strong);
-}
-@media (max-width: 767px) {
-	.home-start .home-start__lead { line-height: 22px; }
-}
 
 /* ---------- «Как это работает»: заголовок + подпись в строку, видео во всю ширину, шаги в 4 колонки ---------- */
 .home-how .home-how__heading { grid-column: 1 / span 7; }
@@ -2713,27 +2525,6 @@
 /* во время просмотра: без подписей, видео целиком */
 .home-about2__video.is-playing .home-about2__img { object-position: 50% 50%; transform: none; }
 
-/* ---------- Финальный CTA: графит (цвет футера) с мягким тёплым свечением из угла ---------- */
-/* вместо красного фона на весь экран: бренд читается, но спокойно; блок переходит в тёмный футер */
-.home-final {
-	--z-dots-color: #ffb4a6;
-	--z-dots-opacity: .35;
-	background:
-		radial-gradient(70% 90% at 100% 100%, rgba(232, 67, 48, .32), rgba(232, 67, 48, 0) 70%),
-		radial-gradient(50% 60% at 0% 0%, rgba(232, 67, 48, .08), rgba(232, 67, 48, 0) 70%),
-		var(--z-footer-bg);
-	box-shadow: inset 0 -1px rgba(255, 255, 255, .08); /* тонкая линия на стыке с футером */
-}
-.home-final__text > .z-text-md { max-width: 480px; }
-.home-final .home-final__title { color: #fff; }
-.home-final .home-final__text .z-eyebrow { color: rgba(242, 243, 245, .55); }
-.home-final .home-final__text > .z-text-md { color: rgba(242, 243, 245, .72); }
-/* акцент — только в главной кнопке */
-.home-final__btn--primary { --z-a: var(--z-accent-invert); background: var(--z-accent); }
-.home-final__btn--primary:hover { background: var(--z-accent-strong); }
-.home-final__btn--dark { --z-a: #fff; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
-.home-final__btn--dark:hover { background: rgba(255, 255, 255, .14); }
-.home-final__btn:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 3px; }
 
 /* заглушка футера для превью — удалить при переносе в Битрикс */
 .home-footer-stub {

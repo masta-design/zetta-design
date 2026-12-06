@@ -4,7 +4,8 @@
 	'use strict';
 	var PAGES = [
 		{ slug: 'home', title: 'Главная' },
-		{ slug: 'center', title: 'Центр интерьерных решений' }
+		{ slug: 'center', title: 'Центр интерьерных решений' },
+		{ slug: 'studio', title: 'Дизайн-студия' }
 	];
 
 	var path = location.pathname;

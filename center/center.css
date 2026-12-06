@@ -4,26 +4,6 @@
    Скругления — calc(Rpx * var(--z-rk, 1)); круги и пилюли — corner-shape: round.
    Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
 
-/* ---------- Заглушка фото (картинки пришлёт клиент) ---------- */
-
-.ctr-ph {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	background:
-		repeating-linear-gradient(135deg, rgba(5, 30, 80, .035) 0 12px, transparent 12px 24px),
-		#e4e6ea;
-}
-.ctr-ph__label {
-	padding: 6px 12px;
-	border-radius: 999px; corner-shape: round;
-	background: rgba(255, 255, 255, .7);
-	font-size: 14px;
-	line-height: 20px;
-	font-weight: 500;
-	color: var(--z-text-medium);
-}
-
 /* ---------- Список с галочками / плюсами ---------- */
 
 .ctr-checks > li {

@@ -13,8 +13,8 @@
 <!-- общий слой ZETTA, затем стили страницы -->
 <link rel="stylesheet" href="../shared/tokens.css?v=1">
 <link rel="stylesheet" href="../shared/base.css?v=1">
-<link rel="stylesheet" href="../shared/components.css?v=2">
-<link rel="stylesheet" href="center.css?v=3">
+<link rel="stylesheet" href="../shared/components.css?v=3">
+<link rel="stylesheet" href="center.css?v=4">
 <!-- до первой отрисовки прячем блоки ниже первого экрана, пока z-reveal.js не расставит появление; страховка — 3 с -->
 <script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
 </head>
@@ -44,7 +44,7 @@
 
 			<div class="z-hero__media ctr-hero__media">
 				<!-- заглушка: фото экспозиции Центра пришлёт клиент (широкое ≈21:9 и квадратное для телефона) -->
-				<div class="z-hero__img ctr-ph" role="img" aria-label="Экспозиция Центра интерьерных решений"><span class="ctr-ph__label">Фото экспозиции Центра</span></div>
+				<div class="z-hero__img z-ph" role="img" aria-label="Экспозиция Центра интерьерных решений"><span class="z-ph__label">Фото экспозиции Центра</span></div>
 				<div class="ctr-hero__card">
 					<p class="z-eyebrow ctr-hero__card-eyebrow">После визита</p>
 					<p class="ctr-hero__card-title">Решения, с&nbsp;которыми можно двигаться дальше</p>
@@ -255,7 +255,7 @@
 		<div class="container z-grid">
 			<figure class="ctr-place__media">
 				<!-- заглушка: фото входа в Центр пришлёт клиент -->
-				<div class="ctr-place__img ctr-ph" role="img" aria-label="Вход в Центр интерьерных решений ZETTA HOME"><span class="ctr-ph__label">Фото входа в&nbsp;Центр</span></div>
+				<div class="ctr-place__img z-ph" role="img" aria-label="Вход в Центр интерьерных решений ZETTA HOME"><span class="z-ph__label">Фото входа в&nbsp;Центр</span></div>
 				<figcaption class="z-text-sm z-muted">Вход в&nbsp;Центр&nbsp;— ориентируйтесь на&nbsp;вывеску ZETTA&nbsp;HOME.</figcaption>
 			</figure>
 			<div class="ctr-place__info">
@@ -335,7 +335,7 @@
 		<div class="container z-grid">
 			<div class="ctr-before__media">
 				<!-- заглушка: фото (например, менеджер с подборкой или стол с образцами) пришлёт клиент -->
-				<div class="ctr-before__img ctr-ph" role="img" aria-label="Встреча с менеджером в Центре"><span class="ctr-ph__label">Фото встречи в&nbsp;Центре</span></div>
+				<div class="ctr-before__img z-ph" role="img" aria-label="Встреча с менеджером в Центре"><span class="z-ph__label">Фото встречи в&nbsp;Центре</span></div>
 			</div>
 			<div class="ctr-before__content">
 				<div class="z-heading">
@@ -371,7 +371,7 @@
 <script src="center.js?v=1" defer></script>
 <script src="../shared/js/z-gallery.js?v=1" defer></script>
 <!-- временная навигация по страницам макета (только превью; в вёрстку не переносится) -->
-<script src="../preview/nav.js?v=1" defer></script>
+<script src="../preview/nav.js?v=2" defer></script>
 <script src="../shared/js/z-reveal.js?v=1" defer></script>
 </body>
 </html>

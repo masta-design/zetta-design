@@ -1,0 +1,57 @@
+/* ZETTA shared — выбор ситуации (z-choice): карточки-табы, открыта всегда одна.
+ * Корень [data-z-choice] > .z-choice__card > .z-choice__toggle + .z-choice__body.
+ * data-z-choice-animate — плавная смена высоты карточек (FLIP) + каскадное появление контента. */
+(function () {
+	'use strict';
+
+	var EASE = 'cubic-bezier(.32, .72, 0, 1)';
+	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	document.querySelectorAll('[data-z-choice]').forEach(function (root) {
+		var cards = Array.prototype.slice.call(root.querySelectorAll('.z-choice__card'));
+		var animate = root.hasAttribute('data-z-choice-animate') && !reduceMotion && !!Element.prototype.animate;
+
+		cards.forEach(function (card) {
+			var toggle = card.querySelector('.z-choice__toggle');
+			toggle.addEventListener('click', function () {
+				if (card.classList.contains('is-active')) return;
+
+				// First: высоты до переключения
+				var before = animate ? cards.map(function (c) { return c.getBoundingClientRect().height; }) : null;
+				var prev = root.querySelector('.z-choice__card.is-active');
+
+				cards.forEach(function (other) {
+					var isCurrent = other === card;
+					other.classList.toggle('is-active', isCurrent);
+					other.querySelector('.z-choice__toggle').setAttribute('aria-expanded', String(isCurrent));
+					other.querySelector('.z-choice__body').hidden = !isCurrent;
+				});
+
+				if (!animate) return;
+
+				// Last + Invert + Play: анимируем высоту от старой к новой
+				cards.forEach(function (c, i) {
+					var after = c.getBoundingClientRect().height;
+					if (Math.abs(after - before[i]) < 1) return;
+					c.classList.add('is-animating');
+					var anim = c.animate(
+						[{ height: before[i] + 'px' }, { height: after + 'px' }],
+						{ duration: 560, easing: EASE }
+					);
+					anim.onfinish = anim.oncancel = function () { c.classList.remove('is-animating'); };
+				});
+
+				// Каскадное появление контента и «Подробнее» у свернувшейся карточки
+				card.classList.remove('is-revealing');
+				if (prev) prev.classList.remove('is-collapsing');
+				void card.offsetWidth; // перезапуск CSS-анимации
+				card.classList.add('is-revealing');
+				if (prev) prev.classList.add('is-collapsing');
+				setTimeout(function () {
+					card.classList.remove('is-revealing');
+					if (prev) prev.classList.remove('is-collapsing');
+				}, 900);
+			});
+		});
+	});
+})();

@@ -13,8 +13,8 @@
 <!-- общий слой ZETTA, затем стили страницы -->
 <link rel="stylesheet" href="../shared/tokens.css?v=1">
 <link rel="stylesheet" href="../shared/base.css?v=1">
-<link rel="stylesheet" href="../shared/components.css?v=2">
-<link rel="stylesheet" href="home.css?v=156">
+<link rel="stylesheet" href="../shared/components.css?v=3">
+<link rel="stylesheet" href="home.css?v=157">
 <!-- до первой отрисовки прячем всё ниже хиро, пока z-reveal.js не расставит анимацию появления (иначе на больших экранах
      первый блок под хиро мелькает: виден → скрыт → проявляется). Страховка: через 3 с класс снимается в любом случае -->
 <script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
@@ -85,60 +85,60 @@
 	</section>
 
 	<!-- ===================== С ЧЕГО НАЧНЁМ ===================== -->
-	<section class="z-section home-start">
+	<section class="z-section z-choice home-start">
 		<div class="container z-grid">
-			<div class="home-start__head">
+			<div class="z-choice__head">
 				<h2 class="z-h2">С&nbsp;чего начнём?</h2>
 				<p class="z-text-md z-muted">Выберите вашу ситуацию</p>
 			</div>
-			<div class="home-start__cards" data-home-tabs data-home-tabs-animate>
-				<div class="home-start__card is-active">
-					<button type="button" class="home-start__toggle" aria-expanded="true" aria-controls="home-start-1">
-						<span class="home-start__title"><span class="home-start__num z-h3">01.</span><span class="z-h3">В&nbsp;поиске идеи</span></span>
-						<span class="home-start__more">Подробнее</span>
+			<div class="z-choice__cards" data-z-choice data-z-choice-animate>
+				<div class="z-choice__card is-active">
+					<button type="button" class="z-choice__toggle" aria-expanded="true" aria-controls="z-choice-1">
+						<span class="z-choice__title"><span class="z-choice__num z-h3">01.</span><span class="z-h3">В&nbsp;поиске идеи</span></span>
+						<span class="z-choice__more">Подробнее</span>
 					</button>
-					<div class="home-start__body" id="home-start-1">
-						<div class="home-start__copy">
-							<p class="home-start__lead">Начните с&nbsp;интерьера, в&nbsp;котором хочется жить.</p>
+					<div class="z-choice__body" id="z-choice-1">
+						<div class="z-choice__copy">
+							<p class="z-choice__lead">Начните с&nbsp;интерьера, в&nbsp;котором хочется жить.</p>
 							<p class="z-text-md z-muted">Сохраните понравившиеся идеи. Свяжем их&nbsp;с&nbsp;планировкой, материалами и&nbsp;бюджетом вашей квартиры.</p>
 						</div>
 						<a href="#" class="z-btn z-btn--secondary">Выбрать идеи</a>
 					</div>
 				</div>
-				<div class="home-start__card">
-					<button type="button" class="home-start__toggle" aria-expanded="false" aria-controls="home-start-2">
-						<span class="home-start__title"><span class="home-start__num z-h3">02.</span><span class="z-h3">Проект уже есть</span></span>
-						<span class="home-start__more">Подробнее</span>
+				<div class="z-choice__card">
+					<button type="button" class="z-choice__toggle" aria-expanded="false" aria-controls="z-choice-2">
+						<span class="z-choice__title"><span class="z-choice__num z-h3">02.</span><span class="z-h3">Проект уже есть</span></span>
+						<span class="z-choice__more">Подробнее</span>
 					</button>
-					<div class="home-start__body" id="home-start-2" hidden>
-						<div class="home-start__copy">
-							<p class="home-start__lead">Продолжим с&nbsp;вашего дизайн-проекта.</p>
+					<div class="z-choice__body" id="z-choice-2" hidden>
+						<div class="z-choice__copy">
+							<p class="z-choice__lead">Продолжим с&nbsp;вашего дизайн-проекта.</p>
 							<p class="z-text-md z-muted">Подберём мебель и&nbsp;отделочные материалы под&nbsp;ваш дизайн-проект. Подготовим исходные данные для&nbsp;его реализации.</p>
 						</div>
 						<a href="#" class="z-btn z-btn--secondary">Подобрать комплектацию</a>
 					</div>
 				</div>
-				<div class="home-start__card">
-					<button type="button" class="home-start__toggle" aria-expanded="false" aria-controls="home-start-3">
-						<span class="home-start__title"><span class="home-start__num z-h3">03.</span><span class="z-h3">Нужны работы</span></span>
-						<span class="home-start__more">Подробнее</span>
+				<div class="z-choice__card">
+					<button type="button" class="z-choice__toggle" aria-expanded="false" aria-controls="z-choice-3">
+						<span class="z-choice__title"><span class="z-choice__num z-h3">03.</span><span class="z-h3">Нужны работы</span></span>
+						<span class="z-choice__more">Подробнее</span>
 					</button>
-					<div class="home-start__body" id="home-start-3" hidden>
-						<div class="home-start__copy">
-							<p class="home-start__lead">От&nbsp;предварительной сметы&nbsp;— к&nbsp;ремонту под&nbsp;контролем.</p>
+					<div class="z-choice__body" id="z-choice-3" hidden>
+						<div class="z-choice__copy">
+							<p class="z-choice__lead">От&nbsp;предварительной сметы&nbsp;— к&nbsp;ремонту под&nbsp;контролем.</p>
 							<p class="z-text-md z-muted">Подберём технологии ремонта, рассчитаем смету и&nbsp;уточним её&nbsp;после замера. Проведём аукцион подрядчиков&nbsp;— вы&nbsp;сравните предложения и&nbsp;выберете исполнителя.</p>
 						</div>
 						<a href="#" class="z-btn z-btn--secondary">Посмотреть путь ремонта</a>
 					</div>
 				</div>
-				<div class="home-start__card">
-					<button type="button" class="home-start__toggle" aria-expanded="false" aria-controls="home-start-4">
-						<span class="home-start__title"><span class="home-start__num z-h3">04.</span><span class="z-h3">Выбираю наполнение</span></span>
-						<span class="home-start__more">Подробнее</span>
+				<div class="z-choice__card">
+					<button type="button" class="z-choice__toggle" aria-expanded="false" aria-controls="z-choice-4">
+						<span class="z-choice__title"><span class="z-choice__num z-h3">04.</span><span class="z-h3">Выбираю наполнение</span></span>
+						<span class="z-choice__more">Подробнее</span>
 					</button>
-					<div class="home-start__body" id="home-start-4" hidden>
-						<div class="home-start__copy">
-							<p class="home-start__lead">Подберём всё необходимое для&nbsp;вашей квартиры.</p>
+					<div class="z-choice__body" id="z-choice-4" hidden>
+						<div class="z-choice__copy">
+							<p class="z-choice__lead">Подберём всё необходимое для&nbsp;вашей квартиры.</p>
 							<p class="z-text-md z-muted">Кухня, мебель, отделочные материалы и&nbsp;сантехника&nbsp;— под&nbsp;выбранный интерьер или&nbsp;ваш дизайн-проект. Все позиции соберём в&nbsp;единую комплектацию.</p>
 						</div>
 						<a href="#" class="z-btn z-btn--secondary">Подобрать под&nbsp;мой проект</a>
@@ -951,18 +951,18 @@
 
 	<!-- ===================== ФИНАЛЬНЫЙ CTA (v2): спокойный вариант под тёмный футер ===================== -->
 	<!-- графит (цвет футера) с мягким тёплым свечением из угла; точечная сетка подсвечивается под курсором (home.js, data-z-dots) -->
-	<section class="z-section home-final" data-z-dots>
+	<section class="z-section z-final" data-z-dots>
 		<div class="container">
-			<div class="home-final__card z-grid">
+			<div class="z-final__card z-grid">
 				<div class="z-dots" aria-hidden="true"></div>
-				<div class="home-final__text">
+				<div class="z-final__text">
 					<p class="z-eyebrow">Начните с&nbsp;вашей квартиры</p>
-					<h2 class="home-final__title">Одна задача сегодня. Целый интерьер&nbsp;— дальше.</h2>
+					<h2 class="z-final__title">Одна задача сегодня. Целый интерьер&nbsp;— дальше.</h2>
 					<p class="z-text-md">Расскажите, что у&nbsp;вас уже есть и&nbsp;что нужно решить. Начнём с&nbsp;подходящего вам шага.</p>
 				</div>
-				<div class="home-final__actions">
-					<a href="#" class="home-final__btn home-final__btn--primary">Обсудить мой проект <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-					<a href="#" class="home-final__btn home-final__btn--dark">Сначала посмотреть идеи <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+				<div class="z-final__actions">
+					<a href="#" class="z-final__btn z-final__btn--primary">Обсудить мой проект <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+					<a href="#" class="z-final__btn z-final__btn--dark">Сначала посмотреть идеи <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 				</div>
 			</div>
 		</div>
@@ -978,14 +978,15 @@
 	</div>
 </footer>
 
-<script src="home.js?v=44" defer></script>
+<script src="home.js?v=45" defer></script>
+<script src="../shared/js/z-choice.js?v=1" defer></script>
 <script src="../shared/js/z-faq.js?v=1" defer></script>
 <script src="../shared/js/z-video.js?v=1" defer></script>
 <script src="../shared/js/z-fav.js?v=1" defer></script>
 <script src="../shared/js/z-dots.js?v=1" defer></script>
 <script src="../shared/js/z-gallery.js?v=1" defer></script>
 <!-- временная навигация по страницам макета (только превью; в вёрстку не переносится) -->
-<script src="../preview/nav.js?v=1" defer></script>
+<script src="../preview/nav.js?v=2" defer></script>
 <script src="../shared/js/z-reveal.js?v=1" defer></script>
 </body>
 </html>

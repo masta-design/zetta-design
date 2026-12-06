@@ -1,0 +1,365 @@
+/* ZETTA HOME — Дизайн-студия: стили страницы.
+   Подключать после shared/tokens.css, base.css, components.css.
+   Классы страницы — с префиксом std-, общие — z- (shared/README.md). Токены — только var(--z-*).
+   Скругления — calc(Rpx * var(--z-rk, 1)); круги и пилюли — corner-shape: round.
+   Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
+
+/* =========================================================================
+   ХИРО: раскладка — shared (.z-hero); на фото — подпись к образу
+   ========================================================================= */
+
+.z-hero--intro .std-hero__eyebrow { animation: z-intro-soft .63s cubic-bezier(.22, 1, .36, 1) backwards; }
+.std-hero__note { margin-top: -8px; max-width: 420px; }
+
+/* затемнение снизу — под подписью */
+.std-hero__media::after {
+	content: '';
+	position: absolute;
+	inset: 45% 0 0;
+	background: linear-gradient(to bottom, rgba(22, 24, 28, 0), rgba(22, 24, 28, .55));
+	pointer-events: none;
+}
+.std-hero__caption {
+	position: absolute;
+	z-index: 1;
+	left: 40px;
+	bottom: 36px;
+	max-width: 420px;
+	color: #fff;
+}
+.std-hero__caption-title {
+	font-size: 32px;
+	line-height: 38px;
+	font-weight: 400;
+	letter-spacing: -0.03em;
+}
+.std-hero__caption-note {
+	margin-top: 16px;
+	font-size: 14px;
+	line-height: 20px;
+	color: rgba(255, 255, 255, .72);
+}
+.z-hero--intro .std-hero__caption { animation: z-intro-soft .7s cubic-bezier(.22, 1, .36, 1) .6s backwards; }
+@media (prefers-reduced-motion: reduce) {
+	.z-hero--intro .std-hero__eyebrow,
+	.z-hero--intro .std-hero__caption { animation: none; }
+}
+
+/* =========================================================================
+   СИСТЕМА ПОДБИРАЕТ / ДИЗАЙНЕР: заголовок слева (залипает), два острова справа
+   ========================================================================= */
+
+.std-help__head {
+	grid-column: 1 / span 5;
+	align-self: start;
+	position: sticky;
+	top: calc(var(--z-sticky-top, 0px) + 32px);
+}
+.std-help__list {
+	grid-column: 7 / span 6;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.std-help__card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 40px;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-surface-neutral);
+}
+.std-help__card > .z-btn { margin-top: 8px; }
+/* работа дизайнера — главный вариант на этой странице: белый остров с рамкой, метка акцентом */
+.std-help__card--designer {
+	background: var(--z-surface-island);
+	box-shadow: inset 0 0 0 1px var(--z-border-weak);
+}
+.std-help__card--designer .std-help__tag { color: var(--z-accent); }
+
+/* =========================================================================
+   ЧТО ВЫ ПОЛУЧАЕТЕ: планировка, образ, наполнение
+   ========================================================================= */
+
+.std-result .z-grid { row-gap: var(--z-gap); }
+.std-result__item { margin: 0; }
+.std-result__item--plan { grid-column: 1 / span 4; }
+.std-result__item--look { grid-column: 5 / span 5; }
+.std-result__media {
+	height: 340px;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	overflow: hidden;
+	background: var(--z-surface-island);
+}
+.std-result__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.std-result__media--plan { padding: 20px; }
+.std-result__media--plan img { object-fit: contain; }
+.std-result__caption {
+	display: flex;
+	gap: 12px;
+	margin-top: 16px;
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 500;
+}
+.std-result__num { color: var(--z-accent); font-variant-numeric: tabular-nums; }
+
+.std-result__fill {
+	grid-column: 10 / span 3;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 28px;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-surface-island);
+}
+.std-result__products {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	margin: auto 0 0;
+	padding: 0;
+	list-style: none;
+}
+.z-page .std-result__products > li { margin: 0; padding: 0; }
+.std-result__products > li::before { content: none; }
+.std-result__products img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: calc(8px * var(--z-rk, 1));
+	box-shadow: inset 0 0 0 1px var(--z-border-weak);
+	background: #fff;
+}
+.std-result__note { grid-column: 1 / span 5; }
+
+/* =========================================================================
+   ТРИ УРОВНЯ: тарифы, центральный выделен
+   ========================================================================= */
+
+.std-plans .z-grid { align-items: stretch; }
+.std-plan {
+	grid-column: span 4;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	padding: 40px 32px 32px;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-surface-neutral);
+}
+.std-plan__num { color: var(--z-text-weak); font-variant-numeric: tabular-nums; }
+.std-plan__name {
+	margin-top: 16px;
+	font-size: 32px;
+	line-height: 36px;
+	font-weight: 400;
+	letter-spacing: -0.035em;
+}
+.std-plan__goal { margin-top: 12px; min-height: 48px; }
+.std-plan__price {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	margin-top: 32px;
+	padding-top: 24px;
+	border-top: 1px solid var(--z-border-weak);
+}
+.std-plan__price-value {
+	font-size: 32px;
+	line-height: 36px;
+	font-weight: 500;
+	letter-spacing: -0.03em;
+	white-space: nowrap;
+}
+.std-plan__price-unit { font-size: 14px; line-height: 20px; color: var(--z-text-medium); }
+.std-plan__list {
+	margin: 24px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.z-page .std-plan__list > li {
+	position: relative;
+	margin: 0;
+	padding: 12px 0 12px 28px;
+	border-top: 1px solid var(--z-border-weak);
+	font-size: 16px;
+	line-height: 24px;
+}
+.std-plan__list > li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 16px;
+	width: 16px;
+	height: 16px;
+	background: var(--z-accent);
+	-webkit-mask: url(icons/check.svg) center / contain no-repeat;
+	mask: url(icons/check.svg) center / contain no-repeat;
+}
+.std-plan__list > li:first-child::before { background: var(--z-text-weak); } /* «Всё из …» — серым */
+.std-plan__note { margin: 16px 0 32px; }
+.std-plan > .z-btn { margin-top: auto; }
+
+/* выделенный тариф: белый остров с акцентной рамкой и меткой */
+.std-plan--main {
+	background: var(--z-surface-island);
+	box-shadow: inset 0 0 0 2px var(--z-accent), 0 24px 48px -24px rgba(5, 30, 80, .24);
+}
+.std-plan--main .std-plan__num { color: var(--z-accent); }
+.std-plan__badge {
+	position: absolute;
+	top: 40px;
+	right: 32px;
+	padding: 4px 12px;
+	border-radius: 999px; corner-shape: round;
+	background: var(--z-accent);
+	color: var(--z-accent-invert);
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+/* =========================================================================
+   ШОУ-РУМ И КОМАНДА
+   ========================================================================= */
+
+.std-show .z-grid { align-items: center; }
+.std-show__media {
+	grid-column: 1 / span 6;
+	position: relative;
+}
+.std-show__img {
+	height: 640px;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+}
+.std-show__badge {
+	position: absolute;
+	left: 24px;
+	bottom: 24px;
+	display: flex;
+	flex-direction: column;
+	padding: 14px 20px;
+	border-radius: calc(12px * var(--z-rk, 1));
+	background: rgba(255, 255, 255, .88);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	box-shadow: 0 12px 32px -16px rgba(5, 30, 80, .24);
+}
+.std-show__badge-title {
+	padding-left: 18px;
+	position: relative;
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 600;
+}
+.std-show__badge-title::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 8px;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%; corner-shape: round;
+	background: var(--z-accent);
+}
+.std-show__badge-text { padding-left: 18px; font-size: 14px; line-height: 20px; color: var(--z-text-medium); }
+
+.std-show__content {
+	grid-column: 8 / span 5;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+}
+.std-team {
+	align-self: stretch;
+	margin: 8px 0;
+	padding: 0;
+	list-style: none;
+}
+.z-page .std-team__item {
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr);
+	column-gap: 16px;
+	row-gap: 2px;
+	align-items: center;
+	margin: 0;
+	padding: 16px 0;
+	border-top: 1px solid var(--z-border-weak);
+}
+.std-team__item::before { content: none; }
+.std-team__item:last-child { border-bottom: 1px solid var(--z-border-weak); }
+.std-team__photo {
+	grid-row: span 2;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%; corner-shape: round;
+}
+.std-team__ph { font-size: 11px; line-height: 14px; color: var(--z-text-medium); }
+.std-team__role { align-self: end; font-size: 16px; line-height: 24px; font-weight: 500; }
+.std-team__text { align-self: start; }
+
+/* =========================================================================
+   АДАПТИВ
+   ========================================================================= */
+
+@media (max-width: 1439px) {
+	.std-result__item--plan { grid-column: 1 / span 6; }
+	.std-result__item--look { grid-column: 7 / span 6; }
+	.std-result__fill { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--z-gap); }
+	.std-result__fill > .z-eyebrow, .std-result__fill > .z-h3 { grid-column: 1; }
+	.std-result__fill > .std-result__products { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+	.std-result__fill > .z-text-sm { grid-column: 1; }
+	.std-plan { padding: 32px 24px 24px; }
+	.std-plan__badge { top: 32px; right: 24px; }
+}
+
+@media (max-width: 1023px) {
+	.std-help__head, .std-help__list { grid-column: 1 / -1; }
+	.std-help__head { position: static; margin-bottom: 40px; }
+	.std-help__card { padding: 32px; }
+
+	.std-result__note { grid-column: 1 / -1; }
+
+	.std-plans .z-grid { row-gap: var(--z-gap); }
+	.std-plan { grid-column: 1 / -1; }
+	.std-plan__goal { min-height: 0; }
+
+	.std-show .z-grid { row-gap: 40px; }
+	.std-show__media, .std-show__content { grid-column: 1 / -1; }
+	.std-show__img { height: 480px; }
+
+	.std-hero__caption { left: 32px; bottom: 28px; }
+}
+
+@media (max-width: 767px) {
+	.std-hero__media::after { display: none; }
+	.std-hero__caption { position: static; max-width: none; color: var(--z-text-strong); }
+	.std-hero__caption-title { font-size: 20px; line-height: 26px; }
+	.std-hero__caption-note { margin-top: 4px; color: var(--z-text-medium); }
+
+	.std-help__head { margin-bottom: 24px; }
+	.std-help__card { padding: 24px; }
+
+	.std-result__item--plan, .std-result__item--look { grid-column: 1 / -1; }
+	.std-result__media { height: 260px; }
+	.std-result__fill { display: flex; padding: 24px; }
+	.std-result__fill > .std-result__products { margin: 0; }
+
+	.std-plan { padding: 24px; }
+	.std-plan__badge { top: 24px; right: 24px; }
+	.std-plan__name { font-size: 28px; line-height: 32px; }
+	.std-plan__price-value { font-size: 28px; line-height: 32px; }
+
+	.std-show__img { height: 360px; }
+	.std-show__badge { left: 16px; right: 16px; bottom: 16px; }
+}

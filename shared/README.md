@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **2** (2026-12-06; хиро, шаги, путь визита, галерея — для страницы Центра).
+Версия: **3** (2026-12-06; выбор ситуации, финальный CTA, заглушка фото — для страницы Дизайн-студии).
 Список изменений — внизу. Номер версии поднимаем при каждом изменении, которое затрагивает страницы.
 
 ## Подключение
@@ -10,7 +10,7 @@
 
 <link rel="stylesheet" href="../shared/tokens.css?v=1">
 <link rel="stylesheet" href="../shared/base.css?v=1">
-<link rel="stylesheet" href="../shared/components.css?v=2">
+<link rel="stylesheet" href="../shared/components.css?v=3">
 <link rel="stylesheet" href="<страница>.css?v=1">
 
 <!-- в <head>: прячет блоки ниже первого экрана, пока z-reveal.js не расставит появление -->
@@ -18,6 +18,7 @@
 
 <!-- в конце body: сначала скрипт страницы (задаёт window.Z_REVEAL), потом модули -->
 <script src="<страница>.js?v=1" defer></script>
+<script src="../shared/js/z-choice.js?v=1" defer></script>  <!-- если есть выбор ситуации z-choice -->
 <script src="../shared/js/z-faq.js?v=1" defer></script>     <!-- если есть FAQ -->
 <script src="../shared/js/z-video.js?v=1" defer></script>   <!-- если есть видео с заставкой -->
 <script src="../shared/js/z-fav.js?v=1" defer></script>     <!-- если есть «Избранное» -->
@@ -131,6 +132,35 @@
 **Галерея** (v2, `js/z-gallery.js`): мозаика 5 фото (`z-gallery__item--main` + 4), пилюля «Ещё N» `z-gallery__all`;
 на телефоне лента со снапом и счётчик `[data-z-gallery-current]`. Корень — `div.z-gallery[data-z-gallery]` > `.z-gallery__track`.
 
+**Выбор ситуации** (v3, «С чего начнём?» главной; `js/z-choice.js`): карточки-табы, открыта всегда одна.
+Секция `z-choice`: шапка `z-choice__head` слева (4 колонки) + карточки 2×2 справа; `z-choice--wide` — шапку берём `z-split-head`,
+карточки в ряд по 3 на всю ширину.
+```html
+<section class="z-section z-choice"><div class="container z-grid">
+  <div class="z-choice__head"><h2 class="z-h2">…</h2><p class="z-text-md z-muted">…</p></div>
+  <div class="z-choice__cards" data-z-choice data-z-choice-animate>
+    <div class="z-choice__card is-active">
+      <button type="button" class="z-choice__toggle" aria-expanded="true" aria-controls="x-1">
+        <span class="z-choice__title"><span class="z-choice__num z-h3">01.</span><span class="z-h3">…</span></span>
+        <span class="z-choice__more">Подробнее</span>
+      </button>
+      <div class="z-choice__body" id="x-1"><div class="z-choice__copy"><p class="z-choice__lead">…</p><p class="z-text-md z-muted">…</p></div><a class="z-btn z-btn--secondary">…</a></div>
+    </div> … (у остальных is-active нет, aria-expanded="false", body hidden)
+  </div>
+</div></section>
+```
+
+**Финальный CTA** (v3, с главной): графит футера с тёплым свечением, точечная сетка под курсором (`js/z-dots.js`).
+```html
+<section class="z-section z-final" data-z-dots><div class="container"><div class="z-final__card z-grid">
+  <div class="z-dots" aria-hidden="true"></div>
+  <div class="z-final__text"><p class="z-eyebrow">…</p><h2 class="z-final__title">…</h2><p class="z-text-md">…</p></div>
+  <div class="z-final__actions"><a class="z-final__btn z-final__btn--primary">… <svg>↗</svg></a><a class="z-final__btn z-final__btn--dark">…</a></div>
+</div></div></section>
+```
+
+**Заглушка фото** (v3): `<div class="… z-ph" role="img" aria-label="…"><span class="z-ph__label">Фото …</span></div>` — размеры задаёт страница.
+
 **Радио-кружок:** `<label class="z-radio"><input type="radio" name="…"><span class="z-radio__mark"></span>Текст</label>`.
 
 **Появление при прокрутке** (`js/z-reveal.js`): страница перечисляет крупные блоки до подключения модуля:
@@ -150,6 +180,9 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 
 ## Изменения
 
+- **3** — 2026-12-06. Из главной вынесены «С чего начнём?» (`home-start` → `z-choice`, табы из home.js → `js/z-choice.js`)
+  и финальный CTA (`home-final` → `z-final`, `@property --gx/--gy` — тоже сюда); из Центра — заглушка `ctr-ph` → `z-ph`.
+  Главная и Центр: compare.html — 0 различий на 1920/1440/1024/768/360 (кроме навигации макета).
 - **2** — 2026-12-06. Из главной вынесены хиро (`home-hero` → `z-hero`, интро `z-intro-*`), шаги «Как это работает»
   (`home-steps` → `z-steps`), путь визита (`home-center__step` → `z-journey__step`), галерея (`home-gallery` → `z-gallery`,
   JS → `js/z-gallery.js`). Главная: compare.html — 0 видимых различий на 1920/1440/1024/768/360.
