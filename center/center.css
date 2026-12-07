@@ -373,6 +373,9 @@
 	gap: 8px;
 }
 .ctr-fav[hidden], .ctr-upload[hidden] { display: none; }
+/* пока панель меняет высоту (center.js): лишнее обрезано, содержимое прижато к верху и не сжимается */
+.is-switching { overflow: clip; align-content: flex-start; }
+.is-switching > * { flex-shrink: 0; }
 .ctr-fav__stack {
 	display: flex;
 	height: 78px;

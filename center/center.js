@@ -204,17 +204,47 @@ window.Z_REVEAL = {
 	});
 })();
 
-/* Переключатель «Избранное / Дизайн-проект»: показывает нужную панель под ним */
+/* Переключатель «Избранное / Дизайн-проект»: показывает нужную панель под ним.
+   Смена — плавно: высота перетекает от старой панели к новой, содержимое новой проявляется из лёгкого расфокуса. */
 (function () {
 	var seg = document.querySelector('[data-ctr-seg]');
 	if (!seg) return;
-	var panels = document.querySelectorAll('[data-ctr-panel]');
-	function show() {
-		var v = seg.querySelector('input:checked').value;
-		Array.prototype.forEach.call(panels, function (p) { p.hidden = p.getAttribute('data-ctr-panel') !== v; });
+	var panels = Array.prototype.slice.call(document.querySelectorAll('[data-ctr-panel]'));
+	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+	var running = [];
+
+	function stop() {
+		running.forEach(function (a) { a.cancel(); });
+		running = [];
+		panels.forEach(function (p) { p.classList.remove('is-switching'); });
 	}
-	seg.addEventListener('change', show);
+	function show(animate) {
+		var v = seg.querySelector('input:checked').value;
+		var prev = panels.filter(function (p) { return !p.hidden; })[0];
+		var next = panels.filter(function (p) { return p.getAttribute('data-ctr-panel') === v; })[0];
+		// высоту «было» берём до отмены прошлой анимации: быстрый повторный клик продолжает с текущего места
+		var from = prev ? prev.getBoundingClientRect().height : 0;
+		stop();
+		panels.forEach(function (p) { p.hidden = p !== next; });
+		if (!animate || !from || prev === next || !next.animate) return;
+
+		var fade = [{ opacity: 0, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0px)' }];
+		if (reduce.matches) fade = [{ opacity: 0 }, { opacity: 1 }];
+		Array.prototype.forEach.call(next.children, function (el) {
+			if (el.hidden) return;
+			running.push(el.animate(fade, { duration: 220, delay: 60, easing: 'ease-out', fill: 'backwards' }));
+		});
+		if (reduce.matches) return;
+
+		var to = next.getBoundingClientRect().height;
+		next.classList.add('is-switching');
+		var a = next.animate([{ height: from + 'px' }, { height: to + 'px' }],
+			{ duration: 280, easing: 'cubic-bezier(.32, .72, 0, 1)' });
+		a.onfinish = function () { next.classList.remove('is-switching'); };
+		running.push(a);
+	}
+	seg.addEventListener('change', function () { show(true); });
 	var form = seg.closest('form');
-	if (form) form.addEventListener('reset', function () { setTimeout(show); });
-	show();
+	if (form) form.addEventListener('reset', function () { setTimeout(function () { show(false); }); });
+	show(false);
 })();
