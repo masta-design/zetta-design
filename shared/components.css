@@ -26,8 +26,10 @@
 	white-space: nowrap;
 	color: var(--z-a);
 	cursor: pointer;
-	transition: background-color .2s, color .2s;
+	transition: background-color .2s, color .2s, transform .15s cubic-bezier(.23, 1, .32, 1);
 }
+/* отклик на нажатие — только у настоящих кнопок и ссылок (в демо-блоках кнопки-спаны статичны) */
+a.z-btn:active, button.z-btn:active { transform: scale(.97); }
 .z-btn:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 .z-btn img { flex: none; }
 
@@ -57,8 +59,9 @@
 	display: grid;
 	grid-auto-flow: column;
 	grid-auto-columns: minmax(0, 1fr);
-	gap: 4px;
-	padding: 4px;
+	--z-seg-p: 4px; /* поле вокруг и зазор между пунктами */
+	gap: var(--z-seg-p);
+	padding: var(--z-seg-p);
 	border-radius: calc(12px * var(--z-rk, 1));
 	background: var(--z-surface-neutral);
 }
@@ -88,6 +91,35 @@
 	box-shadow: 0 1px 2px rgba(5, 30, 80, .08), 0 2px 8px -2px rgba(5, 30, 80, .12);
 }
 .z-seg__item input:focus-visible + span { outline: 2px solid var(--z-accent); outline-offset: 1px; }
+/* белая плашка переезжает к выбранному пункту (2–4 пункта). Без :has() — прежняя смена фона у пункта */
+@supports selector(:has(*)) {
+	.z-seg { --z-seg-n: 2; --z-seg-i: 0; position: relative; isolation: isolate; }
+	.z-seg:has(> label:nth-of-type(3)) { --z-seg-n: 3; }
+	.z-seg:has(> label:nth-of-type(4)) { --z-seg-n: 4; }
+	.z-seg:has(> label:nth-of-type(2) > input:checked) { --z-seg-i: 1; }
+	.z-seg:has(> label:nth-of-type(3) > input:checked) { --z-seg-i: 2; }
+	.z-seg:has(> label:nth-of-type(4) > input:checked) { --z-seg-i: 3; }
+	.z-seg::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		top: var(--z-seg-p);
+		bottom: var(--z-seg-p);
+		left: var(--z-seg-p);
+		width: calc((100% - var(--z-seg-p) * (var(--z-seg-n) + 1)) / var(--z-seg-n));
+		border-radius: calc(8px * var(--z-rk, 1));
+		corner-shape: var(--z-corner); /* общее правило из base.css до псевдоэлементов не доходит */
+		background: #fff;
+		box-shadow: 0 1px 2px rgba(5, 30, 80, .08), 0 2px 8px -2px rgba(5, 30, 80, .12);
+		transform: translateX(calc(var(--z-seg-i) * (100% + var(--z-seg-p))));
+		transition: transform .25s cubic-bezier(.32, .72, 0, 1);
+	}
+	.z-seg__item span { transition: color .25s cubic-bezier(.32, .72, 0, 1); }
+	.z-seg__item input:checked + span { background: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.z-seg::before { transition: none; }
+}
 
 /* ---------- Общие блоки ---------- */
 
@@ -319,11 +351,11 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 .z-reveal {
 	opacity: 0;
 	transform: translate3d(0, 24px, 0);
-	filter: blur(8px);
+	filter: blur(4px);
 	transition:
-		opacity .9s cubic-bezier(.22, 1, .36, 1),
-		transform 1.1s cubic-bezier(.22, 1, .36, 1),
-		filter .9s cubic-bezier(.22, 1, .36, 1);
+		opacity .6s cubic-bezier(.22, 1, .36, 1),
+		transform .7s cubic-bezier(.22, 1, .36, 1),
+		filter .6s cubic-bezier(.22, 1, .36, 1);
 	will-change: opacity, transform, filter;
 }
 .z-reveal.is-revealed {
@@ -486,7 +518,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 		linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
 		linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat,
 		var(--z-surface-neutral);
-	transition: transform .45s cubic-bezier(.32, .72, 0, 1), background-color .3s, color .3s;
+	transition: transform .3s cubic-bezier(.32, .72, 0, 1), background-color .3s, color .3s;
 }
 .z-faq__list--v2 .z-faq__item summary:hover::after { background-color: var(--z-surface-neutral-hover); }
 .z-faq__list--v2 .z-faq__item[open]:not(.is-closing) summary::after {
@@ -1036,7 +1068,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	flex: none;
 	font-variant-numeric: tabular-nums;
 	color: var(--z-text-weak);
-	transition: color .5s cubic-bezier(.32, .72, 0, 1);
+	transition: color .3s cubic-bezier(.32, .72, 0, 1);
 }
 .z-choice__copy {
 	display: flex;
@@ -1053,7 +1085,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 
 /* анимация раскрытия: высоту анимирует z-choice.js (FLIP), здесь — фон и каскадное появление контента */
 [data-z-choice-animate] .z-choice__card {
-	transition: background-color .5s cubic-bezier(.32, .72, 0, 1), border-color .5s cubic-bezier(.32, .72, 0, 1);
+	transition: background-color .3s cubic-bezier(.32, .72, 0, 1), border-color .3s cubic-bezier(.32, .72, 0, 1);
 }
 .z-choice__card.is-animating { overflow: hidden; }
 @keyframes z-choice-reveal {
@@ -1061,12 +1093,12 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	to   { opacity: 1; transform: none; }
 }
 .z-choice__card.is-revealing .z-choice__body > * {
-	animation: z-choice-reveal .6s cubic-bezier(.32, .72, 0, 1) both;
+	animation: z-choice-reveal .35s cubic-bezier(.32, .72, 0, 1) both;
 }
-.z-choice__card.is-revealing .z-choice__body > :nth-child(1) { animation-delay: .08s; }
-.z-choice__card.is-revealing .z-choice__body > :nth-child(2) { animation-delay: .16s; }
+.z-choice__card.is-revealing .z-choice__body > :nth-child(1) { animation-delay: .05s; }
+.z-choice__card.is-revealing .z-choice__body > :nth-child(2) { animation-delay: .1s; }
 .z-choice__card.is-collapsing .z-choice__more {
-	animation: z-fade .5s cubic-bezier(.32, .72, 0, 1) .12s both;
+	animation: z-fade .3s cubic-bezier(.32, .72, 0, 1) .08s both;
 }
 @media (prefers-reduced-motion: reduce) {
 	.z-choice__card.is-revealing .z-choice__body > *,
@@ -1141,8 +1173,9 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	line-height: 24px;
 	font-weight: 500;
 	text-decoration: none;
-	transition: background-color .3s cubic-bezier(.32, .72, 0, 1), border-color .3s;
+	transition: background-color .3s cubic-bezier(.32, .72, 0, 1), border-color .3s, transform .15s cubic-bezier(.23, 1, .32, 1);
 }
+.z-final__btn:active { transform: scale(.97); }
 .z-final__btn svg { flex: none; transition: transform .4s cubic-bezier(.32, .72, 0, 1); }
 .z-final__btn:hover svg { transform: translate(2px, -2px); }
 .z-final__text > .z-text-md { max-width: 480px; }
@@ -1162,7 +1195,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	.z-final__title { font-size: 48px; line-height: 52px; }
 }
 @media (max-width: 767px) {
-	.z-seg { gap: 2px; padding: 2px; }
+	.z-seg { --z-seg-p: 2px; }
 	.z-seg__item span { padding: 12px 2px; font-size: 13px; }
 	.z-final__title { font-size: 36px; line-height: 40px; letter-spacing: -0.04em; }
 	.z-final__actions { margin-top: 32px; }

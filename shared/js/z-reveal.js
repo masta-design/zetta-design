@@ -52,14 +52,14 @@
 		el.classList.add('is-revealed');
 		var done = false;
 		function end(e) {
-			// ждём именно подъём (transform, 1.1 с) — он длиннее прозрачности и расфокуса (0.9 с), иначе в конце был бы микрорывок
+			// ждём именно подъём (transform, 0.7 с) — он длиннее прозрачности и расфокуса (0.6 с), иначе в конце был бы микрорывок
 			if (done || (e && (e.target !== el || e.propertyName !== 'transform'))) return;
 			done = true;
 			el.removeEventListener('transitionend', end);
 			finish(el);
 		}
 		el.addEventListener('transitionend', end);
-		setTimeout(end, 1400 + (delay || 0)); // страховка, если transitionend не придёт
+		setTimeout(end, 1000 + (delay || 0)); // страховка, если transitionend не придёт
 	}
 
 	var io = new IntersectionObserver(function (entries) {

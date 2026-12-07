@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **6** (2026-12-07; переключатель-сегменты `z-seg`).
+Версия: **9** (2026-12-07; переезжающая плашка в `z-seg`).
 Список изменений — внизу. Номер версии поднимаем при каждом изменении, которое затрагивает страницы.
 
 ## Подключение
@@ -10,7 +10,7 @@
 
 <link rel="stylesheet" href="../shared/tokens.css?v=1">
 <link rel="stylesheet" href="../shared/base.css?v=2">
-<link rel="stylesheet" href="../shared/components.css?v=8">
+<link rel="stylesheet" href="../shared/components.css?v=11">
 <link rel="stylesheet" href="<страница>.css?v=1">
 
 <!-- в <head>: прячет блоки ниже первого экрана, пока z-reveal.js не расставит появление -->
@@ -18,13 +18,13 @@
 
 <!-- в конце body: сначала скрипт страницы (задаёт window.Z_REVEAL), потом модули -->
 <script src="<страница>.js?v=1" defer></script>
-<script src="../shared/js/z-choice.js?v=1" defer></script>  <!-- если есть выбор ситуации z-choice -->
-<script src="../shared/js/z-faq.js?v=1" defer></script>     <!-- если есть FAQ -->
+<script src="../shared/js/z-choice.js?v=2" defer></script>  <!-- если есть выбор ситуации z-choice -->
+<script src="../shared/js/z-faq.js?v=4" defer></script>     <!-- если есть FAQ -->
 <script src="../shared/js/z-video.js?v=1" defer></script>   <!-- если есть видео с заставкой -->
 <script src="../shared/js/z-fav.js?v=1" defer></script>     <!-- если есть «Избранное» -->
 <script src="../shared/js/z-dots.js?v=1" defer></script>    <!-- если есть точечная сетка -->
 <script src="../shared/js/z-gallery.js?v=1" defer></script> <!-- если есть галерея z-gallery -->
-<script src="../shared/js/z-reveal.js?v=1" defer></script>  <!-- появление при прокрутке, последним -->
+<script src="../shared/js/z-reveal.js?v=4" defer></script>  <!-- появление при прокрутке, последним -->
 ```
 
 ## Токены (`tokens.css`, на `.z-page`)
@@ -53,7 +53,7 @@
 
 **Кнопки:** `z-btns` (`--wrap`) — ряд; `z-btn` + цвет `--accent | --secondary | --neutral` + размер `--lg | --sm`, `--block`.
 
-**Переключатель-сегменты** (равные доли, выбранный — белый с тенью; ≤767 — 13px, плотнее):
+**Переключатель-сегменты** (равные доли, выбранный — белая плашка с тенью, переезжает между пунктами; 2–4 пункта; ≤767 — 13px, плотнее):
 ```html
 <fieldset class="z-seg">  <!-- или div role="radiogroup" aria-label="…" -->
   <label class="z-seg__item"><input type="radio" name="…" value="a" checked><span>Первый</span></label>
@@ -99,7 +99,7 @@
 ```
 Пропорции и размеры кнопки задаёт страница.
 
-**FAQ** (`js/z-faq.js`): левая колонка залипает, справа аккордеон.
+**FAQ** (`js/z-faq.js`): левая колонка залипает, справа аккордеон; открывать можно несколько вопросов.
 ```html
 <section class="z-section z-section--gray z-faq z-faq--v2"><div class="container z-grid">
   <div class="z-faq__intro"><div class="z-faq__text">
@@ -189,6 +189,13 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 
 ## Изменения
 
+- **9** — 2026-12-07. `z-seg`: белая плашка переезжает к выбранному пункту (0.25 с), только CSS (`:has()`, без него —
+  прежняя смена фона). Вид в покое тот же. Затрагивает главную (калькулятор) и Центр. `components.css?v=11`.
+- **8** — 2026-12-07. FAQ: открытие вопроса больше не закрывает остальные. Подключение: `z-faq.js?v=4`, `z-reveal.js?v=4`.
+- **7** — 2026-12-07. Анимации (все страницы): появление при прокрутке 0.7 с и расфокус 4px (было 1.1 с и 8px);
+  FAQ 0.3 / 0.25 с, `z-choice` 0.35 с; кнопки `a/button.z-btn` и `z-final__btn` сжимаются при нажатии (0.97).
+  Исправлен сбой FAQ и `z-choice` при быстром повторном клике. Подключение: `components.css?v=9`,
+  `z-choice.js` и `z-reveal.js` — `?v=2`, `z-faq.js` — `?v=3`.
 - **6** — 2026-12-07. Новый компонент `z-seg` (переключатель-сегменты) — дизайн из формы Центра; главная
   (`home-segment` в калькуляторе) переведена на него: вид поменялся намеренно (отступы 4, серый текст невыбранных, тень у выбранного).
 - **5** — 2026-12-07. `z-journey__step`: промежутки между колонками +24px (поля 16 / 8+8 / 16 внутри колонок, ширина

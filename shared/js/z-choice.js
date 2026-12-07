@@ -18,6 +18,8 @@
 
 				// First: высоты до переключения
 				var before = animate ? cards.map(function (c) { return c.getBoundingClientRect().height; }) : null;
+				// быстрый повторный клик: снимаем прошлую анимацию высоты до замера новой
+				if (animate) cards.forEach(function (c) { if (c._zAnim) { c._zAnim.cancel(); c._zAnim = null; c.classList.remove('is-animating'); } });
 				var prev = root.querySelector('.z-choice__card.is-active');
 
 				cards.forEach(function (other) {
@@ -36,9 +38,10 @@
 					c.classList.add('is-animating');
 					var anim = c.animate(
 						[{ height: before[i] + 'px' }, { height: after + 'px' }],
-						{ duration: 560, easing: EASE }
+						{ duration: 350, easing: EASE }
 					);
-					anim.onfinish = anim.oncancel = function () { c.classList.remove('is-animating'); };
+					c._zAnim = anim;
+					anim.onfinish = function () { c.classList.remove('is-animating'); };
 				});
 
 				// Каскадное появление контента и «Подробнее» у свернувшейся карточки
@@ -47,10 +50,11 @@
 				void card.offsetWidth; // перезапуск CSS-анимации
 				card.classList.add('is-revealing');
 				if (prev) prev.classList.add('is-collapsing');
-				setTimeout(function () {
+				clearTimeout(root._zTimer);
+				root._zTimer = setTimeout(function () {
 					card.classList.remove('is-revealing');
 					if (prev) prev.classList.remove('is-collapsing');
-				}, 900);
+				}, 500);
 			});
 		});
 	});
