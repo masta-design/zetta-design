@@ -5,7 +5,8 @@ window.Z_REVEAL = {
 	selectors: [
 		'.std-help__head', '.std-help__card',
 		'.z-split-head', '.z-choice__cards',
-		'.std-result__item',
+		// на телефоне видна одна подпись колоды, остальные меняются своей анимацией
+		window.matchMedia('(max-width: 767px)').matches ? '.std-result__item[data-g="1"]' : '.std-result__item',
 		'.std-plan', '.z-steps',
 		'.std-show__media', '.std-show__content',
 		'.z-faq__intro', '.z-faq__list', '.z-final__text', '.z-final__actions'
@@ -24,7 +25,7 @@ window.Z_REVEAL = {
 		io.disconnect();
 		desk.classList.add('is-laid');
 		requestAnimationFrame(function () { desk.classList.remove('is-pending'); });
-		// после раскладки убираем задержки, чтобы толчки курсора и колода отзывались сразу
+		// после раскладки возвращаем обычные переходы (при действии пользователя — раньше, см. settle)
 		setTimeout(function () { desk.classList.remove('is-laid'); }, 2600);
 	}, { threshold: 0.35 });
 	io.observe(desk);
@@ -38,16 +39,20 @@ window.Z_REVEAL = {
 	if (!desk) return;
 	var mobile = window.matchMedia('(max-width: 767px)');
 	var hover = window.matchMedia('(hover: hover)');
+	// пользователь начал управлять во время раскладки — снимаем задержки: уже летящие предметы долетают сами
+	function settle() { desk.classList.remove('is-laid'); }
 
+	var off; // уход с подписи — с паузой: при переходе на соседнюю стол не мигает
 	[].forEach.call(sec.querySelectorAll('.std-result__item'), function (cap) {
-		cap.addEventListener('mouseenter', function () { if (hover.matches && !mobile.matches) sec.dataset.focus = cap.dataset.g; });
-		cap.addEventListener('mouseleave', function () { delete sec.dataset.focus; });
+		cap.addEventListener('mouseenter', function () { if (hover.matches && !mobile.matches) { clearTimeout(off); settle(); sec.dataset.focus = cap.dataset.g; } });
+		cap.addEventListener('mouseleave', function () { off = setTimeout(function () { delete sec.dataset.focus; }, 120); });
 	});
 
 	var cur = 1;
 	function show(n, dir) {
 		n = (n + 2) % 3 + 1; // 0 → 3, 4 → 1
 		if (n === cur) return;
+		settle();
 		// входящие стоят невидимыми с той стороны, откуда придут; уходящие уезжают в другую
 		desk.classList.add('is-instant');
 		sec.style.setProperty('--hx', (dir * 48) + 'px');

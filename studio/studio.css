@@ -85,7 +85,8 @@
 /* стол сверху: размеры в % ширины стола — пропорции листов сохраняются на любой ширине.
    Листы проекта самые крупные, фото Боско вдвое меньше, мебель вдвое меньше фото.
    Стол — 70% ширины контейнера, по центру; раскладка нарочно неровная.
-   Сдвиг предмета: --dx/--dy (толчок курсором), --lift/--s (подъём группы), --mx (уход в колоде на телефоне) */
+   Сдвиг предмета: --dx/--dy (толчок курсором, свойство translate — мягкое, 0.9 с); --lift/--s (подъём группы)
+   и --mx (уход в колоде на телефоне) — в transform, отзываются быстрее (0.4 с) */
 .std-desk {
 	grid-column: 1 / -1;
 	position: relative;
@@ -106,8 +107,12 @@
 	/* тень бумаги на столе: тонкий край, плотная контактная тень и мягкая полутень; свет сверху слева — тень вниз и чуть вправо */
 	box-shadow: var(--shadow);
 	--shadow: 0 0 0 .5px rgba(22, 24, 28, .07), 0 1px 1px rgba(22, 24, 28, .14), 1px 2px 3px -1px rgba(22, 24, 28, .14), 2px 6px 10px -4px rgba(22, 24, 28, .16), 4px 14px 24px -12px rgba(22, 24, 28, .18);
-	transform: translate(calc(var(--dx, 0px) + var(--mx, 0px)), calc(var(--dy, 0px) + var(--lift, 0px))) rotate(var(--r, 0deg)) scale(var(--s, 1));
-	transition: transform .9s cubic-bezier(.22, 1, .36, 1), opacity .45s ease-out, box-shadow .6s ease-out;
+	translate: var(--dx, 0px) var(--dy, 0px);
+	transform: translate(var(--mx, 0px), var(--lift, 0px)) rotate(var(--r, 0deg)) scale(var(--s, 1));
+	/* порядок слоёв переключаем, только пока соседние бледные: наверх — с задержкой --zd (они успевают погаснуть),
+	   вниз — сразу (они ещё бледные и проявляются уже поверх) */
+	transition: translate .9s cubic-bezier(.22, 1, .36, 1), transform .4s cubic-bezier(.23, 1, .32, 1),
+		opacity .25s ease-out, box-shadow .4s ease-out, z-index 0s linear var(--zd, 0s);
 	/* без will-change: иначе браузер держит предмет готовой картинкой и повёрнутые листы мылятся */
 	user-select: none;
 	-webkit-user-drag: none;
@@ -147,7 +152,8 @@
 .std-result .std-desk.is-pending .std-desk__sticker--1 { transform: translate(0, -16px) rotate(22deg) scale(1.15); }
 .std-result .std-desk.is-pending .std-desk__sticker--2 { transform: translate(0, -16px) rotate(-18deg) scale(1.15); }
 .std-desk.is-laid .std-desk__item {
-	transition: transform 1.2s cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 70ms),
+	transition: translate .9s cubic-bezier(.22, 1, .36, 1), /* толчок курсором — без задержки и во время раскладки */
+		transform 1.2s cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 70ms),
 		opacity .5s ease-out calc(var(--i, 0) * 70ms),
 		box-shadow 1.2s cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 70ms);
 }
@@ -183,11 +189,12 @@
 .std-result[data-focus="1"] .std-desk__item[data-g="1"],
 .std-result[data-focus="2"] .std-desk__item[data-g="2"],
 .std-result[data-focus="3"] .std-desk__item[data-g="3"] {
-	opacity: 1; z-index: calc(var(--z, 1) + 20); --lift: -10px; --s: 1.03;
+	opacity: 1; z-index: calc(var(--z, 1) + 20); --zd: .12s; --lift: -10px; --s: 1.03;
 	/* приподнятый лист: тень длиннее и мягче, контактная почти исчезает */
 	--shadow: 0 0 0 .5px rgba(22, 24, 28, .06), 2px 6px 10px -4px rgba(22, 24, 28, .14), 6px 18px 28px -10px rgba(22, 24, 28, .22), 10px 32px 48px -20px rgba(22, 24, 28, .2);
 }
-.std-result__item { transition: opacity .3s ease-out; }
+/* :not(.z-reveal) — иначе этот transition перебивает появление при прокрутке */
+.std-result__item:not(.z-reveal) { transition: opacity .25s ease-out; }
 .std-result[data-focus] .std-result__item { opacity: .45; }
 .std-result[data-focus="1"] .std-result__item[data-g="1"],
 .std-result[data-focus="2"] .std-result__item[data-g="2"],
@@ -432,10 +439,11 @@
 	.std-result[data-show="2"] .std-result__dot[data-g="2"]::before,
 	.std-result[data-show="3"] .std-result__dot[data-g="3"]::before { width: 24px; border-radius: 999px; background: var(--z-text-strong); }
 
-	.std-result[data-show] .std-result__item { display: none; }
+	/* все три подписи лежат в одной ячейке — высота по самой длинной, страница под колодой не прыгает */
+	.std-result[data-show] .std-result__item { grid-row: 4 !important; align-self: start; visibility: hidden; } /* !important — против .z-grid > * общего слоя */
 	.std-result[data-show="1"] .std-result__item[data-g="1"],
 	.std-result[data-show="2"] .std-result__item[data-g="2"],
-	.std-result[data-show="3"] .std-result__item[data-g="3"] { display: flex; animation: std-cap .45s ease-out; }
+	.std-result[data-show="3"] .std-result__item[data-g="3"] { visibility: visible; animation: std-cap .3s ease-out; }
 
 
 	.std-show__img { height: 360px; }
@@ -443,6 +451,14 @@
 }
 
 @keyframes std-cap { from { opacity: 0; transform: translateY(8px); } }
+
+/* «меньше движения»: на столе и в колоде остаётся только смена прозрачности */
+@media (prefers-reduced-motion: reduce) {
+	.std-desk__item { transition: opacity .25s ease-out; }
+	.std-result[data-focus] .std-desk__item[data-g] { --lift: 0px; --s: 1; }
+	.std-result[data-show] .std-desk__item[data-g] { --mx: 0px; }
+	.std-result[data-show] .std-result__item[data-g] { animation-name: z-fade; }
+}
 
 /* «Как будем работать»: текст под заголовком */
 .std-steps .z-heading > .z-text-md { max-width: 560px; }
