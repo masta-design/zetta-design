@@ -220,18 +220,21 @@ input:checked + .z-radio__mark {
 	background-image: url(icons/check.svg);
 }
 input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outline-offset: 2px; }
-/* Избранное (v11): тёмное полупрозрачное сердце с белой обводкой, без подложки (слои: заливка — фон, красная — .z-fav__fill, обводка — ::after) */
+/* Избранное (v12): тёмное полупрозрачное сердце с белой обводкой, без подложки (слои: заливка — фон, красная — .z-fav__fill, обводка — ::after).
+   Зона нажатия — квадрат 60×60 в самом углу карточки; сердце в нём — центром в 34 px от верха и правого края */
 .z-fav {
 	--z-fav-h: 34px;
+	--z-fav-o: 17px;           /* от угла до края сердца: центр в 34 px */
 	position: absolute;
 	z-index: 2;
-	top: 12px;
-	right: 12px;
-	width: 44px;
-	height: 44px;
+	top: 0;
+	right: 0;
+	width: 60px;
+	height: 60px;
 	padding: 0;
 	border: 0;
-	background: url(icons/heart-fav-dark.svg) center / var(--z-fav-h) no-repeat;
+	background: url(icons/heart-fav-dark.svg) right var(--z-fav-o) top var(--z-fav-o) / var(--z-fav-h) no-repeat;
+	transform-origin: calc(100% - var(--z-fav-o) - var(--z-fav-h) / 2) calc(var(--z-fav-o) + var(--z-fav-h) / 2);
 	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25));
 	will-change: scale;        /* слои масштабируются одной картинкой — без дрожи и сдвига вбок */
 	cursor: pointer;
@@ -241,13 +244,13 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	content: '';
 	position: absolute;
 	inset: 0;
-	background: url(icons/heart-fav-stroke.svg) center / var(--z-fav-h) no-repeat;
+	background: url(icons/heart-fav-stroke.svg) right var(--z-fav-o) top var(--z-fav-o) / var(--z-fav-h) no-repeat;
 	pointer-events: none;
 }
 @media (hover: hover) and (pointer: fine) {
 	.z-fav:hover { scale: 1.15; }
 }
-.z-fav:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+.z-fav:focus-visible { outline: 2px solid var(--z-accent); outline-offset: -8px; }
 
 /* =========================================================================
    FAQ
@@ -583,11 +586,11 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	.z-faq__list--v2 .z-faq__answer { padding: 0 20px 20px; }
 }
 
-/* ---------- Избранное: красная заливка быстро проявляется, пульс при добавлении и снятии, отклик карточки (js/z-fav.js) ---------- */
+/* ---------- Избранное: красная заливка быстро проявляется; сердце при нажатии размер не меняет — откликается фото карточки (js/z-fav.js) ---------- */
 .z-fav__fill {
 	position: absolute;
-	top: calc(50% - var(--z-fav-h) / 2);
-	left: calc(50% - var(--z-fav-h) / 2);
+	top: var(--z-fav-o);
+	right: var(--z-fav-o);
 	width: var(--z-fav-h);
 	height: var(--z-fav-h);
 	background: var(--z-accent);
@@ -598,13 +601,6 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	pointer-events: none;
 }
 .z-fav[aria-pressed="true"] .z-fav__fill { opacity: 1; }
-.z-fav.is-pop { animation: z-fav-pop .55s var(--z-ease-intro); }
-@keyframes z-fav-pop {
-	0%   { transform: scale(1); }
-	25%  { transform: scale(.84); }
-	60%  { transform: scale(1.08); } /* мягче: вместе с ховером (1.15) не раздувается */
-	100% { transform: scale(1); }
-}
 @keyframes z-fav-sigh {
 	0%   { transform: scale(1); }
 	35%  { transform: scale(.975); }
@@ -616,9 +612,6 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	0%   { opacity: 0; transform: translate(-50%, -50%) scale(.6); animation-timing-function: ease-out; }
 	15%  { opacity: 1; animation-timing-function: linear; }
 	100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-	.z-fav.is-pop { animation: none; }
 }
 /* во время просмотра — без затемнения и курсора-руки, видео целиком на чёрном */
 .z-video.is-playing { background: #000; cursor: auto; }
