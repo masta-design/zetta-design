@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **10** (2026-12-07; аудит анимаций: токены движения, ховеры только с мышью, интро раз за сессию).
+Версия: **11** (2026-12-07; новая кнопка «Избранное»: тёмное сердце с белой обводкой, без подложки).
 Список изменений — внизу. Номер версии поднимаем при каждом изменении, которое затрагивает страницы.
 
 ## Подключение
@@ -10,7 +10,7 @@
 
 <link rel="stylesheet" href="../shared/tokens.css?v=2">
 <link rel="stylesheet" href="../shared/base.css?v=2">
-<link rel="stylesheet" href="../shared/components.css?v=15">
+<link rel="stylesheet" href="../shared/components.css?v=16">
 <link rel="stylesheet" href="<страница>.css?v=1">
 
 <!-- в <head>: прячет блоки ниже первого экрана, пока z-reveal.js не расставит появление -->
@@ -21,7 +21,7 @@
 <script src="../shared/js/z-choice.js?v=3" defer></script>  <!-- если есть выбор ситуации z-choice -->
 <script src="../shared/js/z-faq.js?v=4" defer></script>     <!-- если есть FAQ -->
 <script src="../shared/js/z-video.js?v=1" defer></script>   <!-- если есть видео с заставкой -->
-<script src="../shared/js/z-fav.js?v=1" defer></script>     <!-- если есть «Избранное» -->
+<script src="../shared/js/z-fav.js?v=3" defer></script>     <!-- если есть «Избранное» -->
 <script src="../shared/js/z-dots.js?v=1" defer></script>    <!-- если есть точечная сетка -->
 <script src="../shared/js/z-gallery.js?v=1" defer></script> <!-- если есть галерея z-gallery -->
 <script src="../shared/js/z-reveal.js?v=5" defer></script>  <!-- появление при прокрутке, последним -->
@@ -117,8 +117,11 @@
 </div></section>
 ```
 
-**Избранное** (`js/z-fav.js`): `<button type="button" class="z-fav" aria-pressed="false" aria-label="Добавить в избранное" data-z-fav><img src="../shared/icons/heart-outline.svg" alt="" width="20" height="20"></button>`.
-Отклик карточки — у предка с `data-z-fav-card` (анимацию карточки пишет страница, keyframes `z-fav-sigh`, `z-fav-glare`).
+**Избранное** (`js/z-fav.js`): `<button type="button" class="z-fav" aria-pressed="false" aria-label="Добавить в избранное" data-z-fav></button>`.
+Вид: тёмное полупрозрачное сердце 34 px с белой обводкой в зоне 44×44, без подложки (иконки `heart-fav-dark / -stroke / -mask`);
+отмеченное — красное (проявляется за 0.15 с). Ховер 1.15 (с мышью), пульс — и при добавлении, и при снятии.
+Отклик карточки — у предка с `data-z-fav-card`: класс `is-saved` (добавление) / `is-unsaved` (снятие); анимацию пишет страница
+(keyframes `z-fav-sigh` — «вздох» фото в обоих случаях, `z-fav-glare` — волна только при `is-saved`). Центр волны — 34 px от угла.
 
 **Точечная сетка** (`js/z-dots.js`): секция `data-z-dots`, внутри `<div class="z-dots" aria-hidden="true"></div>`;
 центр подсветки — `--gx`, `--gy`, цвет — `--z-dots-color`, яркость — `--z-dots-opacity`.
@@ -194,6 +197,10 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 
 ## Изменения
 
+- **11** — 2026-12-07. «Избранное»: вместо белого круга 48 px — тёмное полупрозрачное сердце с белой обводкой (вариант A
+  из сравнения на главной). Без кольца; заливка быстро проявляется (без наполнения снизу); пульс и «вздох» фото и при снятии
+  (`is-unsaved`). Кнопка без `<img>` внутри. `z-journey__heart` — просто красное сердце 20 px без кружка (главная, Центр).
+  Подключение: `components.css?v=16`, `z-fav.js?v=3`.
 - **10** — 2026-12-07. Аудит анимаций (все страницы). Токены движения в `tokens.css`. Ховеры с движением —
   только с мышью (`z-video`, `z-video-pill`, `z-final__btn`, галерея, FAQ «+», `z-choice`). Нажатие: `z-choice`
   (свёрнутая карточка), галерея, `z-video`, FAQ «+». Фото галереи при наведении 0.6 с `--z-ease-out`.

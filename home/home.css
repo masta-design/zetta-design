@@ -1925,8 +1925,8 @@
 	content: '';
 	position: absolute;
 	z-index: 1;
-	top: 36px;                 /* центр волны — центр кнопки избранного */
-	left: calc(100% - 36px);
+	top: 34px;                 /* центр волны — центр кнопки избранного */
+	left: calc(100% - 34px);
 	width: 260%;
 	aspect-ratio: 1;
 	border-radius: 50%; corner-shape: round;
@@ -1935,11 +1935,10 @@
 	transform: translate(-50%, -50%) scale(0);
 	opacity: 0;
 }
-.home-concept.is-saved .home-concept__media { animation: z-fav-sigh .6s var(--z-ease-drawer); }
+.home-concept:is(.is-saved, .is-unsaved) .home-concept__media { animation: z-fav-sigh .6s var(--z-ease-drawer); }
 .home-concept.is-saved .home-concept__media::after { animation: z-fav-glare .9s var(--z-ease-intro) .05s; }
 @media (prefers-reduced-motion: reduce) {
-	.z-fav.is-pop, .z-fav.is-pop .z-fav__ring,
-	.home-concept.is-saved .home-concept__media, .home-concept.is-saved .home-concept__media::after { animation: none; }
+	.home-concept:is(.is-saved, .is-unsaved) .home-concept__media, .home-concept.is-saved .home-concept__media::after { animation: none; }
 }
 
 /* ---------- «Как это работает»: вместо круглой play — стеклянная пилюля «Как работает система» по центру превью ---------- */
@@ -2525,3 +2524,4 @@
 /* к их переходам (фон и тень, 0.2 с) добавляем scale — длительность берётся та же по кругу списка */
 .home-hero__thought-link, .home-contractor__passport { transition-property: background-color, box-shadow, scale; }
 .home-hero__thought-link:active, .home-contractor__passport:active { scale: .98; }
+

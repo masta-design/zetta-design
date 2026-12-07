@@ -2,14 +2,11 @@
 (function () {
 	'use strict';
 
-	/* Избранное (v2): переключение, пульс сердца с кольцом и отклик карточки */
+	/* Избранное: переключение, пульс сердца и отклик карточки (добавление — «вздох» фото и волна, снятие — только «вздох») */
 	document.querySelectorAll('[data-z-fav]').forEach(function (btn) {
 		var fill = document.createElement('span');
 		fill.className = 'z-fav__fill';
-		var ring = document.createElement('span');
-		ring.className = 'z-fav__ring';
 		btn.appendChild(fill);
-		btn.appendChild(ring);
 		var card = btn.closest('[data-z-fav-card]');
 
 		function restart(el, cls) {
@@ -20,6 +17,7 @@
 		btn.addEventListener('animationend', function (e) { if (e.target === btn) btn.classList.remove('is-pop'); });
 		if (card) card.addEventListener('animationend', function (e) {
 			if (e.animationName === 'z-fav-glare') card.classList.remove('is-saved');
+			if (e.animationName === 'z-fav-sigh' && card.classList.contains('is-unsaved')) card.classList.remove('is-unsaved');
 		});
 
 		btn.addEventListener('click', function (e) {
@@ -28,9 +26,11 @@
 			var on = btn.getAttribute('aria-pressed') !== 'true';
 			btn.setAttribute('aria-pressed', on ? 'true' : 'false');
 			btn.setAttribute('aria-label', on ? 'Убрать из избранного' : 'Добавить в избранное');
-			if (!on) return; // снятие — без эффектов, сердце просто гаснет
-			restart(btn, 'is-pop');
-			if (card) restart(card, 'is-saved');
+			restart(btn, 'is-pop'); // пульс — и при добавлении, и при снятии
+			if (card) {
+				card.classList.remove(on ? 'is-unsaved' : 'is-saved');
+				restart(card, on ? 'is-saved' : 'is-unsaved'); // волна — только при добавлении (is-saved)
+			}
 		});
 	});
 })();

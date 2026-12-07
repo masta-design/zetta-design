@@ -220,21 +220,33 @@ input:checked + .z-radio__mark {
 	background-image: url(icons/check.svg);
 }
 input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+/* Избранное (v11): тёмное полупрозрачное сердце с белой обводкой, без подложки (слои: заливка — фон, красная — .z-fav__fill, обводка — ::after) */
 .z-fav {
+	--z-fav-h: 34px;
 	position: absolute;
 	z-index: 2;
 	top: 12px;
 	right: 12px;
-	display: flex;
-	padding: 14px;
+	width: 44px;
+	height: 44px;
+	padding: 0;
 	border: 0;
-	border-radius: 50%; corner-shape: round;
-	background: rgba(255, 255, 255, .9);
-	box-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 4px 6px rgba(0, 0, 0, .1);
+	background: url(icons/heart-fav-dark.svg) center / var(--z-fav-h) no-repeat;
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25));
+	will-change: scale;        /* слои масштабируются одной картинкой — без дрожи и сдвига вбок */
 	cursor: pointer;
-	transition: background-color .2s;
+	transition: scale var(--z-dur-ui) var(--z-ease-out);
 }
-.z-fav:hover { background: #fff; }
+.z-fav::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: url(icons/heart-fav-stroke.svg) center / var(--z-fav-h) no-repeat;
+	pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+	.z-fav:hover { scale: 1.15; }
+}
 .z-fav:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 
 /* =========================================================================
@@ -571,50 +583,27 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	.z-faq__list--v2 .z-faq__answer { padding: 0 20px 20px; }
 }
 
-/* ---------- Избранное (v2): сердце наполняется снизу вверх, пульс с кольцом, отклик карточки (js/z-fav.js, data-z-fav) ---------- */
-.z-fav[data-z-fav] { overflow: visible; }
-.z-fav[data-z-fav] > img { position: relative; }
-/* красное сердце поверх контура: проявляется снизу вверх */
+/* ---------- Избранное: красная заливка быстро проявляется, пульс при добавлении и снятии, отклик карточки (js/z-fav.js) ---------- */
 .z-fav__fill {
 	position: absolute;
-	top: 14px;
-	left: 14px;
-	width: 20px;
-	height: 20px;
+	top: calc(50% - var(--z-fav-h) / 2);
+	left: calc(50% - var(--z-fav-h) / 2);
+	width: var(--z-fav-h);
+	height: var(--z-fav-h);
 	background: var(--z-accent);
-	-webkit-mask: url("icons/heart-solid.svg") center / contain no-repeat;
-	mask: url("icons/heart-solid.svg") center / contain no-repeat;
+	-webkit-mask: url("icons/heart-fav-mask.svg") center / contain no-repeat;
+	mask: url("icons/heart-fav-mask.svg") center / contain no-repeat;
 	opacity: 0;
-	clip-path: inset(100% 0 0 0);
-	/* снятие: плавно гаснет, затем незаметно «опускается» обратно */
-	transition: opacity .3s ease-out, clip-path 0s .3s;
+	transition: opacity .15s ease-out;
 	pointer-events: none;
 }
-.z-fav[aria-pressed="true"] .z-fav__fill {
-	opacity: 1;
-	clip-path: inset(0 0 0 0);
-	transition: opacity .1s, clip-path .5s var(--z-ease-drawer);
-}
-/* расходящееся кольцо */
-.z-fav__ring {
-	position: absolute;
-	inset: 0;
-	border: 2px solid var(--z-accent);
-	border-radius: 50%; corner-shape: round;
-	opacity: 0;
-	pointer-events: none;
-}
+.z-fav[aria-pressed="true"] .z-fav__fill { opacity: 1; }
 .z-fav.is-pop { animation: z-fav-pop .55s var(--z-ease-intro); }
-.z-fav.is-pop .z-fav__ring { animation: z-fav-ring .6s var(--z-ease-intro); }
 @keyframes z-fav-pop {
 	0%   { transform: scale(1); }
 	25%  { transform: scale(.84); }
-	60%  { transform: scale(1.14); }
+	60%  { transform: scale(1.08); } /* мягче: вместе с ховером (1.15) не раздувается */
 	100% { transform: scale(1); }
-}
-@keyframes z-fav-ring {
-	0%   { opacity: .9; transform: scale(.9); }
-	100% { opacity: 0;  transform: scale(1.5); } /* не шире поля до края фото */
 }
 @keyframes z-fav-sigh {
 	0%   { transform: scale(1); }
@@ -629,7 +618,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-	.z-fav[aria-pressed="true"] .z-fav__fill { transition: opacity .2s; }
+	.z-fav.is-pop { animation: none; }
 }
 /* во время просмотра — без затемнения и курсора-руки, видео целиком на чёрном */
 .z-video.is-playing { background: #000; cursor: auto; }
@@ -802,22 +791,13 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 }
 .z-journey__list { padding-left: 24px; }
 .z-journey__list > li { list-style: decimal; }
-/* сердечко в тексте — мини-копия кнопки избранного (кружок + закрашенное сердце) */
+/* сердечко в тексте — отмеченное избранное (красное сердце; белая обводка кнопки на светлом фоне не нужна) */
 .z-journey__heart {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 26px;
-	height: 26px;
+	display: inline-block;
+	width: 20px;
+	height: 20px;
 	margin: -4px 2px 0;
 	vertical-align: middle;
-	border-radius: 50%; corner-shape: round;
-	background: var(--z-accent-invert);
-}
-.z-journey__heart::before {
-	content: '';
-	width: 14px;
-	height: 14px;
 	background: var(--z-accent);
 	-webkit-mask: url("icons/heart-solid.svg") center / contain no-repeat;
 	mask: url("icons/heart-solid.svg") center / contain no-repeat;
