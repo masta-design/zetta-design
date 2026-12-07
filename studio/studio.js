@@ -11,7 +11,8 @@ window.Z_REVEAL = {
 		'.std-show__media', '.std-show__content',
 		'.z-faq__intro', '.z-faq__list', '.z-final__text', '.z-final__actions'
 	],
-	groups: []
+	groups: [],
+	media: ['.std-show__media'] // крупное фото — без расфокуса
 };
 
 /* «Что вы получаете»: предметы по очереди ложатся на стол, когда он показался на экране (один раз) */

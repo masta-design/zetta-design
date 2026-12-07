@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **9** (2026-12-07; переезжающая плашка в `z-seg`).
+Версия: **10** (2026-12-07; аудит анимаций: токены движения, ховеры только с мышью, интро раз за сессию).
 Список изменений — внизу. Номер версии поднимаем при каждом изменении, которое затрагивает страницы.
 
 ## Подключение
@@ -8,23 +8,23 @@
 ```html
 <main class="z-page <страница>"> … </main>
 
-<link rel="stylesheet" href="../shared/tokens.css?v=1">
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
 <link rel="stylesheet" href="../shared/base.css?v=2">
-<link rel="stylesheet" href="../shared/components.css?v=11">
+<link rel="stylesheet" href="../shared/components.css?v=15">
 <link rel="stylesheet" href="<страница>.css?v=1">
 
 <!-- в <head>: прячет блоки ниже первого экрана, пока z-reveal.js не расставит появление -->
-<script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
+<script>(function(d){d.classList.add('z-reveal-pending');try{if(sessionStorage.getItem('z-intro'))d.classList.add('z-intro-short');else sessionStorage.setItem('z-intro','1');}catch(e){}setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
 
 <!-- в конце body: сначала скрипт страницы (задаёт window.Z_REVEAL), потом модули -->
 <script src="<страница>.js?v=1" defer></script>
-<script src="../shared/js/z-choice.js?v=2" defer></script>  <!-- если есть выбор ситуации z-choice -->
+<script src="../shared/js/z-choice.js?v=3" defer></script>  <!-- если есть выбор ситуации z-choice -->
 <script src="../shared/js/z-faq.js?v=4" defer></script>     <!-- если есть FAQ -->
 <script src="../shared/js/z-video.js?v=1" defer></script>   <!-- если есть видео с заставкой -->
 <script src="../shared/js/z-fav.js?v=1" defer></script>     <!-- если есть «Избранное» -->
 <script src="../shared/js/z-dots.js?v=1" defer></script>    <!-- если есть точечная сетка -->
 <script src="../shared/js/z-gallery.js?v=1" defer></script> <!-- если есть галерея z-gallery -->
-<script src="../shared/js/z-reveal.js?v=4" defer></script>  <!-- появление при прокрутке, последним -->
+<script src="../shared/js/z-reveal.js?v=5" defer></script>  <!-- появление при прокрутке, последним -->
 ```
 
 ## Токены (`tokens.css`, на `.z-page`)
@@ -35,6 +35,11 @@
 Размеры: `--z-gap` (32/20/16), `--z-section` (96/72/56), `--z-radius` (16, на телефоне 12), `--z-sticky-top` (97px).
 Суперэллипс: радиус — `calc(Rpx * var(--z-rk, 1))`; `--z-rk` и `--z-corner` выставляются сами (`@supports`).
 Цвет ссылок — через `--z-a` (перебивает hover шаблона).
+Движение: `--z-ease-out` (отклик, ховер с движением), `--z-ease-drawer` (смена состояний и высоты),
+`--z-ease-intro` (длинные появления); `--z-dur-press` 140ms, `--z-dur-ui` 200ms, `--z-dur-panel` 300ms.
+Своих кривых не заводить. Ховер с движением (scale, сдвиг) — только в `@media (hover: hover) and (pointer: fine)`.
+Нажатие на кликабельное — `scale` (отдельное свойство, не `transform`): кнопки .97, карточки .98–.99.
+Интерфейсные анимации — до 0.3 с; с клавиатуры (стрелки в табах) — без анимации.
 
 ## База (`base.css`)
 
@@ -188,6 +193,17 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 - Иконки, которые используют общие стили, лежат в `shared/icons/`.
 
 ## Изменения
+
+- **10** — 2026-12-07. Аудит анимаций (все страницы). Токены движения в `tokens.css`. Ховеры с движением —
+  только с мышью (`z-video`, `z-video-pill`, `z-final__btn`, галерея, FAQ «+», `z-choice`). Нажатие: `z-choice`
+  (свёрнутая карточка), галерея, `z-video`, FAQ «+». Фото галереи при наведении 0.6 с `--z-ease-out`.
+  `z-reveal.js`: параметр `media` — крупные фото появляются без расфокуса (блоки с video/canvas — сами).
+  Интро хиро: расфокус 8px (было 14 / 12); полное — только при первом заходе за сессию (`html.z-intro-short`,
+  новый инлайн-скрипт в `<head>` — заменить на всех страницах). Блик «Избранного» — не из точки.
+  Подключение: `tokens.css?v=2`, `components.css?v=15`, `z-reveal.js?v=5`, `z-choice.js?v=3`.
+  Доп. (тот же день): `z-choice.js` меряет высоту без учёта сжатия при нажатии (был рывок в конце раскрытия);
+  волна «Избранного» — одно движение без «полки» яркости; у `z-seg` отклика на нажатие нет (пробовали,
+  пользователь отклонил). Правило: если элемент со `scale` при нажатии меряется скриптом (FLIP), делить высоту на `scale`.
 
 - **9** — 2026-12-07. `z-seg`: белая плашка переезжает к выбранному пункту (0.25 с), только CSS (`:has()`, без него —
   прежняя смена фона). Вид в покое тот же. Затрагивает главную (калькулятор) и Центр. `components.css?v=11`.

@@ -7,6 +7,12 @@
 	var EASE = 'cubic-bezier(.32, .72, 0, 1)';
 	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+	// высота без учёта сжатия при нажатии (scale .99): иначе FLIP доезжает до сжатой высоты и в конце карточка «доскакивает»
+	function height(c) {
+		var s = parseFloat(getComputedStyle(c).scale);
+		return c.getBoundingClientRect().height / (s > 0 ? s : 1);
+	}
+
 	document.querySelectorAll('[data-z-choice]').forEach(function (root) {
 		var cards = Array.prototype.slice.call(root.querySelectorAll('.z-choice__card'));
 		var animate = root.hasAttribute('data-z-choice-animate') && !reduceMotion && !!Element.prototype.animate;
@@ -17,7 +23,7 @@
 				if (card.classList.contains('is-active')) return;
 
 				// First: высоты до переключения
-				var before = animate ? cards.map(function (c) { return c.getBoundingClientRect().height; }) : null;
+				var before = animate ? cards.map(height) : null;
 				// быстрый повторный клик: снимаем прошлую анимацию высоты до замера новой
 				if (animate) cards.forEach(function (c) { if (c._zAnim) { c._zAnim.cancel(); c._zAnim = null; c.classList.remove('is-animating'); } });
 				var prev = root.querySelector('.z-choice__card.is-active');
@@ -33,7 +39,7 @@
 
 				// Last + Invert + Play: анимируем высоту от старой к новой
 				cards.forEach(function (c, i) {
-					var after = c.getBoundingClientRect().height;
+					var after = height(c);
 					if (Math.abs(after - before[i]) < 1) return;
 					c.classList.add('is-animating');
 					var anim = c.animate(

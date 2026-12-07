@@ -32,7 +32,7 @@
    ХИРО: раскладка — shared (.z-hero); подпись «После визита» на фото
    ========================================================================= */
 
-.z-hero--intro .ctr-hero__eyebrow { animation: z-intro-soft .63s cubic-bezier(.22, 1, .36, 1) backwards; }
+.z-hero--intro .ctr-hero__eyebrow { animation: z-intro-soft .63s var(--z-ease-intro) backwards; }
 @media (prefers-reduced-motion: reduce) {
 	.z-hero--intro .ctr-hero__eyebrow,
 	.z-hero--intro .ctr-hero__caption { animation: none; }
@@ -65,7 +65,7 @@
 	line-height: 20px;
 	color: rgba(255, 255, 255, .72);
 }
-.z-hero--intro .ctr-hero__caption { animation: z-intro-soft .7s cubic-bezier(.22, 1, .36, 1) .6s backwards; }
+.z-hero--intro .ctr-hero__caption { animation: z-intro-soft .7s var(--z-ease-intro) .6s backwards; }
 
 /* =========================================================================
    ПОДБОРКА, ПУТЬ ВИЗИТА
@@ -210,6 +210,7 @@
 @keyframes ctr-dots { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
 .ctr-bubble.is-thinking .ctr-bubble__dots { opacity: 1; }
 .ctr-bubble.is-thinking .ctr-bubble__text { visibility: hidden; }
+.ctr-bubble.is-done .ctr-bubble__caret { visibility: hidden; } /* фраза дописана насовсем — курсор не мигает */
 @media (prefers-reduced-motion: reduce) {
 	.ctr-bubble__caret, .ctr-bubble__dots i { animation: none; }
 }
@@ -312,7 +313,7 @@
 	gap: 12px;
 	padding: 24px 0;
 	outline: none;
-	animation: ctr-file-in .5s cubic-bezier(.22, 1, .36, 1);
+	animation: ctr-file-in .5s var(--z-ease-intro);
 }
 .ctr-done[hidden] { display: none; }
 .ctr-done__icon {
@@ -392,11 +393,13 @@
 	object-fit: cover;
 	box-shadow: 0 1px 2px rgba(5, 30, 80, .1), 0 8px 16px -6px rgba(5, 30, 80, .3);
 	transform: translateY(calc(var(--c) * var(--c) * 3px)) rotate(calc(var(--c) * 7deg));
-	transition: transform .5s cubic-bezier(.22, 1, .36, 1), margin .5s cubic-bezier(.22, 1, .36, 1);
+	transition: transform .5s var(--z-ease-intro), margin .5s var(--z-ease-intro);
 }
 /* при наведении веер раскрывается */
-.ctr-fav:hover .ctr-fav__stack > img {
-	transform: translateY(calc(var(--c) * var(--c) * 4px)) rotate(calc(var(--c) * 10deg));
+@media (hover: hover) and (pointer: fine) {
+	.ctr-fav:hover .ctr-fav__stack > img {
+		transform: translateY(calc(var(--c) * var(--c) * 4px)) rotate(calc(var(--c) * 10deg));
+	}
 }
 .ctr-fav .ctr-fav__stack > img:first-child { margin-left: 0; }
 .ctr-fav__count {
@@ -499,7 +502,7 @@
 	background: currentColor;
 	-webkit-mask: url(icons/upload.svg) center / contain no-repeat;
 	mask: url(icons/upload.svg) center / contain no-repeat;
-	transition: transform .3s cubic-bezier(.22, 1, .36, 1), background-color .2s;
+	transition: transform .3s var(--z-ease-intro), background-color .2s;
 }
 .ctr-upload__title {
 	font-size: 16px;
@@ -535,7 +538,7 @@
 	border: 1px solid var(--z-border-weak);
 	border-radius: calc(12px * var(--z-rk, 1));
 	background: #fff;
-	animation: ctr-file-in .35s cubic-bezier(.22, 1, .36, 1);
+	animation: ctr-file-in .35s var(--z-ease-intro);
 }
 @keyframes ctr-file-in { from { opacity: 0; transform: translateY(-4px); } }
 .ctr-file__icon {

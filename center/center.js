@@ -9,7 +9,8 @@ window.Z_REVEAL = {
 		'.ctr-wall', '.ctr-help', '.ctr-place',
 		'.ctr-form__intro', '.ctr-form__card'
 	],
-	groups: [] // карусели, которые проявляются целиком
+	groups: [], // карусели, которые проявляются целиком
+	media: ['.z-gallery', '.ctr-wall'] // крупные фото — без расфокуса
 };
 
 /* Хиро: видео-склейка. Широкий файл — от 768px, квадратный — на телефоне; грузится только нужный, при смене ширины переключается. */
@@ -45,7 +46,8 @@ window.Z_REVEAL = {
 	bubble.querySelector('.ctr-bubble__size').textContent = phrases.reduce(function (a, b) { return b.length > a.length ? b : a; });
 	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { out.textContent = phrases[0]; return; }
 
-	var p = 0, timer = null, running = false;
+	// один проход по всем фразам, затем первая остаётся насовсем (без бесконечного цикла)
+	var p = 0, timer = null, running = false, shown = 0, done = false;
 	function wait(fn, ms) { timer = setTimeout(fn, ms); }
 	function think() {
 		bubble.classList.add('is-thinking');
@@ -56,6 +58,7 @@ window.Z_REVEAL = {
 		var text = phrases[p];
 		out.textContent = text.slice(0, i);
 		if (i < text.length) wait(function () { type(i + 1); }, 28 + Math.random() * 40);
+		else if (++shown > phrases.length) { done = true; bubble.classList.add('is-done'); }
 		else wait(function () { erase(text.length); }, 2600);
 	}
 	function erase(i) {
@@ -65,6 +68,7 @@ window.Z_REVEAL = {
 	}
 	new IntersectionObserver(function (entries) {
 		var visible = entries[0].isIntersecting;
+		if (done) return;
 		if (visible && !running) { running = true; think(); }
 		else if (!visible && running) { running = false; clearTimeout(timer); bubble.classList.remove('is-thinking'); out.textContent = phrases[p]; }
 	}, { threshold: .5 }).observe(bubble);
@@ -99,12 +103,14 @@ window.Z_REVEAL = {
 			input.files = dt.files;
 		} catch (e) { /* старые браузеры: список только визуальный */ }
 	}
-	function render() {
+	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	function render(fresh) {
 		list.innerHTML = '';
 		files.forEach(function (f, i) {
 			var li = document.createElement('li');
 			var big = f.size > LIMIT;
 			li.className = 'ctr-file' + (big ? ' is-too-big' : '');
+			if (!fresh || fresh.indexOf(f) < 0) li.style.animation = 'none'; // появляются только новые
 			li.innerHTML = '<span class="ctr-file__icon" aria-hidden="true"></span>' +
 				'<span class="ctr-file__body"><span class="ctr-file__name"></span><span class="ctr-file__size"></span></span>' +
 				'<button type="button" class="ctr-file__remove"></button>';
@@ -115,19 +121,31 @@ window.Z_REVEAL = {
 				: size(f.size);
 			var btn = li.querySelector('.ctr-file__remove');
 			btn.setAttribute('aria-label', 'Убрать файл ' + f.name);
-			btn.addEventListener('click', function () { files.splice(i, 1); sync(); render(); });
+			btn.addEventListener('click', function () {
+				function drop() { files.splice(files.indexOf(f), 1); sync(); render(); }
+				if (reduce || !li.animate) return drop();
+				// уход быстрее появления: гаснет и схлопывается, соседи подтягиваются (−8px — зазор списка)
+				var h = li.getBoundingClientRect().height;
+				li.style.overflow = 'hidden';
+				li.style.pointerEvents = 'none';
+				li.animate([
+					{ height: h + 'px', opacity: 1, marginBottom: '0px' },
+					{ height: '0px', opacity: 0, paddingTop: '0px', paddingBottom: '0px', borderTopWidth: '0px', borderBottomWidth: '0px', marginBottom: '-8px' }
+				], { duration: 160, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'forwards' }).onfinish = drop;
+			});
 			list.appendChild(li);
 		});
 		list.hidden = !files.length;
 		title.textContent = files.length ? 'Добавить ещё файлы' : titleText;
 	}
 	function add(newFiles) {
+		var fresh = [];
 		Array.prototype.forEach.call(newFiles, function (f) {
 			var dup = files.some(function (x) { return x.name === f.name && x.size === f.size; });
-			if (!dup) files.push(f);
+			if (!dup) { files.push(f); fresh.push(f); }
 		});
 		sync();
-		render();
+		render(fresh);
 	}
 
 	zone.addEventListener('dragenter', function (e) { e.preventDefault(); depth++; zone.classList.add('is-drag'); });

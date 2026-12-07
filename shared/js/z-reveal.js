@@ -2,8 +2,9 @@
  * ZETTA — общий слой: появление крупных блоков при прокрутке.
  * Apple-like: мягкий подъём, проявление и уход расфокуса. Один раз за загрузку страницы.
  * Список блоков задаёт страница до подключения этого файла:
- *   window.Z_REVEAL = { selectors: ['.page-block', …], groups: ['.page-carousel'] };
+ *   window.Z_REVEAL = { selectors: ['.page-block', …], groups: ['.page-carousel'], media: ['.page-photo'] };
  * groups — карусели, которые анимируются целиком (если не display: contents).
+ * media — крупные фото-блоки: появляются без расфокуса (блоки с video/canvas определяются сами).
  * В <head> страницы — инлайн-скрипт, ставящий html.z-reveal-pending (см. шаблон страницы).
  */
 (function () {
@@ -19,6 +20,12 @@
 	var cfg = window.Z_REVEAL || {};
 	var SELECTORS = cfg.selectors || [];
 	var GROUPS = cfg.groups || [];
+	var MEDIA = cfg.media || [];
+	function isMedia(el) {
+		if (el.matches('video, canvas, img') || el.querySelector('video, canvas')) return true;
+		for (var i = 0; i < MEDIA.length; i++) if (el.matches(MEDIA[i])) return true;
+		return false;
+	}
 
 	var STAGGER = 90;     // мс между блоками, появившимися одновременно
 	var MAX_STAGGER = 4;  // не больше 4 шагов задержки
@@ -43,7 +50,7 @@
 
 	function finish(el) {
 		// снимаем служебные классы — элемент возвращается к обычным стилям (ховеры, transform и т. п.)
-		el.classList.remove('z-reveal', 'is-revealed');
+		el.classList.remove('z-reveal', 'z-reveal--media', 'is-revealed');
 		el.style.removeProperty('transition-delay');
 	}
 
@@ -78,6 +85,7 @@
 		// блоки, уже оставшиеся выше экрана (восстановленная прокрутка), показываем сразу
 		if (el.getBoundingClientRect().bottom < 0) return;
 		el.classList.add('z-reveal');
+		if (isMedia(el)) el.classList.add('z-reveal--media');
 		io.observe(el);
 	});
 	unpend(); // теперь блоки скрыты классом home-reveal

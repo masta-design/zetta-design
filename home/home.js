@@ -17,7 +17,9 @@ window.Z_REVEAL = {
 		'.home-about2__media', '.home-about2__content',
 		'.z-faq__intro', '.z-faq__list', '.z-final__text', '.z-final__actions'
 	],
-	groups: ['.home-furnish__list'] // мобильная лента категорий — целиком
+	groups: ['.home-furnish__list'], // мобильная лента категорий — целиком
+	// крупные фото — без расфокуса (блоки с видео и холстом определяются сами)
+	media: ['.home-picks__scene', '.z-gallery', '.home-concept', '.home-category', '.home-furnish__list', '.home-manage__demo']
 };
 
 (function () {
@@ -62,63 +64,6 @@ window.Z_REVEAL = {
 		mq.addEventListener && mq.addEventListener('change', function () { target.x = target.y = 0; go(); });
 	});
 
-	/* Хиро: наклон карточек-«мыслей» к курсору (3D-tilt) + блик по стеклу.
-	   Реагируют на курсор во всей зоне фото: каждая карточка поворачивается в его сторону
-	   (до 7°, чем дальше курсор — тем сильнее), блик смещается к курсору. Только десктоп с мышью. */
-	document.querySelectorAll('[data-home-tilt]').forEach(function (list) {
-		if (reduceMotion) return;
-		var media = list.closest('.home-hero__media') || list;
-		var mq = window.matchMedia('(hover: hover) and (min-width: 1024px)');
-		var MAX = 7; // градусов
-
-		var cards = Array.prototype.slice.call(list.querySelectorAll('.home-hero__thought')).map(function (item) {
-			var link = item.querySelector('.home-hero__thought-link');
-			var glare = document.createElement('span');
-			glare.className = 'home-hero__thought-glare';
-			glare.setAttribute('aria-hidden', 'true');
-			link.appendChild(glare);
-			return { item: item, link: link, target: { x: 0, y: 0 }, cur: { x: 0, y: 0 } };
-		});
-		var raf = null;
-
-		function tick() {
-			raf = null;
-			var moving = false;
-			cards.forEach(function (c) {
-				c.cur.x += (c.target.x - c.cur.x) * .1;
-				c.cur.y += (c.target.y - c.cur.y) * .1;
-				if (Math.abs(c.target.x - c.cur.x) + Math.abs(c.target.y - c.cur.y) > .001) moving = true;
-				var rest = !c.target.x && !c.target.y && Math.abs(c.cur.x) + Math.abs(c.cur.y) < .002;
-				// курсор справа от карточки — правый край уходит вглубь; снизу — нижний
-				c.item.style.transform = rest ? '' :
-					'perspective(800px) rotateX(' + (-c.cur.y * MAX).toFixed(2) + 'deg) rotateY(' + (c.cur.x * MAX).toFixed(2) + 'deg)';
-				c.link.style.setProperty('--glare-x', ((c.cur.x + 1) * 50).toFixed(1) + '%');
-				c.link.style.setProperty('--glare-y', ((c.cur.y + 1) * 50).toFixed(1) + '%');
-			});
-			if (moving) raf = requestAnimationFrame(tick);
-		}
-		function go() { if (!raf) raf = requestAnimationFrame(tick); }
-
-		media.addEventListener('pointermove', function (e) {
-			if (!mq.matches || e.pointerType === 'touch') return;
-			var m = media.getBoundingClientRect();
-			// нормируем на половину размеров фото: курсор у противоположного края — полный наклон
-			var nx = m.width / 2, ny = m.height / 2;
-			cards.forEach(function (c) {
-				var r = c.item.getBoundingClientRect();
-				var dx = (e.clientX - (r.left + r.width / 2)) / nx;
-				var dy = (e.clientY - (r.top + r.height / 2)) / ny;
-				c.target.x = Math.max(-1, Math.min(1, dx));
-				c.target.y = Math.max(-1, Math.min(1, dy));
-			});
-			go();
-		});
-		media.addEventListener('pointerleave', function () {
-			cards.forEach(function (c) { c.target.x = 0; c.target.y = 0; });
-			go();
-		});
-	});
-
 	/* Калькулятор: ползунок площади синхронизирован с полем; заливка дорожки — через --fill */
 	document.querySelectorAll('[data-home-area]').forEach(function (row) {
 		var field = row.querySelector('input[type="number"]');
@@ -129,6 +74,11 @@ window.Z_REVEAL = {
 			row.style.setProperty('--fill', ((range.value - min) / (max - min) * 100).toFixed(1) + '%'); // на контейнере — для заливки и ручки
 		}
 		range.addEventListener('input', function () { field.value = range.value; paint(); });
+		// пока тянут — заливка без перехода (CSS .is-dragging), иначе отстаёт от ручки
+		range.addEventListener('pointerdown', function () { row.classList.add('is-dragging'); });
+		['pointerup', 'pointercancel', 'change'].forEach(function (ev) {
+			range.addEventListener(ev, function () { row.classList.remove('is-dragging'); });
+		});
 		field.addEventListener('input', function () {
 			var v = parseFloat(field.value);
 			if (!isNaN(v)) { range.value = v; paint(); }
@@ -406,25 +356,25 @@ window.Z_REVEAL = {
 				if (on) next = panel;
 			});
 			if (focus) tab.focus();
-			if (!canAnimate) return;
+			if (!canAnimate || focus) return; // переключение стрелками — без анимации
 			// высота блока — плавно, содержимое — каскадом снизу
 			var h1 = box.getBoundingClientRect().height;
 			if (Math.abs(h1 - h0) > 1) {
 				box.style.overflow = 'hidden';
-				var a = box.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 480, easing: EASE });
+				var a = box.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 280, easing: EASE });
 				a.onfinish = a.oncancel = function () { box.style.overflow = ''; };
 			}
 			Array.prototype.slice.call(next.children).forEach(function (child, i) {
 				child.animate(
 					[{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-					{ duration: 420, delay: 60 + i * 60, easing: EASE, fill: 'backwards' }
+					{ duration: 260, delay: 30 + Math.min(i, 5) * 35, easing: EASE, fill: 'backwards' }
 				);
 			});
 			// строки списков — лёгким каскадом
 			Array.prototype.slice.call(next.querySelectorAll('.home-lk__list > li')).forEach(function (li, i) {
 				li.animate(
 					[{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
-					{ duration: 380, delay: 80 + i * 50, easing: EASE, fill: 'backwards' }
+					{ duration: 240, delay: 40 + Math.min(i, 6) * 30, easing: EASE, fill: 'backwards' }
 				);
 			});
 		}
@@ -458,6 +408,19 @@ window.Z_REVEAL = {
 		var animTargets = [product.querySelector('.home-picks__product-img'), fields.price, fields.name].filter(Boolean);
 		var swapping = null;
 
+		// точки «пингуют» один раз, когда фото впервые на экране — подсказка, что они нажимаются
+		if (!reduceMotion && 'IntersectionObserver' in window) {
+			spots.forEach(function (s, i) { s.style.setProperty('--d', (.25 + i * .06).toFixed(2) + 's'); });
+			var hio = new IntersectionObserver(function (en) {
+				if (!en[0].isIntersecting) return;
+				hio.disconnect();
+				scene.classList.add('is-hinting');
+				setTimeout(function () { scene.classList.remove('is-hinting'); }, 3000);
+			}, { threshold: .5 });
+			hio.observe(scene);
+			scene.addEventListener('click', function () { scene.classList.remove('is-hinting'); }); // уже нашли — не мешаем
+		}
+
 		function fill(spot) {
 			fields.img.src = spot.dataset.img;
 			fields.price.textContent = spot.dataset.price.replace(/ /g, '\u00a0');
@@ -470,9 +433,9 @@ window.Z_REVEAL = {
 			if (swapping) swapping.forEach(function (a) { a.cancel(); });
 			var out = animTargets.map(function (el, i) {
 				return el.animate(
-					[{ opacity: 1, transform: 'none', filter: 'blur(0)' },
-					 { opacity: 0, transform: 'translateY(6px)', filter: 'blur(4px)' }],
-					{ duration: 180, delay: i * 30, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' }
+					[{ opacity: 1, transform: 'none' },
+					 { opacity: 0, transform: 'translateY(4px)' }],
+					{ duration: 100, delay: i * 15, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'forwards' }
 				);
 			});
 			swapping = out;
@@ -484,14 +447,14 @@ window.Z_REVEAL = {
 				var h1 = nameEl.getBoundingClientRect().height;
 				if (Math.abs(h1 - h0) > 1) {
 					nameEl.style.overflow = 'hidden';
-					var grow = nameEl.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 420, easing: EASE });
+					var grow = nameEl.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 220, easing: EASE });
 					grow.onfinish = grow.oncancel = function () { nameEl.style.overflow = ''; };
 				}
 				var inn = animTargets.map(function (el, i) {
 					return el.animate(
-						[{ opacity: 0, transform: 'translateY(-6px)', filter: 'blur(4px)' },
+						[{ opacity: 0, transform: 'translateY(-4px)', filter: 'blur(2px)' },
 						 { opacity: 1, transform: 'none', filter: 'blur(0)' }],
-						{ duration: 420, delay: i * 50, easing: EASE, fill: 'backwards' }
+						{ duration: 200, delay: i * 25, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'backwards' }
 					);
 				});
 				out.forEach(function (a) { a.cancel(); });

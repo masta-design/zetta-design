@@ -57,8 +57,10 @@
 	line-height: 24px;
 	font-weight: 600;
 }
-.home-hero__step-title img { transition: transform .2s; }
-.home-hero__step-link:hover .home-hero__step-title img { transform: translateY(2px); }
+.home-hero__step-title img { transition: transform var(--z-dur-ui) var(--z-ease-out); }
+@media (hover: hover) and (pointer: fine) {
+	.home-hero__step-link:hover .home-hero__step-title img { transform: translateY(2px); }
+}
 .home-hero__step-text {
 	font-size: 14px;
 	line-height: 16px;
@@ -103,9 +105,11 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	transition: transform .4s;
+	transition: transform .6s var(--z-ease-out);
 }
-.home-concept:hover .home-concept__img { transform: scale(1.03); }
+@media (hover: hover) and (pointer: fine) {
+	.home-concept:hover .home-concept__img { transform: scale(1.03); }
+}
 .home-concept__info {
 	display: flex;
 	flex-direction: column;
@@ -255,7 +259,7 @@
 	box-shadow: 0 4px 5px rgba(0, 0, 0, .3);
 	transform: translate(-50%, -50%);
 	cursor: pointer;
-	transition: transform .2s, background-color .2s, color .2s;
+	transition: transform var(--z-dur-ui) var(--z-ease-out), scale var(--z-dur-press) var(--z-ease-out), background-color .2s, color .2s;
 }
 .home-hotspot::before,
 .home-hotspot::after {
@@ -270,7 +274,19 @@
 	transform: translate(-50%, -50%);
 }
 .home-hotspot::after { transform: translate(-50%, -50%) rotate(90deg); }
-.home-hotspot:hover { transform: translate(-50%, -50%) scale(1.1); }
+@media (hover: hover) and (pointer: fine) {
+	.home-hotspot:hover { transform: translate(-50%, -50%) scale(1.1); }
+}
+.home-hotspot:active { scale: .92; }
+/* подсказка «точки нажимаются»: один раз, когда фото впервые показалось (home.js ставит is-hinting) */
+@keyframes home-hotspot-hint {
+	0%   { box-shadow: 0 4px 5px rgba(0, 0, 0, .3), 0 0 0 0 rgba(255, 255, 255, .8); }
+	100% { box-shadow: 0 4px 5px rgba(0, 0, 0, .3), 0 0 0 14px rgba(255, 255, 255, 0); }
+}
+.home-picks__scene.is-hinting .home-hotspot { animation: home-hotspot-hint .9s var(--z-ease-out) var(--d, 0s) 2; }
+@media (prefers-reduced-motion: reduce) {
+	.home-picks__scene.is-hinting .home-hotspot { animation: none; }
+}
 .home-hotspot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .home-hotspot.is-active {
 	border-color: rgba(255, 255, 255, .3);
@@ -376,9 +392,11 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	transition: transform .4s;
+	transition: transform .6s var(--z-ease-out);
 }
-.home-category:hover .home-category__media img { transform: scale(1.03); }
+@media (hover: hover) and (pointer: fine) {
+	.home-category:hover .home-category__media img { transform: scale(1.03); }
+}
 .home-category__title { color: var(--z-text-strong); }
 .home-category:focus-visible { outline: none; }
 .home-category:focus-visible .home-category__media { outline: 2px solid var(--z-accent); outline-offset: 2px; }
@@ -1071,12 +1089,12 @@
 /* кнопка видео — после фото */
 
 /* «мысли» — всплывают по очереди, в конце CTA */
-.home-hero--intro .home-hero__thought { animation: home-intro-thought .7s cubic-bezier(.22, 1, .36, 1) backwards; }
-.home-hero--intro .home-hero__thought--1 { animation-delay: .7s; }
-.home-hero--intro .home-hero__thought--2 { animation-delay: .8s; }
-.home-hero--intro .home-hero__thought--3 { animation-delay: .9s; }
-.home-hero--intro .home-hero__thought--4 { animation-delay: 1s; }
-.home-hero--intro .home-hero__cta { animation: home-intro-step .56s cubic-bezier(.22, 1, .36, 1) 1.1s backwards; }
+.home-hero--intro .home-hero__thought { animation: home-intro-thought .7s var(--z-ease-intro) backwards; }
+.home-hero--intro .home-hero__thought--1 { animation-delay: .4s; }
+.home-hero--intro .home-hero__thought--2 { animation-delay: .46s; }
+.home-hero--intro .home-hero__thought--3 { animation-delay: .52s; }
+.home-hero--intro .home-hero__thought--4 { animation-delay: .58s; }
+.home-hero--intro .home-hero__cta { animation: home-intro-step .56s var(--z-ease-intro) .6s backwards; }
 @keyframes home-intro-thought {
 	from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.94); filter: blur(6px); }
 	to   { opacity: 1; transform: none; filter: none; }
@@ -1124,13 +1142,13 @@
 	backdrop-filter: blur(24px) saturate(1.4);
 	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 12px 32px -16px rgba(5, 30, 80, .24);
 	text-decoration: none;
-	transition: background-color .5s cubic-bezier(.22, 1, .36, 1), box-shadow .5s cubic-bezier(.22, 1, .36, 1);
+	transition: background-color var(--z-dur-ui) ease, box-shadow var(--z-dur-ui) ease;
 }
 .home-hero__thought-title {
 	font-size: 16px;
 	line-height: 16px;
 	font-weight: 600;
-	transition: color .5s cubic-bezier(.22, 1, .36, 1);
+	transition: color var(--z-dur-ui) ease;
 }
 .home-hero__thought-text {
 	font-size: 14px;
@@ -1148,7 +1166,7 @@
 	background: var(--z-text-medium);
 	-webkit-mask: url(icons/arrow-circle-down-solid.svg) center / 20px 20px no-repeat;
 	mask: url(icons/arrow-circle-down-solid.svg) center / 20px 20px no-repeat;
-	transition: background-color .5s cubic-bezier(.22, 1, .36, 1);
+	transition: background-color var(--z-dur-ui) ease;
 }
 .home-hero__thought:hover .home-hero__thought-link,
 .home-hero__thought-link:focus-visible {
@@ -1286,7 +1304,7 @@
 	position: absolute;
 	inset: 0;
 	opacity: 0;
-	transition: opacity .6s cubic-bezier(.32, .72, 0, 1);
+	transition: opacity .6s var(--z-ease-drawer);
 }
 .home-place__canvas.is-ready { opacity: 1; }
 
@@ -1377,7 +1395,7 @@
 	inset: -12px;
 	border-radius: 50%; corner-shape: round;
 	background: rgba(232, 67, 48, .25);
-	animation: home-pin-pulse 2.4s cubic-bezier(.32, .72, 0, 1) infinite;
+	animation: home-pin-pulse 2.4s var(--z-ease-drawer) infinite;
 	z-index: -1;
 }
 @keyframes home-pin-pulse {
@@ -1443,9 +1461,10 @@
 	font: inherit;
 	text-align: left;
 	cursor: pointer;
-	transition: background-color .35s cubic-bezier(.32, .72, 0, 1), box-shadow .35s cubic-bezier(.32, .72, 0, 1);
+	transition: background-color .35s var(--z-ease-drawer), box-shadow .35s var(--z-ease-drawer), scale var(--z-dur-press) var(--z-ease-out);
 }
 .home-picks__list .home-mini:hover { background: #fff; }
+.home-picks__list .home-mini:active { scale: .98; }
 /* выбранный — белая карточка с акцентной рамкой (внутренняя тень вместо border — без сдвигов) */
 .home-picks__list .home-mini.is-active {
 	background: #fff;
@@ -1559,9 +1578,10 @@
 	font-size: 14px;
 	line-height: 20px;
 	cursor: pointer;
-	transition: color .3s cubic-bezier(.32, .72, 0, 1), border-color .3s cubic-bezier(.32, .72, 0, 1);
+	transition: color .3s var(--z-ease-drawer), border-color .3s var(--z-ease-drawer), scale var(--z-dur-press) var(--z-ease-out);
 }
 .home-lk__tab:hover { color: var(--z-text-strong); }
+.home-lk__tab:active { scale: .97; }
 .home-lk__tab.is-active:hover { color: var(--z-accent); }
 .home-lk__tab:focus-visible { outline: 2px solid var(--z-accent); outline-offset: -2px; border-radius: calc(4px * var(--z-rk, 1)); }
 .home-lk__panels { padding-top: 24px; }
@@ -1612,7 +1632,7 @@
 	border-radius: 50%; corner-shape: round;
 	background: currentColor;
 	opacity: .35;
-	animation: home-pin-pulse 2s cubic-bezier(.32, .72, 0, 1) infinite;
+	animation: home-pin-pulse 2s var(--z-ease-drawer) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
 	.home-lk__pulse::after { animation: none; opacity: 0; }
@@ -1706,7 +1726,7 @@
 	height: 100%;
 	object-fit: cover;
 	object-position: 50% 22%;
-	transition: transform .7s cubic-bezier(.32, .72, 0, 1);
+	transition: transform .6s var(--z-ease-out);
 }
 .home-about2__overlay {
 	position: absolute;
@@ -1733,7 +1753,7 @@
 .home-about2__name { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.3px; }
 .home-about2__role { font-size: 14px; line-height: 20px; opacity: .75; }
 .home-about2__pill { flex: none; color: var(--z-text-invert); }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
 	.home-about2__video:hover .home-about2__img { transform: scale(1.03); }
 	.home-about2__video:hover .z-video-pill { background: rgba(22, 24, 28, .58); }
 	.home-about2__video:hover .z-video-pill__icon { transform: scale(1.08); }
@@ -1802,7 +1822,7 @@
 .home-furnish--v2 .home-furnish__item--kitchen .home-category__media,
 .home-furnish--v2 .home-furnish__item--1 .home-category__media { height: 440px; }
 /* ховер категории: название — в цвет темы */
-.home-category__title { transition: color .35s cubic-bezier(.32, .72, 0, 1); }
+.home-category__title { transition: color .35s var(--z-ease-drawer); }
 .home-category:hover .home-category__title,
 .home-category:focus-visible .home-category__title { color: var(--z-accent); }
 .home-furnish--v2 .home-category__media { height: 320px; }
@@ -1895,7 +1915,7 @@
 /* ---------- Карточки интерьеров: название окрашивается в цвет темы при наведении на карточку ---------- */
 .home-concept .home-concept__title a {
 	--z-a: var(--z-text-strong);
-	transition: color .3s cubic-bezier(.32, .72, 0, 1);
+	transition: color .3s var(--z-ease-drawer);
 }
 .home-concept:hover .home-concept__title a,
 .home-concept .home-concept__title a:focus-visible { --z-a: var(--z-accent); }
@@ -1915,8 +1935,8 @@
 	transform: translate(-50%, -50%) scale(0);
 	opacity: 0;
 }
-.home-concept.is-saved .home-concept__media { animation: z-fav-sigh .6s cubic-bezier(.32, .72, 0, 1); }
-.home-concept.is-saved .home-concept__media::after { animation: z-fav-glare .9s cubic-bezier(.22, 1, .36, 1) .05s; }
+.home-concept.is-saved .home-concept__media { animation: z-fav-sigh .6s var(--z-ease-drawer); }
+.home-concept.is-saved .home-concept__media::after { animation: z-fav-glare .9s var(--z-ease-intro) .05s; }
 @media (prefers-reduced-motion: reduce) {
 	.z-fav.is-pop, .z-fav.is-pop .z-fav__ring,
 	.home-concept.is-saved .home-concept__media, .home-concept.is-saved .home-concept__media::after { animation: none; }
@@ -1933,7 +1953,7 @@
 	color: var(--z-text-invert);
 	pointer-events: none;
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
 	.home-how__video:hover .z-video-pill { background: rgba(22, 24, 28, .58); }
 	.home-how__video:hover .z-video-pill__icon { transform: scale(1.08); }
 }
@@ -1958,26 +1978,6 @@
 		will-change: translate;
 	}
 }
-
-/* ---------- Хиро: наклон карточек к курсору и блик по стеклу (home.js, data-home-tilt) ---------- */
-.home-hero__thought { transform-style: preserve-3d; will-change: transform; }
-.home-hero__thought-glare {
-	position: absolute;
-	inset: 0;
-	border-radius: inherit;
-	background: radial-gradient(220px circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 70%);
-	mix-blend-mode: soft-light;
-	opacity: 0;
-	pointer-events: none;
-	transition: opacity .5s cubic-bezier(.22, 1, .36, 1);
-}
-.home-hero__thought-link > :not(.home-hero__thought-glare) { position: relative; }
-.home-hero__thought-link > .home-hero__thought-icon { position: absolute; }
-.home-hero__media:hover .home-hero__thought-glare { opacity: 1; }
-@media (max-width: 1023px), (hover: none) {
-	.home-hero__thought-glare { display: none; }
-}
-
 
 /* ---------- «Как это работает»: заголовок + подпись в строку, видео во всю ширину, шаги в 4 колонки ---------- */
 .home-how .home-how__heading { grid-column: 1 / span 7; }
@@ -2075,8 +2075,9 @@
 	background: var(--z-surface-neutral);
 	font-size: 14px;
 	line-height: 16px;
-	transition: background-color .25s, color .25s;
+	transition: background-color .25s, color .25s, scale var(--z-dur-press) var(--z-ease-out);
 }
+.home-calc--chips .z-radio:active { scale: .95; }
 .home-calc--chips .z-radio .z-radio__mark { display: none; }
 .home-calc--chips .z-radio:hover { background: var(--z-surface-neutral-hover, rgba(5, 30, 80, .14)); }
 .home-calc--chips .z-radio:has(input:checked) { background: var(--z-accent); color: #fff; }
@@ -2155,8 +2156,12 @@
 	translate: 0 -50%;
 	transition: height .2s;
 }
-.home-slider:hover .home-slider__fill::after,
+@media (hover: hover) and (pointer: fine) {
+	.home-slider:hover .home-slider__fill::after { height: 26px; }
+}
 .home-slider:has(.home-slider__range:active) .home-slider__fill::after { height: 26px; }
+/* пока ползунок тянут — заливка без перехода, не отстаёт от ручки (home.js ставит is-dragging) */
+.is-dragging .home-slider__fill { transition: none; }
 .home-slider__range {
 	position: absolute;
 	inset: 0;
@@ -2207,7 +2212,7 @@
 	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 12px 32px -16px rgba(5, 30, 80, .24);
 	text-decoration: none;
 	cursor: pointer;
-	transition: background-color .5s cubic-bezier(.22, 1, .36, 1), box-shadow .5s cubic-bezier(.22, 1, .36, 1);
+	transition: background-color var(--z-dur-ui) ease, box-shadow var(--z-dur-ui) ease;
 }
 /* стрелка — та же иконка, что в карточках хиро, повёрнута вправо */
 .home-contractor__passport-icon {
@@ -2220,7 +2225,7 @@
 	-webkit-mask: url(icons/arrow-circle-down-solid.svg) center / 20px 20px no-repeat;
 	mask: url(icons/arrow-circle-down-solid.svg) center / 20px 20px no-repeat;
 	rotate: -90deg;
-	transition: background-color .5s cubic-bezier(.22, 1, .36, 1);
+	transition: background-color var(--z-dur-ui) ease;
 }
 /* наведение — как у карточек хиро: подложка ярче, заголовок и стрелка в цвет темы */
 .home-contractor__passport:hover,
@@ -2234,7 +2239,7 @@
 .home-contractor__passport:focus-visible .home-contractor__passport-icon { background: var(--z-accent); }
 .home-contractor__passport:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 3px; }
 .home-contractor__passport-title {
-	transition: color .5s cubic-bezier(.22, 1, .36, 1);
+	transition: color var(--z-dur-ui) ease;
 	font-size: 16px;
 	line-height: 24px;
 	font-weight: 600;
@@ -2491,7 +2496,7 @@
 /* «О компании»: видео руководителя — заставка-петля под полупрозрачным чёрным (как «Как это работает») */
 .home-about2__video video.home-about2__img { display: block; }
 .home-about2__video::after { background: rgba(0, 0, 0, .3); }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
 	.home-about2__video:hover::after { background: rgba(0, 0, 0, .4); }
 }
 /* во время просмотра: без подписей, видео целиком */
@@ -2512,3 +2517,11 @@
 	border-radius: calc(8px * var(--z-rk, 1));
 	background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .08) 0 8px, transparent 8px 20px);
 }
+
+/* ---------- Нажатие на карточки-ссылки (v10): медиа чуть сжимается, нажатие на «Избранное» карточку не трогает ---------- */
+.home-concept__media, .home-category__media { transition: scale var(--z-dur-press) var(--z-ease-out); }
+.home-concept:not(:has(.z-fav:active)):active .home-concept__media,
+.home-category:active .home-category__media { scale: .99; }
+/* к их переходам (фон и тень, 0.2 с) добавляем scale — длительность берётся та же по кругу списка */
+.home-hero__thought-link, .home-contractor__passport { transition-property: background-color, box-shadow, scale; }
+.home-hero__thought-link:active, .home-contractor__passport:active { scale: .98; }

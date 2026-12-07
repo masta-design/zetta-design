@@ -26,7 +26,7 @@
 	white-space: nowrap;
 	color: var(--z-a);
 	cursor: pointer;
-	transition: background-color .2s, color .2s, transform .15s cubic-bezier(.23, 1, .32, 1);
+	transition: background-color .2s, color .2s, transform .15s var(--z-ease-out);
 }
 /* отклик на нажатие — только у настоящих кнопок и ссылок (в демо-блоках кнопки-спаны статичны) */
 a.z-btn:active, button.z-btn:active { transform: scale(.97); }
@@ -112,9 +112,10 @@ a.z-btn:active, button.z-btn:active { transform: scale(.97); }
 		background: #fff;
 		box-shadow: 0 1px 2px rgba(5, 30, 80, .08), 0 2px 8px -2px rgba(5, 30, 80, .12);
 		transform: translateX(calc(var(--z-seg-i) * (100% + var(--z-seg-p))));
-		transition: transform .25s cubic-bezier(.32, .72, 0, 1);
+		transition: transform .25s var(--z-ease-drawer);
 	}
-	.z-seg__item span { transition: color .25s cubic-bezier(.32, .72, 0, 1); }
+	.z-seg__item span { transition: color .25s var(--z-ease-drawer); }
+	/* без отклика на нажатие — решение пользователя (2026-12-07) */
 	.z-seg__item input:checked + span { background: none; box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -177,8 +178,12 @@ a.z-btn:active, button.z-btn:active { transform: scale(.97); }
 	transform: translate(-50%, -50%);
 	transition: transform .2s;
 }
-.z-video:hover::after { background: rgba(0, 0, 0, .3); }
-.z-video:hover .z-video__play { transform: translate(-50%, -50%) scale(1.08); }
+.z-video { transition: scale var(--z-dur-press) var(--z-ease-out); }
+.z-video:active { scale: .99; }
+@media (hover: hover) and (pointer: fine) {
+	.z-video:hover::after { background: rgba(0, 0, 0, .3); }
+	.z-video:hover .z-video__play { transform: translate(-50%, -50%) scale(1.08); }
+}
 .z-video:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 
 /* Кружок радио (используется в калькуляторе и аукционе) */
@@ -320,7 +325,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	line-height: 24px;
 	font-weight: 500;
 	text-decoration: none;
-	transition: background-color .3s cubic-bezier(.32, .72, 0, 1);
+	transition: background-color .3s var(--z-ease-drawer);
 }
 .z-video-pill__icon {
 	display: flex;
@@ -332,12 +337,14 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	border-radius: 50%; corner-shape: round;
 	background: #fff;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
-	transition: transform .4s cubic-bezier(.32, .72, 0, 1);
+	transition: transform .4s var(--z-ease-drawer);
 }
 /* треугольник в самой иконке уже смещён вправо (x 4–19 из 20) — доп. сдвиг не нужен */
 .z-video-pill__icon img { margin-left: 0; }
-.z-video-pill:hover { background: rgba(22, 24, 28, .58); }
-.z-video-pill:hover .z-video-pill__icon { transform: scale(1.08); }
+@media (hover: hover) and (pointer: fine) {
+	.z-video-pill:hover { background: rgba(22, 24, 28, .58); }
+	.z-video-pill:hover .z-video-pill__icon { transform: scale(1.08); }
+}
 .z-video-pill:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 @media (max-width: 767px) {
@@ -353,11 +360,13 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	transform: translate3d(0, 24px, 0);
 	filter: blur(4px);
 	transition:
-		opacity .6s cubic-bezier(.22, 1, .36, 1),
-		transform .7s cubic-bezier(.22, 1, .36, 1),
-		filter .6s cubic-bezier(.22, 1, .36, 1);
+		opacity .6s var(--z-ease-intro),
+		transform .7s var(--z-ease-intro),
+		filter .6s var(--z-ease-intro);
 	will-change: opacity, transform, filter;
 }
+/* большие медиа (фото, видео, карта, холст) — без расфокуса: filter на крупных слоях тяжёлый */
+.z-reveal.z-reveal--media { filter: none; will-change: opacity, transform; }
 .z-reveal.is-revealed {
 	opacity: 1;
 	transform: none;
@@ -449,7 +458,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	opacity: var(--z-dots-opacity);
 	-webkit-mask-image: radial-gradient(420px circle at var(--gx) var(--gy), #000, transparent 100%);
 	mask-image: radial-gradient(420px circle at var(--gx) var(--gy), #000, transparent 100%);
-	transition: opacity .6s cubic-bezier(.32, .72, 0, 1);
+	transition: opacity .6s var(--z-ease-drawer);
 }
 /* курсор вне секции — подсветка тише */
 [data-z-dots]:not(.is-pointer) .z-dots { opacity: calc(var(--z-dots-opacity) * .5); }
@@ -518,9 +527,12 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 		linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
 		linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat,
 		var(--z-surface-neutral);
-	transition: transform .3s cubic-bezier(.32, .72, 0, 1), background-color .3s, color .3s;
+	transition: transform .3s var(--z-ease-drawer), scale var(--z-dur-press) var(--z-ease-out), background-color .3s, color .3s;
 }
-.z-faq__list--v2 .z-faq__item summary:hover::after { background-color: var(--z-surface-neutral-hover); }
+.z-faq__list--v2 .z-faq__item summary:active::after { scale: .9; }
+@media (hover: hover) and (pointer: fine) {
+	.z-faq__list--v2 .z-faq__item summary:hover::after { background-color: var(--z-surface-neutral-hover); }
+}
 .z-faq__list--v2 .z-faq__item[open]:not(.is-closing) summary::after {
 	transform: rotate(45deg);
 	color: #fff;
@@ -581,7 +593,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 .z-fav[aria-pressed="true"] .z-fav__fill {
 	opacity: 1;
 	clip-path: inset(0 0 0 0);
-	transition: opacity .1s, clip-path .5s cubic-bezier(.32, .72, 0, 1);
+	transition: opacity .1s, clip-path .5s var(--z-ease-drawer);
 }
 /* расходящееся кольцо */
 .z-fav__ring {
@@ -592,8 +604,8 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	opacity: 0;
 	pointer-events: none;
 }
-.z-fav.is-pop { animation: z-fav-pop .55s cubic-bezier(.22, 1, .36, 1); }
-.z-fav.is-pop .z-fav__ring { animation: z-fav-ring .6s cubic-bezier(.22, 1, .36, 1); }
+.z-fav.is-pop { animation: z-fav-pop .55s var(--z-ease-intro); }
+.z-fav.is-pop .z-fav__ring { animation: z-fav-ring .6s var(--z-ease-intro); }
 @keyframes z-fav-pop {
 	0%   { transform: scale(1); }
 	25%  { transform: scale(.84); }
@@ -609,9 +621,11 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	35%  { transform: scale(.975); }
 	100% { transform: scale(1); }
 }
+/* волна расходится одним движением (мягкий ease-out на весь путь) и равномерно гаснет до самого конца —
+   без «полки» яркости в середине, на которой она казалась замершей */
 @keyframes z-fav-glare {
-	0%   { opacity: 1; transform: translate(-50%, -50%) scale(0); }
-	60%  { opacity: .9; }
+	0%   { opacity: 0; transform: translate(-50%, -50%) scale(.6); animation-timing-function: ease-out; }
+	15%  { opacity: 1; animation-timing-function: linear; }
 	100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -623,7 +637,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 .z-video.is-playing .z-video__img { object-fit: contain; }
 
 /* возврат к заставке после просмотра — мягкое проявление */
-.z-video.is-returning { animation: z-fade .6s cubic-bezier(.22, 1, .36, 1); }
+.z-video.is-returning { animation: z-fade .6s var(--z-ease-intro); }
 @media (prefers-reduced-motion: reduce) {
 	.z-video.is-returning { animation: none; }
 }
@@ -679,7 +693,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 
 /* появление при загрузке (CSS, один раз): строки заголовка, текст, кнопки, фото */
 @keyframes z-intro-text {
-	from { opacity: 0; transform: translate3d(0, 32px, 0); filter: blur(14px); }
+	from { opacity: 0; transform: translate3d(0, 32px, 0); filter: blur(8px); }
 	to   { opacity: 1; transform: none; filter: none; }
 }
 @keyframes z-intro-soft {
@@ -687,7 +701,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	to   { opacity: 1; transform: none; filter: none; }
 }
 @keyframes z-intro-media {
-	from { opacity: 0; transform: translate3d(0, 40px, 0); filter: blur(12px); }
+	from { opacity: 0; transform: translate3d(0, 40px, 0); filter: blur(8px); }
 	to   { opacity: 1; transform: none; filter: none; }
 }
 @keyframes z-intro-zoom {
@@ -696,20 +710,24 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 }
 .z-hero--intro .z-hero__line {
 	display: inline-block;
-	animation: z-intro-text .77s cubic-bezier(.22, 1, .36, 1) backwards;
+	animation: z-intro-text .77s var(--z-ease-intro) backwards;
 }
 .z-hero--intro .z-hero__line:nth-of-type(2) { animation-delay: .084s; }
 .z-hero--intro .z-hero__line:nth-of-type(3) { animation-delay: .168s; }
-.z-hero--intro .z-hero__aside > :first-child { animation: z-intro-soft .63s cubic-bezier(.22, 1, .36, 1) .21s backwards; }
-.z-hero--intro .z-hero__aside > :nth-child(n+2) { animation: z-intro-soft .63s cubic-bezier(.22, 1, .36, 1) .294s backwards; }
-.z-hero--intro .z-hero__media { animation: z-intro-media .91s cubic-bezier(.22, 1, .36, 1) .14s backwards; }
-.z-hero--intro .z-hero__img { animation: z-intro-zoom 1.4s cubic-bezier(.22, 1, .36, 1) .14s backwards; }
+.z-hero--intro .z-hero__aside > :first-child { animation: z-intro-soft .63s var(--z-ease-intro) .21s backwards; }
+.z-hero--intro .z-hero__aside > :nth-child(n+2) { animation: z-intro-soft .63s var(--z-ease-intro) .294s backwards; }
+.z-hero--intro .z-hero__media { animation: z-intro-media .91s var(--z-ease-intro) .14s backwards; }
+.z-hero--intro .z-hero__img { animation: z-intro-zoom 1.4s var(--z-ease-intro) .14s backwards; }
 @media (prefers-reduced-motion: reduce) {
 	.z-hero--intro .z-hero__line,
 	.z-hero--intro .z-hero__aside > *,
 	.z-hero--intro .z-hero__media,
 	.z-hero--intro .z-hero__img { animation: none; }
 }
+/* полная постановка — только при первом заходе за сессию; дальше (инлайн-скрипт в <head> ставит html.z-intro-short,
+   ключ sessionStorage 'z-intro') — короткое проявление всего хиро */
+.z-intro-short .z-hero--intro * { animation: none !important; }
+.z-intro-short .z-hero--intro { animation: z-fade .2s var(--z-ease-out); }
 /* до запуска z-reveal.js (класс ставит инлайн-скрипт в <head>) — всё ниже хиро скрыто, без мелькания */
 .z-reveal-pending main.z-page > :not(.z-hero) { opacity: 0; }
 
@@ -834,11 +852,13 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	transition: transform .7s cubic-bezier(.32, .72, 0, 1);
+	transition: transform .6s var(--z-ease-out);
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
 	.z-gallery__item:hover img { transform: scale(1.03); }
 }
+.z-gallery__item { transition: scale var(--z-dur-press) var(--z-ease-out); }
+.z-gallery__item:active { scale: .99; }
 .z-gallery__item:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 /* скругление 16px — только по внешним углам мозаики */
 .z-gallery__item--main {
@@ -1016,7 +1036,9 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 	transition: background-color .2s, border-color .2s;
 }
-.z-choice__card:not(.is-active):hover { border-color: var(--z-border-default); }
+@media (hover: hover) and (pointer: fine) {
+	.z-choice__card:not(.is-active):hover { border-color: var(--z-border-default); }
+}
 .z-choice__card.is-active {
 	background: var(--z-surface-neutral);
 	border-color: transparent;
@@ -1050,6 +1072,11 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 .z-choice__card.is-active .z-choice__toggle { flex: none; cursor: default; }
 .z-choice__card.is-active .z-choice__toggle::after { display: none; }
 .z-choice__card.is-active .z-choice__more { display: none; }
+.z-choice__card { transition: scale var(--z-dur-press) var(--z-ease-out); }
+[data-z-choice-animate] .z-choice__card {
+	transition: background-color .3s var(--z-ease-drawer), border-color .3s var(--z-ease-drawer), scale var(--z-dur-press) var(--z-ease-out);
+}
+.z-choice__card:not(.is-active):active { scale: .99; }
 .z-choice__body {
 	display: flex;
 	flex-direction: column;
@@ -1068,7 +1095,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	flex: none;
 	font-variant-numeric: tabular-nums;
 	color: var(--z-text-weak);
-	transition: color .3s cubic-bezier(.32, .72, 0, 1);
+	transition: color .3s var(--z-ease-drawer);
 }
 .z-choice__copy {
 	display: flex;
@@ -1084,21 +1111,18 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 }
 
 /* анимация раскрытия: высоту анимирует z-choice.js (FLIP), здесь — фон и каскадное появление контента */
-[data-z-choice-animate] .z-choice__card {
-	transition: background-color .3s cubic-bezier(.32, .72, 0, 1), border-color .3s cubic-bezier(.32, .72, 0, 1);
-}
 .z-choice__card.is-animating { overflow: hidden; }
 @keyframes z-choice-reveal {
 	from { opacity: 0; transform: translateY(10px); }
 	to   { opacity: 1; transform: none; }
 }
 .z-choice__card.is-revealing .z-choice__body > * {
-	animation: z-choice-reveal .35s cubic-bezier(.32, .72, 0, 1) both;
+	animation: z-choice-reveal .35s var(--z-ease-drawer) both;
 }
 .z-choice__card.is-revealing .z-choice__body > :nth-child(1) { animation-delay: .05s; }
 .z-choice__card.is-revealing .z-choice__body > :nth-child(2) { animation-delay: .1s; }
 .z-choice__card.is-collapsing .z-choice__more {
-	animation: z-fade .3s cubic-bezier(.32, .72, 0, 1) .08s both;
+	animation: z-fade .3s var(--z-ease-drawer) .08s both;
 }
 @media (prefers-reduced-motion: reduce) {
 	.z-choice__card.is-revealing .z-choice__body > *,
@@ -1173,11 +1197,13 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	line-height: 24px;
 	font-weight: 500;
 	text-decoration: none;
-	transition: background-color .3s cubic-bezier(.32, .72, 0, 1), border-color .3s, transform .15s cubic-bezier(.23, 1, .32, 1);
+	transition: background-color .3s var(--z-ease-drawer), border-color .3s, transform .15s var(--z-ease-out);
 }
 .z-final__btn:active { transform: scale(.97); }
-.z-final__btn svg { flex: none; transition: transform .4s cubic-bezier(.32, .72, 0, 1); }
-.z-final__btn:hover svg { transform: translate(2px, -2px); }
+.z-final__btn svg { flex: none; transition: transform .4s var(--z-ease-drawer); }
+@media (hover: hover) and (pointer: fine) {
+	.z-final__btn:hover svg { transform: translate(2px, -2px); }
+}
 .z-final__text > .z-text-md { max-width: 480px; }
 .z-final .z-final__title { color: #fff; }
 .z-final .z-final__text .z-eyebrow { color: rgba(242, 243, 245, .55); }
