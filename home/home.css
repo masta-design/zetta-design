@@ -100,7 +100,13 @@
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 	overflow: hidden;
 	background: #eeece5;
+	will-change: transform;    /* постоянный слой: после «вздоха» и нажатия фото с сердцем не перерисовываются — без рывка в последнем кадре */
+	/* слой делает фото отдельным уровнем: поднимаем его над ссылкой карточки (её ::after, z-index 1), но клики по фото
+	   пропускаем к ссылке — ловит только кнопка «Избранное» */
+	z-index: 2;
+	pointer-events: none;
 }
+.home-concept__media .z-fav { pointer-events: auto; }
 .home-concept__img {
 	width: 100%;
 	height: 100%;
