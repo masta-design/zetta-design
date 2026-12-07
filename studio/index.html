@@ -8,13 +8,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<!-- preview.css только для локального просмотра: эмулирует базу шаблона fresh-house (.container, шрифт, сброс) -->
+<!-- preview-only -->
+<!-- эмулирует базу шаблона fresh-house (.container, шрифт, сброс); на сайт не переносится -->
 <link rel="stylesheet" href="../preview/preview.css">
+<!-- /preview-only -->
 <!-- общий слой ZETTA, затем стили страницы -->
-<link rel="stylesheet" href="../shared/tokens.css?v=2">
-<link rel="stylesheet" href="../shared/base.css?v=2">
-<link rel="stylesheet" href="../shared/components.css?v=19">
-<link rel="stylesheet" href="studio.css?v=19">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="studio.css">
 <!-- до первой отрисовки прячем блоки ниже первого экрана, пока z-reveal.js не расставит появление; страховка — 3 с -->
 <script>(function(d){d.classList.add('z-reveal-pending');try{if(sessionStorage.getItem('z-intro'))d.classList.add('z-intro-short');else sessionStorage.setItem('z-intro','1');}catch(e){}setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
 </head>
@@ -25,7 +27,7 @@
 <main class="z-page std">
 
 	<!-- ===================== ХИРО: как на главной; на фото — подпись к образу ===================== -->
-	<section class="z-hero z-hero--intro std-hero">
+	<section data-section="hero" class="z-hero z-hero--intro std-hero">
 		<div class="container">
 			<div class="z-hero__head z-grid">
 				<div class="z-hero__title z-heading">
@@ -53,7 +55,7 @@
 	</section>
 
 	<!-- ===================== СИСТЕМА ПОДБИРАЕТ / ДИЗАЙНЕР СОЗДАЁТ: заголовок слева, два варианта помощи справа ===================== -->
-	<section class="z-section std-help">
+	<section data-section="help" class="z-section std-help">
 		<div class="container z-grid">
 			<div class="z-heading std-help__head">
 				<p class="z-eyebrow">Выбираете нужную помощь</p>
@@ -77,7 +79,7 @@
 	</section>
 
 	<!-- ===================== ОТПРАВНАЯ ТОЧКА: карточки-табы «С чего начнём?» главной (shared z-choice), 3 в ряд ===================== -->
-	<section class="z-section z-section--pt0 z-choice z-choice--wide std-start">
+	<section data-section="start" class="z-section z-section--pt0 z-choice z-choice--wide std-start">
 		<div class="container z-grid">
 			<div class="z-split-head z-split-head--end">
 				<div class="z-heading">
@@ -131,7 +133,7 @@
 	</section>
 
 	<!-- ===================== ЧТО ВЫ ПОЛУЧАЕТЕ: планировка, образ, наполнение ===================== -->
-	<section class="z-section z-section--gray std-result">
+	<section data-section="result" class="z-section z-section--gray std-result">
 		<div class="container z-grid">
 			<div class="z-split-head z-split-head--end">
 				<div class="z-heading">
@@ -184,7 +186,7 @@
 	</section>
 
 	<!-- ===================== ТРИ УРОВНЯ: тарифы, центральный выделен; место под стоимость ===================== -->
-	<section class="z-section std-plans" id="std-plans">
+	<section data-section="plans" class="z-section std-plans" id="std-plans">
 		<div class="container z-grid">
 			<div class="z-split-head z-split-head--end">
 				<div class="z-heading">
@@ -242,7 +244,7 @@
 	</section>
 
 	<!-- ===================== КАК БУДЕМ РАБОТАТЬ: шаги, как «Как это работает» на главной ===================== -->
-	<section class="z-section z-section--pt0 std-steps">
+	<section data-section="steps" class="z-section z-section--pt0 std-steps">
 		<div class="container z-grid">
 			<div class="z-split-head z-split-head--end">
 				<div class="z-heading">
@@ -285,7 +287,7 @@
 	</section>
 
 	<!-- ===================== ДИЗАЙН И МАТЕРИАЛЫ РЯДОМ: собственный шоу-рум, команда ===================== -->
-	<section class="z-section std-show">
+	<section data-section="show" class="z-section std-show">
 		<div class="container z-grid">
 			<div class="std-show__media">
 				<img class="std-show__img" src="images/center.jpg" alt="Шоу-рум ZETTA HOME в Центре интерьерных решений" width="1280" height="960" loading="lazy">
@@ -323,7 +325,7 @@
 	</section>
 
 	<!-- ===================== FAQ: как на главной (shared z-faq) ===================== -->
-	<section class="z-section z-section--gray z-faq z-faq--v2">
+	<section data-section="faq" class="z-section z-section--gray z-faq z-faq--v2">
 		<div class="container z-grid">
 			<div class="z-faq__intro">
 				<div class="z-faq__text">
@@ -344,7 +346,7 @@
 	</section>
 
 	<!-- ===================== ФИНАЛЬНЫЙ CTA: как на главной (shared z-final) ===================== -->
-	<section class="z-section z-final" id="std-final" data-z-dots>
+	<section data-section="final" class="z-section z-final" id="std-final" data-z-dots>
 		<div class="container">
 			<div class="z-final__card z-grid">
 				<div class="z-dots" aria-hidden="true"></div>
@@ -363,20 +365,24 @@
 
 </main>
 
-<!-- Футер сайта. Ниже — заглушка только для превью; при переносе в Битрикс удалить -->
+<!-- Футер сайта -->
+<!-- preview-only -->
 <footer class="preview-footer-stub" aria-hidden="true">
 	<div class="container">
 		<div class="preview-footer-stub__cols"><span></span><span></span><span></span><span></span></div>
 		<p>Футер сайта (заглушка для превью)</p>
 	</div>
 </footer>
+<!-- /preview-only -->
 
-<script src="studio.js?v=10" defer></script>
-<script src="../shared/js/z-choice.js?v=3" defer></script>
-<script src="../shared/js/z-faq.js?v=4" defer></script>
-<script src="../shared/js/z-dots.js?v=1" defer></script>
-<!-- временная навигация по страницам макета (только превью; в вёрстку не переносится) -->
-<script src="../preview/nav.js?v=2" defer></script>
-<script src="../shared/js/z-reveal.js?v=5" defer></script>
+<script src="studio.js" defer></script>
+<script src="../shared/js/z-choice.js" defer></script>
+<script src="../shared/js/z-faq.js" defer></script>
+<script src="../shared/js/z-dots.js" defer></script>
+<!-- preview-only -->
+<!-- временная навигация по страницам макета -->
+<script src="../preview/nav.js" defer></script>
+<!-- /preview-only -->
+<script src="../shared/js/z-reveal.js" defer></script>
 </body>
 </html>

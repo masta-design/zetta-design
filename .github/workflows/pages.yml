@@ -1,3 +1,5 @@
+# Публикация дизайна на GitHub Pages: рабочие версии страниц, этапы из тегов <стр>-vN, оглавление.
+# Файл приходит из метода (скилл design-project): руками не править.
 name: Pages
 on:
   push:
@@ -18,7 +20,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: bash tools/build-pages.sh _site
+      - run: git fetch --tags --force
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python .github/build_pages.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

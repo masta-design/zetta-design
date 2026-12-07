@@ -8,13 +8,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<!-- preview.css только для локального просмотра: эмулирует базу шаблона fresh-house (.container, шрифт, сброс) -->
+<!-- preview-only -->
+<!-- эмулирует базу шаблона fresh-house (.container, шрифт, сброс); на сайт не переносится -->
 <link rel="stylesheet" href="../preview/preview.css">
+<!-- /preview-only -->
 <!-- общий слой ZETTA, затем стили страницы -->
-<link rel="stylesheet" href="../shared/tokens.css?v=2">
-<link rel="stylesheet" href="../shared/base.css?v=2">
-<link rel="stylesheet" href="../shared/components.css?v=19">
-<link rel="stylesheet" href="home.css?v=170">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="home.css">
 <!-- до первой отрисовки прячем всё ниже хиро, пока z-reveal.js не расставит анимацию появления (иначе на больших экранах
      первый блок под хиро мелькает: виден → скрыт → проявляется). Страховка: через 3 с класс снимается в любом случае -->
 <script>(function(d){d.classList.add('z-reveal-pending');try{if(sessionStorage.getItem('z-intro'))d.classList.add('z-intro-short');else sessionStorage.setItem('z-intro','1');}catch(e){}setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
@@ -26,7 +28,7 @@
 <main class="z-page home">
 
 	<!-- ===================== HERO ===================== -->
-	<section class="z-hero z-hero--intro home-hero home-hero--intro">
+	<section data-section="hero" class="z-hero z-hero--intro home-hero home-hero--intro">
 		<div class="container">
 			<div class="z-hero__head z-grid">
 				<h1 class="z-hero__title z-h1"><span class="z-hero__line">Ваша квартира.</span><br><span class="z-hero__line">Все решения <span class="z-accent">вместе.</span></span></h1>
@@ -85,7 +87,7 @@
 	</section>
 
 	<!-- ===================== С ЧЕГО НАЧНЁМ ===================== -->
-	<section class="z-section z-choice home-start">
+	<section data-section="start" class="z-section z-choice home-start">
 		<div class="container z-grid">
 			<div class="z-choice__head">
 				<h2 class="z-h2">С&nbsp;чего начнём?</h2>
@@ -149,7 +151,7 @@
 	</section>
 
 	<!-- ===================== КАК ЭТО РАБОТАЕТ ===================== -->
-	<section class="z-section z-section--pt0 home-how" id="home-how">
+	<section data-section="how" class="z-section z-section--pt0 home-how" id="home-how">
 		<div class="container z-grid">
 			<div class="z-heading home-how__heading">
 				<p class="z-eyebrow">Как это работает</p>
@@ -216,7 +218,7 @@
 		</div>
 
 	<!-- ===================== ДИЗАЙН И ВДОХНОВЕНИЕ ===================== -->
-	<section class="z-section z-section--pt0 z-section--pb64 home-ideas" id="home-ideas">
+	<section data-section="ideas" class="z-section z-section--pt0 z-section--pb64 home-ideas" id="home-ideas">
 		<div class="container z-grid">
 			<div class="home-ideas__intro">
 				<div class="z-heading">
@@ -248,7 +250,7 @@
 		</div>
 	</section>
 
-	<section class="z-section z-section--pt0 home-concepts">
+	<section data-section="concepts" class="z-section z-section--pt0 home-concepts">
 		<div class="container z-grid">
 			<h3 class="home-concepts__title">Для каждой комнаты&nbsp;— свой характер</h3>
 			<article data-z-fav-card class="home-concept">
@@ -311,7 +313,7 @@
 		</div>
 	</section>
 
-	<section class="z-section z-section--pt0">
+	<section data-section="layout-plaque" class="z-section z-section--pt0">
 		<div class="container">
 			<div class="z-plaque">
 				<div class="z-plaque__title">
@@ -327,7 +329,7 @@
 	</section>
 
 	<!-- ===================== ПОДБОРКА К ИНТЕРЬЕРУ ===================== -->
-	<section class="z-section z-section--gray home-picks">
+	<section data-section="picks" class="z-section z-section--gray home-picks">
 		<div class="container z-grid">
 			<div class="z-split-head">
 				<div class="z-heading">
@@ -401,7 +403,7 @@
 		</div>
 
 	<!-- ===================== МЕБЕЛЬ И МАТЕРИАЛЫ ===================== -->
-	<section class="z-section z-section--pt0 home-furnish home-furnish--v2" id="home-furnish">
+	<section data-section="furnish" class="z-section z-section--pt0 home-furnish home-furnish--v2" id="home-furnish">
 		<div class="container z-grid">
 			<!-- заголовок; ниже 2 крупные карточки (Кухни, Мебель) и 3 поменьше; в конце — плашка с призывом к подбору -->
 			<div class="z-split-head home-furnish__intro">
@@ -444,7 +446,7 @@
 	</section>
 
 	<!-- плашка после разделов — отдельной секцией, как «Нужны изменения под вашу планировку?» -->
-	<section class="z-section z-section--pt0 home-furnish-plaque">
+	<section data-section="furnish-plaque" class="z-section z-section--pt0 home-furnish-plaque">
 		<div class="container">
 			<div class="z-plaque">
 				<div class="z-plaque__title">
@@ -460,7 +462,7 @@
 	</section>
 
 	<!-- ===================== ЦЕНТР ИНТЕРЬЕРНЫХ РЕШЕНИЙ ===================== -->
-	<section class="z-section z-section--pt0 home-center" id="home-center">
+	<section data-section="center" class="z-section z-section--pt0 home-center" id="home-center">
 		<div class="container z-grid">
 			<div class="z-split-head">
 				<div class="z-heading">
@@ -518,7 +520,7 @@
 	</section>
 
 	<!-- запись в Центр: сквозная плашка с адресом (карта — на отдельной странице Центра) -->
-	<section class="z-section z-section--pt0 home-visit-plaque" id="home-visit">
+	<section data-section="visit" class="z-section z-section--pt0 home-visit-plaque" id="home-visit">
 		<div class="container">
 			<div class="z-plaque">
 				<div class="z-plaque__title">
@@ -552,7 +554,7 @@
 		</div>
 
 	<!-- ===================== БЮДЖЕТ (калькулятор, только верстка) ===================== -->
-	<section class="z-section z-section--pt0 home-budget" id="home-budget">
+	<section data-section="budget" class="z-section z-section--pt0 home-budget" id="home-budget">
 		<div class="container z-grid">
 			<div class="z-split-head">
 				<div class="z-heading">
@@ -626,7 +628,7 @@
 	</section>
 
 	<!-- ===================== КАК ВЫБИРАЕТСЯ ПОДРЯДЧИК ===================== -->
-	<section class="z-section home-contractor" id="home-contractor">
+	<section data-section="contractor" class="z-section home-contractor" id="home-contractor">
 		<div class="container z-grid">
 			<div class="z-split-head">
 				<div class="z-heading">
@@ -728,7 +730,7 @@
 	</section>
 
 	<!-- ===================== РЕМОНТ И ИСПОЛНИТЕЛИ ===================== -->
-	<section class="z-section home-repair home-repair--v2" id="home-repair">
+	<section data-section="repair" class="z-section home-repair home-repair--v2" id="home-repair">
 		<div class="container z-grid">
 			<!-- v2: шапка без фото — заголовок слева, текст справа -->
 			<div class="z-split-head">
@@ -794,7 +796,7 @@
 		</div>
 
 	<!-- ===================== ЛИЧНЫЙ КАБИНЕТ ===================== -->
-	<section class="z-section z-section--pt0 home-manage home-manage--v2" id="home-manage">
+	<section data-section="manage" class="z-section z-section--pt0 home-manage home-manage--v2" id="home-manage">
 		<div class="container">
 			<div class="home-manage__inner z-grid">
 				<div class="home-manage__text">
@@ -874,7 +876,7 @@
 	</div><!-- /глава -->
 
 	<!-- ===================== О КОМПАНИИ ===================== -->
-	<section class="z-section home-about home-about--v2">
+	<section data-section="about" class="z-section home-about home-about--v2">
 		<div class="container z-grid">
 			<!-- v2: «лицо + рассказ» — видео руководителя слева (1–5), весь текст одной колонкой справа (7–12) -->
 			<div class="home-about2__media">
@@ -907,7 +909,7 @@
 		</div>
 	</section>
 
-	<section class="z-section z-section--pt0">
+	<section data-section="help-plaque" class="z-section z-section--pt0">
 		<div class="container">
 			<div class="z-plaque">
 				<div class="z-plaque__title">
@@ -923,7 +925,7 @@
 	</section>
 
 	<!-- ===================== FAQ ===================== -->
-	<section class="z-section z-section--gray z-faq z-faq--v2">
+	<section data-section="faq" class="z-section z-section--gray z-faq z-faq--v2">
 		<div class="container z-grid">
 			<div class="z-faq__intro">
 				<div class="z-faq__text">
@@ -951,7 +953,7 @@
 
 	<!-- ===================== ФИНАЛЬНЫЙ CTA (v2): спокойный вариант под тёмный футер ===================== -->
 	<!-- графит (цвет футера) с мягким тёплым свечением из угла; точечная сетка подсвечивается под курсором (home.js, data-z-dots) -->
-	<section class="z-section z-final" data-z-dots>
+	<section data-section="final" class="z-section z-final" data-z-dots>
 		<div class="container">
 			<div class="z-final__card z-grid">
 				<div class="z-dots" aria-hidden="true"></div>
@@ -970,23 +972,27 @@
 
 </main>
 
-<!-- Футер сайта. Ниже — заглушка тёмного футера только для превью (чтобы оценить стык с финальным блоком); при переносе в Битрикс удалить -->
+<!-- Футер сайта -->
+<!-- preview-only -->
 <footer class="z-page home home-footer-stub" aria-hidden="true">
 	<div class="container">
 		<div class="home-footer-stub__cols"><span></span><span></span><span></span><span></span></div>
 		<p>Футер сайта (заглушка для превью)</p>
 	</div>
 </footer>
+<!-- /preview-only -->
 
-<script src="home.js?v=46" defer></script>
-<script src="../shared/js/z-choice.js?v=3" defer></script>
-<script src="../shared/js/z-faq.js?v=4" defer></script>
-<script src="../shared/js/z-video.js?v=1" defer></script>
-<script src="../shared/js/z-fav.js?v=4" defer></script>
-<script src="../shared/js/z-dots.js?v=1" defer></script>
-<script src="../shared/js/z-gallery.js?v=1" defer></script>
-<!-- временная навигация по страницам макета (только превью; в вёрстку не переносится) -->
-<script src="../preview/nav.js?v=2" defer></script>
-<script src="../shared/js/z-reveal.js?v=5" defer></script>
+<script src="home.js" defer></script>
+<script src="../shared/js/z-choice.js" defer></script>
+<script src="../shared/js/z-faq.js" defer></script>
+<script src="../shared/js/z-video.js" defer></script>
+<script src="../shared/js/z-fav.js" defer></script>
+<script src="../shared/js/z-dots.js" defer></script>
+<script src="../shared/js/z-gallery.js" defer></script>
+<!-- preview-only -->
+<!-- временная навигация по страницам макета -->
+<script src="../preview/nav.js" defer></script>
+<!-- /preview-only -->
+<script src="../shared/js/z-reveal.js" defer></script>
 </body>
 </html>
