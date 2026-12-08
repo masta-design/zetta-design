@@ -5,7 +5,8 @@
 	var PAGES = [
 		{ slug: 'home', title: 'Главная' },
 		{ slug: 'center', title: 'Центр интерьерных решений' },
-		{ slug: 'studio', title: 'Дизайн-студия' }
+		{ slug: 'studio', title: 'Дизайн-студия' },
+		{ slug: 'about', title: 'О ZETTA HOME' }
 	];
 
 	var path = location.pathname;
@@ -25,7 +26,6 @@
 		'.pv-nav__link{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;color:#16181c!important;text-decoration:none}' +
 		'.pv-nav__link:hover{background:rgba(5,30,80,.06)}' +
 		'.pv-nav__link[aria-current]{color:#e84330!important}' +
-		'.pv-nav__link[aria-current]::after{content:"вы здесь";color:rgba(2,18,45,.45);font-weight:400}' +
 		'@media (max-width:767px){.pv-nav{right:12px;bottom:12px}}';
 
 	var style = document.createElement('style');

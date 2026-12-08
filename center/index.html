@@ -297,94 +297,94 @@
 	</section>
 
 	<!-- ===================== ФОРМА ЗАПИСИ (демо, не отправляется) ===================== -->
-	<section data-section="form" class="z-section z-section--gray ctr-form" id="ctr-form">
+	<section data-section="form" class="z-section z-section--gray z-form" id="ctr-form">
 		<div class="container z-grid">
-			<div class="ctr-form__intro">
+			<div class="z-form__intro">
 				<h2 class="z-h2">Записаться в&nbsp;Интерьерный центр</h2>
-				<div class="ctr-form__block">
+				<div class="z-form__block">
 					<h3 class="z-h3">Почему по&nbsp;записи?</h3>
 					<p class="z-text-md z-muted">Заранее изучим ваши идеи или&nbsp;дизайн-проект и&nbsp;подготовим подборку. Персональный менеджер выделит время для&nbsp;работы именно с&nbsp;вашей квартирой.</p>
 				</div>
 				<!-- фото Центра (вход в шоурум), 4:3 -->
-				<img class="ctr-form__img" src="images/center-photo.jpg" alt="Вход в Центр интерьерных решений ZETTA HOME" width="1280" height="960" loading="lazy">
+				<img class="z-form__img" src="images/center-photo.jpg" alt="Вход в Центр интерьерных решений ZETTA HOME" width="1280" height="960" loading="lazy">
 			</div>
 
 			<!-- форма — демо: проверка полей, маска телефона, файлы и экран «Заявка отправлена» только показывают состояния (center.js);
 			     рабочую отправку настроят программисты -->
-			<div class="ctr-form__card" data-ctr-form-card>
-				<form class="ctr-form__fields" action="#" novalidate data-ctr-form>
-					<div class="ctr-form__head ctr-field--wide">
+			<div class="z-form__card" data-z-form-card>
+				<form class="z-form__fields" action="#" novalidate data-z-form>
+					<div class="z-form__head z-field--wide">
 						<h3 class="z-h3">Оставьте контакты</h3>
 						<p class="z-text-md z-muted">Менеджер позвонит и&nbsp;подтвердит время</p>
 					</div>
-					<label class="ctr-field">
-						<span class="ctr-field__label">Имя<span class="ctr-req" aria-hidden="true">*</span></span>
-						<input class="ctr-input" type="text" name="name" autocomplete="name" required>
-						<span class="ctr-field__error">Как к&nbsp;вам обращаться?</span>
+					<label class="z-field">
+						<span class="z-field__label">Имя<span class="z-req" aria-hidden="true">*</span></span>
+						<input class="z-input" type="text" name="name" autocomplete="name" required>
+						<span class="z-field__error">Как к&nbsp;вам обращаться?</span>
 					</label>
-					<label class="ctr-field">
-						<span class="ctr-field__label">Телефон<span class="ctr-req" aria-hidden="true">*</span></span>
-						<input class="ctr-input" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required data-ctr-phone>
-						<span class="ctr-field__error">Укажите телефон полностью</span>
+					<label class="z-field">
+						<span class="z-field__label">Телефон<span class="z-req" aria-hidden="true">*</span></span>
+						<input class="z-input" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required data-z-form-phone>
+						<span class="z-field__error">Укажите телефон полностью</span>
 					</label>
-					<label class="ctr-field ctr-field--wide">
-						<span class="ctr-field__label">Пожелания <span class="z-muted">(необязательно)</span></span>
-						<textarea class="ctr-input ctr-input--area" name="comment" rows="3" placeholder="Помещения, пожелания, ориентир по бюджету — если уже определились"></textarea>
+					<label class="z-field z-field--wide">
+						<span class="z-field__label">Пожелания <span class="z-muted">(необязательно)</span></span>
+						<textarea class="z-input z-input--area" name="comment" rows="3" placeholder="Помещения, пожелания, ориентир по бюджету — если уже определились"></textarea>
 					</label>
 
-					<div class="ctr-form__head ctr-form__head--gap ctr-field--wide">
+					<div class="z-form__head z-form__head--gap z-field--wide">
 						<h3 class="z-h3">Подготовимся к&nbsp;вашей встрече</h3>
-						<p class="z-text-sm z-muted">Выберите до&nbsp;пяти интерьеров из&nbsp;избранного или&nbsp;приложите свой проект. Готовые сметы и&nbsp;ваши изменения обсудим на&nbsp;встрече. <strong class="ctr-strong">Можно записаться без&nbsp;избранного или&nbsp;дизайн-проекта.</strong></p>
+						<p class="z-text-sm z-muted">Выберите до&nbsp;пяти интерьеров из&nbsp;избранного или&nbsp;приложите свой проект. Готовые сметы и&nbsp;ваши изменения обсудим на&nbsp;встрече. <strong class="z-strong">Можно записаться без&nbsp;избранного или&nbsp;дизайн-проекта.</strong></p>
 					</div>
 
 					<!-- переключатель: что приложить к записи — избранное (по умолчанию) или свой дизайн-проект (center.js) -->
-					<div class="z-seg ctr-field--wide" role="radiogroup" aria-label="Что приложить к записи" data-ctr-seg>
+					<div class="z-seg z-field--wide" role="radiogroup" aria-label="Что приложить к записи" data-z-form-seg>
 						<label class="z-seg__item"><input type="radio" name="attach" value="fav" checked><span>Избранное</span></label>
 						<label class="z-seg__item"><input type="radio" name="attach" value="project"><span>Дизайн-проект</span></label>
 					</div>
 
 					<!-- избранное: пример — выбраны 5 интерьеров; вёрстка рассчитана на 0–5 (--n — сколько, --i — номер;
-					     пусто — три span вместо img в .ctr-fav__stack и текст «В избранном пока ничего нет») -->
-					<div class="ctr-fav ctr-field--wide" data-ctr-panel="fav">
-						<div class="ctr-fav__pics">
-							<div class="ctr-fav__stack" style="--n: 5" aria-hidden="true">
+					     пусто — три span вместо img в .z-form-fav__stack и текст «В избранном пока ничего нет») -->
+					<div class="z-form-fav z-field--wide" data-z-form-panel="fav">
+						<div class="z-form-fav__pics">
+							<div class="z-form-fav__stack" style="--n: 5" aria-hidden="true">
 								<img src="images/fav-1.jpg" alt="" width="160" height="160" style="--i: 0">
 								<img src="images/fav-2.jpg" alt="" width="160" height="160" style="--i: 1">
 								<img src="images/fav-3.jpg" alt="" width="160" height="160" style="--i: 2">
 								<img src="images/fav-4.jpg" alt="" width="160" height="160" style="--i: 3">
 								<img src="images/fav-5.jpg" alt="" width="160" height="160" style="--i: 4">
 							</div>
-							<p class="ctr-fav__count">В&nbsp;избранном 5 из&nbsp;5</p>
+							<p class="z-form-fav__count">В&nbsp;избранном 5 из&nbsp;5</p>
 						</div>
-						<a href="#" class="z-btn z-btn--neutral ctr-fav__btn"><span class="ctr-icon ctr-icon--heart" aria-hidden="true"></span>Выбрать из&nbsp;избранного</a>
+						<a href="#" class="z-btn z-btn--neutral z-form-fav__btn"><span class="z-form-fav__icon" aria-hidden="true"></span>Выбрать из&nbsp;избранного</a>
 					</div>
 
 					<!-- загрузка: клик или перетаскивание файлов на зону (center.js) -->
-					<div class="ctr-upload ctr-field--wide" data-ctr-panel="project" hidden>
-						<label class="ctr-upload__zone" data-ctr-drop>
+					<div class="z-upload z-field--wide" data-z-form-panel="project" hidden>
+						<label class="z-upload__zone" data-z-form-drop>
 							<input type="file" name="project" multiple accept=".pdf,.jpg,.jpeg,.png,.zip,.rar,.7z">
-							<span class="ctr-upload__icon" aria-hidden="true"></span>
-							<span class="ctr-upload__title" data-ctr-drop-title>Добавить дизайн-проект</span>
-							<span class="ctr-upload__sub">Нажмите или&nbsp;перетащите файлы сюда</span>
+							<span class="z-upload__icon" aria-hidden="true"></span>
+							<span class="z-upload__title" data-z-form-drop-title>Добавить дизайн-проект</span>
+							<span class="z-upload__sub">Нажмите или&nbsp;перетащите файлы сюда</span>
 						</label>
-						<ul class="ctr-files" data-ctr-files hidden></ul>
-						<p class="ctr-upload__hint">PDF, JPG, PNG или&nbsp;архив ZIP, RAR, 7z до&nbsp;50&nbsp;МБ&nbsp;— если файлов много, соберите их&nbsp;в&nbsp;один архив.</p>
+						<ul class="z-files" data-z-form-files hidden></ul>
+						<p class="z-upload__hint">PDF, JPG, PNG или&nbsp;архив ZIP, RAR, 7z до&nbsp;50&nbsp;МБ&nbsp;— если файлов много, соберите их&nbsp;в&nbsp;один архив.</p>
 					</div>
 
-					<label class="ctr-check ctr-field--wide">
+					<label class="z-check z-field--wide">
 						<input type="checkbox" name="agree" required>
-						<span class="ctr-check__mark" aria-hidden="true"></span>
+						<span class="z-check__mark" aria-hidden="true"></span>
 						<span>Соглашаюсь с&nbsp;<a href="#" class="z-link">обработкой персональных данных</a></span>
 					</label>
-					<button type="submit" class="z-btn z-btn--accent z-btn--lg z-btn--block ctr-field--wide">Записаться в&nbsp;Интерьерный центр</button>
+					<button type="submit" class="z-btn z-btn--accent z-btn--lg z-btn--block z-field--wide">Записаться в&nbsp;Интерьерный центр</button>
 				</form>
 
 				<!-- экран после отправки (демо) -->
-				<div class="ctr-done" data-ctr-done hidden tabindex="-1">
-					<span class="ctr-done__icon" aria-hidden="true"></span>
+				<div class="z-form-done" data-z-form-done hidden tabindex="-1">
+					<span class="z-form-done__icon" aria-hidden="true"></span>
 					<h3 class="z-h3">Заявка отправлена</h3>
 					<p class="z-text-md z-muted">Менеджер позвонит и&nbsp;подтвердит время визита.</p>
-					<button type="button" class="z-btn z-btn--neutral" data-ctr-again>Заполнить заново</button>
+					<button type="button" class="z-btn z-btn--neutral" data-z-form-again>Заполнить заново</button>
 				</div>
 			</div>
 		</div>
@@ -432,6 +432,7 @@
 <!-- временная навигация по страницам макета -->
 <script src="../preview/nav.js" defer></script>
 <!-- /preview-only -->
+<script src="../shared/js/z-form.js" defer></script>
 <script src="../shared/js/z-reveal.js" defer></script>
 </body>
 </html>

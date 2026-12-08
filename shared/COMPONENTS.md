@@ -125,6 +125,42 @@
 
 **Заглушка фото** (v3): `<div class="… z-ph" role="img" aria-label="…"><span class="z-ph__label">Фото …</span></div>` — размеры задаёт страница.
 
+**Карточка-ссылка** (v13, кликабельна целиком; высота фото — `.z-category__media { height }` на странице, по умолчанию 400px):
+```html
+<a href="…" class="z-category">
+  <span class="z-category__media"><img src="…" alt="" width="…" height="…" loading="lazy"></span>
+  <span class="z-category__title z-h3">…</span>
+  <span class="z-text-sm z-muted">…</span>
+</a>
+```
+
+**Видео-обращение** (v13, `js/z-video.js`; ширину задаёт страница, пропорция 4:5):
+```html
+<button type="button" class="z-video z-speaker" aria-label="Смотреть видео: …" data-z-video="….mp4">
+  <video class="z-video__img z-speaker__img" src="…-loop.mp4" poster="…" width="720" height="1280" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <span class="z-speaker__overlay">
+    <span class="z-video-pill z-speaker__pill"><span class="z-video-pill__icon"><img src="../shared/icons/play-20.svg" alt="" width="20" height="20"></span>Смотреть обращение</span>
+    <span class="z-speaker__person"><span class="z-speaker__name">Имя</span><span class="z-speaker__role">Должность</span></span>
+  </span>
+</button>
+```
+
+**Факт-цифра** (v13): `<p class="z-fact"><span class="z-fact__value">25<span class="z-accent">+</span></span><span class="z-fact__text">лет опыта …</span></p>`
+
+**Форма записи** (v13, демо, `js/z-form.js`; полная разметка — секция `form` в `center/index.html`):
+```html
+<section data-section="form" class="z-section z-section--gray z-form" id="…">
+  <div class="container z-grid">
+    <div class="z-form__intro"> заголовок, блоки z-form__block, фото z-form__img </div>
+    <div class="z-form__card" data-z-form-card>
+      <form class="z-form__fields" novalidate data-z-form> z-form__head, z-field, z-input, z-seg [data-z-form-seg],
+        z-form-fav / z-upload [data-z-form-panel], z-check, кнопка </form>
+      <div class="z-form-done" data-z-form-done hidden tabindex="-1"> … <button data-z-form-again>…</button></div>
+    </div>
+  </div>
+</section>
+```
+
 **Радио-кружок:** `<label class="z-radio"><input type="radio" name="…"><span class="z-radio__mark"></span>Текст</label>`.
 
 **Появление при прокрутке** (`js/z-reveal.js`): страница перечисляет крупные блоки до подключения модуля:

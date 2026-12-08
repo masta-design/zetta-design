@@ -9,7 +9,7 @@ window.Z_REVEAL = {
 		'.z-plaque',
 		'.z-split-head',
 		'.home-picks__scene', '.home-picks__product', '.home-picks__list', '.home-picks__auto-title', '.home-picks__auto-text',
-		'.home-furnish__intro', '.home-furnish .home-category',
+		'.home-furnish__intro', '.home-furnish .z-category',
 		'.z-gallery', '.z-journey__step',
 		'.home-calc__params', '.home-calc__result', // калькулятор — два острова, появляются каскадом
 		'.home-contractor__media', '.home-offers', '.home-vs',
@@ -19,7 +19,7 @@ window.Z_REVEAL = {
 	],
 	groups: ['.home-furnish__list'], // мобильная лента категорий — целиком
 	// крупные фото — без расфокуса (блоки с видео и холстом определяются сами)
-	media: ['.home-picks__scene', '.z-gallery', '.home-concept', '.home-category', '.home-furnish__list', '.home-manage__demo']
+	media: ['.home-picks__scene', '.z-gallery', '.home-concept', '.z-category', '.home-furnish__list', '.home-manage__demo']
 };
 
 (function () {

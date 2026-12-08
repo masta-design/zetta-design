@@ -416,29 +416,29 @@
 			<!-- v2: обёртка — на десктопе display:contents, на мобильном карусель -->
 			<div class="home-furnish__list">
 			<!-- фото кухни — временное (интерьер «Шалфей и терракота»), заменить на furnish-kitchen.jpg -->
-			<a href="#" class="home-category home-furnish__item home-furnish__item--kitchen">
-				<span class="home-category__media"><img src="images/idea-sage.jpg" alt="" width="960" height="716" loading="lazy"></span>
-				<span class="home-category__title z-h3">Кухни</span>
+			<a href="#" class="z-category home-furnish__item home-furnish__item--kitchen">
+				<span class="z-category__media"><img src="images/idea-sage.jpg" alt="" width="960" height="716" loading="lazy"></span>
+				<span class="z-category__title z-h3">Кухни</span>
 				<span class="z-text-sm z-muted">Кухни на&nbsp;заказ под&nbsp;размеры квартиры: фасады, столешницы, фурнитура и&nbsp;техника</span>
 			</a>
-			<a href="/catalog/mebel_i_dekor/" class="home-category home-furnish__item home-furnish__item--1">
-				<span class="home-category__media"><img src="images/furnish-furniture.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
-				<span class="home-category__title z-h3">Мебель</span>
+			<a href="/catalog/mebel_i_dekor/" class="z-category home-furnish__item home-furnish__item--1">
+				<span class="z-category__media"><img src="images/furnish-furniture.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
+				<span class="z-category__title z-h3">Мебель</span>
 				<span class="z-text-sm z-muted">Диваны, кровати, системы хранения, столы и&nbsp;стулья</span>
 			</a>
-			<a href="/catalog/finishnaya_otdelka/" class="home-category home-furnish__item home-furnish__item--2">
-				<span class="home-category__media"><img src="images/furnish-finishing.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
-				<span class="home-category__title z-h3">Отделочные материалы</span>
+			<a href="/catalog/finishnaya_otdelka/" class="z-category home-furnish__item home-furnish__item--2">
+				<span class="z-category__media"><img src="images/furnish-finishing.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
+				<span class="z-category__title z-h3">Отделочные материалы</span>
 				<span class="z-text-sm z-muted">Пол, стены, плитка и&nbsp;покрытия&nbsp;— по&nbsp;стилю и&nbsp;техническим требованиям</span>
 			</a>
-			<a href="#" class="home-category home-furnish__item home-furnish__item--3">
-				<span class="home-category__media"><img src="images/furnish-decor.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
-				<span class="home-category__title z-h3">Аксессуары и&nbsp;декор</span>
+			<a href="#" class="z-category home-furnish__item home-furnish__item--3">
+				<span class="z-category__media"><img src="images/furnish-decor.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
+				<span class="z-category__title z-h3">Аксессуары и&nbsp;декор</span>
 				<span class="z-text-sm z-muted">Зеркала, текстиль и&nbsp;детали, которые завершают интерьер</span>
 			</a>
-			<a href="/catalog/santekhnika/" class="home-category home-furnish__item home-furnish__item--4">
-				<span class="home-category__media"><img src="images/furnish-bath.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
-				<span class="home-category__title z-h3">Сантехника и&nbsp;ванная</span>
+			<a href="/catalog/santekhnika/" class="z-category home-furnish__item home-furnish__item--4">
+				<span class="z-category__media"><img src="images/furnish-bath.jpg" alt="" width="1024" height="1024" loading="lazy"></span>
+				<span class="z-category__title z-h3">Сантехника и&nbsp;ванная</span>
 				<span class="z-text-sm z-muted">Сантехника, мебель, зеркала и&nbsp;комплектующие в&nbsp;едином решении</span>
 			</a>
 			</div>
@@ -880,14 +880,14 @@
 		<div class="container z-grid">
 			<!-- v2: «лицо + рассказ» — видео руководителя слева (1–5), весь текст одной колонкой справа (7–12) -->
 			<div class="home-about2__media">
-				<button type="button" class="z-video home-about2__video" aria-label="Смотреть видео: обращение руководителя ZETTA HOME" data-z-video="video/about-address.mp4">
+				<button type="button" class="z-video z-speaker" aria-label="Смотреть видео: обращение руководителя ZETTA HOME" data-z-video="video/about-address.mp4">
 					<!-- заставка: то же видео (9,6 с) без звука, по кругу, под полупрозрачным чёрным; по клику — со звуком, в конце — обратно к заставке (home.js) -->
-					<video class="z-video__img home-about2__img" src="video/about-address-loop.mp4" poster="video/about-address-poster.jpg" width="720" height="1280" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-					<span class="home-about2__overlay">
-						<span class="z-video-pill home-about2__pill"><span class="z-video-pill__icon"><img src="icons/play-20.svg" alt="" width="20" height="20"></span>Смотреть обращение</span>
-						<span class="home-about2__person">
-							<span class="home-about2__name">Валерий Наврузбеков</span>
-							<span class="home-about2__role">Руководитель ZETTA HOME</span>
+					<video class="z-video__img z-speaker__img" src="video/about-address-loop.mp4" poster="video/about-address-poster.jpg" width="720" height="1280" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+					<span class="z-speaker__overlay">
+						<span class="z-video-pill z-speaker__pill"><span class="z-video-pill__icon"><img src="icons/play-20.svg" alt="" width="20" height="20"></span>Смотреть обращение</span>
+						<span class="z-speaker__person">
+							<span class="z-speaker__name">Валерий Наврузбеков</span>
+							<span class="z-speaker__role">Руководитель ZETTA HOME</span>
 						</span>
 					</span>
 				</button>
@@ -898,9 +898,9 @@
 					<p class="z-eyebrow">Кто стоит за&nbsp;ZETTA HOME</p>
 					<h2 class="z-h2">За&nbsp;системой&nbsp;— опыт ZETTA</h2>
 				</div>
-				<p class="home-about2__fact">
-					<span class="home-about2__value">25<span class="z-accent">+</span></span>
-					<span class="home-about2__fact-text">лет опыта ZETTA в&nbsp;кухнях и&nbsp;корпусной мебели</span>
+				<p class="z-fact">
+					<span class="z-fact__value">25<span class="z-accent">+</span></span>
+					<span class="z-fact__text">лет опыта ZETTA в&nbsp;кухнях и&nbsp;корпусной мебели</span>
 				</p>
 				<p class="z-text-md z-muted">В&nbsp;основе ZETTA HOME&nbsp;— опыт компании ZETTA в&nbsp;кухнях и&nbsp;корпусной мебели. Этот опыт помогает смотреть на&nbsp;мебель и&nbsp;материалы как на&nbsp;части одного интерьера. Развиваем его в&nbsp;систему, которая связывает идеи для&nbsp;интерьера, подбор мебели и&nbsp;материалов, ремонт и&nbsp;управление проектом квартиры. Индивидуальные планировки и&nbsp;интерьеры <a href="#" class="z-link">разрабатывает наша дизайн-студия.</a></p>
 				<p class="home-about2__note z-text-sm z-muted">За&nbsp;ремонтные работы отвечает выбранный исполнитель. Подбор, координация и&nbsp;контроль входят в&nbsp;проект в&nbsp;согласованном объёме.</p>
