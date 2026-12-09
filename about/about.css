@@ -131,7 +131,8 @@ html:has(.abt) { scroll-behavior: smooth; }
    ========================================================================= */
 
 .abt-benefits .z-grid { row-gap: 48px; }
-.abt-benefits__head { grid-column: 1 / span 5; }
+/* заголовок прижат вправо — к правому краю видео в `why` (те же колонки 1–5) */
+.abt-benefits__head { grid-column: 1 / span 5; text-align: right; }
 .abt-benefits__list {
 	grid-column: 7 / span 6;
 	display: grid;
@@ -174,60 +175,396 @@ html:has(.abt) { scroll-behavior: smooth; }
 .abt-why__caption { text-align: center; }
 
 /* =========================================================================
-   КАК УСТРОЕНА СИСТЕМА: карточки z-category 2×2; на фото — куда ведёт (слева) и стрелка (справа)
+   КАК УСТРОЕНА СИСТЕМА: свёрстанные иллюстрации 01, 03, 04 (размеры в cqw — масштабируются от ширины
+   поля .abt-art; ширина поля у каждой строки своя, чтобы высота иллюстраций была примерно одной)
    ========================================================================= */
 
-.abt-system__list {
-	grid-column: 1 / -1;
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 56px var(--z-gap);
-}
-.abt-step__media {
+/* поле иллюстрации: без подложки, прямо на фоне страницы, прижато вправо — к описанию; контейнер для cqw */
+.abt-art {
 	position: relative;
-	height: 400px;
+	display: grid;
+	place-items: center end;
+	overflow: visible;
+	border-radius: 0;
+	background: none;
+	container-type: inline-size;
+	--abt-move: var(--z-dur-panel) var(--z-ease-drawer);
+	--abt-shadow: 0 2.4cqw 4.8cqw -2cqw rgba(5, 30, 80, .28), 0 .3cqw .9cqw rgba(5, 30, 80, .08);
 }
-.abt-step__go,
-.abt-step__arrow {
+
+/* ---------- 01 / Образ: стопка из четырёх карточек идей, при наведении — веером ---------- */
+.abt-deck {
+	position: relative;
+	width: 44cqw;
+	margin-right: 4cqw; /* повёрнутая задняя карточка не заходит на описание */
+	aspect-ratio: 4 / 3;
+}
+.abt-deck__card {
+	/* покой — стопка: задние карточки выглядывают по сторонам (--x, --y, --r ниже); --h* — положение в веере */
+	--x: 0%;
+	--y: 0%;
+	--r: 0deg;
+	--hx: calc((var(--i) - 3) * 22%); /* веер — влево, к краю страницы: справа описание */
+	--hy: calc(max(var(--i) - 1.5, 1.5 - var(--i)) * 8% - 6%);
+	--hr: calc((var(--i) - 1.5) * 6deg);
 	position: absolute;
-	bottom: 16px;
+	inset: 0;
+	border-radius: calc(12px * var(--z-rk, 1));
+	overflow: hidden;
+	background: #eeece5;
+	box-shadow: var(--abt-shadow);
+	transform: translate(var(--x), var(--y)) rotate(var(--r));
+	transition: transform var(--abt-move);
+	transition-delay: calc((3 - var(--i)) * 20ms);
+}
+.abt-deck__card:nth-child(1) { --x: -4%; --y: -7%; --r: -6deg; }
+.abt-deck__card:nth-child(2) { --x: 8%; --y: -6%; --r: 6deg; }
+.abt-deck__card:nth-child(3) { --x: -3%; --y: -2%; --r: -3deg; }
+.abt-deck__card img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+/* сердце «Избранного» — как на карточках идей, уменьшено под карточку; не кнопка */
+.abt-deck .z-fav {
+	--z-fav-h: 5cqw;
+	--z-fav-o: 2.4cqw;
+	width: 10cqw;
+	height: 10cqw;
+	pointer-events: none;
+}
+.abt-deck .z-fav__fill { transition: opacity var(--z-dur-ui) var(--z-ease-out) .12s; }
+
+/* ---------- 03 / Реализация: папка «Цифровой паспорт ремонта» ---------- */
+.abt-pass {
+	position: relative;
+	width: 66cqw;
+	margin-right: 2cqw; /* задняя крышка и выдвинутые листы не заходят на описание */
+	aspect-ratio: 1530 / 1073;
+	perspective: 160cqw;
+	--abt-r: calc(10px * var(--z-rk, 1));
+}
+.abt-pass__back,
+.abt-pass__sheet,
+.abt-pass__cover {
+	position: absolute;
+	inset: 0;
+	border-radius: var(--abt-r);
+}
+/* задняя крышка папки — графит, выступает снизу и справа */
+.abt-pass__back {
+	inset: 1.6cqw -1.6cqw -1.6cqw 1.6cqw;
+	background: var(--z-surface-secondary);
+	box-shadow: var(--abt-shadow);
+}
+.abt-pass__sheet {
+	background: var(--z-surface-island);
+	box-shadow: 0 .2cqw .8cqw rgba(5, 30, 80, .12);
+	transition: transform var(--abt-move);
+}
+.abt-pass__sheet--2 { transform: translate(1cqw, 1cqw); }
+.abt-pass__sheet--1 {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 2cqw;
+	padding: 4cqw 2cqw 4cqw 36cqw; /* слева — место под открытую обложку: список по центру видимой части */
+	transform: translate(.5cqw, .5cqw);
+	font-size: 2.1cqw;
+	line-height: 1.3;
+	color: var(--z-text-medium);
+}
+.abt-pass__sheet-title {
+	margin-bottom: .6cqw;
+	font-size: 2.6cqw;
+	font-weight: 600;
+	color: var(--z-text-strong);
+}
+.abt-pass__row {
 	display: flex;
 	align-items: center;
-	height: 40px;
+	gap: 1.2cqw;
+}
+.abt-pass__row::before {
+	content: '';
+	flex: none;
+	width: 2.4cqw;
+	height: 2.4cqw;
+	border: 1px solid var(--z-border-default);
+	border-radius: 50%;
+	corner-shape: round;
+}
+.abt-pass__row.is-done::before {
+	border-color: var(--z-accent);
+	/* галочка — белая (check-16 из shared тёмная) */
+	background: var(--z-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 70% no-repeat;
+}
+
+/* обложка — по эскизу клиента: логотип, заголовок, оранжевые диагонали, план квартиры */
+.abt-pass__cover {
+	overflow: hidden;
+	padding: 6cqw;
+	background: var(--z-surface-island);
+	box-shadow: 0 .4cqw 1.6cqw rgba(5, 30, 80, .14);
+	transform-origin: 0 50%;
+	transition: transform var(--abt-move);
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	color: var(--z-text-strong);
+	font-weight: 700;
+	text-transform: uppercase;
+}
+.abt-pass__band {
+	position: absolute;
+	background: linear-gradient(135deg, var(--z-accent-strong), var(--z-accent));
+}
+.abt-pass__band--top {
+	inset: 0 0 auto auto;
+	width: 64%;
+	height: 78%;
+	clip-path: polygon(22% 0, 100% 0, 100% 100%);
+	color: var(--z-surface-island);
+}
+.abt-pass__plan {
+	position: absolute;
+	top: 9%;
+	right: 7%;
+	width: 36%;
+	opacity: .85;
+}
+.abt-pass__band--bottom {
+	inset: auto auto 0 0;
+	width: 20%;
+	height: 22%;
+	clip-path: polygon(0 0, 100% 100%, 0 100%);
+	opacity: .9;
+}
+/* логотип сайта (как в шапке), маленький */
+.abt-pass__logo {
+	position: relative;
+	display: block;
+	width: 21.6cqw;
+	height: auto;
+}
+.abt-pass__title span { color: var(--z-accent); }
+/* заголовок — внизу слева, «Объект» — в правом нижнем углу, отступы как у логотипа */
+.abt-pass__title {
+	position: relative;
+	margin-top: auto;
+	font-size: 5.6cqw;
+	line-height: .98;
+	letter-spacing: -.03em;
+}
+.abt-pass__object {
+	position: absolute;
+	right: 6cqw;
+	bottom: 6cqw;
+	font-size: 2.3cqw;
+	line-height: 1.3;
+	font-weight: 500;
+	text-transform: none;
+}
+/* ---------- 04 / Управление: упрощённый личный кабинет ---------- */
+.abt-lk {
+	display: flex;
+	flex-direction: column;
+	gap: 2.4cqw;
+	width: 76cqw;
+	padding: 4.4cqw;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-surface-island);
+	/* тонкая обводка-тень в 1 px отделяет белую карточку от светлого фона */
+	box-shadow: 0 0 0 1px rgba(5, 30, 80, .08), var(--abt-shadow);
+	font-size: 2.2cqw;
+	line-height: 1.35;
+	color: var(--z-text-strong);
+	transition: transform var(--abt-move);
+}
+.abt-lk__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2cqw;
+}
+.abt-lk__name { font-size: 3.2cqw; font-weight: 500; letter-spacing: -.02em; }
+.abt-lk__badge,
+.abt-lk__status,
+.abt-lk__accept {
+	padding: .6cqw 1.8cqw;
 	border-radius: 999px;
 	corner-shape: round;
-	background: var(--z-surface-island);
-	color: var(--z-text-strong);
-	box-shadow: 0 4px 16px -6px rgba(5, 30, 80, .3);
-}
-.abt-step__go {
-	left: 16px;
-	padding: 0 16px;
-	font-size: 14px;
-	line-height: 20px;
+	font-size: 1.9cqw;
 	font-weight: 500;
+	white-space: nowrap;
 }
-.abt-step__arrow {
-	right: 16px;
-	justify-content: center;
-	width: 40px;
-	transition: background-color var(--z-dur-ui) var(--z-ease-out), color var(--z-dur-ui) var(--z-ease-out);
+.abt-lk__badge { background: var(--z-accent); color: var(--z-accent-invert); }
+.abt-lk__progress {
+	display: flex;
+	flex-direction: column;
+	gap: 1.2cqw;
+	padding-bottom: .8cqw;
 }
-.abt-step__arrow svg { transition: transform var(--z-dur-panel) var(--z-ease-out); }
-.abt-step:hover .abt-step__arrow,
-.abt-step:focus-visible .abt-step__arrow { background: var(--z-accent); color: var(--z-text-invert); }
+.abt-lk__label {
+	display: flex;
+	justify-content: space-between;
+	color: var(--z-text-medium);
+}
+/* подписи прогресса и статуса сменяют друг друга на месте (одна ячейка сетки) */
+.abt-lk__steps,
+.abt-lk__swap { display: grid; justify-items: end; }
+.abt-lk__steps > *,
+.abt-lk__swap > * {
+	grid-area: 1 / 1;
+	transition: opacity var(--z-dur-ui) var(--z-ease-out), translate var(--z-dur-ui) var(--z-ease-out);
+}
+.abt-lk__now,
+.abt-lk__swap > .abt-lk__status { opacity: 0; translate: 0 40%; }
+.abt-lk__bar {
+	height: 1cqw;
+	border-radius: 999px;
+	corner-shape: round;
+	background: var(--z-surface-neutral);
+	overflow: hidden;
+}
+.abt-lk__fill {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--z-accent);
+	transform: scaleX(.62);
+	transform-origin: 0 50%;
+	transition: transform var(--abt-move);
+}
+.abt-lk__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2cqw;
+	padding-top: 2.2cqw;
+	border-top: 1px solid var(--z-border-weak);
+}
+.abt-lk__status.is-ok { background: var(--z-surface-neutral); color: var(--z-text-strong); }
+.abt-lk__status.is-ok::before {
+	content: '';
+	display: inline-block;
+	width: 1.8cqw;
+	height: 1.8cqw;
+	margin: 0 .8cqw -.3cqw 0;
+	background: #16a34a; /* text&icon/success — как в ЛК главной */
+	-webkit-mask: url(../shared/icons/check-16.svg) center / contain no-repeat;
+	mask: url(../shared/icons/check-16.svg) center / contain no-repeat;
+}
+.abt-lk__accept { background: var(--z-surface-secondary); color: var(--z-text-invert); }
+
+/* ---------- Наведение (только мышь): веер, приоткрытая папка, принятый этап ---------- */
 @media (hover: hover) and (pointer: fine) {
-	.abt-step:not([href^="#abt"]):hover .abt-step__arrow svg { transform: translate(2px, -2px); }
-	.abt-step[href^="#abt"]:hover .abt-step__arrow svg { transform: translateY(2px); }
+	.abt-srow:hover .abt-deck__card {
+		transform: translate(var(--hx), var(--hy)) rotate(var(--hr));
+		transition-delay: calc(var(--i) * 30ms);
+	}
+	.abt-srow:hover .abt-deck .z-fav__fill { opacity: 1; }
+
+	.abt-srow:hover .abt-pass__cover { transform: rotateY(-62deg); }
+	.abt-srow:hover .abt-pass__sheet--1 { transform: translate(2.4cqw, -.6cqw); }
+	.abt-srow:hover .abt-pass__sheet--2 { transform: translate(4cqw, .8cqw); }
+
+	.abt-srow:hover .abt-lk { transform: translateY(-1cqw); }
+	.abt-srow:hover .abt-lk__fill { transform: scaleX(1); transition-delay: .1s; }
+	.abt-srow:hover :is(.abt-lk__was, .abt-lk__accept) { opacity: 0; translate: 0 -40%; }
+	.abt-srow:hover :is(.abt-lk__now, .abt-lk__swap > .abt-lk__status) { opacity: 1; translate: 0 0; }
 }
-.abt-step__num {
-	margin-top: 8px;
+@media (prefers-reduced-motion: reduce) {
+	.abt-art { --abt-move: 0s linear; }
+}
+
+/* =========================================================================
+   КАК УСТРОЕНА СИСТЕМА — строки: иллюстрация в колонках 1–6 прижата вправо, описание — 7–11 (по Figma 3348:2336).
+   При наведении: иллюстрация оживает, заголовок и ссылка красятся в цвет темы; стрелка не двигается
+   ========================================================================= */
+
+/* заголовок слева (колонки 1–4) держится при прокрутке, как в roles */
+.abt-srows__head {
+	grid-column: 1 / span 4;
+	align-self: start;
+	position: sticky;
+	top: calc(var(--z-sticky-top, 0px) + 32px);
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+/* строки — справа (колонки 5–12), первая начинается вровень с заголовком */
+.abt-srows__list {
+	grid-column: 5 / -1;
+	align-self: start;
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+}
+.abt-srow {
+	display: grid;
+	min-height: 220px; /* одна высота строк (выше самого длинного описания) — ровный шаг между иллюстрациями */
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+	column-gap: var(--z-gap);
+	align-items: center;
+	text-decoration: none;
+	color: inherit;
+}
+.abt-srow__media {
+	--abt-k: 1.25;
+	grid-column: 1 / span 4;
+	justify-self: end;
+	/* ширина поля задаёт масштаб иллюстрации (cqw); --abt-w подобрана так, чтобы высота у всех была одной,
+	   --abt-k — общий масштаб (~180 px на 1440); поле шире своих колонок — лишнее уходит влево, там пусто */
+	width: calc(var(--abt-w, 100%) * var(--abt-k));
+}
+.abt-srow__media--pass { --abt-w: 79%; } /* ширина — как у стопки 01 и ЛК 04 */
+.abt-srow__media--lk { --abt-w: 70%; }
+.abt-srow__media--photo {
+	--abt-w: 52%; /* ширина — как у стопки 01 и ЛК 04 */
+	display: block;
+	align-self: center;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	overflow: hidden;
+}
+.abt-srow__media--photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.abt-srow__body {
+	grid-column: 5 / -1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+}
+.abt-srow__num {
 	font-size: 12px;
 	line-height: 16px;
 	font-weight: 500;
 	text-transform: uppercase;
 	color: var(--z-accent);
 }
+.abt-srow__go {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px; /* до текста — тот же отступ, что от заголовка до текста (gap колонки) */
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+}
+.abt-srow__icon { flex: none; }
+.abt-srow__title,
+.abt-srow__go { color: var(--z-text-strong); transition: color .35s var(--z-ease-drawer); }
+.abt-srow:hover :is(.abt-srow__title, .abt-srow__go),
+.abt-srow:focus-visible :is(.abt-srow__title, .abt-srow__go) { color: var(--z-accent); }
+.abt-srow:focus-visible { outline: none; }
+.abt-srow:focus-visible .abt-srow__media { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 
 /* =========================================================================
    ДВЕ ПЛАШКИ-CTA рядом: внутри плашки заголовок над текстом
@@ -279,12 +616,12 @@ html:has(.abt) { scroll-behavior: smooth; }
 .abt-team__btn:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 /* лента: колонки 5–12; ширина карточки — треть колонок 5–12 */
 .abt-team__list {
-	--abt-card: calc((100% - var(--z-gap) * 2) / 3);
+	--abt-card: calc((100% - 8px * 2) / 3);
 	grid-column: 5 / span 8;
 	display: grid;
 	grid-auto-flow: column;
 	grid-auto-columns: var(--abt-card);
-	gap: var(--z-gap);
+	gap: 8px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -314,7 +651,14 @@ html:has(.abt) { scroll-behavior: smooth; }
 	object-position: 50% 30%;
 	background: var(--z-bg-gray);
 }
-.abt-expert__role,
+.abt-expert__name {
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 500;
+	color: var(--z-text-strong);
+}
+/* карточка с видео: z-video задаёт кнопку и play, пропорция — как у фото */
+.abt-expert__media.z-video { position: relative; }
 .abt-role__tag {
 	font-size: 12px;
 	line-height: 16px;
@@ -362,14 +706,14 @@ html:has(.abt) { scroll-behavior: smooth; }
 }
 
 /* =========================================================================
-   ФОРМА (z-form): фото кухни вертикальное — 4:5 вместо 4:3
-   ========================================================================= */
-
-.abt .z-form__img { aspect-ratio: 4 / 5; }
-
-/* =========================================================================
    АДАПТИВ
    ========================================================================= */
+
+@media (max-width: 1439px) {
+	/* иллюстрация бывает ниже описания — выравниваем по верху */
+	.abt-srow { align-items: start; }
+	.abt-srow__media--photo { align-self: start; }
+}
 
 @media (max-width: 1023px) {
 	.abt-hero__title,
@@ -377,13 +721,24 @@ html:has(.abt) { scroll-behavior: smooth; }
 
 	.abt-benefits__head,
 	.abt-benefits__list { grid-column: 1 / -1; }
+	.abt-benefits__head { text-align: left; }
 
 	.abt-why .z-grid { row-gap: 40px; }
 	.abt-why__content { grid-column: 1 / -1; }
 	.abt-why__media { grid-column: 1 / span 7; }
 
-	.abt-system__list { row-gap: 40px; }
-	.abt-step__media { height: 300px; }
+	.abt-srows .z-grid { row-gap: 40px; }
+	.abt-srows__head,
+	.abt-srows__list { grid-column: 1 / -1; }
+	.abt-srows__head { position: static; }
+	.abt-srows__list { gap: 56px; }
+	.abt-srow { grid-template-columns: repeat(12, minmax(0, 1fr)); min-height: 0; }
+	/* заголовок над строками — строки по левому краю: иллюстрация прижата влево */
+	/* --abt-k 1.8 — иллюстрации на ширину своих 5 колонок (лишняя ширина поля уходит вправо, там пусто) */
+	.abt-srow__media { --abt-k: 1.8; grid-column: 1 / span 5; justify-self: start; }
+	.abt-art.abt-srow__media { place-items: center start; }
+	.abt-deck { margin: 0 0 0 4cqw; } /* повёрнутая задняя карточка не выходит за левый край */
+	.abt-srow__body { grid-column: 6 / -1; }
 
 	.abt-plaques__row { grid-template-columns: minmax(0, 1fr); }
 	.abt-plaques .z-plaque { padding: 32px; }
@@ -391,7 +746,7 @@ html:has(.abt) { scroll-behavior: smooth; }
 	.abt-team .z-grid { row-gap: 40px; }
 	.abt-team__head,
 	.abt-team__list { grid-column: 1 / -1; }
-	.abt-team__list { --abt-card: calc((100% - var(--z-gap) * 2) / 2.4); }
+	.abt-team__list { --abt-card: calc((100% - 8px * 2) / 2.4); }
 
 	.abt-roles .z-grid { row-gap: 40px; }
 	.abt-roles__head,
@@ -413,11 +768,20 @@ html:has(.abt) { scroll-behavior: smooth; }
 
 	.abt-why__media { grid-column: 1 / -1; }
 
-	.abt-system__list { grid-template-columns: minmax(0, 1fr); }
-	.abt-step__media { height: 240px; }
-	.abt-step__go, .abt-step__arrow { bottom: 12px; height: 36px; }
-	.abt-step__go { left: 12px; padding: 0 14px; font-size: 13px; }
-	.abt-step__arrow { right: 12px; width: 36px; }
+	.abt-srows__list { gap: 40px; }
+	.abt-srow { row-gap: 20px; }
+	.abt-srow__media,
+	.abt-srow__body { grid-column: 1 / -1; }
+	.abt-srow__media,
+	.abt-srow__media--pass,
+	.abt-srow__media--lk { width: 100%; height: 240px; }
+	.abt-srow__media--photo { width: 84%; justify-self: start; height: auto; }
+
+	/* на телефоне иллюстрации крупнее относительно ширины, слева, высота — по иллюстрации */
+	.abt-art.abt-srow__media { height: auto; padding: 20px 0; place-items: center start; }
+	.abt-deck { width: 62cqw; margin: 0 0 0 4cqw; }
+	.abt-pass { width: 84cqw; }
+	.abt-lk { width: 86cqw; }
 
 	.abt-plaques .z-plaque { padding: 24px 20px; }
 
@@ -425,7 +789,7 @@ html:has(.abt) { scroll-behavior: smooth; }
 	.abt-team__nav { display: none; }
 	.abt .abt-team__list {
 		--abt-card: 72%;
-		gap: 12px;
+		gap: 8px;
 		margin: 0 -16px;
 		padding: 0 16px;
 		scroll-padding-left: 16px;

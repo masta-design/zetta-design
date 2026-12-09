@@ -66,7 +66,7 @@
 		<div class="container z-grid">
 			<div class="z-heading abt-benefits__head">
 				<p class="z-eyebrow">В&nbsp;одном проекте</p>
-				<h2 class="z-h2">Ваш интерьер. Ваши решения. Ваша команда.</h2>
+				<h2 class="z-h2">Ваш интерьер.<br>Ваши решения.<br>Ваша команда.</h2>
 			</div>
 			<div class="abt-benefits__list">
 				<p class="z-fact abt-benefits__fact">
@@ -119,63 +119,105 @@
 		</div>
 	</section>
 
-	<!-- ===================== КАК УСТРОЕНА СИСТЕМА: 4 карточки-ссылки 2×2, на фото — куда ведёт и стрелка ===================== -->
-	<section data-section="system" class="z-section z-section--pt0 abt-system">
+	<!-- ===================== КАК УСТРОЕНА СИСТЕМА: заголовок слева (липкий), справа строки — иллюстрация и описание; при наведении иллюстрация оживает ===================== -->
+	<section data-section="system-rows" class="z-section z-section--pt0 abt-srows">
 		<div class="container z-grid">
-			<div class="z-split-head">
+			<div class="abt-srows__head">
 				<div class="z-heading">
 					<p class="z-eyebrow">Как устроена система</p>
 					<h2 class="z-h2">Отдельные решения. Один понятный проект.</h2>
 				</div>
-				<p class="z-split-head__text z-text-md z-muted">Каждая часть учитывает остальные: подборка связана с&nbsp;интерьером, ремонт&nbsp;— с&nbsp;выбранными материалами, а&nbsp;изменения&nbsp;— с&nbsp;бюджетом.</p>
+				<p class="z-text-md z-muted">Каждая часть учитывает остальные: подборка связана с&nbsp;интерьером, ремонт&nbsp;— с&nbsp;выбранными материалами, а&nbsp;изменения&nbsp;— с&nbsp;бюджетом.</p>
 			</div>
-
-			<!-- ссылки на разделы сайта пока «#»: адреса уточнить -->
-			<div class="abt-system__list">
-			<a href="#" class="z-category abt-step">
-				<span class="z-category__media abt-step__media">
-					<img src="images/sys-interior.jpg" alt="" width="960" height="716" loading="lazy">
-					<span class="abt-step__go">Выбрать интерьер</span>
-					<span class="abt-step__arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-				</span>
-				<span class="abt-step__num">01 / Образ</span>
-				<span class="z-category__title z-h3">Интерьер, который нравится вам</span>
-				<span class="z-text-md z-muted">Выбираете идеи на&nbsp;сайте или&nbsp;загружаете собственный дизайн-проект. От&nbsp;этого образа отталкивается дальнейший подбор.</span>
-			</a>
-			<a href="../center/" class="z-category abt-step">
-				<!-- фото из скетча маленькое (257×193) — нужен оригинал -->
-				<span class="z-category__media abt-step__media">
-					<img src="images/sys-material.jpg" alt="" width="257" height="193" loading="lazy">
-					<span class="abt-step__go">Посмотреть интерьерный центр</span>
-					<span class="abt-step__arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-				</span>
-				<span class="abt-step__num">02 / Состав</span>
-				<span class="z-category__title z-h3">Мебель и&nbsp;материалы вместе</span>
-				<span class="z-text-md z-muted">Подборка учитывает ваши пожелания, планировку и&nbsp;бюджет. В&nbsp;центре можно сравнить представленные образцы и&nbsp;уточнить выбор.</span>
-			</a>
-			<a href="#" class="z-category abt-step">
-				<!-- фото из скетча маленькое (126×113) — нужен оригинал -->
-				<span class="z-category__media abt-step__media">
-					<img src="images/sys-passport.jpg" alt="" width="126" height="113" loading="lazy">
-					<span class="abt-step__go">Как организован ремонт</span>
-					<span class="abt-step__arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-				</span>
-				<span class="abt-step__num">03 / Реализация</span>
-				<span class="z-category__title z-h3">Задание для&nbsp;всего ремонта</span>
-				<span class="z-text-md z-muted">Цифровой паспорт ремонта описывает согласованный состав, технологии и&nbsp;требования. По&nbsp;единому заданию сравниваются предложения исполнителей.</span>
-			</a>
-			<!-- ведёт вниз по странице — стрелка вниз -->
-			<a href="#abt-roles" class="z-category abt-step">
-				<!-- в скетче здесь то же фото, что в 01; временно — фото экспозиции Центра -->
-				<span class="z-category__media abt-step__media">
-					<img src="images/hero-expo.jpg" alt="" width="959" height="1280" loading="lazy">
-					<span class="abt-step__go">Кто за&nbsp;что отвечает</span>
-					<span class="abt-step__arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-				</span>
-				<span class="abt-step__num">04 / Управление</span>
-				<span class="z-category__title z-h3">Проект перед вами</span>
-				<span class="z-text-md z-muted">В&nbsp;личном кабинете собраны решения, документы и&nbsp;этапы. Можно следить за&nbsp;ходом проекта, согласовывать изменения и&nbsp;видеть следующие действия.</span>
-			</a>
+			<div class="abt-srows__list">
+				<a href="#" class="abt-srow">
+					<!-- стопка карточек идей интерьера (как в «Идеях» главной) — иллюстрация: при наведении раскрывается веером -->
+					<span class="abt-srow__media abt-art" aria-hidden="true">
+						<span class="abt-deck">
+							<span class="abt-deck__card" style="--i: 0"><img src="images/deck-wine.webp" alt="" width="640" height="480" loading="lazy"><span class="z-fav"></span></span>
+							<span class="abt-deck__card" style="--i: 1"><img src="images/deck-blue.webp" alt="" width="640" height="480" loading="lazy"><span class="z-fav"></span></span>
+							<span class="abt-deck__card" style="--i: 2"><img src="images/deck-sage.webp" alt="" width="640" height="480" loading="lazy"><span class="z-fav"></span></span>
+							<span class="abt-deck__card" style="--i: 3"><img src="images/deck-graphite.webp" alt="" width="640" height="480" loading="lazy"><span class="z-fav"><span class="z-fav__fill"></span></span></span>
+						</span>
+					</span>
+					<span class="abt-srow__body">
+						<span class="abt-srow__num">01 / Образ</span>
+						<span class="abt-srow__title z-h3">Интерьер, который нравится вам</span>
+						<span class="z-text-md z-muted">Выбираете идеи на&nbsp;сайте или&nbsp;загружаете собственный дизайн-проект. От&nbsp;этого образа отталкивается дальнейший подбор.</span>
+						<span class="abt-srow__go">Выбрать интерьер<svg class="abt-srow__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+					</span>
+				</a>
+				<a href="../center/" class="abt-srow">
+					<!-- фото из скетча маленькое (257×193) — нужен оригинал -->
+					<span class="abt-srow__media abt-srow__media--photo">
+						<img src="images/sys-material.jpg" alt="" width="257" height="193" loading="lazy">
+					</span>
+					<span class="abt-srow__body">
+						<span class="abt-srow__num">02 / Состав</span>
+						<span class="abt-srow__title z-h3">Мебель и&nbsp;материалы вместе</span>
+						<span class="z-text-md z-muted">Подборка учитывает ваши пожелания, планировку и&nbsp;бюджет. В&nbsp;центре можно сравнить представленные образцы и&nbsp;уточнить выбор.</span>
+						<span class="abt-srow__go">Посмотреть интерьерный центр<svg class="abt-srow__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+					</span>
+				</a>
+				<a href="#" class="abt-srow">
+					<!-- папка «Цифровой паспорт ремонта» (по эскизу обложки): при наведении обложка приоткрывается, листы выдвигаются -->
+					<span class="abt-srow__media abt-srow__media--pass abt-art" aria-hidden="true">
+						<span class="abt-pass">
+							<span class="abt-pass__back"></span>
+							<span class="abt-pass__sheet abt-pass__sheet--2"></span>
+							<span class="abt-pass__sheet abt-pass__sheet--1">
+								<span class="abt-pass__sheet-title">Состав работ</span>
+								<span class="abt-pass__row is-done">Демонтаж</span>
+								<span class="abt-pass__row is-done">Электрика</span>
+								<span class="abt-pass__row is-done">Подготовка стен</span>
+								<span class="abt-pass__row">Чистовая отделка</span>
+							</span>
+							<span class="abt-pass__cover">
+								<span class="abt-pass__band abt-pass__band--top">
+									<!-- обмерный план квартиры — линии -->
+									<svg class="abt-pass__plan" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M4 4h112v82H4z"/><path d="M4 50h38v36M42 50V4M76 4v30h40M76 34v18h-14v34M90 52h26" stroke-width=".8"/><circle cx="23" cy="25" r="7" stroke-width=".7"/><path d="M53 60h18v14H53z" stroke-width=".7"/><path d="M82 12h26v14H82z" stroke-width=".6"/></svg>
+								</span>
+								<span class="abt-pass__band abt-pass__band--bottom"></span>
+								<img class="abt-pass__logo" src="icons/logo-zetta-home-dark.svg" alt="" width="250" height="42">
+								<span class="abt-pass__title">Цифровой<br>паспорт<br><span>ремонта</span></span>
+								<span class="abt-pass__object">Объект: квартира</span>
+							</span>
+						</span>
+					</span>
+					<span class="abt-srow__body">
+						<span class="abt-srow__num">03 / Реализация</span>
+						<span class="abt-srow__title z-h3">Задание для&nbsp;всего ремонта</span>
+						<span class="z-text-md z-muted">Цифровой паспорт ремонта описывает согласованный состав, технологии и&nbsp;требования. По&nbsp;единому заданию сравниваются предложения исполнителей.</span>
+						<span class="abt-srow__go">Как организован ремонт<svg class="abt-srow__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+					</span>
+				</a>
+				<a href="#abt-roles" class="abt-srow">
+					<!-- упрощённый личный кабинет (по мотивам «Управления» главной): при наведении этап принимается, прогресс растёт -->
+					<span class="abt-srow__media abt-srow__media--lk abt-art" aria-hidden="true">
+						<span class="abt-lk">
+							<span class="abt-lk__head"><span class="abt-lk__name">Моя квартира</span><span class="abt-lk__badge">Идёт ремонт</span></span>
+							<span class="abt-lk__progress">
+								<span class="abt-lk__label"><span>Ход ремонта</span><span class="abt-lk__steps"><span class="abt-lk__was">Этап 3 из&nbsp;4</span><span class="abt-lk__now">Этап 4 из&nbsp;4</span></span></span>
+								<span class="abt-lk__bar"><span class="abt-lk__fill"></span></span>
+							</span>
+							<span class="abt-lk__row"><span class="abt-lk__item">Демонтаж</span><span class="abt-lk__status is-ok">Принят</span></span>
+							<span class="abt-lk__row"><span class="abt-lk__item">Электрика</span><span class="abt-lk__status is-ok">Принят</span></span>
+							<span class="abt-lk__row abt-lk__row--current">
+								<span class="abt-lk__item">Подготовка стен</span>
+								<span class="abt-lk__swap">
+									<span class="abt-lk__accept">Принять этап</span>
+									<span class="abt-lk__status is-ok">Принят</span>
+								</span>
+							</span>
+						</span>
+					</span>
+					<span class="abt-srow__body">
+						<span class="abt-srow__num">04 / Управление</span>
+						<span class="abt-srow__title z-h3">Проект перед вами</span>
+						<span class="z-text-md z-muted">В&nbsp;личном кабинете собраны решения, документы и&nbsp;этапы. Можно следить за&nbsp;ходом проекта, согласовывать изменения и&nbsp;видеть следующие действия.</span>
+						<span class="abt-srow__go">Кто за&nbsp;что отвечает<svg class="abt-srow__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+					</span>
+				</a>
 			</div>
 		</div>
 	</section>
@@ -222,22 +264,29 @@
 			</div>
 			<ul class="abt-team__list" data-abt-team>
 				<li class="abt-expert">
-					<img class="abt-expert__media" src="images/team-manager.jpg" alt="Персональный менеджер ZETTA HOME" width="900" height="1125" loading="lazy">
-					<p class="abt-expert__role">Сопровождение</p>
-					<h3 class="z-h3">Персональный менеджер</h3>
-					<p class="z-text-md z-muted">Изучает вашу задачу, готовит встречу и&nbsp;помогает связать подборку, бюджет и&nbsp;дальнейшие действия.</p>
+					<!-- карточка с видео: кнопка play (короткое видео специалиста — позже, файла пока нет) -->
+					<button type="button" class="z-video abt-expert__media" aria-label="Смотреть видео: персональный менеджер ZETTA HOME">
+						<img class="z-video__img" src="images/team-manager.jpg" alt="" width="900" height="1125" loading="lazy">
+						<span class="z-video__play" aria-hidden="true"><img src="../shared/icons/play-20.svg" alt="" width="20" height="20"></span>
+					</button>
+					<h3 class="abt-expert__name">Персональный менеджер ведёт проект</h3>
+					<p class="z-text-sm z-muted">Изучает вашу задачу, готовит встречу и&nbsp;помогает связать подборку, бюджет и&nbsp;дальнейшие действия.</p>
 				</li>
 				<li class="abt-expert">
 					<img class="abt-expert__media" src="images/team-expert-furniture.jpg" alt="Эксперт ZETTA HOME по мебели и материалам" width="900" height="1125" loading="lazy">
-					<p class="abt-expert__role">Подбор решений</p>
-					<h3 class="z-h3">Эксперт по&nbsp;мебели и&nbsp;материалам</h3>
-					<p class="z-text-md z-muted">Помогает сравнить фактуры, характеристики, исполнение и&nbsp;сочетания предметов для&nbsp;вашего интерьера.</p>
+					<h3 class="abt-expert__name">Эксперт подбирает мебель и&nbsp;материалы</h3>
+					<p class="z-text-sm z-muted">Помогает сравнить фактуры, характеристики, исполнение и&nbsp;сочетания предметов для&nbsp;вашего интерьера.</p>
 				</li>
 				<li class="abt-expert">
 					<img class="abt-expert__media" src="images/team-expert-repair.jpg" alt="Эксперт ZETTA HOME по технологии ремонта" width="900" height="1125" loading="lazy">
-					<p class="abt-expert__role">Подготовка ремонта</p>
-					<h3 class="z-h3">Эксперт по&nbsp;технологии ремонта</h3>
-					<p class="z-text-md z-muted">Помогает определить технологию, учесть особенности квартиры и&nbsp;подготовить требования к&nbsp;выполнению работ.</p>
+					<h3 class="abt-expert__name">Эксперт готовит ремонт</h3>
+					<p class="z-text-sm z-muted">Помогает определить технологию, учесть особенности квартиры и&nbsp;подготовить требования к&nbsp;выполнению работ.</p>
+				</li>
+				<!-- четвёртая карточка — пример ленты: фото специалиста пока нет, серая заглушка -->
+				<li class="abt-expert">
+					<span class="abt-expert__media" aria-hidden="true"></span>
+					<h3 class="abt-expert__name">Дизайнер студии создаёт проект</h3>
+					<p class="z-text-sm z-muted">Разрабатывает планировку и&nbsp;индивидуальные решения, если нужен собственный дизайн-проект.</p>
 				</li>
 			</ul>
 		</div>
@@ -295,7 +344,7 @@
 					<p class="z-text-md z-muted">К&nbsp;встрече изучим приложенные интерьеры или&nbsp;собственный проект. Если пока ничего не&nbsp;выбрали&nbsp;— поможем определить направление.</p>
 					<a href="../center/" class="z-link z-text-md">Подробнее о&nbsp;центре</a>
 				</div>
-				<img class="z-form__img" src="images/meet-kitchen.jpg" alt="Кухня и обеденная зона" width="960" height="1280" loading="lazy">
+				<img class="z-form__img" src="images/meet-kitchen.webp" alt="Кухня и обеденная зона в интерьерном центре" width="1440" height="810" loading="lazy">
 			</div>
 
 			<!-- форма — демо: проверка полей, маска телефона, файлы и экран «Заявка отправлена» только показывают состояния (shared/js/z-form.js);

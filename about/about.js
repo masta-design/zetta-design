@@ -5,12 +5,12 @@ window.Z_REVEAL = {
 	selectors: [
 		'.abt-benefits__head', '.abt-benefits__list',
 		'.abt-why__content', '.abt-why__media',
-		'.z-split-head', '.abt-step', '.z-plaque',
+		'.z-split-head', '.abt-srows__head', '.abt-srow', '.z-plaque',
 		'.abt-team__head', '.abt-roles__head', '.abt-role',
 		'.z-form__intro', '.z-form__card'
 	],
 	groups: ['.abt-team__list'], // лента экспертов проявляется целиком
-	media: ['.abt-step', '.abt-team__list'] // крупные фото — без расфокуса
+	media: ['.abt-srow', '.abt-team__list'] // крупные фото — без расфокуса
 };
 
 /* Лента экспертов: стрелки листают на одну карточку; на краях и когда всё видно — неактивны. */
