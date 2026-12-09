@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="../shared/components.css">
 <link rel="stylesheet" href="studio.css">
 <!-- до первой отрисовки прячем блоки ниже первого экрана, пока z-reveal.js не расставит появление; страховка — 3 с -->
-<script>(function(d){d.classList.add('z-reveal-pending');try{if(sessionStorage.getItem('z-intro'))d.classList.add('z-intro-short');else sessionStorage.setItem('z-intro','1');}catch(e){}setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
+<script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
 </head>
 <body>
 

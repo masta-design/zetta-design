@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **13** (2026-12-09; вынесены карточка-ссылка `z-category`, видео-обращение `z-speaker`, факт `z-fact`, форма записи `z-form` — для страницы «О ZETTA HOME»).
+Версия: **14** (2026-12-09; интро хиро — при каждом заходе, у каталога и товаров — `html.z-intro-short`).
 Номер версии поднимаем при каждом изменении, которое затрагивает страницы: запись — в `CHANGELOG.md` (новые сверху),
 строку «Версия» выше и подключение ниже — обновить. Разметка компонентов — `COMPONENTS.md`.
 
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="<страница>.css?v=1">
 
 <!-- в <head>: прячет блоки ниже первого экрана, пока z-reveal.js не расставит появление -->
-<script>(function(d){d.classList.add('z-reveal-pending');try{if(sessionStorage.getItem('z-intro'))d.classList.add('z-intro-short');else sessionStorage.setItem('z-intro','1');}catch(e){}setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
+<script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
 
 <!-- в конце body: сначала скрипт страницы (задаёт window.Z_REVEAL), потом модули -->
 <script src="<страница>.js?v=1" defer></script>

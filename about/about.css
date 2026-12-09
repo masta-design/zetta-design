@@ -5,54 +5,138 @@
    Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
 
 /* =========================================================================
-   ХИРО: фото на всю ширину окна, белая плашка с текстом слева поверх фото
+   ХИРО: серый фон, большой логотип на всю ширину контейнера, под ним заголовок и текст с кнопками
    ========================================================================= */
 
 .abt-hero {
-	position: relative;
-	display: flex;
-	align-items: center;
-	min-height: clamp(640px, calc(100svh - var(--z-sticky-top)), 820px);
-	padding: var(--z-gap) 0;
-	overflow: hidden;
+	padding: calc(var(--z-section) / 2) 0 var(--z-section);
 	background: var(--z-bg-gray);
 }
-.abt-hero__bg,
-.abt-hero__bg img {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
+/* хиро — первый экран: не прятать до запуска z-reveal.js */
+.z-reveal-pending main.z-page > .abt-hero { opacity: 1; }
+
+/* логотип из двух частей: ширины в % от контейнера — уменьшается пропорционально.
+   Доли — из логотипа 250×42: «zetta» 104.61, «home» 129.718, остальное — просвет */
+.abt-hero__logo {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	margin-bottom: var(--z-section);
 }
-.abt-hero__bg img { object-fit: cover; }
-.abt-hero__inner {
-	position: relative;
-	width: 100%;
-}
-.abt-hero__card {
+/* overflow: visible — обводка анимации выходит за край viewBox на полтолщины, не обрезать */
+.abt-hero__logo svg { display: block; height: auto; overflow: visible; }
+.abt-hero__zetta { width: calc(104.61 / 250 * 100%); }
+.abt-hero__home { width: calc(129.718 / 250 * 100%); }
+
+.abt-hero__body { row-gap: 40px; }
+/* 7 колонок, чтобы заголовок шёл в 2 строки, как в эскизе */
+.abt-hero__title { grid-column: 1 / span 7; align-self: center; }
+.abt-hero__aside {
+	grid-column: 8 / span 5;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 24px;
-	max-width: 620px;
-	padding: 48px;
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: var(--z-surface-island);
-	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 24px 48px -24px rgba(5, 30, 80, .28);
 }
-.abt-hero__card .z-btns { margin-top: 8px; }
+/* «Кто будет рядом»: стрелка вниз, с мышью при наведении чуть опускается */
+.abt-hero__down-icon {
+	flex: none;
+	transition: translate var(--z-dur-ui) var(--z-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+	.abt-hero__down:hover .abt-hero__down-icon { translate: 0 2px; }
+}
+/* переход по якорям страницы — плавно */
+html:has(.abt) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+	html:has(.abt) { scroll-behavior: auto; }
+}
+
+/* Появление логотипа (при каждом заходе), ~1,6 с:
+   1) по контуру всех букв и плашки одновременно, с небольшим разбросом, рисуется тонкая обводка — у каждой из своей
+      точки (--s: доля длины контура, pathLength="1"); у «home» обводка красная, чтобы была видна на сером фоне;
+   2) затем все заливки проявляются вместе, обводка растворяется (у «home» — краснея в белый). */
+@keyframes abt-logo-draw {
+	from { stroke-dasharray: 0 1; }
+	to   { stroke-dasharray: 1 0; }
+}
+@keyframes abt-logo-fill {
+	from { fill-opacity: 0; }
+	to   { fill-opacity: 1; }
+}
+@keyframes abt-logo-stroke-out {
+	from { stroke-opacity: 1; }
+	to   { stroke-opacity: 0; }
+}
+@keyframes abt-logo-stroke-home {
+	from { stroke: var(--z-accent); stroke-opacity: 1; }
+	to   { stroke: var(--z-surface-island); stroke-opacity: 0; }
+}
+.abt-hero--intro .abt-hero__logo path {
+	stroke-width: .28; /* в единицах viewBox (~1,5 px на 1440): у обеих частей логотипа один масштаб — толщина одна */
+	stroke-dashoffset: calc(-1 * var(--s, 0));
+	stroke-opacity: 0;
+	--d: 0s;
+	animation:
+		abt-logo-draw 1s ease-in-out var(--d) both,
+		abt-logo-fill .6s ease .95s both,
+		abt-logo-stroke-out .6s ease .95s both;
+}
+.abt-hero--intro .abt-hero__l { stroke: var(--z-text-strong); }
+.abt-hero--intro .abt-hero__plate,
+.abt-hero--intro .abt-hero__hl { stroke: var(--z-accent); }
+.abt-hero--intro .abt-hero__hl {
+	animation:
+		abt-logo-draw 1s ease-in-out var(--d) both,
+		abt-logo-fill .6s ease .95s both,
+		abt-logo-stroke-home .6s ease .95s both;
+}
+/* небольшой разброс старта, чтобы контуры не шли строем */
+.abt-hero--intro .abt-hero__l:nth-of-type(2) { --d: .05s; }
+.abt-hero--intro .abt-hero__l:nth-of-type(3) { --d: .02s; }
+.abt-hero--intro .abt-hero__l:nth-of-type(4) { --d: .08s; }
+.abt-hero--intro .abt-hero__l:nth-of-type(5) { --d: .04s; }
+.abt-hero--intro .abt-hero__plate { --d: .03s; }
+.abt-hero--intro .abt-hero__hl:nth-of-type(2) { --d: .06s; }
+.abt-hero--intro .abt-hero__hl:nth-of-type(3) { --d: .09s; }
+.abt-hero--intro .abt-hero__hl:nth-of-type(4) { --d: .05s; }
+.abt-hero--intro .abt-hero__hl:nth-of-type(5) { --d: .1s; }
+
+/* Заголовок и правая колонка — как интро хиро главной (z-intro-text / z-intro-soft из shared, те же задержки),
+   стартуют сразу, вместе с логотипом */
+.abt-hero--intro .abt-hero__line {
+	display: inline-block;
+	animation: z-intro-text .77s var(--z-ease-intro) backwards;
+}
+.abt-hero--intro .abt-hero__line:nth-of-type(2) { animation-delay: .084s; }
+.abt-hero--intro .abt-hero__aside > :first-child { animation: z-intro-soft .63s var(--z-ease-intro) .21s backwards; }
+.abt-hero--intro .abt-hero__aside > :nth-child(n+2) { animation: z-intro-soft .63s var(--z-ease-intro) .294s backwards; }
+.z-intro-short .abt-hero--intro .abt-hero__line,
+.z-intro-short .abt-hero--intro .abt-hero__aside > * { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+	.abt-hero--intro .abt-hero__line,
+	.abt-hero--intro .abt-hero__aside > * { animation: none; }
+}
+
+/* html.z-intro-short и «уменьшить движение» — логотип просто проявляется */
+.z-intro-short .abt-hero--intro .abt-hero__logo * { animation: none; }
+.z-intro-short .abt-hero--intro .abt-hero__logo { animation: z-fade var(--z-dur-panel) var(--z-ease-out); }
+@media (prefers-reduced-motion: reduce) {
+	.abt-hero--intro .abt-hero__logo * { animation: none; }
+	.abt-hero--intro .abt-hero__logo { animation: z-fade var(--z-dur-panel) var(--z-ease-out); }
+}
 
 /* =========================================================================
    ВЫГОДЫ: заголовок слева, справа «25+» и два пункта
    ========================================================================= */
 
 .abt-benefits .z-grid { row-gap: 48px; }
-.abt-benefits__head { grid-column: 1 / span 5; align-self: center; }
+.abt-benefits__head { grid-column: 1 / span 5; }
 .abt-benefits__list {
 	grid-column: 7 / span 6;
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 40px var(--z-gap);
+	gap: 24px var(--z-gap);
 }
 .abt-benefits__fact { grid-column: 1 / -1; margin: 0; }
 .abt-benefit {
@@ -66,18 +150,12 @@
    ========================================================================= */
 
 .abt-why__content {
-	grid-column: 1 / span 6;
+	grid-column: 7 / span 6;
 	align-self: center;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 24px;
-}
-.abt-why__lead {
-	font-size: 20px;
-	line-height: 30px;
-	letter-spacing: -0.01em;
-	color: var(--z-text-strong);
 }
 /* «Опыт ZETTA — основа подхода»: отделён отступом, без подложки */
 .abt-why__exp {
@@ -87,12 +165,13 @@
 	margin-top: 16px;
 }
 .abt-why__media {
-	grid-column: 8 / span 5;
+	grid-column: 1 / span 5;
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
 }
 .abt-why__media .z-speaker { aspect-ratio: 4 / 5; }
+.abt-why__caption { text-align: center; }
 
 /* =========================================================================
    КАК УСТРОЕНА СИСТЕМА: карточки z-category 2×2; на фото — куда ведёт (слева) и стрелка (справа)
@@ -293,7 +372,8 @@
    ========================================================================= */
 
 @media (max-width: 1023px) {
-	.abt-hero__card { padding: 40px; }
+	.abt-hero__title,
+	.abt-hero__aside { grid-column: 1 / -1; }
 
 	.abt-benefits__head,
 	.abt-benefits__list { grid-column: 1 / -1; }
@@ -321,27 +401,17 @@
 }
 
 @media (max-width: 767px) {
-	/* телефон: фото сверху, плашка под ним */
-	.abt-hero {
-		flex-direction: column;
-		align-items: stretch;
-		min-height: 0;
-		padding: 0;
-		background: none;
-	}
-	.abt-hero__bg { position: static; display: block; aspect-ratio: 1; }
-	.abt-hero__bg img { position: static; }
-	.abt-hero__card {
-		max-width: none;
-		margin-top: -32px;
-		padding: 24px 20px;
-		box-shadow: none;
-	}
+	/* телефон: логотип перестраивается — «zetta» над плашкой «home» на всю ширину.
+	   Пропорции — из эскиза 320 px: «zetta» 258, просвет 20 */
+	.abt-hero__logo { flex-direction: column; align-items: center; margin-bottom: 48px; }
+	.abt-hero__zetta { width: calc(258 / 320 * 100%); }
+	.abt-hero__home { width: 100%; margin-top: calc(20 / 320 * 100%); }
 
-	.abt-benefits__list { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+	.abt-hero__body { row-gap: 24px; }
+
+	.abt-benefits__list { grid-template-columns: minmax(0, 1fr); }
 
 	.abt-why__media { grid-column: 1 / -1; }
-	.abt-why__lead { font-size: 18px; line-height: 26px; }
 
 	.abt-system__list { grid-template-columns: minmax(0, 1fr); }
 	.abt-step__media { height: 240px; }

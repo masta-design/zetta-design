@@ -706,8 +706,8 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	.z-hero--intro .z-hero__media,
 	.z-hero--intro .z-hero__img { animation: none; }
 }
-/* полная постановка — только при первом заходе за сессию; дальше (инлайн-скрипт в <head> ставит html.z-intro-short,
-   ключ sessionStorage 'z-intro') — короткое проявление всего хиро */
+/* полная постановка — при каждом заходе. Страницы, где ходят часто (каталог, товары), ставят <html class="z-intro-short">
+   — тогда только короткое проявление всего хиро */
 .z-intro-short .z-hero--intro * { animation: none !important; }
 .z-intro-short .z-hero--intro { animation: z-fade .2s var(--z-ease-out); }
 /* до запуска z-reveal.js (класс ставит инлайн-скрипт в <head>) — всё ниже хиро скрыто, без мелькания */
