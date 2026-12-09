@@ -31,7 +31,7 @@
 		<div class="container">
 			<div class="z-hero__head z-grid">
 				<div class="z-hero__title z-heading">
-					<p class="z-eyebrow std-hero__eyebrow">Собственная дизайн-студия ZETTA&nbsp;HOME</p>
+					<p class="z-eyebrow z-hero__eyebrow">Собственная дизайн-студия ZETTA&nbsp;HOME</p>
 					<h1 class="z-h1"><span class="z-hero__line">Интерьер, созданный</span><br><span class="z-hero__line">под&nbsp;<span class="z-accent">вашу жизнь</span></span></h1>
 				</div>
 				<div class="z-hero__aside">
@@ -43,12 +43,12 @@
 				</div>
 			</div>
 
-			<div class="z-hero__media std-hero__media">
+			<div class="z-hero__media z-hero__media--caption">
 				<!-- фото 1800×1227 (рендер кухни, Bosko Korda); на десктопе режется до ≈2.4:1, на телефоне до 1:1 — кадр задаёт object-position в studio.css -->
 				<img class="z-hero__img std-hero__img" src="images/hero.jpg" alt="Кухня-гостиная: фасады из шпона ореха, чёрный камень и мраморный обеденный стол" width="1800" height="1227" fetchpriority="high">
-				<div class="std-hero__caption">
-					<p class="std-hero__caption-title z-h3">Планировка. Ваш стиль. Конкретные решения.</p>
-					<p class="std-hero__caption-note">Первая консультация бесплатная. Работу дизайнера заказывайте отдельно.</p>
+				<div class="z-hero__caption">
+					<p class="z-hero__caption-title z-h3">Планировка. Ваш стиль. Конкретные решения.</p>
+					<p class="z-hero__caption-note">Первая консультация бесплатная. Работу дизайнера заказывайте отдельно.</p>
 				</div>
 			</div>
 		</div>
@@ -200,15 +200,15 @@
 
 				<!-- расчёт: как калькулятор главной (секция budget): площадь (подпись, поле, ползунок), под ней чипы отправной точки;
 				     меняют стоимость всех тарифов (studio.js) -->
-				<form class="std-calc" data-std-calc onsubmit="return false">
-					<div class="std-calc__area std-slider-wrap" data-std-area-row>
-						<div class="std-slider-wrap__head">
+				<form class="std-calc z-chips" data-std-calc onsubmit="return false">
+					<div class="std-calc__area z-slider-wrap" data-std-area-row>
+						<div class="z-slider-wrap__head">
 							<label class="std-calc__label" for="std-area">Площадь квартиры</label>
-							<label class="std-slider__value" for="std-area"><input class="std-slider__input" id="std-area" type="number" inputmode="numeric" min="10" max="200" value="80" data-std-area><span>м²</span></label>
+							<label class="z-slider__value" for="std-area"><input class="z-slider__input" id="std-area" type="number" inputmode="numeric" min="10" max="200" value="80" data-std-area><span>м²</span></label>
 						</div>
-						<div class="std-slider">
-							<span class="std-slider__fill" aria-hidden="true"></span>
-							<input class="std-slider__range" type="range" min="10" max="200" step="1" value="80" aria-label="Площадь квартиры, м²" data-std-range>
+						<div class="z-slider">
+							<span class="z-slider__fill" aria-hidden="true"></span>
+							<input class="z-slider__range" type="range" min="10" max="200" step="1" value="80" aria-label="Площадь квартиры, м²" data-std-range>
 						</div>
 					</div>
 					<fieldset class="std-calc__start">
@@ -227,7 +227,7 @@
 					<p class="std-tier__total z-h2" data-std-total>192&nbsp;000&nbsp;₽</p>
 					<p class="std-tier__calc z-text-sm z-muted"><span data-std-formula>2&nbsp;400&nbsp;₽/м² × 80&nbsp;м²</span><br><span class="std-tier__min">Минимум 120&nbsp;000&nbsp;₽ за&nbsp;заказ</span></p>
 					<a href="#std-final" class="z-btn z-btn--secondary z-btn--block">Обсудить состав</a>
-					<ul class="std-plan__list std-tier__list">
+					<ul class="z-checks std-plan__list std-tier__list">
 						<li>Бриф и&nbsp;исходные данные<span class="z-text-sm z-muted">Пожелания, задачи и&nbsp;данные вашей квартиры</span></li>
 						<li>Планировочное решение<span class="z-text-sm z-muted">Расположение мебели и&nbsp;функциональных зон</span></li>
 						<li>Стиль и&nbsp;цветовая палитра<span class="z-text-sm z-muted">Общий образ и&nbsp;сочетания для&nbsp;вашего интерьера</span></li>
@@ -242,7 +242,7 @@
 					<p class="std-tier__total z-h2" data-std-total>280&nbsp;000&nbsp;₽</p>
 					<p class="std-tier__calc z-text-sm z-muted"><span data-std-formula>3&nbsp;500&nbsp;₽/м² × 80&nbsp;м²</span><br><span class="std-tier__min">Минимум 240&nbsp;000&nbsp;₽ за&nbsp;заказ</span></p>
 					<a href="#std-final" class="z-btn z-btn--accent z-btn--block">Обсудить состав</a>
-					<ul class="std-plan__list std-tier__list">
+					<ul class="z-checks std-plan__list std-tier__list">
 						<li class="std-tier__all">Всё из&nbsp;«Дизайн и&nbsp;комплектация»</li>
 						<li>Рабочие чертежи<span class="z-text-sm z-muted">Базовый альбом, планы света, розеток и&nbsp;сантехнических точек</span></li>
 						<li>Ведомость ремонтных работ<span class="z-text-sm z-muted">Состав и&nbsp;объёмы работ</span></li>
@@ -256,7 +256,7 @@
 					<p class="std-tier__total z-h2" data-std-total>336&nbsp;000&nbsp;₽</p>
 					<p class="std-tier__calc z-text-sm z-muted"><span data-std-formula>4&nbsp;200&nbsp;₽/м² × 80&nbsp;м²</span><br><span class="std-tier__min">Минимум 320&nbsp;000&nbsp;₽ за&nbsp;заказ</span></p>
 					<a href="#std-final" class="z-btn z-btn--secondary z-btn--block">Обсудить состав</a>
-					<ul class="std-plan__list std-tier__list">
+					<ul class="z-checks std-plan__list std-tier__list">
 						<li class="std-tier__all">Всё из&nbsp;«Готов к&nbsp;ремонту»</li>
 						<li>3D-визуализации<span class="z-text-sm z-muted">Объёмное представление согласованного интерьера</span></li>
 						<li>До&nbsp;двух основных ракурсов на&nbsp;помещение<span class="z-text-sm z-muted">В&nbsp;составе 3D-визуализаций полного пакета</span></li>
@@ -346,7 +346,7 @@
 	</section>
 
 	<!-- ===================== ДИЗАЙН И МАТЕРИАЛЫ РЯДОМ: собственный шоу-рум, команда ===================== -->
-	<section data-section="show" class="z-section std-show">
+	<section data-section="show" class="z-section z-section--pt0 std-show">
 		<div class="container z-grid">
 			<div class="std-show__media">
 				<img class="std-show__img" src="images/show.webp" alt="Два менеджера ZETTA HOME подбирают образцы материалов на столе" width="2000" height="1291" loading="lazy">
@@ -380,7 +380,7 @@
 	</section>
 
 	<!-- ===================== FAQ: как на главной (shared z-faq) ===================== -->
-	<section data-section="faq" class="z-section z-faq z-faq--v2"> <!-- белая: следующая форма серая -->
+	<section data-section="faq" class="z-section z-section--pt0 z-faq z-faq--v2"> <!-- белая: следующая форма серая -->
 		<div class="container z-grid">
 			<div class="z-faq__intro">
 				<div class="z-faq__text">

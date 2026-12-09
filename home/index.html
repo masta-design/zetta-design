@@ -172,7 +172,7 @@
 				<li class="z-steps__item">
 					<span class="z-steps__num z-h3">01.</span>
 					<div class="z-steps__body">
-						<span class="z-steps__chapter">Идея</span>
+						<span class="z-eyebrow z-eyebrow--accent">Идея</span>
 						<a href="#ch-idea" class="z-steps__title z-h3">Собираете идеи</a>
 						<p class="z-text-md z-muted">Сохраняете понравившиеся интерьеры и&nbsp;записываетесь в&nbsp;Центр. Можно прийти со&nbsp;своим дизайн-проектом.</p>
 					</div>
@@ -180,7 +180,7 @@
 				<li class="z-steps__item">
 					<span class="z-steps__num z-h3">02.</span>
 					<div class="z-steps__body">
-						<span class="z-steps__chapter">Комплектация</span>
+						<span class="z-eyebrow z-eyebrow--accent">Комплектация</span>
 						<a href="#ch-furnish" class="z-steps__title z-h3">Подбираем решение в&nbsp;Центре</a>
 						<p class="z-text-md z-muted">К&nbsp;вашему приходу подберём мебель и&nbsp;отделочные материалы. В&nbsp;Центре посмотрите подборку вживую и&nbsp;определитесь с&nbsp;выбором.</p>
 					</div>
@@ -188,7 +188,7 @@
 				<li class="z-steps__item">
 					<span class="z-steps__num z-h3">03.</span>
 					<div class="z-steps__body">
-						<span class="z-steps__chapter">Ремонт</span>
+						<span class="z-eyebrow z-eyebrow--accent">Ремонт</span>
 						<a href="#ch-repair" class="z-steps__title z-h3">Уточняем решения и&nbsp;бюджет</a>
 						<p class="z-text-md z-muted">Уточняем планировку и&nbsp;пожелания. Подбираем технологию ремонта. Согласуем решения и&nbsp;предварительную смету.</p>
 					</div>
@@ -196,7 +196,7 @@
 				<li class="z-steps__item">
 					<span class="z-steps__num z-h3">04.</span>
 					<div class="z-steps__body">
-						<span class="z-steps__chapter">Управление</span>
+						<span class="z-eyebrow z-eyebrow--accent">Управление</span>
 						<a href="#ch-manage" class="z-steps__title z-h3">Реализуем и&nbsp;контролируем</a>
 						<p class="z-text-md z-muted">Выбираете подрядчика на&nbsp;аукционе. Следите за&nbsp;работами и&nbsp;принимаете этапы в&nbsp;личном кабинете.</p>
 					</div>
@@ -565,17 +565,17 @@
 			</div>
 
 			<!-- калькулятор: два белых острова — параметры (ползунок, чипы) и результат; макет Figma 3295:226 -->
-			<form class="home-calc home-calc--chips home-calc--ink" onsubmit="return false">
+			<form class="home-calc home-calc--chips home-calc--ink z-chips" onsubmit="return false">
 				<div class="home-calc__params">
 					<!-- площадь: подпись и значение (можно ввести вручную) над широким ползунком; связаны в home.js -->
-					<div class="home-field home-calc__area home-slider-wrap" data-home-area>
-						<div class="home-slider-wrap__head">
+					<div class="home-field home-calc__area z-slider-wrap" data-home-area>
+						<div class="z-slider-wrap__head">
 							<label class="home-options__label" for="calc-area">Площадь квартиры</label>
-							<label class="home-slider__value" for="calc-area"><input class="home-slider__input" id="calc-area" type="number" inputmode="numeric" min="10" max="200" value="50"><span>м²</span></label>
+							<label class="z-slider__value" for="calc-area"><input class="z-slider__input" id="calc-area" type="number" inputmode="numeric" min="10" max="200" value="50"><span>м²</span></label>
 						</div>
-						<div class="home-slider">
-							<span class="home-slider__fill" aria-hidden="true"></span>
-							<input class="home-slider__range" type="range" min="10" max="200" step="1" value="50" aria-label="Площадь квартиры, м²">
+						<div class="z-slider">
+							<span class="z-slider__fill" aria-hidden="true"></span>
+							<input class="z-slider__range" type="range" min="10" max="200" step="1" value="50" aria-label="Площадь квартиры, м²">
 						</div>
 					</div>
 					<fieldset class="home-options home-calc__state">
@@ -669,7 +669,7 @@
 								<div><dt>Сроки</dt><dd>01.05&nbsp;–&nbsp;01.07 (8&nbsp;недель)</dd></div>
 								<div><dt>Стоимость</dt><dd>548&nbsp;000&nbsp;₽</dd></div>
 							</dl>
-							<span class="home-bid__btn home-bid__btn--accent" aria-hidden="true">Связаться<img src="icons/tg-16.svg" alt="" width="16" height="16"></span>
+							<span class="z-btn z-btn--accent z-btn--sm home-bid__btn" aria-hidden="true">Связаться<img src="icons/tg-16.svg" alt="" width="16" height="16"></span>
 						</li>
 						<li class="home-bid">
 							<p class="home-bid__name"><span class="home-bid__radio" aria-hidden="true"></span>«СтройМастер»</p>
@@ -680,7 +680,7 @@
 								<div><dt>Сроки</dt><dd>15.05&nbsp;–&nbsp;24.07 (10&nbsp;недель)</dd></div>
 								<div><dt>Стоимость</dt><dd>592&nbsp;000&nbsp;₽</dd></div>
 							</dl>
-							<span class="home-bid__btn" aria-hidden="true">Посмотреть КП</span>
+							<span class="z-btn z-btn--neutral z-btn--sm home-bid__btn" aria-hidden="true">Посмотреть КП</span>
 						</li>
 						<li class="home-bid">
 							<p class="home-bid__name"><span class="home-bid__radio" aria-hidden="true"></span>«АртБилд»</p>
@@ -691,7 +691,7 @@
 								<div><dt>Сроки</dt><dd>01.06&nbsp;–&nbsp;27.07 (8&nbsp;недель)</dd></div>
 								<div><dt>Стоимость</dt><dd>571&nbsp;000&nbsp;₽</dd></div>
 							</dl>
-							<span class="home-bid__btn" aria-hidden="true">Посмотреть КП</span>
+							<span class="z-btn z-btn--neutral z-btn--sm home-bid__btn" aria-hidden="true">Посмотреть КП</span>
 						</li>
 						<li class="home-bid">
 							<p class="home-bid__name"><span class="home-bid__radio" aria-hidden="true"></span>«РемМастер+»</p>
@@ -818,7 +818,7 @@
 					<div class="home-lk home-window" data-home-lk>
 						<div class="home-lk__head">
 							<span class="z-h3">Моя квартира</span>
-							<span class="home-lk__badge">Идёт ремонт</span>
+							<span class="z-chip z-chip--accent home-lk__badge">Идёт ремонт</span>
 						</div>
 						<div class="home-lk__tabs" role="tablist" aria-label="Разделы личного кабинета">
 							<button type="button" class="home-lk__tab is-active" role="tab" aria-selected="true" aria-controls="lk-progress" id="lk-tab-progress">Ход проекта</button>
@@ -829,10 +829,10 @@
 							<!-- Ход проекта -->
 							<div class="home-lk__panel" id="lk-progress" role="tabpanel" aria-labelledby="lk-tab-progress">
 								<ol class="home-lk__stages" aria-label="Этапы ремонта">
-									<li class="home-lk__stage is-done"><svg class="home-lk__check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Демонтаж<span class="z-visually-hidden"> — завершён</span></li>
-									<li class="home-lk__stage is-done"><svg class="home-lk__check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Электрика<span class="z-visually-hidden"> — завершён</span></li>
-									<li class="home-lk__stage is-current" aria-current="step"><span class="home-lk__pulse" aria-hidden="true"></span>Подготовка стен</li>
-									<li class="home-lk__stage">Чистовая отделка</li>
+									<li class="z-chip z-chip--neutral"><svg class="home-lk__check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Демонтаж<span class="z-visually-hidden"> — завершён</span></li>
+									<li class="z-chip z-chip--neutral"><svg class="home-lk__check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Электрика<span class="z-visually-hidden"> — завершён</span></li>
+									<li class="z-chip z-chip--accent" aria-current="step"><span class="home-lk__pulse" aria-hidden="true"></span>Подготовка стен</li>
+									<li class="z-chip z-chip--outline">Чистовая отделка</li>
 								</ol>
 								<div class="home-lk__message">
 									<p class="home-lk__title">Подготовка стен завершена</p>
@@ -851,18 +851,18 @@
 							<!-- Документы -->
 							<div class="home-lk__panel" id="lk-docs" role="tabpanel" aria-labelledby="lk-tab-docs" hidden>
 								<ul class="home-lk__list">
-									<li><span class="home-lk__item-name">Договор<span class="z-text-sm z-muted">Один договор на&nbsp;весь проект</span></span><span class="home-lk__status is-ok">Подписан</span></li>
-									<li><span class="home-lk__item-name">Цифровой паспорт ремонта<span class="z-text-sm z-muted">Технология и&nbsp;состав работ</span></span><span class="home-lk__status is-ok">Подписан</span></li>
-									<li><span class="home-lk__item-name">Акт приёмки этапа 2<span class="z-text-sm z-muted">Электрика</span></span><span class="home-lk__status is-ok">Подписан</span></li>
-									<li><span class="home-lk__item-name">Акт приёмки этапа 3<span class="z-text-sm z-muted">Подготовка стен</span></span><span class="home-lk__status is-wait">Ждёт подписи</span></li>
+									<li><span class="home-lk__item-name">Договор<span class="z-text-sm z-muted">Один договор на&nbsp;весь проект</span></span><span class="z-chip z-chip--success home-lk__status">Подписан</span></li>
+									<li><span class="home-lk__item-name">Цифровой паспорт ремонта<span class="z-text-sm z-muted">Технология и&nbsp;состав работ</span></span><span class="z-chip z-chip--success home-lk__status">Подписан</span></li>
+									<li><span class="home-lk__item-name">Акт приёмки этапа 2<span class="z-text-sm z-muted">Электрика</span></span><span class="z-chip z-chip--success home-lk__status">Подписан</span></li>
+									<li><span class="home-lk__item-name">Акт приёмки этапа 3<span class="z-text-sm z-muted">Подготовка стен</span></span><span class="z-chip z-chip--warn home-lk__status">Ждёт подписи</span></li>
 								</ul>
 							</div>
 							<!-- Заказы -->
 							<div class="home-lk__panel" id="lk-orders" role="tabpanel" aria-labelledby="lk-tab-orders" hidden>
 								<ul class="home-lk__list">
-									<li><span class="home-lk__thumb"><img src="images/product-sofa.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-lk__item-name">Прямой диван Creatica<span class="z-text-sm z-muted">Гостиная</span></span><span class="home-lk__status is-ok">Доставлено</span></li>
-									<li><span class="home-lk__thumb"><img src="images/product-armchair.png" alt="" width="1254" height="1254" loading="lazy"></span><span class="home-lk__item-name">Кресло<span class="z-text-sm z-muted">Кабинет</span></span><span class="home-lk__status is-way">В&nbsp;пути</span></li>
-									<li><span class="home-lk__thumb"><img src="images/product-pendant.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-lk__item-name">Подвесной светильник<span class="z-text-sm z-muted">Гостиная</span></span><span class="home-lk__status is-way">В&nbsp;пути</span></li>
+									<li><span class="home-lk__thumb"><img src="images/product-sofa.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-lk__item-name">Прямой диван Creatica<span class="z-text-sm z-muted">Гостиная</span></span><span class="z-chip z-chip--success home-lk__status">Доставлено</span></li>
+									<li><span class="home-lk__thumb"><img src="images/product-armchair.png" alt="" width="1254" height="1254" loading="lazy"></span><span class="home-lk__item-name">Кресло<span class="z-text-sm z-muted">Кабинет</span></span><span class="z-chip z-chip--neutral home-lk__status">В&nbsp;пути</span></li>
+									<li><span class="home-lk__thumb"><img src="images/product-pendant.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-lk__item-name">Подвесной светильник<span class="z-text-sm z-muted">Гостиная</span></span><span class="z-chip z-chip--neutral home-lk__status">В&nbsp;пути</span></li>
 								</ul>
 							</div>
 						</div>
@@ -893,7 +893,7 @@
 				</button>
 			</div>
 
-			<div class="home-about2__content">
+			<div class="z-story__content home-about2__content">
 				<div class="z-heading">
 					<p class="z-eyebrow">Кто стоит за&nbsp;ZETTA HOME</p>
 					<h2 class="z-h2">За&nbsp;системой&nbsp;— опыт ZETTA</h2>

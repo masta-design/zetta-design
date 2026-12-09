@@ -5,47 +5,15 @@
    Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
 
 /* =========================================================================
-   ХИРО: раскладка — shared (.z-hero); на фото — подпись к образу
+   ХИРО: раскладка и подпись на фото — shared (.z-hero, .z-hero__caption)
    ========================================================================= */
 
-.z-hero--intro .std-hero__eyebrow { animation: z-intro-soft .63s var(--z-ease-intro) backwards; }
-
 /* кадр: на широком — стол и фасады без потолка, на телефоне (1:1) — стол по центру */
-.std-hero__media .std-hero__img { object-position: 50% 62%; }
+.std-hero .std-hero__img { object-position: 50% 62%; }
 
-/* затемнение слева и снизу — под подписью */
-.std-hero__media::after {
-	content: '';
-	position: absolute;
-	inset: 0;
-	background:
-		linear-gradient(to right, rgba(22, 24, 28, .62), rgba(22, 24, 28, 0) 62%),
-		linear-gradient(to bottom, rgba(22, 24, 28, 0) 45%, rgba(22, 24, 28, .5));
-	pointer-events: none;
-}
-.std-hero__caption {
-	position: absolute;
-	z-index: 1;
-	left: 40px;
-	bottom: 36px;
-	max-width: 420px;
-	color: #fff;
-}
-.std-hero__caption-title { color: inherit; } /* размер, как у заголовка карточки (z-h3) */
-.std-hero__caption .std-hero__caption-note { /* селектор длиннее: иначе сброс margin у p в .z-page его перебивает */
-	margin-top: 12px;
-	font-size: 14px;
-	line-height: 20px;
-	color: rgba(255, 255, 255, .72);
-}
 /* правый блок (текст, кнопки) — по нижней границе заголовка */
 @media (min-width: 1024px) {
 	.std-hero .z-hero__aside { align-self: end; }
-}
-.z-hero--intro .std-hero__caption { animation: z-intro-soft .7s var(--z-ease-intro) .6s backwards; }
-@media (prefers-reduced-motion: reduce) {
-	.z-hero--intro .std-hero__eyebrow,
-	.z-hero--intro .std-hero__caption { animation: none; }
 }
 
 /* =========================================================================
@@ -251,24 +219,6 @@
 	padding: 0;
 	list-style: none;
 }
-.z-page .std-plan__list > li {
-	position: relative;
-	margin: 0;
-	padding: 6px 0 6px 28px;
-	font-size: 16px;
-	line-height: 24px;
-}
-.std-plan__list > li::before {
-	content: '';
-	position: absolute;
-	left: 0;
-	top: 10px;
-	width: 16px;
-	height: 16px;
-	background: var(--z-accent);
-	-webkit-mask: url(icons/check.svg) center / contain no-repeat;
-	mask: url(icons/check.svg) center / contain no-repeat;
-}
 .std-plan__list > li:first-child::before { background: var(--z-text-weak); } /* «Всё из …» — серым */
 .z-page .std-plan__note { margin: 24px 0 0; min-height: 40px; } /* под кнопкой; одинаковая высота — кнопки на одной линии */
 
@@ -282,7 +232,7 @@
 	overflow: hidden;
 	background:
 		radial-gradient(70% 70% at 100% 100%, rgba(232, 67, 48, .32), rgba(232, 67, 48, 0) 70%),
-		#16181c;
+		var(--z-surface-secondary);
 	color: #fff;
 }
 .std-plan--main .z-muted,
@@ -339,7 +289,7 @@
 @media (max-width: 1023px) {
 	.std-help__head, .std-help__list { grid-column: 1 / -1; }
 	.std-help__head { position: static; margin-bottom: 40px; }
-	.std-help__card { padding: 32px; }
+	.std-help__card { padding: var(--z-card-pad); }
 
 	.std-result__item { grid-column: 1 / -1; }
 	.std-desk { width: 100%; }
@@ -348,17 +298,13 @@
 	.std-plan { grid-column: 1 / -1; }
 	.std-plan__goal, .std-plan__note { min-height: 0; }
 
-	.std-show .z-grid { row-gap: 40px; }
+	.std-show .z-grid { row-gap: var(--z-stack); }
 	.std-show__media, .std-show__content { grid-column: 1 / -1; }
 	.std-show__img { height: 480px; }
 
-	.std-hero__caption { left: 32px; bottom: 28px; }
 }
 
 @media (max-width: 767px) {
-	.std-hero__media::after { display: none; }
-	.std-hero__caption { position: static; max-width: none; color: var(--z-text-strong); }
-		.std-hero__caption .std-hero__caption-note { margin-top: 4px; color: var(--z-text-medium); }
 
 	.std-plans .z-split-head { padding-bottom: 64px; }
 
@@ -471,108 +417,7 @@
 
 /* площадь: подпись и значение над широким ползунком; заливка и ручка — по --fill (studio.js, расчёт) */
 [data-std-area-row] { --fill: 17.9%; } /* значение по умолчанию до запуска скрипта */
-.std-slider-wrap { display: flex; flex-direction: column; gap: 8px; }
-.std-slider-wrap__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
-/* значение площади — в рамке, чтобы было видно, что это поле ввода */
-.std-slider__value {
-	display: inline-flex;
-	align-items: baseline;
-	gap: 4px;
-	padding: 5px 10px;
-	border: 1px solid var(--z-border-default);
-	border-radius: calc(8px * var(--z-rk, 1));
-	background: #fff;
-	cursor: text;
-	transition: border-color .2s;
-	font-size: 16px;
-	line-height: 24px;
-	font-weight: 600;
-	font-variant-numeric: tabular-nums;
-	color: var(--z-text-strong);
-}
-.std-slider__input {
-	width: 3.5ch;
-	padding: 0;
-	border: 0;
-	outline: 0;
-	background: none;
-	font: inherit;
-	text-align: right;
-	color: inherit;
-	-moz-appearance: textfield;
-	appearance: textfield;
-}
-.std-slider__value:hover { border-color: var(--z-text-weak); }
-.std-slider__value:focus-within { border-color: var(--z-surface-secondary); }
-.std-slider__input::-webkit-outer-spin-button,
-.std-slider__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.std-slider {
-	position: relative;
-	height: 32px;
-	border-radius: calc(12px * var(--z-rk, 1));
-	background: var(--z-surface-neutral);
-	overflow: hidden;
-	isolation: isolate;
-	user-select: none;
-}
-/* заливка: от светлого оттенка бренда у начала к насыщенному цвету бренда у ручки */
-.std-slider__fill {
-	position: absolute;
-	inset: 0 auto 0 0;
-	width: max(var(--fill), 24px);
-	border-radius: calc(8px * var(--z-rk, 1));
-	background: linear-gradient(to right, #ffeae2, var(--z-accent)); /* surface/accent/weak → accent */
-	transition: width .12s ease-out;
-}
-/* ручка — белая пилюля у края заливки */
-.std-slider__fill::after {
-	content: '';
-	position: absolute;
-	top: 50%;
-	right: 4px;
-	width: 6px;
-	height: 22px;
-	border-radius: calc(3px * var(--z-rk, 1));
-	background: #fff;
-	box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
-	translate: 0 -50%;
-	transition: height .2s;
-}
-@media (hover: hover) and (pointer: fine) {
-	.std-slider:hover .std-slider__fill::after { height: 26px; }
-}
-.std-slider:has(.std-slider__range:active) .std-slider__fill::after { height: 26px; }
-.is-dragging .std-slider__fill { transition: none; } /* пока тянут — заливка не отстаёт от ручки */
-.std-slider__range {
-	position: absolute;
-	inset: 0;
-	z-index: 1;
-	width: 100%;
-	height: 100%;
-	margin: 0;
-	opacity: 0;
-	cursor: ew-resize;
-	-webkit-appearance: none;
-	appearance: none;
-}
-.std-slider__range::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 32px; }
-.std-slider__range::-moz-range-thumb { width: 2px; height: 32px; border: 0; }
-.std-slider:has(.std-slider__range:focus-visible) { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 
-/* чипы: неактивные — серые, выбранный — тёмный */
-.std-calc .z-radio {
-	padding: 8px 14px;
-	border-radius: 999px; corner-shape: round;
-	background: var(--z-surface-neutral);
-	font-size: 14px;
-	line-height: 16px;
-	transition: background-color .25s, color .25s, scale var(--z-dur-press) var(--z-ease-out);
-}
-.std-calc .z-radio:active { scale: .95; }
-.std-calc .z-radio .z-radio__mark { display: none; }
-.std-calc .z-radio:hover { background: var(--z-surface-neutral-hover); }
-.std-calc .z-radio:has(input:checked) { background: var(--z-surface-secondary); color: var(--z-text-invert); }
-.std-calc .z-radio:has(input:focus-visible) { outline: 2px solid var(--z-surface-secondary); outline-offset: 2px; }
 
 /* ---------- тарифы ---------- */
 /* шесть строк (название, срок, стоимость, расчёт, кнопка, состав) общие для трёх карточек — верх выровнен */

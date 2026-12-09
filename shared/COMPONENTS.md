@@ -87,7 +87,7 @@
 ```
 
 **Шаги колонками** (v2): `<ol class="z-steps">` (4 колонки) или `z-steps z-steps--3`; пункт — `z-steps__item` >
-`span.z-steps__num.z-h3` + `div.z-steps__body` > (`z-steps__chapter`) + `z-steps__title.z-h3` + текст.
+`span.z-steps__num.z-h3` + `div.z-steps__body` > (`span.z-eyebrow.z-eyebrow--accent`) + `z-steps__title.z-h3` + текст.
 Заголовок-ссылка — `a.z-steps__title` (подчёркнут). На ≤1023 — 2 колонки, на телефоне — 1.
 
 **Путь визита** (v2): в `z-grid` три блока `div.z-journey__step` (первый — `z-journey__step--1`) >
@@ -170,3 +170,18 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 `groups` — карусели, которые проявляются целиком. Хиро и первый экран в список не включать.
 
 **Анимации:** `@keyframes z-fade` (проявление), `z-dots-walk`, `z-fav-*`.
+
+## v19 — компоненты из аудита консистентности
+
+**Ползунок площади** `z-slider`: `div.z-slider-wrap` > `div.z-slider-wrap__head` (подпись + `label.z-slider__value` >
+`input.z-slider__input[type=number]` + `span` «м²») + `div.z-slider` > `span.z-slider__fill` + `input.z-slider__range[type=range]`.
+Заливка — `--fill` на обёртке, синхронизация полей и класс `is-dragging` — скрипт страницы (`home.js`, `studio.js`).
+
+**Список с галочками** `ul.z-checks` > `li`; `z-checks--plus` — плюсы. Иконки — `shared/icons/check-list.svg`, `plus-list.svg`.
+
+**Подпись на фото хиро**: `p.z-eyebrow.z-hero__eyebrow` над заголовком; `div.z-hero__media.z-hero__media--caption` >
+видео/фото + `div.z-hero__caption` > `p.z-hero__caption-title.z-h3` + `p.z-hero__caption-note`.
+
+**Метка** `span.z-chip.z-chip--accent|--neutral|--success|--warn|--outline` (внутри можно иконку, зазор 6).
+**Радио-чипы**: класс `z-chips` на форме/группе — все `z-radio` внутри становятся пилюлями.
+**Надзаголовок акцентный**: `z-eyebrow z-eyebrow--accent`. **Рассказ рядом с видео**: `div.z-story__content` (колонки 7–12).

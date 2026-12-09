@@ -429,7 +429,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	font-size: 18px;
 	line-height: 24px;
 	font-weight: 500;
-	letter-spacing: -0.2px;
+	letter-spacing: -0.01em;
 }
 
 /* ---------- Единая CTA-плашка ---------- */
@@ -532,7 +532,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	font-size: 18px;
 	line-height: 26px;
 	font-weight: 400;
-	letter-spacing: -0.2px;
+	letter-spacing: -0.01em;
 }
 .z-faq__list--v2 .z-faq__item summary:hover { background: transparent; }
 /* круглая кнопка: «+», при открытии поворачивается в «×» и становится красной */
@@ -571,7 +571,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 
 @media (max-width: 1023px) {
 
-	.z-plaque { padding: 32px; }
+	.z-plaque { padding: var(--z-card-pad); }
 	.z-plaque__title,
 	.z-plaque__body { grid-column: 1 / -1; }
 }
@@ -579,10 +579,10 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 @media (max-width: 767px) {
 
 	.z-chapter__sticky { padding-bottom: 24px; }
-	.z-chapter__num { width: 32px; height: 32px; font-size: 13px; }
+	.z-chapter__num { width: 32px; height: 32px; font-size: 12px; }
 	.z-chapter__name { font-size: 16px; }
 
-	.z-plaque { padding: 24px 20px; gap: 16px; }
+	.z-plaque { padding: var(--z-card-pad); gap: 16px; }
 
 	.z-faq--v2 .z-faq__intro { position: static; }
 	.z-faq__list--v2 .z-faq__item summary { padding: 16px 16px 16px 20px; font-size: 16px; line-height: 24px; }
@@ -746,13 +746,6 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	flex-direction: column;
 	gap: 8px;
 }
-.z-steps__chapter {
-	font-size: 12px;
-	line-height: 16px;
-	font-weight: 500;
-	text-transform: uppercase;
-	color: var(--z-accent);
-}
 .z-steps__title {
 	align-self: flex-start;
 	font-size: 20px;
@@ -819,7 +812,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	border: 0;
 	border-radius: calc(4px * var(--z-rk, 1));
 	overflow: hidden;
-	background: #dfe2e7;
+	background: var(--z-media-bg-cool);
 	cursor: zoom-in;
 }
 .z-gallery__item img {
@@ -1082,7 +1075,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	font-size: 16px;
 	line-height: 24px;
 	font-weight: 500;
-	letter-spacing: -0.2px;
+	letter-spacing: -0.01em;
 	color: var(--z-text-strong);
 }
 
@@ -1107,7 +1100,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 
 @media (max-width: 1023px) {
 	.z-choice__head, .z-choice__cards { grid-column: 1 / -1; }
-	.z-choice .z-grid { row-gap: 40px; }
+	.z-choice .z-grid { row-gap: var(--z-stack); }
 }
 @media (max-width: 767px) {
 	.z-choice .z-grid { row-gap: 24px; }
@@ -1149,8 +1142,8 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 }
 .z-final__title {
 	text-wrap: balance;
-	font-size: 64px;
-	line-height: 68px;
+	font-size: 60px; /* как .z-h1 */
+	line-height: 66px;
 	font-weight: 400;
 	letter-spacing: -0.045em;
 	color: inherit;
@@ -1191,15 +1184,18 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 .z-final__btn--dark:hover { background: rgba(255, 255, 255, .14); }
 .z-final__btn:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 3px; }
 
+@media (max-width: 1439px) {
+	.z-final__title { font-size: 52px; line-height: 58px; }
+}
 @media (max-width: 1023px) {
 	.z-final__text { grid-column: 1 / -1; }
 	.z-final__actions { grid-column: 1 / span 7; margin-top: 40px; }
-	.z-final__title { font-size: 48px; line-height: 52px; }
+	.z-final__title { font-size: 44px; line-height: 50px; }
 }
 @media (max-width: 767px) {
 	.z-seg { --z-seg-p: 2px; }
-	.z-seg__item span { padding: 12px 2px; font-size: 13px; }
-	.z-final__title { font-size: 36px; line-height: 40px; letter-spacing: -0.04em; }
+	.z-seg__item span { padding: 12px 2px; font-size: 12px; }
+	.z-final__title { font-size: 34px; line-height: 40px; letter-spacing: -0.04em; }
 	.z-final__actions { margin-top: 32px; }
 	.z-final__btn { padding: 16px 20px; }
 }
@@ -1223,7 +1219,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	margin-bottom: 4px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 	overflow: hidden;
-	background: #eeece5;
+	background: var(--z-media-bg);
 }
 .z-category__media img {
 	width: 100%;
@@ -1258,7 +1254,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	border: 0;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 	overflow: hidden;
-	background: #dfe2e7;
+	background: var(--z-media-bg-cool);
 	cursor: pointer;
 }
 .z-speaker__img {
@@ -1292,7 +1288,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	gap: 2px;
 	min-width: 0;
 }
-.z-speaker__name { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.3px; }
+.z-speaker__name { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.015em; }
 .z-speaker__role { font-size: 14px; line-height: 20px; opacity: .75; }
 .z-speaker__pill { flex: none; color: var(--z-text-invert); }
 @media (hover: hover) and (pointer: fine) {
@@ -1380,8 +1376,8 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 /* ошибка поля (демо-проверка в center.js) */
 .z-field__error {
 	display: none;
-	font-size: 13px;
-	line-height: 18px;
+	font-size: 12px;
+	line-height: 16px;
 	color: var(--z-accent);
 }
 .z-field.is-error .z-field__error { display: block; }
@@ -1654,8 +1650,8 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	font-weight: 500;
 }
 .z-file__size {
-	font-size: 13px;
-	line-height: 18px;
+	font-size: 12px;
+	line-height: 16px;
 	color: var(--z-text-medium);
 }
 .z-file__remove {
@@ -1688,8 +1684,8 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 .z-file__remove:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 1px; }
 .z-upload__hint {
 	margin-top: 6px;
-	font-size: 13px;
-	line-height: 18px;
+	font-size: 12px;
+	line-height: 16px;
 	color: var(--z-text-medium);
 }
 
@@ -1741,12 +1737,232 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 @media (max-width: 1023px) {
 	.z-form__intro, .z-form__card { grid-column: 1 / -1; }
 	.z-form__intro { position: static; }
-	.z-form .z-grid { row-gap: 40px; }
-	.z-form__card { padding: 32px; }
+	.z-form .z-grid { row-gap: var(--z-stack); }
+	.z-form__card { padding: var(--z-card-pad); }
 }
 @media (max-width: 767px) {
-	.z-form__card { padding: 24px 20px; }
+	.z-form__card { padding: var(--z-card-pad); }
 	.z-form__fields { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 	.z-form__intro { gap: 32px; }
 	.z-form__intro > .z-heading + * { margin-top: -8px; }
+}
+
+/* =========================================================================
+   ПОЛЗУНОК ПЛОЩАДИ (z-slider): поле-значение в рамке + полоса с заливкой (главная, Дизайн-студия)
+   Разметка: .z-slider-wrap > .z-slider-wrap__head (подпись + label.z-slider__value > input.z-slider__input)
+             + .z-slider > span.z-slider__fill + input[type=range].z-slider__range
+   Заливку (--fill) и синхронизацию полей задаёт скрипт страницы.
+   ========================================================================= */
+.z-slider-wrap { display: flex; flex-direction: column; gap: 8px; }
+.z-slider-wrap__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; } /* подпись — у нижнего края, ближе к полосе */
+/* значение площади — в рамке, чтобы было видно, что это поле ввода */
+.z-slider__value {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 4px;
+	padding: 5px 10px;
+	border: 1px solid var(--z-border-default);
+	border-radius: calc(8px * var(--z-rk, 1));
+	background: #fff;
+	cursor: text;
+	transition: border-color .2s;
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--z-text-strong);
+}
+.z-slider__input {
+	width: 3.5ch;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	background: none;
+	font: inherit;
+	text-align: right;
+	color: inherit;
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+.z-slider__value:hover { border-color: var(--z-text-weak); }
+.z-slider__value:focus-within { border-color: var(--z-surface-secondary); }
+.z-slider__input::-webkit-outer-spin-button,
+.z-slider__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.z-slider {
+	position: relative;
+	height: 32px;
+	border-radius: calc(12px * var(--z-rk, 1));
+	background: var(--z-surface-neutral);
+	overflow: hidden;
+	isolation: isolate;
+	user-select: none;
+}
+/* заливка: от светлого оттенка бренда у начала к насыщенному цвету бренда у ручки */
+.z-slider__fill {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: max(var(--fill), 24px);
+	border-radius: calc(8px * var(--z-rk, 1));
+	background: linear-gradient(to right, var(--z-accent-weak), var(--z-accent));
+	transition: width .12s ease-out;
+}
+/* ручка — белая пилюля у края заливки */
+.z-slider__fill::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	right: 4px;
+	width: 6px;
+	height: 22px;
+	border-radius: calc(3px * var(--z-rk, 1));
+	background: #fff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+	translate: 0 -50%;
+	transition: height .2s;
+}
+@media (hover: hover) and (pointer: fine) {
+	.z-slider:hover .z-slider__fill::after { height: 26px; }
+}
+.z-slider:has(.z-slider__range:active) .z-slider__fill::after { height: 26px; }
+/* пока ползунок тянут — заливка без перехода, не отстаёт от ручки (скрипт страницы ставит is-dragging на обёртку) */
+.is-dragging .z-slider__fill { transition: none; }
+.z-slider__range {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: ew-resize;
+	-webkit-appearance: none;
+	appearance: none;
+}
+.z-slider__range::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 32px; }
+.z-slider__range::-moz-range-thumb { width: 2px; height: 32px; border: 0; }
+.z-slider:has(.z-slider__range:focus-visible) { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+
+/* =========================================================================
+   СПИСОК С ГАЛОЧКАМИ (z-checks): Центр («Что входит»), Дизайн-студия (тарифы)
+   <ul class="z-checks"> > li; вариант --plus — плюсы вместо галочек
+   ========================================================================= */
+.z-page .z-checks > li {
+	position: relative;
+	padding: 6px 0 6px 28px;
+	font-size: 16px;
+	line-height: 24px;
+}
+.z-checks > li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 10px;
+	width: 16px;
+	height: 16px;
+	background: var(--z-accent);
+	-webkit-mask: url(icons/check-list.svg) center / contain no-repeat;
+	mask: url(icons/check-list.svg) center / contain no-repeat;
+}
+.z-checks--plus > li::before {
+	-webkit-mask-image: url(icons/plus-list.svg);
+	mask-image: url(icons/plus-list.svg);
+}
+
+/* =========================================================================
+   ХИРО: надзаголовок и подпись на фото (Центр, Дизайн-студия)
+   .z-hero__eyebrow — надзаголовок над заголовком хиро (проявляется в интро)
+   .z-hero__media--caption — затемнение слева и снизу под подписью;
+   внутри — .z-hero__caption > p.z-hero__caption-title.z-h3 + p.z-hero__caption-note
+   На телефоне подпись уходит под фото, затемнение снимается.
+   ========================================================================= */
+.z-hero__media--caption::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(to right, rgba(22, 24, 28, .62), rgba(22, 24, 28, 0) 62%),
+		linear-gradient(to bottom, rgba(22, 24, 28, 0) 45%, rgba(22, 24, 28, .5));
+	pointer-events: none;
+}
+.z-hero__caption {
+	position: absolute;
+	z-index: 1;
+	left: 40px;
+	bottom: 36px;
+	max-width: 420px;
+	color: #fff;
+}
+.z-hero__caption-title { color: inherit; }
+.z-hero__caption .z-hero__caption-note { /* селектор длиннее: иначе сброс margin у p в .z-page его перебивает */
+	margin-top: 12px;
+	font-size: 14px;
+	line-height: 20px;
+	color: rgba(255, 255, 255, .72);
+}
+.z-hero--intro .z-hero__eyebrow { animation: z-intro-soft .63s var(--z-ease-intro) backwards; }
+.z-hero--intro .z-hero__caption { animation: z-intro-soft .7s var(--z-ease-intro) .6s backwards; }
+@media (prefers-reduced-motion: reduce) {
+	.z-hero--intro .z-hero__eyebrow,
+	.z-hero--intro .z-hero__caption { animation: none; }
+}
+@media (max-width: 1023px) {
+	.z-hero__caption { left: 32px; bottom: 28px; }
+}
+@media (max-width: 767px) {
+	.z-hero__media--caption::after { display: none; }
+	.z-hero__caption { position: static; max-width: none; color: var(--z-text-strong); }
+	.z-hero__caption .z-hero__caption-note { margin-top: 4px; color: var(--z-text-medium); }
+}
+
+/* =========================================================================
+   МЕТКА-ПИЛЮЛЯ (z-chip): статус, этап, бейдж (ЛК на главной)
+   <span class="z-chip z-chip--accent|--neutral|--success|--warn|--outline">
+   ========================================================================= */
+.z-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 9px; /* + рамка 1px = 4/10, высота 24 */
+	border: 1px solid transparent;
+	border-radius: 999px; corner-shape: round;
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+.z-chip--accent { background: var(--z-accent); color: var(--z-accent-invert); }
+.z-chip--neutral { background: var(--z-surface-neutral); color: var(--z-text-strong); }
+.z-chip--success { background: var(--z-success-weak); color: var(--z-success); }
+.z-chip--warn { background: rgba(232, 67, 48, .12); color: var(--z-accent-strong); }
+.z-chip--outline { border-color: var(--z-border-default); color: var(--z-text-medium); }
+
+/* =========================================================================
+   РАДИОКНОПКИ-ЧИПЫ (z-chips): .z-radio внутри .z-chips — серые пилюли, выбранная — тёмная
+   (калькуляторы на главной и в Дизайн-студии)
+   ========================================================================= */
+.z-chips .z-radio {
+	padding: 8px 14px;
+	border-radius: 999px; corner-shape: round;
+	background: var(--z-surface-neutral);
+	font-size: 14px;
+	line-height: 16px;
+	transition: background-color .25s, color .25s, scale var(--z-dur-press) var(--z-ease-out);
+}
+.z-chips .z-radio:active { scale: .95; }
+.z-chips .z-radio .z-radio__mark { display: none; }
+.z-chips .z-radio:hover { background: var(--z-surface-neutral-hover); }
+.z-chips .z-radio:has(input:checked) { background: var(--z-surface-secondary); color: var(--z-text-invert); }
+.z-chips .z-radio:has(input:focus-visible) { outline: 2px solid var(--z-surface-secondary); outline-offset: 2px; }
+
+/* =========================================================================
+   РАССКАЗ РЯДОМ С ВИДЕО (z-story__content): колонка текста справа от видео-обращения z-speaker,
+   по центру по высоте (главная «О компании», «О ZETTA HOME» why). Адаптив — на странице.
+   ========================================================================= */
+.z-story__content {
+	grid-column: 7 / span 6;
+	align-self: center;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
 }

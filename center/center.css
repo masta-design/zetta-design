@@ -4,68 +4,13 @@
    Скругления — calc(Rpx * var(--z-rk, 1)); круги и пилюли — corner-shape: round.
    Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
 
-/* ---------- Список с галочками / плюсами ---------- */
-
-.ctr-checks > li {
-	position: relative;
-	padding: 6px 0 6px 32px;
-	font-size: 16px;
-	line-height: 24px;
-}
-.ctr-checks > li::before {
-	content: '';
-	position: absolute;
-	left: 0;
-	top: 10px;
-	width: 16px;
-	height: 16px;
-	background: var(--z-accent);
-	-webkit-mask: url(icons/check.svg) center / contain no-repeat;
-	mask: url(icons/check.svg) center / contain no-repeat;
-}
-.ctr-checks--plus > li::before {
-	-webkit-mask-image: url(icons/plus.svg);
-	mask-image: url(icons/plus.svg);
-}
-
 /* =========================================================================
-   ХИРО: раскладка — shared (.z-hero); подпись «После визита» на фото
+   ХИРО: раскладка и подпись на фото — shared (.z-hero, .z-hero__caption)
    ========================================================================= */
 
-.z-hero--intro .ctr-hero__eyebrow { animation: z-intro-soft .63s var(--z-ease-intro) backwards; }
-@media (prefers-reduced-motion: reduce) {
-	.z-hero--intro .ctr-hero__eyebrow,
-	.z-hero--intro .ctr-hero__caption { animation: none; }
-}
 /* текст и кнопки — по нижней линии заголовка */
 .ctr-hero .z-hero__aside { align-self: end; }
 
-/* подпись на фото — как в Дизайн-студии (std-hero__caption): затемнение слева и снизу + текст в левом нижнем углу */
-.ctr-hero__media::after {
-	content: '';
-	position: absolute;
-	inset: 0;
-	background:
-		linear-gradient(to right, rgba(22, 24, 28, .62), rgba(22, 24, 28, 0) 62%),
-		linear-gradient(to bottom, rgba(22, 24, 28, 0) 45%, rgba(22, 24, 28, .5));
-	pointer-events: none;
-}
-.ctr-hero__caption {
-	position: absolute;
-	z-index: 1;
-	left: 40px;
-	bottom: 36px;
-	max-width: 420px;
-	color: #fff;
-}
-.ctr-hero__caption-title { color: inherit; } /* размер, как у заголовка карточки (z-h3) */
-.ctr-hero__caption .ctr-hero__caption-note { /* селектор длиннее: иначе сброс margin у p в .z-page его перебивает */
-	margin-top: 12px;
-	font-size: 14px;
-	line-height: 20px;
-	color: rgba(255, 255, 255, .72);
-}
-.z-hero--intro .ctr-hero__caption { animation: z-intro-soft .7s var(--z-ease-intro) .6s backwards; }
 
 /* =========================================================================
    ПОДБОРКА, ПУТЬ ВИЗИТА
@@ -292,12 +237,10 @@
    ========================================================================= */
 
 @media (max-width: 1023px) {
-	.ctr-hero__caption { left: 32px; bottom: 28px; }
-
 	.ctr-visit .z-journey__step:not(.z-journey__step--1),
 	.ctr-before .z-journey__step:not(.z-journey__step--1) { padding-top: 28px; }
 
-	.ctr-include__card { grid-column: 1 / -1; padding: 32px; }
+	.ctr-include__card { grid-column: 1 / -1; padding: var(--z-card-pad); }
 	.ctr-include__card--extra { margin-top: var(--z-gap); }
 
 	.ctr-start .z-grid { row-gap: 48px; }
@@ -324,17 +267,11 @@
 }
 
 @media (max-width: 767px) {
-	/* телефон: фото квадратное, подпись под ним (как в Студии) */
-	.ctr-hero__media::after { display: none; }
-	.ctr-hero__caption { position: static; max-width: none; color: var(--z-text-strong); }
-		.ctr-hero__caption .ctr-hero__caption-note { margin-top: 4px; color: var(--z-text-medium); }
 
 	.ctr-visit .z-journey__step:not(.z-journey__step--1),
 	.ctr-before .z-journey__step:not(.z-journey__step--1) { padding-top: 16px; }
 
-	.ctr-include__card { padding: 24px 20px; }
-	.ctr-checks > li { padding: 5px 0 5px 28px; font-size: 15px; line-height: 22px; }
-	.ctr-checks > li::before { top: 8px; }
+	.ctr-include__card { padding: var(--z-card-pad); }
 
 	.ctr-wall { margin: 0 -16px; padding: 0 16px 8px; }
 	.ctr-wall img { width: 150px; }

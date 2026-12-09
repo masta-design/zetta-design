@@ -81,6 +81,7 @@
 	text-transform: uppercase;
 	color: var(--z-text-medium);
 }
+.z-eyebrow--accent { color: var(--z-accent); }
 .z-muted { color: var(--z-text-medium); }
 .z-accent { color: var(--z-accent); }
 
@@ -89,8 +90,8 @@
 	flex-direction: column;
 	gap: 16px;
 }
-/* текст внутри .z-heading после надзаголовка и заголовка: 16 + 8 = 24, как у заголовка и следующего блока */
-.z-heading > .z-eyebrow + .z-h2 ~ * { margin-top: 8px; }
+/* текст внутри .z-heading после заголовка (с надзаголовком или без): 16 + 8 = 24, как у заголовка и следующего блока */
+.z-heading > .z-h2 ~ * { margin-top: 8px; }
 
 .z-link {
 	--z-a: var(--z-accent);

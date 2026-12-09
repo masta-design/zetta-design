@@ -30,10 +30,17 @@
 	--z-border-weak: rgba(5, 34, 91, .14);     /* border/neutral/weak */
 	--z-border-default: rgba(3, 33, 81, .23);  /* border/neutral/default */
 	--z-bg-gray: #f2f3f5;              /* background/page/default */
+	--z-accent-weak: #ffeae2;          /* surface/accent/weak */
+	--z-success: #16a34a;              /* text&icon/success */
+	--z-success-weak: #daf6e4;         /* text&icon/success-invert — подложка статуса «готово» */
+	--z-media-bg: #eeece5;             /* тёплая подложка под фото до загрузки */
+	--z-media-bg-cool: #dfe2e7;        /* холодная подложка под фото и видео до загрузки */
 
 	--z-gap: 32px;
 	--z-section: 96px;
 	--z-radius: 16px;
+	--z-stack: 40px;     /* зазор, когда колонки секции встают друг под друга (планшет и телефон) */
+	--z-card-pad: 32px;  /* внутренние поля карточек и плашек на планшете и телефоне */
 
 	font-family: 'Inter', Arial, sans-serif;
 	font-size: 16px;
@@ -57,6 +64,8 @@
 	.z-page {
 		--z-gap: 16px;
 		--z-section: 56px;
+		--z-stack: 32px;
+		--z-card-pad: 24px 20px;
 		--z-radius: 12px;
 	}
 }
