@@ -185,66 +185,125 @@
 		</div>
 	</section>
 
-	<!-- ===================== ТРИ УРОВНЯ: тарифы, центральный выделен; место под стоимость ===================== -->
-	<section data-section="plans" class="z-section std-plans" id="std-plans">
+	<!-- ===================== ТРИ УРОВНЯ: расчёт по площади + три тарифа; состав по макету Figma 3350:2971 ===================== -->
+	<section data-section="plans" class="z-section std-plans std-plans--calc" id="std-plans">
 		<div class="container z-grid">
-			<div class="z-split-head z-split-head--end">
-				<div class="z-heading">
-					<p class="z-eyebrow">Объём работы выбираете вы</p>
-					<h2 class="z-h2">Три уровня подготовки проекта</h2>
+			<!-- шапка по Figma 3353:3990: слева заголовок и подзаголовок, справа расчёт; оба блока прижаты к низу -->
+			<div class="z-split-head std-plans__head">
+				<div class="std-plans__intro">
+					<div class="z-heading">
+						<p class="z-eyebrow">Объём работы выбираете вы</p>
+						<h2 class="z-h2">Три уровня подготовки проекта</h2>
+					</div>
+					<p class="z-text-md z-muted">Можно начать с&nbsp;дизайн-решения и&nbsp;продолжить до&nbsp;рабочих чертежей и&nbsp;3D. Пакеты не&nbsp;суммируются. При&nbsp;неизменном задании переход на&nbsp;старший пакет&nbsp;— с&nbsp;доплатой разницы.</p>
 				</div>
-				<p class="z-split-head__text z-text-md z-muted">Можно начать с&nbsp;дизайн-решения и&nbsp;продолжить до&nbsp;рабочих чертежей и&nbsp;3D. При&nbsp;неизменном задании переход на&nbsp;следующий пакет&nbsp;— с&nbsp;доплатой разницы.</p>
+
+				<!-- расчёт: как калькулятор главной (секция budget): площадь (подпись, поле, ползунок), под ней чипы отправной точки;
+				     меняют стоимость всех тарифов (studio.js) -->
+				<form class="std-calc" data-std-calc onsubmit="return false">
+					<div class="std-calc__area std-slider-wrap" data-std-area-row>
+						<div class="std-slider-wrap__head">
+							<label class="std-calc__label" for="std-area">Площадь квартиры</label>
+							<label class="std-slider__value" for="std-area"><input class="std-slider__input" id="std-area" type="number" inputmode="numeric" min="10" max="400" value="80" data-std-area><span>м²</span></label>
+						</div>
+						<div class="std-slider">
+							<span class="std-slider__fill" aria-hidden="true"></span>
+							<input class="std-slider__range" type="range" min="10" max="400" step="1" value="80" aria-label="Площадь квартиры, м²" data-std-range>
+						</div>
+					</div>
+					<fieldset class="std-calc__start">
+						<legend class="std-calc__label">Выбор отправной точки</legend>
+						<label class="z-radio"><input type="radio" name="std-start" value="idea" checked><span class="z-radio__mark"></span>По&nbsp;выбранной идее или&nbsp;вашему проекту</label>
+						<label class="z-radio"><input type="radio" name="std-start" value="new"><span class="z-radio__mark"></span>Индивидуальный дизайн с&nbsp;нуля</label>
+					</fieldset>
+				</form>
 			</div>
 
-			<article class="std-plan">
-				<h3 class="std-plan__name z-h3">Дизайн и&nbsp;комплектация</h3>
-				<p class="z-text-md z-muted std-plan__goal">Согласовать планировку и&nbsp;будущий интерьер.</p>
-				<!-- стоимость примерная, уточнит клиент -->
-				<ul class="std-plan__list">
-					<li>Бриф и&nbsp;анализ исходных данных</li>
-					<li>Планировочное решение</li>
-					<li>Палитра, коллажи и&nbsp;визуальные эскизы</li>
-					<li>Спецификация мебели и&nbsp;отделки</li>
-					<li>Технологии и&nbsp;предварительный расчёт</li>
+			<!-- тарифы: верх (название, срок, стоимость, кнопка) выровнен по строкам через subgrid -->
+			<div class="std-tiers">
+				<article class="std-plan std-tier" data-std-rate="2400" data-std-rate-new="3200" data-std-min="120000">
+					<h3 class="std-plan__name z-h3">Дизайн и&nbsp;комплектация</h3>
+					<p class="std-tier__term z-text-md z-muted">20&nbsp;рабочих дней без&nbsp;времени согласований</p>
+					<p class="std-tier__total z-h2" data-std-total>192&nbsp;000&nbsp;₽</p>
+					<p class="std-tier__calc z-text-sm z-muted"><span data-std-formula>2&nbsp;400&nbsp;₽/м² × 80&nbsp;м²</span><br><span class="std-tier__min">Минимум 120&nbsp;000&nbsp;₽ за&nbsp;заказ</span></p>
+					<a href="#std-final" class="z-btn z-btn--secondary z-btn--block">Обсудить состав</a>
+					<ul class="std-plan__list std-tier__list">
+						<li>Бриф и&nbsp;исходные данные<span class="z-text-sm z-muted">Пожелания, задачи и&nbsp;данные вашей квартиры</span></li>
+						<li>Планировочное решение<span class="z-text-sm z-muted">Расположение мебели и&nbsp;функциональных зон</span></li>
+						<li>Стиль и&nbsp;цветовая палитра<span class="z-text-sm z-muted">Общий образ и&nbsp;сочетания для&nbsp;вашего интерьера</span></li>
+						<li>Коллажи и&nbsp;визуальные эскизы<span class="z-text-sm z-muted">Как сочетаются мебель, материалы и&nbsp;детали</span></li>
+						<li>Ведомость мебели и&nbsp;материалов<span class="z-text-sm z-muted">Подобранные позиции и&nbsp;состав комплектации</span></li>
+					</ul>
+				</article>
+				<article class="std-plan std-plan--main std-tier" data-std-rate="3500" data-std-rate-new="4000" data-std-min="240000" data-z-dots>
+					<div class="z-dots" aria-hidden="true"></div>
+					<h3 class="std-plan__name z-h3">Готов к&nbsp;ремонту</h3>
+					<p class="std-tier__term z-text-md z-muted">35&nbsp;рабочих дней без&nbsp;времени согласований</p>
+					<p class="std-tier__total z-h2" data-std-total>280&nbsp;000&nbsp;₽</p>
+					<p class="std-tier__calc z-text-sm z-muted"><span data-std-formula>3&nbsp;500&nbsp;₽/м² × 80&nbsp;м²</span><br><span class="std-tier__min">Минимум 240&nbsp;000&nbsp;₽ за&nbsp;заказ</span></p>
+					<a href="#std-final" class="z-btn z-btn--accent z-btn--block">Обсудить состав</a>
+					<ul class="std-plan__list std-tier__list">
+						<li class="std-tier__all">Всё из&nbsp;«Дизайн и&nbsp;комплектация»</li>
+						<li>Рабочие чертежи<span class="z-text-sm z-muted">Базовый альбом, планы света, розеток и&nbsp;сантехнических точек</span></li>
+						<li>Ведомость ремонтных работ<span class="z-text-sm z-muted">Состав и&nbsp;объёмы работ</span></li>
+						<li>Техническое задание для&nbsp;аукциона<span class="z-text-sm z-muted">Единое задание, по&nbsp;которому исполнители рассчитывают предложения</span></li>
+						<li>Цифровой паспорт ремонта<span class="z-text-sm z-muted">Включён в&nbsp;пакет и&nbsp;отдельно не&nbsp;оплачивается</span></li>
+					</ul>
+				</article>
+				<article class="std-plan std-tier" data-std-rate="4200" data-std-rate-new="4500" data-std-min="320000">
+					<h3 class="std-plan__name z-h3">Полный проект с&nbsp;3D</h3>
+					<p class="std-tier__term z-text-md z-muted">45&nbsp;рабочих дней без&nbsp;времени согласований</p>
+					<p class="std-tier__total z-h2" data-std-total>336&nbsp;000&nbsp;₽</p>
+					<p class="std-tier__calc z-text-sm z-muted"><span data-std-formula>4&nbsp;200&nbsp;₽/м² × 80&nbsp;м²</span><br><span class="std-tier__min">Минимум 320&nbsp;000&nbsp;₽ за&nbsp;заказ</span></p>
+					<a href="#std-final" class="z-btn z-btn--secondary z-btn--block">Обсудить состав</a>
+					<ul class="std-plan__list std-tier__list">
+						<li class="std-tier__all">Всё из&nbsp;«Готов к&nbsp;ремонту»</li>
+						<li>3D-визуализации<span class="z-text-sm z-muted">Объёмное представление согласованного интерьера</span></li>
+						<li>До&nbsp;двух основных ракурсов на&nbsp;помещение<span class="z-text-sm z-muted">В&nbsp;составе 3D-визуализаций полного пакета</span></li>
+					</ul>
+				</article>
+			</div>
+
+			<div class="std-plans__notes">
+				<p class="z-text-sm z-muted">Замер, специальные инженерные проекты и&nbsp;согласование перепланировки оплачиваются отдельно. Точный состав и&nbsp;объём результата фиксируем в&nbsp;договоре.</p>
+			</div>
+
+			<!-- зачёт стоимости услуг: как акция — крупная цифра без подложки -->
+			<div class="std-credit">
+				<p class="std-credit__value" aria-hidden="true">50<span>%</span></p>
+				<div class="std-credit__text">
+					<h3 class="z-h3">Зачтём половину стоимости услуг в&nbsp;оплату покупки</h3>
+					<p class="z-text-md z-muted">При любой покупке в&nbsp;ZETTA HOME на&nbsp;сумму от&nbsp;3&nbsp;млн&nbsp;₽ зачтём 50% общей стоимости услуг, которые вы у&nbsp;нас оплатили. В&nbsp;расчёт входят услуги дизайн-студии, подготовка цифрового паспорта ремонта и&nbsp;все дополнительные услуги, включая дополнительные замеры.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== УСЛОВИЯ И ДОПОЛНИТЕЛЬНЫЕ УСЛУГИ (серая) ===================== -->
+	<section data-section="terms" class="z-section z-section--gray std-terms">
+		<div class="container z-grid">
+			<div class="std-terms__head">
+				<h2 class="z-h2">Состав, сроки и&nbsp;правки согласуем заранее</h2>
+				<p class="z-text-md z-muted">До&nbsp;2&nbsp;вариантов планировки при&nbsp;адаптации или&nbsp;до&nbsp;3&nbsp;при&nbsp;дизайне с&nbsp;нуля; до&nbsp;2&nbsp;правок на&nbsp;этап. Инженерные проекты и&nbsp;согласование перепланировки&nbsp;— отдельно. Ошибки исполнителя исправляются за&nbsp;его счёт.</p>
+				<p class="z-text-md z-muted">Работа дизайнера оплачивается отдельно. Автоматический подбор товаров, стандартные замены и&nbsp;предварительный расчёт по&nbsp;референсу или&nbsp;вашему проекту остаются бесплатными.</p>
+				<!-- скачивает файл прайса; ссылку на файл поставят программисты -->
+				<a href="#" class="z-btn z-btn--secondary" download><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Скачать полный прайс и&nbsp;состав услуг</a>
+			</div>
+			<div class="std-terms__extra">
+				<h3 class="z-h3">Дополнительные услуги</h3>
+				<ul class="std-extra">
+					<li class="std-extra__row"><span>Дополнительный 3D-ракурс без&nbsp;изменения концепции</span><span class="std-extra__price">15&nbsp;000&nbsp;₽</span></li>
+					<li class="std-extra__row"><span>3D по&nbsp;готовому стороннему проекту<span class="z-text-sm z-muted">Только визуализация, без&nbsp;дизайна, комплектации и&nbsp;чертежей</span></span><span class="std-extra__price">1&nbsp;500&nbsp;₽/м²<span class="z-text-sm z-muted">минимум 50&nbsp;000&nbsp;₽</span></span></li>
+					<li class="std-extra__row"><span>Дополнительный вариант планировки</span><span class="std-extra__price">500&nbsp;₽/м²<span class="z-text-sm z-muted">минимум 20&nbsp;000&nbsp;₽</span></span></li>
+					<li class="std-extra__row"><span>Существенное изменение утверждённого проекта</span><span class="std-extra__price">По&nbsp;смете<span class="z-text-sm z-muted">минимум 20&nbsp;000&nbsp;₽</span></span></li>
+					<li class="std-extra__row"><span>Авторский надзор<span class="z-text-sm z-muted">Проверка соответствия отделки, света, мебели и&nbsp;оборудования проекту</span></span><span class="std-extra__price">20&nbsp;000&nbsp;₽<span class="z-text-sm z-muted">за&nbsp;выезд</span></span></li>
 				</ul>
-				<p class="std-plan__price"><span class="std-plan__price-value">от&nbsp;1&nbsp;500&nbsp;₽</span><span class="std-plan__price-unit">за&nbsp;м²</span></p>
-				<a href="#std-final" class="z-btn z-btn--neutral z-btn--block">Обсудить состав</a>
-				<p class="z-text-sm z-muted std-plan__note">Рабочие строительные чертежи в&nbsp;этот пакет не&nbsp;входят.</p>
-			</article>
-			<article class="std-plan std-plan--main" data-z-dots>
-				<div class="z-dots" aria-hidden="true"></div>
-				<h3 class="std-plan__name z-h3">Готов к&nbsp;ремонту</h3>
-				<p class="z-text-md z-muted std-plan__goal">Передать согласованные решения исполнителю.</p>
-				<ul class="std-plan__list">
-					<li>Всё из&nbsp;«Дизайн и&nbsp;комплектация»</li>
-					<li>Базовый альбом рабочих чертежей</li>
-					<li>Планы света, розеток и&nbsp;сантехнических точек</li>
-					<li>Ведомости материалов и&nbsp;работ</li>
-					<li>Цифровой паспорт ремонта для&nbsp;аукциона</li>
-				</ul>
-				<p class="std-plan__price"><span class="std-plan__price-value">от&nbsp;2&nbsp;500&nbsp;₽</span><span class="std-plan__price-unit">за&nbsp;м²</span></p>
-				<a href="#std-final" class="z-btn z-btn--accent z-btn--block">Обсудить состав</a>
-				<p class="z-text-sm z-muted std-plan__note">Специальные инженерные проекты и&nbsp;согласование перепланировки&nbsp;— отдельно.</p>
-			</article>
-			<article class="std-plan">
-				<h3 class="std-plan__name z-h3">Полный проект с&nbsp;3D</h3>
-				<p class="z-text-md z-muted std-plan__goal">Подробно увидеть согласованный интерьер.</p>
-				<ul class="std-plan__list">
-					<li>Всё из&nbsp;«Готов к&nbsp;ремонту»</li>
-					<li>Фотореалистичные 3D-визуализации</li>
-					<li>До&nbsp;двух основных ракурсов на&nbsp;помещение</li>
-					<li>Расширенная ведомость комплектации</li>
-					<li>Объединённый электронный альбом</li>
-				</ul>
-				<p class="std-plan__price"><span class="std-plan__price-value">от&nbsp;3&nbsp;500&nbsp;₽</span><span class="std-plan__price-unit">за&nbsp;м²</span></p>
-				<a href="#std-final" class="z-btn z-btn--neutral z-btn--block">Обсудить состав</a>
-				<p class="z-text-sm z-muted std-plan__note">Дополнительные ракурсы и&nbsp;изменения утверждённых решений согласуются отдельно.</p>
-			</article>
+			</div>
 		</div>
 	</section>
 
 	<!-- ===================== КАК БУДЕМ РАБОТАТЬ: шаги, как «Как это работает» на главной ===================== -->
-	<section data-section="steps" class="z-section z-section--pt0 std-steps">
+	<section data-section="steps" class="z-section std-steps">
 		<div class="container z-grid">
 			<div class="z-split-head z-split-head--end">
 				<div class="z-heading">
@@ -325,7 +384,7 @@
 	</section>
 
 	<!-- ===================== FAQ: как на главной (shared z-faq) ===================== -->
-	<section data-section="faq" class="z-section z-section--gray z-faq z-faq--v2">
+	<section data-section="faq" class="z-section z-faq z-faq--v2"> <!-- белая: следующая форма серая -->
 		<div class="container z-grid">
 			<div class="z-faq__intro">
 				<div class="z-faq__text">
@@ -345,19 +404,97 @@
 		</div>
 	</section>
 
-	<!-- ===================== ФИНАЛЬНЫЙ CTA: как на главной (shared z-final) ===================== -->
-	<section data-section="final" class="z-section z-final" id="std-final" data-z-dots>
-		<div class="container">
-			<div class="z-final__card z-grid">
-				<div class="z-dots" aria-hidden="true"></div>
-				<div class="z-final__text">
+	<!-- ===================== ФИНАЛ: форма записи, как на странице «О ZETTA HOME» (z-form); заголовок и текст — прежнего финала ===================== -->
+	<section data-section="final" class="z-section z-section--gray z-form" id="std-final">
+		<div class="container z-grid">
+			<div class="z-form__intro">
+				<div class="z-heading">
 					<p class="z-eyebrow">Можно начать с&nbsp;разговора</p>
-					<h2 class="z-final__title">Расскажите о&nbsp;квартире. Определим нужную помощь.</h2>
-					<p class="z-text-md">Необязательно заранее знать, какой пакет вам нужен.</p>
+					<h2 class="z-h2">Расскажите о&nbsp;квартире. Определим нужную помощь.</h2>
 				</div>
-				<div class="z-final__actions">
-					<a href="../center/" class="z-final__btn z-final__btn--primary">Записаться в&nbsp;Интерьерный центр <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-					<a href="#" class="z-final__btn z-final__btn--dark">У&nbsp;меня уже есть дизайн-проект <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+				<div class="z-form__block">
+					<p class="z-text-md z-muted">Необязательно заранее знать, какой пакет вам нужен.</p>
+					<a href="../center/" class="z-link z-text-md">Подробнее о&nbsp;центре</a>
+				</div>
+				<img class="z-form__img" src="../about/images/meet-kitchen.webp" alt="Кухня и обеденная зона в интерьерном центре" width="1440" height="810" loading="lazy">
+			</div>
+
+			<!-- форма — демо: проверка полей, маска телефона, файлы и экран «Заявка отправлена» только показывают состояния (shared/js/z-form.js);
+			     рабочую отправку настроят программисты -->
+			<div class="z-form__card" data-z-form-card>
+				<form class="z-form__fields" action="#" novalidate data-z-form>
+					<div class="z-form__head z-field--wide">
+						<h3 class="z-h3">Оставьте контакты</h3>
+						<p class="z-text-md z-muted">Менеджер позвонит и&nbsp;подтвердит время</p>
+					</div>
+					<label class="z-field">
+						<span class="z-field__label">Имя<span class="z-req" aria-hidden="true">*</span></span>
+						<input class="z-input" type="text" name="name" autocomplete="name" required>
+						<span class="z-field__error">Как к&nbsp;вам обращаться?</span>
+					</label>
+					<label class="z-field">
+						<span class="z-field__label">Телефон<span class="z-req" aria-hidden="true">*</span></span>
+						<input class="z-input" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required data-z-form-phone>
+						<span class="z-field__error">Укажите телефон полностью</span>
+					</label>
+					<label class="z-field z-field--wide">
+						<span class="z-field__label">Пожелания <span class="z-muted">(необязательно)</span></span>
+						<textarea class="z-input z-input--area" name="comment" rows="3" placeholder="Помещения, пожелания, ориентир по бюджету — если уже определились"></textarea>
+					</label>
+
+					<div class="z-form__head z-form__head--gap z-field--wide">
+						<h3 class="z-h3">Подготовимся к&nbsp;вашей встрече</h3>
+						<p class="z-text-sm z-muted">Выберите до&nbsp;пяти интерьеров из&nbsp;избранного или&nbsp;приложите свой проект. Готовые сметы и&nbsp;ваши изменения обсудим на&nbsp;встрече. <strong class="z-strong">Можно записаться без&nbsp;избранного или&nbsp;дизайн-проекта.</strong></p>
+					</div>
+
+					<!-- переключатель: что приложить к записи — избранное (по умолчанию) или свой дизайн-проект (shared/js/z-form.js) -->
+					<div class="z-seg z-field--wide" role="radiogroup" aria-label="Что приложить к записи" data-z-form-seg>
+						<label class="z-seg__item"><input type="radio" name="attach" value="fav" checked><span>Избранное</span></label>
+						<label class="z-seg__item"><input type="radio" name="attach" value="project"><span>Дизайн-проект</span></label>
+					</div>
+
+					<!-- избранное: пример — выбраны 5 интерьеров; вёрстка рассчитана на 0–5 (--n — сколько, --i — номер;
+					     пусто — три span вместо img в .z-form-fav__stack и текст «В избранном пока ничего нет») -->
+					<div class="z-form-fav z-field--wide" data-z-form-panel="fav">
+						<div class="z-form-fav__pics">
+							<div class="z-form-fav__stack" style="--n: 5" aria-hidden="true">
+								<img src="../about/images/fav-1.jpg" alt="" width="160" height="160" style="--i: 0">
+								<img src="../about/images/fav-2.jpg" alt="" width="160" height="160" style="--i: 1">
+								<img src="../about/images/fav-3.jpg" alt="" width="160" height="160" style="--i: 2">
+								<img src="../about/images/fav-4.jpg" alt="" width="160" height="160" style="--i: 3">
+								<img src="../about/images/fav-5.jpg" alt="" width="160" height="160" style="--i: 4">
+							</div>
+							<p class="z-form-fav__count">В&nbsp;избранном 5 из&nbsp;5</p>
+						</div>
+						<a href="#" class="z-btn z-btn--neutral z-form-fav__btn"><span class="z-form-fav__icon" aria-hidden="true"></span>Выбрать из&nbsp;избранного</a>
+					</div>
+
+					<!-- загрузка: клик или перетаскивание файлов на зону (shared/js/z-form.js) -->
+					<div class="z-upload z-field--wide" data-z-form-panel="project" hidden>
+						<label class="z-upload__zone" data-z-form-drop>
+							<input type="file" name="project" multiple accept=".pdf,.jpg,.jpeg,.png,.zip,.rar,.7z">
+							<span class="z-upload__icon" aria-hidden="true"></span>
+							<span class="z-upload__title" data-z-form-drop-title>Добавить дизайн-проект</span>
+							<span class="z-upload__sub">Нажмите или&nbsp;перетащите файлы сюда</span>
+						</label>
+						<ul class="z-files" data-z-form-files hidden></ul>
+						<p class="z-upload__hint">PDF, JPG, PNG или&nbsp;архив ZIP, RAR, 7z до&nbsp;50&nbsp;МБ&nbsp;— если файлов много, соберите их&nbsp;в&nbsp;один архив.</p>
+					</div>
+
+					<label class="z-check z-field--wide">
+						<input type="checkbox" name="agree" required>
+						<span class="z-check__mark" aria-hidden="true"></span>
+						<span>Соглашаюсь с&nbsp;<a href="#" class="z-link">обработкой персональных данных</a></span>
+					</label>
+					<button type="submit" class="z-btn z-btn--accent z-btn--lg z-btn--block z-field--wide">Записаться в&nbsp;Интерьерный центр</button>
+				</form>
+
+				<!-- экран после отправки (демо) -->
+				<div class="z-form-done" data-z-form-done hidden tabindex="-1">
+					<span class="z-form-done__icon" aria-hidden="true"></span>
+					<h3 class="z-h3">Заявка отправлена</h3>
+					<p class="z-text-md z-muted">Менеджер позвонит и&nbsp;подтвердит время визита.</p>
+					<button type="button" class="z-btn z-btn--neutral" data-z-form-again>Заполнить заново</button>
 				</div>
 			</div>
 		</div>
@@ -378,6 +515,7 @@
 <script src="studio.js" defer></script>
 <script src="../shared/js/z-choice.js" defer></script>
 <script src="../shared/js/z-faq.js" defer></script>
+<script src="../shared/js/z-form.js" defer></script>
 <script src="../shared/js/z-dots.js" defer></script>
 <!-- preview-only -->
 <!-- временная навигация по страницам макета -->

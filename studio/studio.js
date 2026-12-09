@@ -118,3 +118,89 @@ window.Z_REVEAL = {
 		[].forEach.call(desk.querySelectorAll('.std-desk__item'), clampItem);
 	});
 })();
+
+/* Тарифы: расчёт стоимости по площади и отправной точке (бывшая копия studio-2, утверждена 2026-12-09).
+   Стоимость = ставка × площадь, но не ниже минимума заказа. Ставки у карточки: data-std-rate (по идее или проекту),
+   data-std-rate-new (дизайн с нуля); минимум — data-std-min.
+   Ползунок площади синхронизирован с полем, как калькулятор главной (home.js); заливка дорожки — через --fill. */
+(function () {
+	'use strict';
+
+	// появление блоков секций plans и terms — дополняем список выше (z-reveal.js подключён позже)
+	if (window.Z_REVEAL && window.Z_REVEAL.selectors) {
+		window.Z_REVEAL.selectors.push('.std-calc', '.std-plans__notes', '.std-credit', '.std-terms__head', '.std-terms__extra');
+	}
+
+	var NBSP = ' ';
+
+	var form = document.querySelector('[data-std-calc]');
+	if (!form) return;
+	var row = form.querySelector('[data-std-area-row]');
+	var field = form.querySelector('[data-std-area]');
+	var range = form.querySelector('[data-std-range]');
+	var MIN = +field.min;
+	var MAX = +field.max;
+
+	// 192000 → «192 000» с неразрывными пробелами
+	function money(n) {
+		return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
+	}
+
+	function clamp(v) { return Math.min(MAX, Math.max(MIN, v)); }
+
+	function paint() {
+		row.style.setProperty('--fill', ((range.value - MIN) / (MAX - MIN) * 100).toFixed(1) + '%');
+	}
+
+	function update(area) {
+		var start = form.querySelector('input[name="std-start"]:checked');
+		var isNew = start && start.value === 'new';
+		document.querySelectorAll('.std-tier').forEach(function (card) {
+			var rate = Number(isNew ? card.dataset.stdRateNew : card.dataset.stdRate);
+			var min = Number(card.dataset.stdMin);
+			var sum = rate * area;
+			card.classList.toggle('is-min', sum < min);
+			card.querySelector('[data-std-total]').textContent = money(Math.max(sum, min)) + NBSP + '₽';
+			card.querySelector('[data-std-formula]').textContent = money(rate) + NBSP + '₽/м² × ' + area + NBSP + 'м²';
+		});
+	}
+
+	function current() {
+		var v = Math.round(parseFloat(field.value));
+		return isNaN(v) ? +range.value : clamp(v);
+	}
+
+	form.addEventListener('input', function (e) {
+		if (e.target === range) {
+			field.value = range.value;
+			paint();
+			update(+range.value);
+		} else if (e.target === field) {
+			var v = parseFloat(field.value);
+			if (!isNaN(v) && v > 0) {
+				range.value = clamp(v);
+				paint();
+				update(Math.round(clamp(v)));
+			}
+		} else if (e.target.name === 'std-start') {
+			update(current());
+		}
+	});
+
+	// после ручного ввода — в пределы и целое число
+	field.addEventListener('change', function () {
+		field.value = current();
+		range.value = field.value;
+		paint();
+		update(+field.value);
+	});
+
+	// пока тянут — заливка без перехода (CSS .is-dragging), иначе отстаёт от ручки
+	range.addEventListener('pointerdown', function () { row.classList.add('is-dragging'); });
+	['pointerup', 'pointercancel', 'change'].forEach(function (ev) {
+		range.addEventListener(ev, function () { row.classList.remove('is-dragging'); });
+	});
+
+	paint();
+	update(current());
+})();

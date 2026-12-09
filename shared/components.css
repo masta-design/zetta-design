@@ -524,6 +524,8 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	background: var(--z-surface-island);
 	overflow: hidden;
 }
+/* FAQ в белой секции: вопросы — серыми островками, иначе сливаются с фоном */
+.z-faq--v2:not(.z-section--gray) .z-faq__list--v2 .z-faq__item { background: var(--z-bg-gray); }
 .z-faq__list--v2 .z-faq__item summary {
 	padding: 20px 20px 20px 24px;
 	font-size: 18px;

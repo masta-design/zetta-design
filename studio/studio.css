@@ -462,3 +462,292 @@
 
 /* «Как будем работать»: текст под заголовком */
 .std-steps .z-heading > .z-text-md { max-width: 560px; }
+
+
+/* =========================================================================
+   ТРИ УРОВНЯ: расчёт по площади + три тарифа (бывшая копия studio-2, утверждена 2026-12-09).
+   Идут после основных стилей и уточняют часть из них (std-plan, std-plan--main). Финальная форма — общий z-form.
+   ========================================================================= */
+
+/* шапка (Figma 3353:3990): слева заголовок и подзаголовок (5 колонок), справа расчёт (колонки 7–12), низ по одной линии;
+   до тарифов 72 (на телефоне 40) */
+.std-plans--calc .z-split-head { padding-bottom: 72px; }
+.std-plans__intro { grid-column: 1 / span 5; align-self: end; display: flex; flex-direction: column; gap: 24px; }
+
+/* ---------- расчёт: один в один калькулятор главной (home.css, секция budget, home-calc--chips home-calc--ink) ----------
+   сначала площадь, через 24 px — отправная точка */
+.std-calc {
+	grid-column: 7 / span 6;
+	align-self: end;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	min-width: 0;
+}
+.std-calc__start {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+/* подпись — как home-options__label */
+.std-calc__label {
+	display: block;
+	font-size: 16px;
+	line-height: 20px;
+	color: var(--z-text-medium);
+}
+.std-calc__start .std-calc__label { float: left; width: 100%; margin-bottom: 2px; padding: 0; } /* legend не флекс-элемент; 2 + 6 (gap ряда) = 8 до чипов — подписи слева и справа на одной линии */
+
+/* площадь: подпись и значение над широким ползунком; заливка и ручка — по --fill (studio.js, расчёт) */
+[data-std-area-row] { --fill: 17.9%; } /* значение по умолчанию до запуска скрипта */
+.std-slider-wrap { display: flex; flex-direction: column; gap: 8px; }
+.std-slider-wrap__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+/* значение площади — в рамке, чтобы было видно, что это поле ввода */
+.std-slider__value {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 4px;
+	padding: 5px 10px;
+	border: 1px solid var(--z-border-default);
+	border-radius: calc(8px * var(--z-rk, 1));
+	background: #fff;
+	cursor: text;
+	transition: border-color .2s;
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--z-text-strong);
+}
+.std-slider__input {
+	width: 3.5ch;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	background: none;
+	font: inherit;
+	text-align: right;
+	color: inherit;
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+.std-slider__value:hover { border-color: var(--z-text-weak); }
+.std-slider__value:focus-within { border-color: var(--z-surface-secondary); }
+.std-slider__input::-webkit-outer-spin-button,
+.std-slider__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.std-slider {
+	position: relative;
+	height: 32px;
+	border-radius: calc(12px * var(--z-rk, 1));
+	background: var(--z-surface-neutral);
+	overflow: hidden;
+	isolation: isolate;
+	user-select: none;
+}
+/* заливка: от светлого оттенка бренда у начала к насыщенному цвету бренда у ручки */
+.std-slider__fill {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: max(var(--fill), 24px);
+	border-radius: calc(8px * var(--z-rk, 1));
+	background: linear-gradient(to right, #ffeae2, var(--z-accent)); /* surface/accent/weak → accent */
+	transition: width .12s ease-out;
+}
+/* ручка — белая пилюля у края заливки */
+.std-slider__fill::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	right: 4px;
+	width: 6px;
+	height: 22px;
+	border-radius: calc(3px * var(--z-rk, 1));
+	background: #fff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+	translate: 0 -50%;
+	transition: height .2s;
+}
+@media (hover: hover) and (pointer: fine) {
+	.std-slider:hover .std-slider__fill::after { height: 26px; }
+}
+.std-slider:has(.std-slider__range:active) .std-slider__fill::after { height: 26px; }
+.is-dragging .std-slider__fill { transition: none; } /* пока тянут — заливка не отстаёт от ручки */
+.std-slider__range {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: ew-resize;
+	-webkit-appearance: none;
+	appearance: none;
+}
+.std-slider__range::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 32px; }
+.std-slider__range::-moz-range-thumb { width: 2px; height: 32px; border: 0; }
+.std-slider:has(.std-slider__range:focus-visible) { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+
+/* чипы: неактивные — серые, выбранный — тёмный */
+.std-calc .z-radio {
+	padding: 8px 14px;
+	border-radius: 999px; corner-shape: round;
+	background: var(--z-surface-neutral);
+	font-size: 14px;
+	line-height: 16px;
+	transition: background-color .25s, color .25s, scale var(--z-dur-press) var(--z-ease-out);
+}
+.std-calc .z-radio:active { scale: .95; }
+.std-calc .z-radio .z-radio__mark { display: none; }
+.std-calc .z-radio:hover { background: var(--z-surface-neutral-hover); }
+.std-calc .z-radio:has(input:checked) { background: var(--z-surface-secondary); color: var(--z-text-invert); }
+.std-calc .z-radio:has(input:focus-visible) { outline: 2px solid var(--z-surface-secondary); outline-offset: 2px; }
+
+/* ---------- тарифы ---------- */
+/* шесть строк (название, срок, стоимость, расчёт, кнопка, состав) общие для трёх карточек — верх выровнен */
+.std-tiers {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-rows: repeat(6, auto);
+	column-gap: 8px; /* как прежние тарифы */
+}
+.std-tier {
+	--std-pad: 40px;
+	grid-row: span 6;
+	grid-column: auto;
+	display: grid;
+	grid-template-rows: subgrid;
+	row-gap: 0;
+	padding: var(--std-pad) 32px;
+}
+.z-page .std-tier__term { margin-top: 8px; }
+.z-page .std-tier__total { margin-top: 40px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.z-page .std-tier__calc { margin-top: 8px; }
+.std-tier__min { transition: color .2s; }
+.std-tier.is-min .std-tier__min { color: var(--z-text-strong); } /* сработал минимум — строка становится заметной */
+.std-tier > .z-btn { margin-top: 32px; align-self: start; }
+
+/* состав: пункт — название и пояснение */
+.z-page .std-tier__list { margin: 40px 0 0; }
+.z-page .std-tier__list > li { padding: 8px 0 8px 28px; }
+.std-tier__list > li::before { top: 12px; }
+.std-tier__list > li > span { display: block; margin-top: 2px; }
+.std-tier__list > li:first-child::before { background: var(--z-accent); } /* отменяем серый первый пункт из основных стилей std-plan */
+/* «Всё из …» — серым целиком: и галочка, и текст */
+.z-page .std-tier__list > li.std-tier__all { color: var(--z-text-weak); }
+.std-tier__list > li.std-tier__all::before { background: var(--z-text-weak); }
+
+/* главный тариф — тёмный (стили std-plan--main выше) */
+.std-plan--main .std-tier__list > li:first-child::before { background: var(--z-accent); }
+.z-page .std-plan--main .std-tier__list > li.std-tier__all { color: rgba(242, 243, 245, .4); }
+.std-plan--main .std-tier__list > li.std-tier__all::before { background: rgba(242, 243, 245, .4); }
+.std-plan--main.is-min .std-tier__min { color: #fff; }
+
+/* ---------- подпись под тарифами ---------- */
+.std-plans__notes { grid-column: 4 / span 6; margin-top: 24px; text-align: center; } /* одна подпись по центру страницы */
+
+/* ---------- зачёт стоимости: как акция — крупная цифра без подложки ---------- */
+.std-credit {
+	grid-column: 2 / span 10;
+	display: grid;
+	grid-template-columns: subgrid;
+	column-gap: 32px; /* от «50%» до текста */
+	align-items: center;
+	margin-top: 96px;
+}
+/* цифра — отдельный крупный размер только для этого блока */
+.z-page .std-credit__value {
+	grid-column: span 4;
+	font-size: 200px;
+	line-height: .85;
+	font-weight: 400;
+	letter-spacing: -0.07em;
+	font-variant-numeric: tabular-nums;
+	color: var(--z-accent);
+	text-align: right; /* ближе к тексту и к центру секции */
+	white-space: nowrap;
+}
+.std-credit__value span { font-size: .5em; letter-spacing: -0.03em; vertical-align: .62em; }
+.std-credit__text { grid-column: span 6; }
+.z-page .std-credit__text .z-text-md { margin-top: 12px; }
+
+/* =========================================================================
+   УСЛОВИЯ И ДОПОЛНИТЕЛЬНЫЕ УСЛУГИ — без обводок и линий
+   ========================================================================= */
+
+.std-terms__head { grid-column: 1 / span 5; }
+.z-page .std-terms__head .z-text-md { margin-top: 16px; }
+.z-page .std-terms__head .z-h2 + .z-text-md { margin-top: 24px; }
+
+.z-page .std-terms__head .z-btn { margin-top: 40px; }
+
+/* дополнительные услуги: каждая строка — белый островок, между ними 8 px */
+.std-terms__extra { grid-column: 7 / span 6; }
+.z-page .std-extra {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 24px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.z-page .std-extra__row {
+	display: flex;
+	justify-content: space-between;
+	gap: 24px;
+	margin: 0;
+	padding: 20px 24px;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-surface-island);
+	font-size: 16px;
+	line-height: 24px;
+}
+.std-extra__row::before { content: none; }
+.std-extra__row > span > span { display: block; margin-top: 2px; }
+.std-extra__price { flex: none; text-align: right; white-space: nowrap; }
+
+/* ---------- адаптив тарифов и условий ---------- */
+
+@media (min-width: 1024px) {
+	/* главный тариф выше соседних на 24 px — содержимое сдвигаем обратно, чтобы строки совпали */
+	.std-tier.std-plan--main { padding-block: calc(var(--std-pad) + 24px); }
+	.std-tiers + .std-plans__notes { margin-top: 48px; } /* 24 px до выступающего тарифа */
+}
+
+@media (max-width: 1439px) {
+	.std-tier { --std-pad: 32px; padding-inline: 24px; }
+	.z-page .std-credit__value { font-size: 160px; }
+}
+
+@media (max-width: 1023px) {
+	.std-tiers { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 8px; }
+	.std-tier { grid-row: auto; display: flex; flex-direction: column; }
+	.std-tier > .z-btn { align-self: stretch; }
+	.std-plans__notes { grid-column: 2 / span 10; }
+	/* шапка в одну колонку: заголовок, под ним расчёт */
+	.std-plans__intro, .std-calc { grid-column: 1 / -1; }
+	.std-plans--calc .z-split-head { row-gap: 40px; padding-bottom: 56px; }
+
+	.std-credit { grid-column: 1 / -1; margin-top: 64px; }
+	.z-page .std-credit__value { grid-column: 1 / span 5; }
+	.std-credit__text { grid-column: 6 / -1; }
+
+	.std-terms__head, .std-terms__extra { grid-column: 1 / -1; }
+	.std-terms__extra { margin-top: 40px; }
+}
+
+@media (max-width: 767px) {
+	.std-plans--calc .z-split-head { row-gap: 32px; padding-bottom: 40px; }
+	.std-plans__notes { grid-column: 1 / -1; }
+
+	.std-credit { display: block; margin-top: 56px; }
+	.z-page .std-credit__value { font-size: 120px; margin-bottom: 24px; text-align: left; }
+
+	.z-page .std-extra__row { flex-direction: column; gap: 4px; padding: 16px; }
+	.std-extra__price { text-align: left; white-space: normal; }
+}
