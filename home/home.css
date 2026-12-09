@@ -1889,10 +1889,12 @@
 @media (max-width: 1023px) {
 	.home-how .home-how__heading,
 	.home-how__lead { grid-column: 1 / -1; }
+	.home-how .home-how__lead { margin-top: -24px; } /* 48 − 24: от заголовка 24 */
 	.home-how .home-how__video { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 767px) {
 	.home-how .home-how__video { aspect-ratio: 4 / 3; }
+	.home-how .home-how__lead { margin-top: -8px; } /* 32 − 8 */
 }
 
 

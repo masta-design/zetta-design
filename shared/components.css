@@ -311,7 +311,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	/* Всё в одну колонку */
 	.z-grid > *,
 	.z-split-head > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
-	.z-split-head { padding-bottom: 32px; row-gap: 16px; }
+	.z-split-head { padding-bottom: 32px; row-gap: 24px; }
 
 	.z-btns { flex-wrap: wrap; }
 	.z-btns > .z-btn { flex: 1 1 auto; }
@@ -1353,6 +1353,8 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	align-items: flex-start;
 	gap: 40px;
 }
+/* надзаголовок + заголовок (.z-heading) → следующий блок: 24, как у остальных заголовков секций */
+.z-form__intro > .z-heading + * { margin-top: -16px; }
 /* абзацы со своими заголовками: «Почему по записи?», «Подготовимся к нашей встрече» */
 .z-form__block {
 	display: flex;
@@ -1745,4 +1747,5 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	.z-form__card { padding: 24px 20px; }
 	.z-form__fields { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 	.z-form__intro { gap: 32px; }
+	.z-form__intro > .z-heading + * { margin-top: -8px; }
 }

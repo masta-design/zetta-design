@@ -127,26 +127,6 @@ html:has(.abt) { scroll-behavior: smooth; }
 }
 
 /* =========================================================================
-   ВЫГОДЫ: заголовок слева, справа «25+» и два пункта
-   ========================================================================= */
-
-.abt-benefits .z-grid { row-gap: 48px; }
-/* заголовок прижат вправо — к правому краю видео в `why` (те же колонки 1–5) */
-.abt-benefits__head { grid-column: 1 / span 5; text-align: right; }
-.abt-benefits__list {
-	grid-column: 7 / span 6;
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 24px var(--z-gap);
-}
-.abt-benefits__fact { grid-column: 1 / -1; margin: 0; }
-.abt-benefit {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-}
-
-/* =========================================================================
    ПОЧЕМУ МЫ ЭТО СОЗДАЛИ: рассказ слева (1–6), видео руководителя справа (8–12)
    ========================================================================= */
 
@@ -183,8 +163,9 @@ html:has(.abt) { scroll-behavior: smooth; }
 .abt-art {
 	position: relative;
 	display: grid;
-	place-items: center end;
+	place-items: center start; /* иллюстрация — от левого края строк */
 	overflow: visible;
+	pointer-events: none; /* поле шире колонки и заходит под описание — ловит курсор только сама иллюстрация */
 	border-radius: 0;
 	background: none;
 	container-type: inline-size;
@@ -192,11 +173,13 @@ html:has(.abt) { scroll-behavior: smooth; }
 	--abt-shadow: 0 2.4cqw 4.8cqw -2cqw rgba(5, 30, 80, .28), 0 .3cqw .9cqw rgba(5, 30, 80, .08);
 }
 
+.abt-art > * { pointer-events: auto; }
+
 /* ---------- 01 / Образ: стопка из четырёх карточек идей, при наведении — веером ---------- */
 .abt-deck {
 	position: relative;
 	width: 44cqw;
-	margin-right: 4cqw; /* повёрнутая задняя карточка не заходит на описание */
+	margin-left: 4cqw; /* повёрнутая задняя карточка не выходит за левый край */
 	aspect-ratio: 4 / 3;
 }
 .abt-deck__card {
@@ -204,9 +187,9 @@ html:has(.abt) { scroll-behavior: smooth; }
 	--x: 0%;
 	--y: 0%;
 	--r: 0deg;
-	--hx: calc((var(--i) - 3) * 22%); /* веер — влево, к краю страницы: справа описание */
-	--hy: calc(max(var(--i) - 1.5, 1.5 - var(--i)) * 8% - 6%);
-	--hr: calc((var(--i) - 1.5) * 6deg);
+	--hx: calc((var(--i) - 3) * 15%); /* веер — влево, к краю страницы: справа описание */
+	--hy: calc(max(var(--i) - 1.5, 1.5 - var(--i)) * 6% - 4%);
+	--hr: calc((var(--i) - 1.5) * 4deg);
 	position: absolute;
 	inset: 0;
 	border-radius: calc(12px * var(--z-rk, 1));
@@ -236,11 +219,58 @@ html:has(.abt) { scroll-behavior: smooth; }
 }
 .abt-deck .z-fav__fill { transition: opacity var(--z-dur-ui) var(--z-ease-out) .12s; }
 
+/* ---------- 02 / Состав: три образца паркетной доски стопкой ----------
+   ширина — как у паспорта 03 и ЛК 04 (~300 px на 1440); --abt-grow — насколько увеличивается доска под курсором,
+   соседние сдвигаются на её прирост по высоте, поэтому промежутки между досками не меняются */
+.abt-boards {
+	--abt-gap: 1.6cqw;
+	--abt-grow: 1.1;
+	--abt-board-h: calc((36cqw - var(--abt-gap) * 2) / 3); /* 3 доски и 2 промежутка в 36cqw */
+	--abt-shift: calc(var(--abt-board-h) * (var(--abt-grow) - 1) / 2);
+	display: flex;
+	flex-direction: column;
+	gap: var(--abt-gap);
+	width: 53cqw;
+}
+.abt-board {
+	position: relative;
+	height: var(--abt-board-h);
+	border-radius: 4px;
+	corner-shape: round; /* обычное скругление: фаски-тени (::after) суперэллипс не повторяют */
+	overflow: hidden;
+	background: #c9a57a;
+	/* тень заметнее, чем у мелких предметов: доски тонкие, иначе тень теряется */
+	box-shadow: 0 1.6cqw 3cqw -1cqw rgba(5, 30, 80, .34), 0 .3cqw .8cqw rgba(5, 30, 80, .14);
+	transition: transform var(--abt-move);
+}
+.abt-board img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+/* фаски: светлый блик по верхнему и левому краю, затемнение по нижнему и правому — поверх текстуры */
+.abt-board::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	corner-shape: round;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, .45),
+		inset 0 3px 4px -2px rgba(255, 255, 255, .25),
+		inset 2px 0 3px -1px rgba(255, 255, 255, .18),
+		inset 0 -2px 0 rgba(0, 0, 0, .22),
+		inset 0 -4px 5px -2px rgba(0, 0, 0, .18),
+		inset -2px 0 3px -1px rgba(0, 0, 0, .16);
+	pointer-events: none;
+}
+
 /* ---------- 03 / Реализация: папка «Цифровой паспорт ремонта» ---------- */
 .abt-pass {
 	position: relative;
 	width: 66cqw;
-	margin-right: 2cqw; /* задняя крышка и выдвинутые листы не заходят на описание */
+
 	aspect-ratio: 1530 / 1073;
 	perspective: 160cqw;
 	--abt-r: calc(10px * var(--z-rk, 1));
@@ -271,6 +301,8 @@ html:has(.abt) { scroll-behavior: smooth; }
 	gap: 2cqw;
 	padding: 4cqw 2cqw 4cqw 36cqw; /* слева — место под открытую обложку: список по центру видимой части */
 	transform: translate(.5cqw, .5cqw);
+	background: var(--z-bg-gray); /* под закрытой обложкой — серый, при открытии белеет: глубина */
+	transition: background-color var(--abt-move);
 	font-size: 2.1cqw;
 	line-height: 1.3;
 	color: var(--z-text-medium);
@@ -353,6 +385,7 @@ html:has(.abt) { scroll-behavior: smooth; }
 .abt-pass__title {
 	position: relative;
 	margin-top: auto;
+	margin-bottom: 2.2cqw; /* ~10 px выше прежнего */
 	font-size: 5.6cqw;
 	line-height: .98;
 	letter-spacing: -.03em;
@@ -466,9 +499,13 @@ html:has(.abt) { scroll-behavior: smooth; }
 	}
 	.abt-srow:hover .abt-deck .z-fav__fill { opacity: 1; }
 
+	/* доска под курсором крупнее, доски выше — вверх, ниже — вниз на её прирост */
+	.abt-board:hover { z-index: 1; transform: scale(var(--abt-grow)); }
+	.abt-board:has(~ .abt-board:hover) { transform: translateY(calc(var(--abt-shift) * -1)); }
+	.abt-board:hover ~ .abt-board { transform: translateY(var(--abt-shift)); }
+
 	.abt-srow:hover .abt-pass__cover { transform: rotateY(-62deg); }
-	.abt-srow:hover .abt-pass__sheet--1 { transform: translate(2.4cqw, -.6cqw); }
-	.abt-srow:hover .abt-pass__sheet--2 { transform: translate(4cqw, .8cqw); }
+	.abt-srow:hover .abt-pass__sheet--1 { background: var(--z-surface-island); }
 
 	.abt-srow:hover .abt-lk { transform: translateY(-1cqw); }
 	.abt-srow:hover .abt-lk__fill { transform: scaleX(1); transition-delay: .1s; }
@@ -484,9 +521,9 @@ html:has(.abt) { scroll-behavior: smooth; }
    При наведении: иллюстрация оживает, заголовок и ссылка красятся в цвет темы; стрелка не двигается
    ========================================================================= */
 
-/* заголовок слева (колонки 1–4) держится при прокрутке, как в roles */
+/* заголовок слева (колонки 1–5 — по ширине видео why) держится при прокрутке, как в roles */
 .abt-srows__head {
-	grid-column: 1 / span 4;
+	grid-column: 1 / span 5;
 	align-self: start;
 	position: sticky;
 	top: calc(var(--z-sticky-top, 0px) + 32px);
@@ -494,9 +531,9 @@ html:has(.abt) { scroll-behavior: smooth; }
 	flex-direction: column;
 	gap: 24px;
 }
-/* строки — справа (колонки 5–12), первая начинается вровень с заголовком */
+/* строки — справа (колонки 7–12, как текст why выше), первая начинается вровень с заголовком */
 .abt-srows__list {
-	grid-column: 5 / -1;
+	grid-column: 7 / -1;
 	align-self: start;
 	display: flex;
 	flex-direction: column;
@@ -505,18 +542,18 @@ html:has(.abt) { scroll-behavior: smooth; }
 .abt-srow {
 	display: grid;
 	min-height: 220px; /* одна высота строк (выше самого длинного описания) — ровный шаг между иллюстрациями */
-	grid-template-columns: repeat(8, minmax(0, 1fr));
+	grid-template-columns: repeat(6, minmax(0, 1fr));
 	column-gap: var(--z-gap);
-	align-items: center;
+	align-items: start; /* описание выше иллюстрации — иллюстрация по верхнему краю */
 	text-decoration: none;
 	color: inherit;
 }
 .abt-srow__media {
-	--abt-k: 1.25;
-	grid-column: 1 / span 4;
-	justify-self: end;
+	--abt-k: 1.95; /* поле ~420 px на 1440: иллюстрации ~200 px, как раньше */
+	grid-column: 1 / span 2;
+	justify-self: start;
 	/* ширина поля задаёт масштаб иллюстрации (cqw); --abt-w подобрана так, чтобы высота у всех была одной,
-	   --abt-k — общий масштаб (~180 px на 1440); поле шире своих колонок — лишнее уходит влево, там пусто */
+	   --abt-k — общий масштаб; поле шире своих колонок — лишнее уходит вправо, под описание */
 	width: calc(var(--abt-w, 100%) * var(--abt-k));
 }
 .abt-srow__media--pass { --abt-w: 79%; } /* ширина — как у стопки 01 и ЛК 04 */
@@ -537,7 +574,8 @@ html:has(.abt) { scroll-behavior: smooth; }
 	object-fit: cover;
 }
 .abt-srow__body {
-	grid-column: 5 / -1;
+	position: relative; /* над пустой частью поля иллюстрации */
+	grid-column: 3 / -1;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
@@ -548,7 +586,7 @@ html:has(.abt) { scroll-behavior: smooth; }
 	line-height: 16px;
 	font-weight: 500;
 	text-transform: uppercase;
-	color: var(--z-accent);
+	color: var(--z-text-medium); /* как z-eyebrow */
 }
 .abt-srow__go {
 	display: inline-flex;
@@ -709,19 +747,10 @@ html:has(.abt) { scroll-behavior: smooth; }
    АДАПТИВ
    ========================================================================= */
 
-@media (max-width: 1439px) {
-	/* иллюстрация бывает ниже описания — выравниваем по верху */
-	.abt-srow { align-items: start; }
-	.abt-srow__media--photo { align-self: start; }
-}
-
 @media (max-width: 1023px) {
 	.abt-hero__title,
 	.abt-hero__aside { grid-column: 1 / -1; }
 
-	.abt-benefits__head,
-	.abt-benefits__list { grid-column: 1 / -1; }
-	.abt-benefits__head { text-align: left; }
 
 	.abt-why .z-grid { row-gap: 40px; }
 	.abt-why__content { grid-column: 1 / -1; }
@@ -737,7 +766,6 @@ html:has(.abt) { scroll-behavior: smooth; }
 	/* --abt-k 1.8 — иллюстрации на ширину своих 5 колонок (лишняя ширина поля уходит вправо, там пусто) */
 	.abt-srow__media { --abt-k: 1.8; grid-column: 1 / span 5; justify-self: start; }
 	.abt-art.abt-srow__media { place-items: center start; }
-	.abt-deck { margin: 0 0 0 4cqw; } /* повёрнутая задняя карточка не выходит за левый край */
 	.abt-srow__body { grid-column: 6 / -1; }
 
 	.abt-plaques__row { grid-template-columns: minmax(0, 1fr); }
@@ -764,7 +792,6 @@ html:has(.abt) { scroll-behavior: smooth; }
 
 	.abt-hero__body { row-gap: 24px; }
 
-	.abt-benefits__list { grid-template-columns: minmax(0, 1fr); }
 
 	.abt-why__media { grid-column: 1 / -1; }
 
@@ -780,6 +807,7 @@ html:has(.abt) { scroll-behavior: smooth; }
 	/* на телефоне иллюстрации крупнее относительно ширины, слева, высота — по иллюстрации */
 	.abt-art.abt-srow__media { height: auto; padding: 20px 0; place-items: center start; }
 	.abt-deck { width: 62cqw; margin: 0 0 0 4cqw; }
+	.abt-boards { --abt-board-h: calc((54cqw - var(--abt-gap) * 2) / 3); width: 80cqw; } /* ширина — как у паспорта и ЛК */
 	.abt-pass { width: 84cqw; }
 	.abt-lk { width: 86cqw; }
 

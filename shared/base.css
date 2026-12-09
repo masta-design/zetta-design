@@ -89,6 +89,8 @@
 	flex-direction: column;
 	gap: 16px;
 }
+/* текст внутри .z-heading после надзаголовка и заголовка: 16 + 8 = 24, как у заголовка и следующего блока */
+.z-heading > .z-eyebrow + .z-h2 ~ * { margin-top: 8px; }
 
 .z-link {
 	--z-a: var(--z-accent);
