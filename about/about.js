@@ -3,15 +3,66 @@
 /* Блоки, которые проявляются при прокрутке (shared/js/z-reveal.js). Первый экран не включать. */
 window.Z_REVEAL = {
 	selectors: [
-		'.abt-benefits__head', '.abt-benefits__list',
 		'.abt-why__content', '.abt-why__media',
-		'.z-split-head', '.abt-srows__head', '.abt-srow', '.z-plaque',
-		'.abt-team__head', '.abt-roles__head', '.abt-role',
+		'.abt-srows__head', '.abt-srow', '.z-plaque',
+		'.abt-team__head', '.abt-expert', '.abt-roles__head', '.abt-role',
 		'.z-form__intro', '.z-form__card'
 	],
 	groups: ['.abt-team__list'], // лента экспертов проявляется целиком
 	media: ['.abt-srow', '.abt-team__list'] // крупные фото — без расфокуса
 };
+
+/* «Как устроена система»: иллюстрация строки оживает — класс .is-live на .abt-srow (состояния — в about.css).
+   Мышь — после короткой паузы курсора на строке, чтобы пролёт через строки не раскрывал всё подряд; уход — сразу.
+   Клавиатура — при фокусе с клавиатуры. Тач (нет наведения) — один раз, когда строка показалась на экране. */
+(function () {
+	'use strict';
+	var list = document.querySelector('.abt-srows__list');
+	if (!list) return;
+	var INTENT_MS = 70;      // пауза курсора на строке до оживления
+	var TOUCH_DELAY_MS = 600; // на таче — после появления блока (z-reveal), чтобы анимации не наложились
+	var timer = null;
+
+	function rowOf(node) { return node && node.closest ? node.closest('.abt-srow') : null; }
+
+	// мышь: pointerover/pointerout всплывают — один обработчик на список
+	list.addEventListener('pointerover', function (e) {
+		if (e.pointerType !== 'mouse') return;
+		var row = rowOf(e.target);
+		if (!row || row.contains(e.relatedTarget)) return;
+		clearTimeout(timer);
+		timer = setTimeout(function () { row.classList.add('is-live'); }, INTENT_MS);
+	});
+	list.addEventListener('pointerout', function (e) {
+		if (e.pointerType !== 'mouse') return;
+		var row = rowOf(e.target);
+		if (!row || row.contains(e.relatedTarget)) return;
+		clearTimeout(timer);
+		row.classList.remove('is-live');
+	});
+
+	// клавиатура
+	list.addEventListener('focusin', function (e) {
+		var row = rowOf(e.target);
+		if (row && row.matches(':focus-visible')) row.classList.add('is-live');
+	});
+	list.addEventListener('focusout', function (e) {
+		var row = rowOf(e.target);
+		if (row && !row.matches(':hover')) row.classList.remove('is-live');
+	});
+
+	// тач: показать «живое» состояние один раз, без возврата
+	var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+	if (canHover || !('IntersectionObserver' in window)) return;
+	var io = new IntersectionObserver(function (entries) {
+		entries.forEach(function (entry) {
+			if (!entry.isIntersecting) return;
+			io.unobserve(entry.target);
+			setTimeout(function () { entry.target.classList.add('is-live'); }, TOUCH_DELAY_MS);
+		});
+	}, { threshold: 0.6 });
+	list.querySelectorAll('.abt-srow').forEach(function (row) { io.observe(row); });
+})();
 
 /* Лента экспертов: стрелки листают на одну карточку; на краях и когда всё видно — неактивны. */
 (function () {

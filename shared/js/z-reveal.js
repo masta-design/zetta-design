@@ -27,8 +27,9 @@
 		return false;
 	}
 
-	var STAGGER = 90;     // мс между блоками, появившимися одновременно
-	var MAX_STAGGER = 4;  // не больше 4 шагов задержки
+	// задержки блоков, появившихся одновременно: шаг затухает (90 → 70 → 50 → 40 мс) — каскад без ровной «механики»;
+	// дальше пятого блока задержка не растёт
+	var STAGGER = [0, 90, 160, 210, 250];
 
 	var root = document.querySelector('.z-page');
 	if (!root || !SELECTORS.length) return unpend();
@@ -77,7 +78,7 @@
 		});
 		visible.forEach(function (entry, i) {
 			io.unobserve(entry.target);
-			reveal(entry.target, Math.min(i, MAX_STAGGER) * STAGGER);
+			reveal(entry.target, STAGGER[Math.min(i, STAGGER.length - 1)]);
 		});
 	}, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 

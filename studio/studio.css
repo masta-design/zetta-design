@@ -305,38 +305,6 @@
 	height: 640px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 }
-.std-show__badge {
-	position: absolute;
-	left: 24px;
-	bottom: 24px;
-	display: flex;
-	flex-direction: column;
-	padding: 14px 20px;
-	border-radius: calc(12px * var(--z-rk, 1));
-	background: rgba(255, 255, 255, .88);
-	-webkit-backdrop-filter: blur(16px);
-	backdrop-filter: blur(16px);
-	box-shadow: 0 12px 32px -16px rgba(5, 30, 80, .24);
-}
-.std-show__badge-title {
-	padding-left: 18px;
-	position: relative;
-	font-size: 16px;
-	line-height: 24px;
-	font-weight: 600;
-}
-.std-show__badge-title::before {
-	content: '';
-	position: absolute;
-	left: 0;
-	top: 8px;
-	width: 8px;
-	height: 8px;
-	border-radius: 50%; corner-shape: round;
-	background: var(--z-accent);
-}
-.std-show__badge-text { padding-left: 18px; font-size: 14px; line-height: 20px; color: var(--z-text-medium); }
-
 .std-show__content {
 	grid-column: 8 / span 5;
 	display: flex;
@@ -447,7 +415,6 @@
 
 
 	.std-show__img { height: 360px; }
-	.std-show__badge { left: 16px; right: 16px; bottom: 16px; }
 }
 
 @keyframes std-cap { from { opacity: 0; transform: translateY(8px); } }
@@ -657,13 +624,14 @@
 	display: grid;
 	grid-template-columns: subgrid;
 	column-gap: 32px; /* от «50%» до текста */
-	align-items: center;
+	align-items: start; /* «50%» и текст — по верхнему краю */
 	margin-top: 96px;
 }
 /* цифра — отдельный крупный размер только для этого блока */
 .z-page .std-credit__value {
 	grid-column: span 4;
-	font-size: 200px;
+	/* ~180px на 1440, плавно меньше с шириной экрана, не меньше 112px */
+	font-size: clamp(112px, 12.5vw, 180px);
 	line-height: .85;
 	font-weight: 400;
 	letter-spacing: -0.07em;
@@ -721,8 +689,7 @@
 
 @media (max-width: 1439px) {
 	.std-tier { --std-pad: 32px; padding-inline: 24px; }
-	.z-page .std-credit__value { font-size: 160px; }
-}
+ }
 
 @media (max-width: 1023px) {
 	.std-tiers { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 8px; }
@@ -746,7 +713,7 @@
 	.std-plans__notes { grid-column: 1 / -1; }
 
 	.std-credit { display: block; margin-top: 56px; }
-	.z-page .std-credit__value { font-size: 120px; margin-bottom: 24px; text-align: left; }
+	.z-page .std-credit__value { margin-bottom: 24px; text-align: left; }
 
 	.z-page .std-extra__row { flex-direction: column; gap: 4px; padding: 16px; }
 	.std-extra__price { text-align: left; white-space: normal; }

@@ -94,12 +94,13 @@
 	<section data-section="team" class="z-section z-section--pt0">
 		<div class="container">
 			<div class="z-plaque ctr-team">
-				<div class="z-plaque__title">
-					<p class="z-eyebrow">Сопровождение</p>
-					<h3 class="z-h3">Персональный менеджер подготовит подборку и&nbsp;будет сопровождать ваш проект</h3>
-					<p class="z-text-md z-muted">Он&nbsp;знает, какие интерьеры вы&nbsp;выбрали, уточняет пожелания и&nbsp;помогает связать решения в&nbsp;один проект квартиры.</p>
-				</div>
+				<!-- видео без звука, зациклено; 960×720 (4:3), 4 клипа по 3 с -->
+				<video class="ctr-team__video" src="video/team.mp4" poster="video/team-poster.jpg" width="960" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Эксперты Центра показывают образцы материалов"></video>
 				<div class="z-plaque__body">
+					<div class="ctr-team__head">
+						<h3 class="z-h3">Персональный менеджер подготовит подборку и&nbsp;будет сопровождать ваш проект</h3>
+						<p class="z-text-md z-muted">Он&nbsp;знает, какие интерьеры вы&nbsp;выбрали, уточняет пожелания и&nbsp;помогает связать решения в&nbsp;один проект квартиры.</p>
+					</div>
 					<div class="ctr-team__item">
 						<p class="ctr-team__title">Эксперты по&nbsp;мебели и&nbsp;отделочным материалам</p>
 						<p class="z-text-md z-muted">Помогут сравнить фактуры, цвет, свойства материалов и&nbsp;варианты исполнения.</p>
@@ -108,7 +109,6 @@
 						<p class="ctr-team__title">Эксперт по&nbsp;технологии ремонта</p>
 						<p class="z-text-md z-muted">Поможет выбрать технологию с&nbsp;учётом материалов и&nbsp;ваших потребностей.</p>
 					</div>
-					<a href="#ctr-form" class="z-btn z-btn--secondary">Записаться в&nbsp;Интерьерный центр</a>
 				</div>
 			</div>
 		</div>
@@ -376,7 +376,7 @@
 						<span class="z-check__mark" aria-hidden="true"></span>
 						<span>Соглашаюсь с&nbsp;<a href="#" class="z-link">обработкой персональных данных</a></span>
 					</label>
-					<button type="submit" class="z-btn z-btn--accent z-btn--lg z-btn--block z-field--wide">Записаться в&nbsp;Интерьерный центр</button>
+					<button type="submit" class="z-btn z-btn--accent z-btn--block z-field--wide">Записаться в&nbsp;Интерьерный центр</button>
 				</form>
 
 				<!-- экран после отправки (демо) -->
@@ -391,7 +391,7 @@
 	</section>
 
 	<!-- ===================== ПЕРЕД ВИЗИТОМ: частые вопросы в 3 колонки, как «Как пройдёт ваш визит» ===================== -->
-	<section data-section="before" class="z-section ctr-before">
+	<section data-section="before" class="z-section z-section--gray z-section--pt0 ctr-before">
 		<div class="container z-grid">
 			<div class="z-split-head">
 				<div class="z-heading">

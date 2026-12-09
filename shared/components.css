@@ -370,7 +370,8 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 /* ---------- Появление крупных блоков при прокрутке (js/z-reveal.js) ----------
    Классы ставит JS, без JS всё видно сразу. После анимации классы снимаются. */
 
-.z-reveal {
+/* .z-page — специфичнее правил шаблона для ссылок (a:not(.btn) { transition: color }), иначе блок-ссылка появляется рывком */
+.z-page .z-reveal {
 	opacity: 0;
 	transform: translate3d(0, 24px, 0);
 	filter: blur(4px);

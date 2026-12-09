@@ -373,6 +373,17 @@ html:has(.abt) { scroll-behavior: smooth; }
 	clip-path: polygon(0 0, 100% 100%, 0 100%);
 	opacity: .9;
 }
+/* тень на обложке: при повороте свет на ней меняется — папка читается объёмной */
+.abt-pass__cover::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: rgb(5, 30, 80);
+	opacity: 0;
+	transition: opacity var(--abt-move);
+	pointer-events: none;
+}
 /* логотип сайта (как в шапке), маленький */
 .abt-pass__logo {
 	position: relative;
@@ -491,35 +502,52 @@ html:has(.abt) { scroll-behavior: smooth; }
 }
 .abt-lk__accept { background: var(--z-surface-secondary); color: var(--z-text-invert); }
 
-/* ---------- Наведение (только мышь): веер, приоткрытая папка, принятый этап ---------- */
-@media (hover: hover) and (pointer: fine) {
-	.abt-srow:hover .abt-deck__card {
-		transform: translate(var(--hx), var(--hy)) rotate(var(--hr));
-		transition-delay: calc(var(--i) * 30ms);
-	}
-	.abt-srow:hover .abt-deck .z-fav__fill { opacity: 1; }
+/* ---------- Оживление строки: веер, приоткрытая папка, принятый этап ----------
+   Класс .is-live ставит about.js: мышь — после короткой паузы на строке (пролёт курсора не считается),
+   клавиатура — при фокусе, тач — один раз, когда строка показалась на экране. */
+.abt-srow.is-live .abt-deck__card {
+	transform: translate(var(--hx), var(--hy)) rotate(var(--hr));
+	transition-delay: calc(var(--i) * 30ms);
+}
+.abt-srow.is-live .abt-deck .z-fav__fill { opacity: 1; }
 
-	/* доска под курсором крупнее, доски выше — вверх, ниже — вниз на её прирост */
+/* 02: строка ожила — крупнее средняя доска (как при наведении на неё), если курсор не на другой доске */
+.abt-srow.is-live .abt-boards:not(:has(.abt-board:hover)) .abt-board:nth-child(1) { transform: translateY(calc(var(--abt-shift) * -1)); }
+.abt-srow.is-live .abt-boards:not(:has(.abt-board:hover)) .abt-board:nth-child(2) { z-index: 1; transform: scale(var(--abt-grow)); }
+.abt-srow.is-live .abt-boards:not(:has(.abt-board:hover)) .abt-board:nth-child(3) { transform: translateY(var(--abt-shift)); }
+
+.abt-srow.is-live .abt-pass__cover { transform: rotateY(-62deg); }
+.abt-srow.is-live .abt-pass__cover::after { opacity: .08; }
+.abt-srow.is-live .abt-pass__sheet--1 { background: var(--z-surface-island); }
+
+.abt-srow.is-live .abt-lk { transform: translateY(-1cqw); }
+.abt-srow.is-live .abt-lk__fill { transform: scaleX(1); transition-delay: .1s; }
+.abt-srow.is-live :is(.abt-lk__was, .abt-lk__accept) { opacity: 0; translate: 0 -40%; }
+.abt-srow.is-live :is(.abt-lk__now, .abt-lk__swap > .abt-lk__status) { opacity: 1; translate: 0 0; }
+
+/* доска под курсором крупнее, доски выше — вверх, ниже — вниз на её прирост (только мышь) */
+@media (hover: hover) and (pointer: fine) {
 	.abt-board:hover { z-index: 1; transform: scale(var(--abt-grow)); }
 	.abt-board:has(~ .abt-board:hover) { transform: translateY(calc(var(--abt-shift) * -1)); }
 	.abt-board:hover ~ .abt-board { transform: translateY(var(--abt-shift)); }
-
-	.abt-srow:hover .abt-pass__cover { transform: rotateY(-62deg); }
-	.abt-srow:hover .abt-pass__sheet--1 { background: var(--z-surface-island); }
-
-	.abt-srow:hover .abt-lk { transform: translateY(-1cqw); }
-	.abt-srow:hover .abt-lk__fill { transform: scaleX(1); transition-delay: .1s; }
-	.abt-srow:hover :is(.abt-lk__was, .abt-lk__accept) { opacity: 0; translate: 0 -40%; }
-	.abt-srow:hover :is(.abt-lk__now, .abt-lk__swap > .abt-lk__status) { opacity: 1; translate: 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.abt-art { --abt-move: 0s linear; }
+	/* подписи ЛК сменяются только прозрачностью, без сдвига */
+	.abt-srow .abt-lk :is(.abt-lk__steps, .abt-lk__swap) > * { translate: none; }
+	/* лента экспертов листается без плавной прокрутки */
+	.abt-team .abt-team__list { scroll-behavior: auto; } /* правило ленты ниже по файлу — нужна специфичность выше */
 }
 
 /* =========================================================================
    КАК УСТРОЕНА СИСТЕМА — строки: иллюстрация в колонках 1–6 прижата вправо, описание — 7–11 (по Figma 3348:2336).
    При наведении: иллюстрация оживает, заголовок и ссылка красятся в цвет темы; стрелка не двигается
    ========================================================================= */
+
+/* увеличенный разрыв why → system-rows и team → roles: полтора шага секции (144 на 1440, 108 на планшете, 84 на телефоне);
+   нижний отступ предыдущей секции — шаг, здесь добавляем ещё половину */
+.abt-srows.z-section--pt0,
+.abt-roles.z-section--pt0 { padding-top: calc(var(--z-section) / 2); }
 
 /* заголовок слева (колонки 1–5 — по ширине видео why) держится при прокрутке, как в roles */
 .abt-srows__head {
@@ -598,7 +626,7 @@ html:has(.abt) { scroll-behavior: smooth; }
 }
 .abt-srow__icon { flex: none; }
 .abt-srow__title,
-.abt-srow__go { color: var(--z-text-strong); transition: color .35s var(--z-ease-drawer); }
+.abt-srow__go { color: var(--z-text-strong); transition: color var(--z-dur-ui) ease; }
 .abt-srow:hover :is(.abt-srow__title, .abt-srow__go),
 .abt-srow:focus-visible :is(.abt-srow__title, .abt-srow__go) { color: var(--z-accent); }
 .abt-srow:focus-visible { outline: none; }
@@ -767,6 +795,10 @@ html:has(.abt) { scroll-behavior: smooth; }
 	.abt-srow__media { --abt-k: 1.8; grid-column: 1 / span 5; justify-self: start; }
 	.abt-art.abt-srow__media { place-items: center start; }
 	.abt-srow__body { grid-column: 6 / -1; }
+	/* иллюстрация у левого края — веер раскрывается вправо */
+	.abt-deck__card { --hx: calc((3 - var(--i)) * 15%); --hr: calc((1.5 - var(--i)) * 4deg); }
+	/* доска растёт вправо — слева край экрана */
+	.abt-board { transform-origin: 0 50%; }
 
 	.abt-plaques__row { grid-template-columns: minmax(0, 1fr); }
 	.abt-plaques .z-plaque { padding: 32px; }
