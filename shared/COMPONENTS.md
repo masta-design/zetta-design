@@ -182,7 +182,7 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 **Подпись на фото хиро**: `p.z-eyebrow.z-hero__eyebrow` над заголовком; `div.z-hero__media.z-hero__media--caption` >
 видео/фото + `div.z-hero__caption` > `p.z-hero__caption-title.z-h3` + `p.z-hero__caption-note`.
 
-Карточка-ссылка поверх фото. Расположение задаёт страница. Подзаголовок `z-hero-card__text` можно опустить.
+Карточка-ссылка поверх фото. Расположение задаёт страница. Подзаголовок `z-hero-card__text` можно опустить. Список `ul.z-hero-cards > li` внутри `.z-hero--intro` включает поочерёдное появление. Модификатор `z-hero-card--translucent` делает белую карточку полупрозрачной на ширине от 768 px.
 
 ```html
 <a class="z-hero-card" href="#section">

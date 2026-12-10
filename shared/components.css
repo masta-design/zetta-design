@@ -709,13 +709,20 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	flex-direction: column;
 	gap: 8px;
 	padding: 16px 44px 16px 16px;
-	border: 1px solid rgba(255, 255, 255, .5);
+	border: 1px solid transparent;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: rgba(242, 243, 245, .82);
-	-webkit-backdrop-filter: blur(24px) saturate(1.4);
-	backdrop-filter: blur(24px) saturate(1.4);
-	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 12px 32px -16px rgba(5, 30, 80, .24);
+	background: var(--z-surface-island);
+	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 8px 24px -10px rgba(5, 30, 80, .22);
 	text-decoration: none;
+}
+@media (min-width: 768px) {
+	.z-hero-card--translucent {
+		border-color: rgba(255, 255, 255, .5);
+		background: rgba(242, 243, 245, .82);
+		-webkit-backdrop-filter: blur(24px) saturate(1.4);
+		backdrop-filter: blur(24px) saturate(1.4);
+		box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 12px 32px -16px rgba(5, 30, 80, .24);
+	}
 }
 .z-page .z-hero-card {
 	transition: background-color var(--z-dur-ui) var(--z-ease-out), box-shadow var(--z-dur-ui) var(--z-ease-out),
@@ -750,12 +757,24 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	background: rgba(255, 255, 255, .94);
 	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 18px 40px -16px rgba(5, 30, 80, .3);
 }
-.z-hero-card:hover__title,
+.z-hero-card:hover .z-hero-card__title,
 .z-hero-card:focus-visible .z-hero-card__title { color: var(--z-accent); }
-.z-hero-card:hover__icon,
+.z-hero-card:hover .z-hero-card__icon,
 .z-hero-card:focus-visible .z-hero-card__icon { background: var(--z-accent); }
 .z-hero-card:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 3px; }
 .z-hero-card:active { scale: .98; }
+
+@keyframes z-intro-hero-card {
+	from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.94); filter: blur(6px); }
+	to   { opacity: 1; transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.z-hero--intro .z-hero-cards > li { animation: z-intro-hero-card .7s var(--z-ease-intro) .4s backwards; }
+	.z-hero--intro .z-hero-cards > li:nth-child(2) { animation-delay: .46s; }
+	.z-hero--intro .z-hero-cards > li:nth-child(3) { animation-delay: .52s; }
+	.z-hero--intro .z-hero-cards > li:nth-child(4) { animation-delay: .58s; }
+}
 
 .z-hero--intro .z-hero__media { animation: z-intro-media .91s var(--z-ease-intro) .14s backwards; }
 .z-hero--intro .z-hero__img { animation: z-intro-zoom 1.4s var(--z-ease-intro) .14s backwards; }

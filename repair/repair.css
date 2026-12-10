@@ -7,10 +7,27 @@
 /* ---------- Первый экран ---------- */
 
 .rep-hero__img { object-position: center 40%; }
-.rep-hero__cards {
+.rep-hero .rep-hero__cards {
+	position: relative;
+	z-index: 1;
 	display: grid;
 	gap: 8px;
 	list-style: none;
+}
+@media (min-width: 768px) {
+	.rep-hero__visual { position: relative; }
+	.rep-hero .rep-hero__cards {
+		position: absolute;
+		left: 40px;
+		bottom: 36px;
+	}
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+	.rep-hero .rep-hero__cards { left: 32px; bottom: 28px; }
+}
+.rep-hero__cards .z-hero-card {
+	height: 100%;
+	justify-content: center;
 }
 .rep-hero__cards .z-hero-card__icon {
 	top: 50%;
@@ -18,20 +35,13 @@
 }
 @media (max-width: 767px) {
 	.rep-hero .rep-hero__cards {
-		position: absolute;
-		left: 0;
-		bottom: 16px;
-		width: fit-content;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin: -12px 0 0;
 	}
-	.rep-hero__cards .z-hero-card {
-		padding: 10px 40px 10px 12px;
-	}
-	.rep-hero__cards .z-hero-card__title {
-		font-size: 14px;
-	}
-	.rep-hero__cards .z-hero-card__icon {
-		right: 12px;
-	}
+	.rep-hero__cards > :last-child { grid-column: 1 / -1; }
+	.rep-hero__cards .z-hero-card { padding: 12px 34px 12px 12px; }
+	.rep-hero__cards .z-hero-card__title { font-size: 14px; }
+	.rep-hero__cards .z-hero-card__icon { right: 10px; }
 }
 
 /* ---------- Подготовка ЦПР: плашка shared z-team; слева вместо видео — фото специалиста с подписью ---------- */

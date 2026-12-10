@@ -939,20 +939,10 @@
 
 /* кнопка видео — после фото */
 
-/* «мысли» — всплывают по очереди, в конце CTA */
-.home-hero--intro .home-hero__thought { animation: home-intro-thought .7s var(--z-ease-intro) backwards; }
-.home-hero--intro .home-hero__thought--1 { animation-delay: .4s; }
-.home-hero--intro .home-hero__thought--2 { animation-delay: .46s; }
-.home-hero--intro .home-hero__thought--3 { animation-delay: .52s; }
-.home-hero--intro .home-hero__thought--4 { animation-delay: .58s; }
+/* Кнопка появляется после карточек. */
 .home-hero--intro .home-hero__cta { animation: home-intro-step .56s var(--z-ease-intro) .6s backwards; }
-@keyframes home-intro-thought {
-	from { opacity: 0; transform: translate3d(0, 10px, 0) scale(.94); filter: blur(6px); }
-	to   { opacity: 1; transform: none; filter: none; }
-}
 
 @media (prefers-reduced-motion: reduce) {
-	.home-hero--intro .home-hero__thought,
 	.home-hero--intro .home-hero__cta { animation: none; }
 }
 
@@ -1030,16 +1020,7 @@
 		gap: 8px;
 		margin-top: -60px; /* наезд на фото ≈ половина высоты карточки (с учётом gap 12px) */
 	}
-	/* белая карточка проекта (surface/island) с мягкой тенью — читается и на фото, и на белом фоне */
-	.z-hero-card {
-		gap: 8px;
-		padding: 12px;
-		border-color: transparent;
-		background: var(--z-surface-island);
-		-webkit-backdrop-filter: none;
-		backdrop-filter: none;
-		box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 8px 24px -10px rgba(5, 30, 80, .22);
-	}
+	.z-hero-card { padding: 12px; }
 	.z-hero-card__title { padding-right: 24px; font-size: 14px; line-height: 16px; } /* место под иконку только у заголовка */
 	.z-hero-card__text { font-size: 12px; line-height: 16px; }
 	.z-hero-card__icon { top: 11px; right: 10px; }

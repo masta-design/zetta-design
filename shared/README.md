@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **23** (2026-12-10, каталог интерьеров: карточка из главной, ряд, сетка, фильтры).
+Версия: **25** (2026-12-11, общее появление и наведение карточек первого экрана).
 Номер версии поднимаем при каждом изменении, которое затрагивает страницы: запись — в `CHANGELOG.md` (новые сверху),
 строку «Версия» выше и подключение ниже — обновить. Разметка компонентов — `COMPONENTS.md`.
 
@@ -11,7 +11,7 @@
 
 <link rel="stylesheet" href="../shared/tokens.css?v=2">
 <link rel="stylesheet" href="../shared/base.css?v=2">
-<link rel="stylesheet" href="../shared/components.css?v=23">
+<link rel="stylesheet" href="../shared/components.css?v=25">
 <link rel="stylesheet" href="<страница>.css?v=1">
 
 <!-- в <head>: прячет блоки ниже первого экрана, пока z-reveal.js не расставит появление -->
