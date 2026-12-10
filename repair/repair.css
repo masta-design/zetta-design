@@ -6,6 +6,9 @@
 
 /* ---------- Первый экран ---------- */
 
+@media (min-width: 1024px) {
+	.rep-hero .z-hero__aside { align-self: end; }
+}
 .rep-hero__img { object-position: center 40%; }
 .rep-hero .rep-hero__cards {
 	position: relative;
