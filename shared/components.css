@@ -2759,6 +2759,22 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	.z-row > *, .z-row > :nth-child(n) { flex-basis: 80%; }
 }
 
+/* с мышью ленту не прокрутить — вместо неё все карточки ряда сеткой: 2 колонки, уже 576 — одна */
+@media (max-width: 1023px) and (hover: hover) and (pointer: fine) {
+	.z-row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: 32px;
+		margin: 0;
+		padding: 0;
+		overflow: visible;
+	}
+	.z-row > *, .z-row > :nth-child(n) { display: flex; }
+}
+@media (max-width: 575px) and (hover: hover) and (pointer: fine) {
+	.z-row { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Шапка ряда: заголовок и подпись слева, кнопка «Все…» справа по нижней линии */
 .z-row-head {
 	display: flex;
