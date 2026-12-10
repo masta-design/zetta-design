@@ -262,6 +262,13 @@
 	align-items: flex-start;
 	gap: 24px;
 }
+/* текст — по центру правой половины (колонки 7–12): ширина прежняя, 5 колонок, по полколонки с каждой стороны */
+@media (min-width: 1024px) {
+	.std-show__content {
+		grid-column: 7 / -1;
+		padding-inline: calc((100% + var(--z-gap)) / 12);
+	}
+}
 .std-team {
 	align-self: stretch;
 	margin: 8px 0;
