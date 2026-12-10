@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru" class="z-intro-short">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квартиры со сметой — ZETTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- preview-only -->
+<!-- эмулирует базу шаблона fresh-house (.container, шрифт, сброс); на сайт не переносится -->
+<link rel="stylesheet" href="../preview/preview.css">
+<!-- /preview-only -->
+<!-- общий слой ZETTA, затем стили страницы -->
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="flats.css">
+<!-- до первой отрисовки прячем блоки ниже первого экрана, пока z-reveal.js не расставит появление; страховка — 3 с -->
+<script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
+</head>
+<body>
+
+<!-- Хэдер сайта -->
+
+<main class="z-page flt">
+
+	<!-- ===================== ШАПКА РАЗДЕЛА: крошки, разделы, заголовок, фильтры ===================== -->
+	<section class="z-catalog-head" data-section="head">
+		<div class="container z-wide">
+			<nav aria-label="Хлебные крошки">
+				<ol class="z-crumbs">
+					<li><a href="../home/">Главная</a></li>
+					<li><a href="../design/">Интерьеры</a></li>
+				</ol>
+			</nav>
+			<ul class="z-subnav" aria-label="Разделы интерьеров">
+				<li><a href="../ideas/">Идеи интерьеров</a></li>
+				<li><a href="../estimates/">Интерьеры со сметой</a></li>
+				<li><a href="../flats/" aria-current="page">Квартиры со сметой</a></li>
+			</ul>
+			<div class="z-catalog-head__title">
+				<h1 class="z-h1">Квартиры со&nbsp;сметой</h1>
+				<p class="z-text-md z-muted">Планировки, помещения и&nbsp;сметы для&nbsp;квартиры целиком</p>
+			</div>
+			<div class="z-filters" data-z-filters data-z-filters-target="#flt-list" data-z-filters-more="#flt-more" data-z-filters-empty="#flt-empty" data-z-filters-page="12">
+				<div class="z-filters__bar">
+					<div class="z-filters__list">
+				<div class="z-filter" data-z-filter="rooms" data-z-type="multi">
+					<button type="button" class="z-filter__btn" aria-expanded="false" aria-controls="flt-f-rooms">Комнаты<span class="z-filter__num"></span></button>
+					<div class="z-filter__panel" id="flt-f-rooms" role="dialog" aria-label="Комнаты" tabindex="-1">
+						<div class="z-filter__head"><span>Комнаты</span><button type="button" class="z-filter__close" aria-label="Закрыть"></button></div>
+						<div class="z-filter__body" role="group" aria-label="Комнаты">
+							<label class="z-option"><input type="checkbox" value="0"><span class="z-check__mark"></span><span class="z-option__label">Студия</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="checkbox" value="1"><span class="z-check__mark"></span><span class="z-option__label">Однокомнатная</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="checkbox" value="2"><span class="z-check__mark"></span><span class="z-option__label">Двухкомнатная</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="checkbox" value="3"><span class="z-check__mark"></span><span class="z-option__label">Трёхкомнатная</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="checkbox" value="4"><span class="z-check__mark"></span><span class="z-option__label">Четырёхкомнатная и больше</span><span class="z-option__num"></span></label>
+						</div>
+						<div class="z-filter__foot"><button type="button" class="z-btn z-btn--secondary z-btn--block" data-z-filter-apply>Применить</button></div>
+					</div>
+				</div>
+				<div class="z-filter" data-z-filter="style" data-z-type="multi">
+					<button type="button" class="z-filter__btn" aria-expanded="false" aria-controls="flt-f-style">Стиль<span class="z-filter__num"></span></button>
+					<div class="z-filter__panel" id="flt-f-style" role="dialog" aria-label="Стиль" tabindex="-1">
+						<div class="z-filter__head"><span>Стиль</span><button type="button" class="z-filter__close" aria-label="Закрыть"></button></div>
+						<div class="z-filter__body" role="group" aria-label="Стиль">
+							<label class="z-option"><input type="checkbox" value="Минимализм"><span class="z-check__mark"></span><span class="z-option__label">Минимализм</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="checkbox" value="Контемпорари"><span class="z-check__mark"></span><span class="z-option__label">Контемпорари</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="checkbox" value="Неоклассика"><span class="z-check__mark"></span><span class="z-option__label">Неоклассика</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="checkbox" value="Современная классика"><span class="z-check__mark"></span><span class="z-option__label">Современная классика</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="checkbox" value="Скандинавский"><span class="z-check__mark"></span><span class="z-option__label">Скандинавский</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="checkbox" value="Джапанди"><span class="z-check__mark"></span><span class="z-option__label">Джапанди</span><span class="z-option__num"></span></label>
+						</div>
+						<div class="z-filter__foot"><button type="button" class="z-btn z-btn--secondary z-btn--block" data-z-filter-apply>Применить</button></div>
+					</div>
+				</div>
+				<div class="z-filter" data-z-filter="palette" data-z-type="multi">
+					<button type="button" class="z-filter__btn" aria-expanded="false" aria-controls="flt-f-palette">Цвет<span class="z-filter__num"></span></button>
+					<div class="z-filter__panel" id="flt-f-palette" role="dialog" aria-label="Цвет" tabindex="-1">
+						<div class="z-filter__head"><span>Цвет</span><button type="button" class="z-filter__close" aria-label="Закрыть"></button></div>
+						<div class="z-filter__body" role="group" aria-label="Цвет">
+							<label class="z-option z-option--palette"><input type="checkbox" value="graphite"><span class="z-check__mark"></span><span class="z-option__label">Графитовый ритм</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#e1dbce"></span><span style="--c:#aaa79f"></span><span style="--c:#70716f"></span><span style="--c:#383c3d"></span><span style="--c:#252727"></span></span></label>
+							<label class="z-option z-option--palette"><input type="checkbox" value="cobalt"><span class="z-check__mark"></span><span class="z-option__label">Кобальтовый акцент</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#e6ddd0"></span><span style="--c:#8fb0cc"></span><span style="--c:#3f6aa6"></span><span style="--c:#22396b"></span><span style="--c:#b07a4f"></span></span></label>
+							<label class="z-option z-option--palette"><input type="checkbox" value="wine"><span class="z-check__mark"></span><span class="z-option__label">Винная глубина</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#e7ddd3"></span><span style="--c:#b8927f"></span><span style="--c:#7a3546"></span><span style="--c:#4a1e2c"></span><span style="--c:#5a4636"></span></span></label>
+							<label class="z-option z-option--palette"><input type="checkbox" value="terra"><span class="z-check__mark"></span><span class="z-option__label">Терракотовый баланс</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#e9e0d2"></span><span style="--c:#d1a183"></span><span style="--c:#c06a48"></span><span style="--c:#8f4630"></span><span style="--c:#3f3d3a"></span></span></label>
+							<label class="z-option z-option--palette"><input type="checkbox" value="olive"><span class="z-check__mark"></span><span class="z-option__label">Оливковый контур</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#dad6c6"></span><span style="--c:#9ba38a"></span><span style="--c:#697b58"></span><span style="--c:#af674b"></span><span style="--c:#6f503e"></span></span></label>
+							<label class="z-option z-option--palette"><input type="checkbox" value="sand"><span class="z-check__mark"></span><span class="z-option__label">Песочный минимализм</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#f1ece4"></span><span style="--c:#e0d4c3"></span><span style="--c:#c8b49a"></span><span style="--c:#a08868"></span><span style="--c:#6e5a45"></span></span></label>
+							<label class="z-option z-option--palette"><input type="checkbox" value="sage"><span class="z-check__mark"></span><span class="z-option__label">Шалфейная свежесть</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#eef0ea"></span><span style="--c:#c9d3c2"></span><span style="--c:#9fb09a"></span><span style="--c:#6f8471"></span><span style="--c:#3f4d42"></span></span></label>
+							<label class="z-option z-option--palette"><input type="checkbox" value="walnut"><span class="z-check__mark"></span><span class="z-option__label">Ореховое дерево</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#efe6da"></span><span style="--c:#c9a27c"></span><span style="--c:#9a6b45"></span><span style="--c:#6b4428"></span><span style="--c:#2f2620"></span></span></label>
+							<label class="z-option z-option--palette"><input type="checkbox" value="sky"><span class="z-check__mark"></span><span class="z-option__label">Небесная прохлада</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#f3f5f7"></span><span style="--c:#d6e0e8"></span><span style="--c:#a9bccb"></span><span style="--c:#6f8799"></span><span style="--c:#3d4a57"></span></span></label>
+							<label class="z-option z-option--palette"><input type="checkbox" value="powder"><span class="z-check__mark"></span><span class="z-option__label">Пудровая нежность</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#f5ebe6"></span><span style="--c:#e8cfc5"></span><span style="--c:#d2a99b"></span><span style="--c:#a67a6e"></span><span style="--c:#5e4a45"></span></span></label>
+							<label class="z-option z-option--palette"><input type="checkbox" value="emerald"><span class="z-check__mark"></span><span class="z-option__label">Изумрудная классика</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#efe9df"></span><span style="--c:#b9c4b2"></span><span style="--c:#3f6b57"></span><span style="--c:#1f4136"></span><span style="--c:#b08d57"></span></span></label>
+							<label class="z-option z-option--palette"><input type="checkbox" value="nordic"><span class="z-check__mark"></span><span class="z-option__label">Светлый скандинавский</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#fafaf8"></span><span style="--c:#ecebe7"></span><span style="--c:#d3d0c9"></span><span style="--c:#a8a49b"></span><span style="--c:#5c5a55"></span></span></label>
+							<label class="z-option z-option--palette"><input type="checkbox" value="honey"><span class="z-check__mark"></span><span class="z-option__label">Медовое золото</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#f4ecdc"></span><span style="--c:#e3c99a"></span><span style="--c:#c99a4f"></span><span style="--c:#8e6a35"></span><span style="--c:#3b3025"></span></span></label>
+							<label class="z-option z-option--palette"><input type="checkbox" value="night"><span class="z-check__mark"></span><span class="z-option__label">Контраст ночи</span><span class="z-option__num"></span><span class="z-palette" aria-hidden="true"><span style="--c:#f2f2f0"></span><span style="--c:#bdbdbd"></span><span style="--c:#6b6b6b"></span><span style="--c:#2b2b2b"></span><span style="--c:#111111"></span></span></label>
+						</div>
+						<div class="z-filter__foot"><button type="button" class="z-btn z-btn--secondary z-btn--block" data-z-filter-apply>Применить</button></div>
+					</div>
+				</div>
+				<div class="z-filter" data-z-filter="area" data-z-type="range" data-z-label="Площадь" data-z-unit="м²">
+					<button type="button" class="z-filter__btn" aria-expanded="false" aria-controls="flt-f-area">Площадь<span class="z-filter__num"></span></button>
+					<div class="z-filter__panel" id="flt-f-area" role="dialog" aria-label="Площадь" tabindex="-1">
+						<div class="z-filter__head"><span>Площадь</span><button type="button" class="z-filter__close" aria-label="Закрыть"></button></div>
+						<div class="z-filter__body">
+							<div class="z-range" data-min="30" data-max="150">
+								<div class="z-range__fields">
+									<label class="z-range__field">от <input type="number" inputmode="decimal" min="30" max="150" value="30" aria-label="Площадь от, м²"> м²</label>
+									<label class="z-range__field">до <input type="number" inputmode="decimal" min="30" max="150" value="150" aria-label="Площадь до, м²"> м²</label>
+								</div>
+								<div class="z-range__track"><span class="z-range__fill"></span><input type="range" min="30" max="150" step="1" value="30" aria-label="Площадь от"><input type="range" min="30" max="150" step="1" value="150" aria-label="Площадь до"></div>
+							</div>
+						</div>
+						<div class="z-filter__foot"><button type="button" class="z-btn z-btn--secondary z-btn--block" data-z-filter-apply>Применить</button></div>
+					</div>
+				</div>
+				<div class="z-filter" data-z-filter="budget" data-z-type="single">
+					<button type="button" class="z-filter__btn" aria-expanded="false" aria-controls="flt-f-budget">Вариант бюджета<span class="z-filter__num"></span></button>
+					<div class="z-filter__panel" id="flt-f-budget" role="dialog" aria-label="Вариант бюджета" tabindex="-1">
+						<div class="z-filter__head"><span>Вариант бюджета</span><button type="button" class="z-filter__close" aria-label="Закрыть"></button></div>
+						<div class="z-filter__body" role="radiogroup" aria-label="Вариант бюджета">
+							<label class="z-option"><input type="radio" name="flt-budget" value="" checked><span class="z-radio__mark"></span><span class="z-option__label">Любой</span></label>
+							<label class="z-option"><input type="radio" name="flt-budget" value="Базовый"><span class="z-radio__mark"></span><span class="z-option__label">Базовый</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="radio" name="flt-budget" value="Оптимальный"><span class="z-radio__mark"></span><span class="z-option__label">Оптимальный</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="radio" name="flt-budget" value="Комфортный"><span class="z-radio__mark"></span><span class="z-option__label">Комфортный</span><span class="z-option__num"></span></label>
+						</div>
+						<div class="z-filter__foot"><button type="button" class="z-btn z-btn--secondary z-btn--block" data-z-filter-apply>Применить</button></div>
+					</div>
+				</div>
+					</div>
+					<div class="z-filters__side">
+						<p class="z-filters__found">Найдено квартир: <span data-z-found>3</span></p>
+						<div class="z-filter z-filter--sort" data-z-sort>
+							<button type="button" class="z-filter__btn" aria-expanded="false" aria-controls="flt-sort"><span class="z-visually-hidden">Сортировка: </span><span data-z-sort-label>По умолчанию</span></button>
+							<div class="z-filter__panel z-filter__panel--end" id="flt-sort" role="dialog" aria-label="Сортировка" tabindex="-1">
+								<div class="z-filter__head"><span>Сортировка</span><button type="button" class="z-filter__close" aria-label="Закрыть"></button></div>
+								<div class="z-filter__body" role="radiogroup" aria-label="Сортировка">
+									<label class="z-option"><input type="radio" name="flt-sort" value="" checked><span class="z-radio__mark"></span><span class="z-option__label">По умолчанию</span></label>
+									<label class="z-option"><input type="radio" name="flt-sort" value="price:1"><span class="z-radio__mark"></span><span class="z-option__label">Сначала дешевле</span></label>
+									<label class="z-option"><input type="radio" name="flt-sort" value="price:-1"><span class="z-radio__mark"></span><span class="z-option__label">Сначала дороже</span></label>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="z-filters__tags" aria-label="Выбранные фильтры" hidden></div>
+				<div class="z-filters__scrim"></div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== КАРТОЧКИ: по 12, остальные — «Показать ещё» ===================== -->
+	<section class="z-section z-section--pt0" data-section="list">
+		<div class="container z-wide">
+			<div class="z-cards" id="flt-list">
+				<article data-z-fav-card class="z-concept" data-rooms="2" data-style="Минимализм" data-palette="sand" data-area="49.29" data-budget="Оптимальный" data-price="2451098">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/fl-2.webp" alt="Двухкомнатная квартира 49,29 м²" width="550" height="410" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f1ece4"></li><li style="--c:#e0d4c3"></li><li style="--c:#c8b49a"></li><li style="--c:#a08868"></li><li style="--c:#6e5a45"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Песочный минимализм</span>
+						</div>
+						<div class="z-concept__text">
+							<h2 class="z-concept__title"><a href="#" data-demo>Двухкомнатная квартира 49,29 м²</a></h2>
+							<p class="z-text-sm z-muted">Минимализм, бюджет «Оптимальный»</p>
+						<p class="z-concept__price" data-demo><b>2 451 098 ₽</b> — 49,29 м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-rooms="4" data-style="Современная классика" data-palette="terra" data-area="98.2" data-budget="Комфортный" data-price="5874300">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/fl-4.webp" alt="Четырёхкомнатная квартира 98,2 м²" width="550" height="410" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#e9e0d2"></li><li style="--c:#d1a183"></li><li style="--c:#c06a48"></li><li style="--c:#8f4630"></li><li style="--c:#3f3d3a"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Терракотовый баланс</span>
+						</div>
+						<div class="z-concept__text">
+							<h2 class="z-concept__title"><a href="#" data-demo>Четырёхкомнатная квартира 98,2 м²</a></h2>
+							<p class="z-text-sm z-muted">Современная классика, бюджет «Комфортный»</p>
+						<p class="z-concept__price" data-demo><b>5 874 300 ₽</b> — 98,2 м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-rooms="3" data-style="Контемпорари" data-palette="powder" data-area="65.8" data-budget="Базовый" data-price="2963500">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/fl-3.webp" alt="Трёхкомнатная квартира 65,8 м²" width="550" height="410" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f5ebe6"></li><li style="--c:#e8cfc5"></li><li style="--c:#d2a99b"></li><li style="--c:#a67a6e"></li><li style="--c:#5e4a45"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Пудровая нежность</span>
+						</div>
+						<div class="z-concept__text">
+							<h2 class="z-concept__title"><a href="#" data-demo>Трёхкомнатная квартира 65,8 м²</a></h2>
+							<p class="z-text-sm z-muted">Контемпорари, бюджет «Базовый»</p>
+						<p class="z-concept__price" data-demo><b>2 963 500 ₽</b> — 65,8 м²</p>
+						</div>
+					</div>
+				</article>
+			</div>
+			<div class="z-cards-empty" id="flt-empty" hidden>
+				<p class="z-text-md z-muted">По&nbsp;этим фильтрам ничего не&nbsp;нашлось. Попробуйте убрать часть условий.</p>
+				<button type="button" class="z-btn z-btn--neutral" data-z-filters-reset>Сбросить фильтры</button>
+			</div>
+			<div class="z-cards-more" id="flt-more">
+				<button type="button" class="z-btn z-btn--neutral z-btn--lg z-btn--block">Показать ещё <img src="../shared/icons/chevron-down-16.svg" alt="" width="16" height="16"></button>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ПОДБОРКА И СВОЙ ПРОЕКТ ===================== -->
+	<section class="z-section z-section--pt0" data-section="cta">
+		<div class="container z-wide">
+			<div class="z-grid z-duo">
+				<div class="z-duo__item">
+					<h2 class="z-h3">Подготовим подборку к&nbsp;встрече</h2>
+					<p class="z-text-md z-muted">Сохраняйте понравившиеся интерьеры в&nbsp;избранное. При&nbsp;записи выберите до&nbsp;пяти&nbsp;— подготовим подборки к&nbsp;визиту в&nbsp;Центр.</p>
+					<a href="../center/" class="z-btn z-btn--secondary">Обсудить свою задачу</a>
+				</div>
+				<div class="z-duo__item">
+					<h2 class="z-h3">Есть свой дизайн-проект?</h2>
+					<p class="z-text-md z-muted">Загрузите его&nbsp;— до&nbsp;встречи изучим проект и&nbsp;подготовим предварительный расчёт мебели, материалов и&nbsp;работ.</p>
+					<a href="../studio/" class="z-btn z-btn--secondary">Подробнее о&nbsp;студии</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<!-- Футер сайта -->
+<!-- preview-only -->
+<footer class="preview-footer-stub" aria-hidden="true">
+	<div class="container">
+		<div class="preview-footer-stub__cols"><span></span><span></span><span></span><span></span></div>
+		<p>Футер сайта (заглушка для превью)</p>
+	</div>
+</footer>
+<!-- /preview-only -->
+
+<script src="flats.js" defer></script>
+<!-- модули общего слоя: z-reveal — последним -->
+<script src="../shared/js/z-fav.js" defer></script>
+<script src="../shared/js/z-filters.js" defer></script>
+<!-- preview-only -->
+<!-- временная навигация по страницам макета -->
+<script src="../preview/nav.js" defer></script>
+<!-- /preview-only -->
+<script src="../shared/js/z-reveal.js" defer></script>
+</body>
+</html>

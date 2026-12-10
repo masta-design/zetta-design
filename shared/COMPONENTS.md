@@ -182,6 +182,16 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 **Подпись на фото хиро**: `p.z-eyebrow.z-hero__eyebrow` над заголовком; `div.z-hero__media.z-hero__media--caption` >
 видео/фото + `div.z-hero__caption` > `p.z-hero__caption-title.z-h3` + `p.z-hero__caption-note`.
 
+Карточка-ссылка поверх фото. Расположение задаёт страница. Подзаголовок `z-hero-card__text` можно опустить.
+
+```html
+<a class="z-hero-card" href="#section">
+  <span class="z-hero-card__title">Заголовок</span>
+  <span class="z-hero-card__text">Подзаголовок</span>
+  <span class="z-hero-card__icon" aria-hidden="true"></span>
+</a>
+```
+
 **Метка** `span.z-chip.z-chip--accent|--neutral|--success|--warn|--outline` (внутри можно иконку, зазор 6).
 **Радио-чипы**: класс `z-chips` на форме/группе — все `z-radio` внутри становятся пилюлями.
 **Надзаголовок акцентный**: `z-eyebrow z-eyebrow--accent`. **Рассказ рядом с видео**: `div.z-story__content` (колонки 7–12).
@@ -235,3 +245,51 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 **Команда в плашке** (`z-team`): `div.z-plaque.z-team` > `video|img.z-team__media` (4:3) + `div.z-plaque__body` >
 [`div.z-team__head`] + `div.z-team__item` > `p|h3.z-team__title` + `p`. Слева можно своё медиа (колонки 1–5).
 Пример — Центр team, «Ремонт» team (фото с подписью).
+
+## v23 — каталог интерьеров
+
+**Карточка интерьера** `z-concept` (из главной; `js/z-fav.js`): вся карточка — ссылка (через `__title a`), сердце не перехватывается.
+```html
+<article data-z-fav-card class="z-concept" data-room="Кухня" data-style="Минимализм" data-palette="sand">  <!-- data-* нужны фильтрам -->
+  <div class="z-concept__media"><img class="z-concept__img" src="…" alt="…" loading="lazy"><button type="button" class="z-fav" aria-pressed="false" aria-label="Добавить в избранное" data-z-fav></button></div>
+  <div class="z-concept__info">
+    <div class="z-concept__palette-row"><ul class="z-palette" aria-label="Палитра"><li style="--c:#e1dbce"></li>…</ul><span class="z-text-sm z-muted">Название палитры</span></div>
+    <div class="z-concept__text"><h3 class="z-concept__title"><a href="#">Название</a></h3><p class="z-text-sm z-muted">Комната, стиль</p>
+      <p class="z-concept__price"><b>263 198 ₽</b> — 14,96 м²</p></div>  <!-- строка цены необязательна -->
+  </div>
+</article>
+```
+**Широкий контейнер:** `<div class="container z-wide">` — на всю ширину экрана, не шире 2560.
+
+**Ряд-превью:** `div.z-row-head` > `div.z-heading` (h2 + подпись) + `a.z-btn.z-btn--neutral`; ниже `div.z-row` > до 5 `z-concept`.
+5 от 2200 px, 4 до 2199, 3 до 1439; ≤1023 — лента со всеми карточками до краёв экрана.
+
+**Шапка раздела и сетка** (`js/z-filters.js`):
+```html
+<section class="z-catalog-head"><div class="container z-wide">
+  <nav aria-label="Хлебные крошки"><ol class="z-crumbs"><li><a href="…">Главная</a></li><li><a href="…">Интерьеры</a></li></ol></nav>
+  <ul class="z-subnav" aria-label="Разделы"><li><a href="…" aria-current="page">Идеи интерьеров</a></li>…</ul>
+  <div class="z-catalog-head__title"><h1 class="z-h1">…</h1><p class="z-text-md z-muted">…</p></div>
+  <div class="z-filters" data-z-filters data-z-filters-target="#list" data-z-filters-more="#more" data-z-filters-empty="#empty" data-z-filters-page="12">
+    <div class="z-filters__bar"><div class="z-filters__list"> …фильтры… </div><p class="z-filters__found">Найдено идей: <span data-z-found>15</span></p></div>
+    <div class="z-filters__tags" aria-label="Выбранные фильтры" hidden></div>  <!-- метки и «Сбросить все» рисует скрипт -->
+    <div class="z-filters__scrim"></div>  <!-- затемнение под шторкой на телефоне -->
+  </div>
+</div></section>
+<div class="z-cards" id="list"> …z-concept… </div>   <!-- 5/4/3/2/1 в ряд -->
+<div class="z-cards-empty" id="empty" hidden><p>…</p><button type="button" class="z-btn z-btn--neutral" data-z-filters-reset>Сбросить фильтры</button></div>
+<div class="z-cards-more" id="more"><button type="button" class="z-btn z-btn--neutral z-btn--lg z-btn--block">Показать ещё …</button></div>
+```
+**Фильтр:** `div.z-filter[data-z-filter="<ключ = data-* карточки>"][data-z-type="single|multi|range"]` >
+`button.z-filter__btn[aria-expanded][aria-controls]` (текст + `span.z-filter__num`) + `div.z-filter__panel[role=dialog][tabindex=-1]`
+(`--wide` — шире) > `div.z-filter__head` (заголовок и `button.z-filter__close`, видны на телефоне) + `div.z-filter__body` (прокрутка) +
+`div.z-filter__foot` > `button.z-btn.z-btn--secondary.z-btn--block[data-z-filter-apply]` «Применить».
+Пункт: `label.z-option` > `input` (radio с общим name или checkbox, `value`) + `span.z-radio__mark | span.z-check__mark` +
+`span.z-option__label` + `span.z-option__num` (число ставит скрипт). У single первый пункт — «Все…» с `value=""` и `checked`.
+Палитра: `label.z-option.z-option--palette` + в конце `span.z-palette[aria-hidden]` > `span[style="--c:…"]`.
+Диапазон (`range`, у фильтра `data-z-label`, `data-z-unit`): `div.z-range[data-min][data-max]` > `div.z-range__fields` > 2 × `label.z-range__field`
+(«от/до» + `input[type=number]` + единица) + `div.z-range__track` > `span.z-range__fill` + 2 × `input[type=range]`.
+Несколько значений у карточки — через «|» (`data-style="Минимализм|Джапанди"`), для range — число (`data-area="49.29"`).
+
+**Две плашки:** `div.z-grid.z-duo` > 2 × `div.z-duo__item` > `h2|h3.z-h3` + `p.z-text-md.z-muted` + `a.z-btn`; ≤1023 — друг под другом.
+

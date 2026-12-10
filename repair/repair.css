@@ -7,6 +7,32 @@
 /* ---------- Первый экран ---------- */
 
 .rep-hero__img { object-position: center 40%; }
+.rep-hero__cards {
+	display: grid;
+	gap: 8px;
+	list-style: none;
+}
+.rep-hero__cards .z-hero-card__icon {
+	top: 50%;
+	transform: translateY(-50%);
+}
+@media (max-width: 767px) {
+	.rep-hero .rep-hero__cards {
+		position: absolute;
+		left: 0;
+		bottom: 16px;
+		width: fit-content;
+	}
+	.rep-hero__cards .z-hero-card {
+		padding: 10px 40px 10px 12px;
+	}
+	.rep-hero__cards .z-hero-card__title {
+		font-size: 14px;
+	}
+	.rep-hero__cards .z-hero-card__icon {
+		right: 12px;
+	}
+}
 
 /* ---------- Подготовка ЦПР: плашка shared z-team; слева вместо видео — фото специалиста с подписью ---------- */
 

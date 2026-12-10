@@ -2,6 +2,12 @@
 
 Новые сверху. Последняя версия и подключение — в `README.md`.
 
+- **23** — 2026-12-10. Каталог интерьеров (новые страницы `design`, `ideas`, `estimates`, `flats`): карточка интерьера вынесена
+  из главной (`home-concept` → `z-concept`, `home-palette` → `z-palette`, + строка цены `z-concept__price`); новые `z-wide`,
+  `z-row`, `z-cards`, `z-catalog-head`, `z-crumbs`, `z-subnav`, `z-filters` + `js/z-filters.js`, `z-duo`. Главная — только
+  переименование классов; `compare.html` 1440 и 360 — 0 различий.
+- **22** — 2026-12-10. Наведение, фокус и нажатие карточек первого экрана работают на главной и «Ремонте».
+- **21** — 2026-12-10. Карточка-ссылка первого экрана вынесена из главной в `z-hero-card` и подключена на «Ремонте».
 - **20** — 2026-12-10. Для страницы «Ремонт» вынесены: `z-roles` («О ZETTA HOME» roles, было `abt-roles__*`, `abt-role*`;
   новое — видео в шапке `z-roles__media`), `z-story__media` / `__caption` + секция `z-story` («О ZETTA HOME» why, было
   `abt-why__media/__caption`), `z-showcase` (раскладка ЛК главной, было `home-manage__inner/__text/__body/__demo`),

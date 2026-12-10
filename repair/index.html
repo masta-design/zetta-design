@@ -26,7 +26,7 @@
 
 <main class="z-page rep">
 
-	<!-- ===================== ХИРО: как на главной; фото — временное из прототипа (заменим на сгенерированное) ===================== -->
+	<!-- ===================== ХИРО: широкий кадр для компьютера и квадратный для телефона ===================== -->
 	<section data-section="hero" class="z-hero z-hero--intro rep-hero">
 		<div class="container">
 			<div class="z-hero__head z-grid">
@@ -44,11 +44,30 @@
 			</div>
 
 			<div class="z-hero__media z-hero__media--caption">
-				<!-- фото 1536×1024 из прототипа: мастера сверяют работу с планом -->
-				<img class="z-hero__img rep-hero__img" src="images/hero.jpg" alt="Мастера сверяют работу с планом и проверяют стену уровнем" width="1536" height="1024" fetchpriority="high">
-				<div class="z-hero__caption">
-					<p class="z-hero__caption-title z-h3">Стандартные технологии. Аукцион исполнителей. Контроль этапов.</p>
-				</div>
+				<picture>
+					<source media="(max-width: 767px)" srcset="images/hero-renovation-mobile.webp" width="1200" height="1200">
+					<img class="z-hero__img rep-hero__img" src="images/hero-renovation-desktop.webp" alt="Мастера сверяют работу с планом и проверяют стену уровнем" width="2800" height="1200" fetchpriority="high">
+				</picture>
+				<ul class="z-hero__caption rep-hero__cards">
+					<li>
+						<a class="z-hero-card" href="#rep-prep">
+							<span class="z-hero-card__title">Стандартные технологии</span>
+							<span class="z-hero-card__icon" aria-hidden="true"></span>
+						</a>
+					</li>
+					<li>
+						<a class="z-hero-card" href="#rep-contractor">
+							<span class="z-hero-card__title">Аукцион исполнителей</span>
+							<span class="z-hero-card__icon" aria-hidden="true"></span>
+						</a>
+					</li>
+					<li>
+						<a class="z-hero-card" href="#rep-pay">
+							<span class="z-hero-card__title">Контроль этапов</span>
+							<span class="z-hero-card__icon" aria-hidden="true"></span>
+						</a>
+					</li>
+				</ul>
 			</div>
 		</div>
 	</section>
@@ -148,7 +167,7 @@
 	</section>
 
 	<!-- ===================== СНАЧАЛА — РЕШЕНИЯ: roles «О ZETTA HOME» (z-roles), в шапке — видео z-speaker поменьше ===================== -->
-	<section data-section="prep" class="z-section z-roles rep-prep">
+	<section data-section="prep" class="z-section z-roles rep-prep" id="rep-prep">
 		<div class="container z-grid">
 			<div class="z-roles__head">
 				<div class="z-heading">
@@ -407,7 +426,7 @@
 	</section>
 
 	<!-- ===================== АУКЦИОН: contractor главной (z-auction), свой только текст над картинкой; карточки — демо как на главной ===================== -->
-	<section data-section="contractor" class="z-section z-section--pt0 z-auction">
+	<section data-section="contractor" class="z-section z-section--pt0 z-auction" id="rep-contractor">
 		<div class="container z-grid">
 			<div class="z-split-head">
 				<div class="z-heading">
@@ -524,7 +543,7 @@
 	</section>
 
 	<!-- ===================== ПЛАТИТЕ ЗА ПРИНЯТОЕ: roles «О ZETTA HOME» (z-roles) ===================== -->
-	<section data-section="pay" class="z-section z-roles">
+	<section data-section="pay" class="z-section z-roles" id="rep-pay">
 		<div class="container z-grid">
 			<div class="z-roles__head">
 				<div class="z-heading">

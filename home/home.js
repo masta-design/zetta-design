@@ -5,7 +5,7 @@ window.Z_REVEAL = {
 		// хиро анимируется отдельно — CSS-интро .home-hero--intro
 		'.z-choice__head', '.z-choice__cards',
 		'.home-how__heading', '.home-how__lead', '.home-how__media', '.home-how__steps',
-		'.home-ideas__intro', '.home-ideas__main', '.home-concepts__title', '.home-concepts .home-concept', '.home-concepts__more',
+		'.home-ideas__intro', '.home-ideas__main', '.home-concepts__title', '.home-concepts .z-concept', '.home-concepts__more',
 		'.z-plaque',
 		'.z-split-head',
 		'.home-picks__scene', '.home-picks__product', '.home-picks__list', '.home-picks__auto-title', '.home-picks__auto-text',
@@ -19,7 +19,7 @@ window.Z_REVEAL = {
 	],
 	groups: ['.home-furnish__list'], // мобильная лента категорий — целиком
 	// крупные фото — без расфокуса (блоки с видео и холстом определяются сами)
-	media: ['.home-picks__scene', '.z-gallery', '.home-concept', '.z-category', '.home-furnish__list', '.z-showcase__media']
+	media: ['.home-picks__scene', '.z-gallery', '.z-concept', '.z-category', '.home-furnish__list', '.z-showcase__media']
 };
 
 (function () {

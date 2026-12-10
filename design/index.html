@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru" class="z-intro-short">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Интерьеры — ZETTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- preview-only -->
+<!-- эмулирует базу шаблона fresh-house (.container, шрифт, сброс); на сайт не переносится -->
+<link rel="stylesheet" href="../preview/preview.css">
+<!-- /preview-only -->
+<!-- общий слой ZETTA, затем стили страницы -->
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="design.css">
+<!-- до первой отрисовки прячем блоки ниже первого экрана, пока z-reveal.js не расставит появление; страховка — 3 с -->
+<script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
+</head>
+<body>
+
+<!-- Хэдер сайта -->
+
+<main class="z-page dsn">
+
+	<!-- ===================== ПЕРВЫЙ ЭКРАН: крупный заголовок, абзац, разделы, кнопка ===================== -->
+	<section class="dsn-hero" data-section="hero">
+		<div class="container z-wide dsn-hero__inner">
+			<div class="dsn-hero__text">
+				<p class="z-eyebrow">Интерьеры ZETTA HOME</p>
+				<h1 class="z-h1 dsn-hero__title">Найдите интерьер,<br> в&nbsp;котором хочется жить.</h1>
+				<p class="z-text-md z-muted">От&nbsp;идеи для&nbsp;одной комнаты до&nbsp;решения для&nbsp;всей квартиры&nbsp;— с&nbsp;мебелью, материалами и&nbsp;понятной стоимостью</p>
+				<nav aria-label="Разделы интерьеров">
+					<ul class="z-subnav dsn-links">
+						<li><a href="../ideas/">Идеи интерьеров</a></li>
+						<li><a href="../estimates/">Интерьеры со&nbsp;сметой</a></li>
+						<li><a href="../flats/">Квартиры со&nbsp;сметой</a></li>
+					</ul>
+				</nav>
+			</div>
+			<a href="#ideas" class="z-btn z-btn--accent dsn-hero__btn">Найти свой интерьер</a>
+		</div>
+	</section>
+
+	<!-- ===================== РЯД: Идеи интерьеров ===================== -->
+	<section class="z-section z-section--pt0 dsn-row" data-section="ideas" id="ideas">
+		<div class="container z-wide">
+			<div class="z-row-head">
+				<div class="z-heading">
+					<h2 class="z-h2">Идеи интерьеров</h2>
+					<p class="z-text-md z-muted">Найдите свой образ и&nbsp;сохраните понравившееся</p>
+				</div>
+				<a href="../ideas/" class="z-btn z-btn--neutral">Все идеи интерьеров</a>
+			</div>
+			<div class="z-row">
+				<article data-z-fav-card class="z-concept" data-room="Гостиная" data-style="Минимализм" data-palette="sand">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/lv-stone.webp" alt="Гостиная «Свет камня»" width="550" height="412" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f1ece4"></li><li style="--c:#e0d4c3"></li><li style="--c:#c8b49a"></li><li style="--c:#a08868"></li><li style="--c:#6e5a45"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Песочный минимализм</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Свет камня</a></h3>
+							<p class="z-text-sm z-muted">Гостиная, Минимализм</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-room="Кухня" data-style="Скандинавский" data-palette="graphite">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/kt-forest.webp" alt="Кухня «Лесной дом»" width="550" height="309" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#e1dbce"></li><li style="--c:#aaa79f"></li><li style="--c:#70716f"></li><li style="--c:#383c3d"></li><li style="--c:#252727"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Графитовый ритм</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Лесной дом</a></h3>
+							<p class="z-text-sm z-muted">Кухня, Скандинавский</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-room="Спальня" data-style="Неоклассика" data-palette="emerald">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/bd-emerald.webp" alt="Спальня «Изумрудный акцент»" width="550" height="410" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#efe9df"></li><li style="--c:#b9c4b2"></li><li style="--c:#3f6b57"></li><li style="--c:#1f4136"></li><li style="--c:#b08d57"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Изумрудная классика</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Изумрудный акцент</a></h3>
+							<p class="z-text-sm z-muted">Спальня, Неоклассика</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-room="Кабинет" data-style="Контемпорари" data-palette="walnut">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/of-library.webp" alt="Кабинет «Домашняя библиотека»" width="550" height="410" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#efe6da"></li><li style="--c:#c9a27c"></li><li style="--c:#9a6b45"></li><li style="--c:#6b4428"></li><li style="--c:#2f2620"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Ореховое дерево</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Домашняя библиотека</a></h3>
+							<p class="z-text-sm z-muted">Кабинет, Контемпорари</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-room="Ванная" data-style="Скандинавский" data-palette="sage">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/bt-sage.webp" alt="Ванная «Шалфейное утро»" width="550" height="733" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#eef0ea"></li><li style="--c:#c9d3c2"></li><li style="--c:#9fb09a"></li><li style="--c:#6f8471"></li><li style="--c:#3f4d42"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Шалфейная свежесть</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Шалфейное утро</a></h3>
+							<p class="z-text-sm z-muted">Ванная, Скандинавский</p>
+						</div>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+	<!-- ===================== РЯД: Интерьеры со&nbsp;сметой ===================== -->
+	<section class="z-section z-section--pt0 dsn-row" data-section="estimates" id="estimates">
+		<div class="container z-wide">
+			<div class="z-row-head">
+				<div class="z-heading">
+					<h2 class="z-h2">Интерьеры со&nbsp;сметой</h2>
+					<p class="z-text-md z-muted">Конкретные решения для&nbsp;комнат: в&nbsp;стоимость включены мебель, материалы и&nbsp;работы на&nbsp;указанную площадь</p>
+				</div>
+				<a href="../estimates/" class="z-btn z-btn--neutral">Все интерьеры со&nbsp;сметой</a>
+			</div>
+			<div class="z-row">
+				<article data-z-fav-card class="z-concept" data-room="Гостиная" data-style="Минимализм" data-palette="sky">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/lv-north.webp" alt="Гостиная «Северный штрих»" width="550" height="410" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f3f5f7"></li><li style="--c:#d6e0e8"></li><li style="--c:#a9bccb"></li><li style="--c:#6f8799"></li><li style="--c:#3d4a57"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Небесная прохлада</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Северный штрих</a></h3>
+							<p class="z-text-sm z-muted">Гостиная, Минимализм</p>
+						<p class="z-concept__price" data-demo><b>412 870 ₽</b> — 21,4 м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-room="Кухня" data-style="Современная классика" data-palette="powder">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/kt-museum.webp" alt="Кухня «Утро в музее»" width="550" height="309" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f5ebe6"></li><li style="--c:#e8cfc5"></li><li style="--c:#d2a99b"></li><li style="--c:#a67a6e"></li><li style="--c:#5e4a45"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Пудровая нежность</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Утро в музее</a></h3>
+							<p class="z-text-sm z-muted">Кухня, Современная классика</p>
+						<p class="z-concept__price" data-demo><b>538 400 ₽</b> — 12,6 м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-room="Спальня" data-style="Современная классика" data-palette="sand">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/bd-silence.webp" alt="Спальня «Утро в тишине»" width="550" height="410" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f1ece4"></li><li style="--c:#e0d4c3"></li><li style="--c:#c8b49a"></li><li style="--c:#a08868"></li><li style="--c:#6e5a45"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Песочный минимализм</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Утро в тишине</a></h3>
+							<p class="z-text-sm z-muted">Спальня, Современная классика</p>
+						<p class="z-concept__price" data-demo><b>347 950 ₽</b> — 16,2 м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-room="Кабинет" data-style="Минимализм" data-palette="night">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/of-graphite.webp" alt="Кабинет «Графитовая тишина»" width="550" height="410" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f2f2f0"></li><li style="--c:#bdbdbd"></li><li style="--c:#6b6b6b"></li><li style="--c:#2b2b2b"></li><li style="--c:#111111"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Контраст ночи</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Графитовая тишина</a></h3>
+							<p class="z-text-sm z-muted">Кабинет, Минимализм</p>
+						<p class="z-concept__price" data-demo><b>263 198 ₽</b> — 11,8 м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-room="Ванная" data-style="Минимализм" data-palette="cobalt">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/bt-blue.webp" alt="Ванная «Голубое спокойствие»" width="550" height="733" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#e6ddd0"></li><li style="--c:#8fb0cc"></li><li style="--c:#3f6aa6"></li><li style="--c:#22396b"></li><li style="--c:#b07a4f"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Кобальтовый акцент</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Голубое спокойствие</a></h3>
+							<p class="z-text-sm z-muted">Ванная, Минимализм</p>
+						<p class="z-concept__price" data-demo><b>296 310 ₽</b> — 5,4 м²</p>
+						</div>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+	<!-- ===================== РЯД: Квартиры со&nbsp;сметой ===================== -->
+	<section class="z-section z-section--pt0 dsn-row" data-section="flats" id="flats">
+		<div class="container z-wide">
+			<div class="z-row-head">
+				<div class="z-heading">
+					<h2 class="z-h2">Квартиры со&nbsp;сметой</h2>
+					<p class="z-text-md z-muted">Планировки, помещения и&nbsp;сметы для&nbsp;квартиры целиком</p>
+				</div>
+				<a href="../flats/" class="z-btn z-btn--neutral">Все квартиры со&nbsp;сметой</a>
+			</div>
+			<div class="z-row">
+				<article data-z-fav-card class="z-concept" data-rooms="2" data-style="Минимализм" data-palette="sand" data-area="49.29" data-budget="Оптимальный" data-price="2451098">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/fl-2.webp" alt="Двухкомнатная квартира 49,29 м²" width="550" height="410" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f1ece4"></li><li style="--c:#e0d4c3"></li><li style="--c:#c8b49a"></li><li style="--c:#a08868"></li><li style="--c:#6e5a45"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Песочный минимализм</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Двухкомнатная квартира 49,29 м²</a></h3>
+							<p class="z-text-sm z-muted">Минимализм, бюджет «Оптимальный»</p>
+						<p class="z-concept__price" data-demo><b>2 451 098 ₽</b> — 49,29 м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-rooms="4" data-style="Современная классика" data-palette="terra" data-area="98.2" data-budget="Комфортный" data-price="5874300">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/fl-4.webp" alt="Четырёхкомнатная квартира 98,2 м²" width="550" height="410" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#e9e0d2"></li><li style="--c:#d1a183"></li><li style="--c:#c06a48"></li><li style="--c:#8f4630"></li><li style="--c:#3f3d3a"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Терракотовый баланс</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Четырёхкомнатная квартира 98,2 м²</a></h3>
+							<p class="z-text-sm z-muted">Современная классика, бюджет «Комфортный»</p>
+						<p class="z-concept__price" data-demo><b>5 874 300 ₽</b> — 98,2 м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-rooms="3" data-style="Контемпорари" data-palette="powder" data-area="65.8" data-budget="Базовый" data-price="2963500">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/fl-3.webp" alt="Трёхкомнатная квартира 65,8 м²" width="550" height="410" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f5ebe6"></li><li style="--c:#e8cfc5"></li><li style="--c:#d2a99b"></li><li style="--c:#a67a6e"></li><li style="--c:#5e4a45"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Пудровая нежность</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Трёхкомнатная квартира 65,8 м²</a></h3>
+							<p class="z-text-sm z-muted">Контемпорари, бюджет «Базовый»</p>
+						<p class="z-concept__price" data-demo><b>2 963 500 ₽</b> — 65,8 м²</p>
+						</div>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ПОДБОРКА И СВОЙ ПРОЕКТ ===================== -->
+	<section class="z-section z-section--pt0" data-section="cta">
+		<div class="container z-wide">
+			<div class="z-grid z-duo z-duo--3">
+				<div class="z-duo__item">
+					<h3 class="z-h3">Подготовим подборку к&nbsp;встрече</h3>
+					<p class="z-text-md z-muted">Сохраняйте понравившиеся интерьеры в&nbsp;избранное. При&nbsp;записи выберите до&nbsp;пяти&nbsp;— подготовим подборки к&nbsp;визиту в&nbsp;Центр.</p>
+					<a href="../center/" class="z-btn z-btn--accent">Обсудить свою задачу</a>
+				</div>
+				<div class="z-duo__item">
+					<h3 class="z-h3">Есть свой дизайн-проект?</h3>
+					<p class="z-text-md z-muted">Загрузите его&nbsp;— до&nbsp;встречи изучим проект и&nbsp;подготовим предварительный расчёт мебели, материалов и&nbsp;работ.</p>
+					<a href="../studio/" class="z-btn z-btn--secondary">Подробнее о&nbsp;студии</a>
+				</div>
+				<div class="z-duo__item">
+					<p class="z-eyebrow">Собственная дизайн-студия ZETTA HOME</p>
+					<h3 class="z-h3">Нужны решения под&nbsp;вашу планировку?</h3>
+					<p class="z-text-md z-muted">Автоматический подбор и&nbsp;предварительный расчёт остаются бесплатными. Если нужно изменить проект или&nbsp;проработать вашу планировку с&nbsp;дизайнером, согласуем отдельную услугу.</p>
+					<a href="../studio/" class="z-btn z-btn--secondary">Подробнее о&nbsp;студии</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<!-- Футер сайта -->
+<!-- preview-only -->
+<footer class="preview-footer-stub" aria-hidden="true">
+	<div class="container">
+		<div class="preview-footer-stub__cols"><span></span><span></span><span></span><span></span></div>
+		<p>Футер сайта (заглушка для превью)</p>
+	</div>
+</footer>
+<!-- /preview-only -->
+
+<script src="design.js" defer></script>
+<!-- модули общего слоя: z-reveal — последним -->
+<script src="../shared/js/z-fav.js" defer></script>
+<!-- preview-only -->
+<!-- временная навигация по страницам макета -->
+<script src="../preview/nav.js" defer></script>
+<!-- /preview-only -->
+<script src="../shared/js/z-reveal.js" defer></script>
+</body>
+</html>

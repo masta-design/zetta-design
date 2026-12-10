@@ -85,90 +85,6 @@
 .home-how__video { aspect-ratio: 704 / 469; }
 
 /* =========================================================================
-   КАРТОЧКА КОНЦЕПЦИИ (идеи интерьера)
-   ========================================================================= */
-
-.home-concept {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	min-width: 0;
-}
-.home-concept__media {
-	position: relative;
-	aspect-ratio: 318 / 239;
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	overflow: hidden;
-	background: var(--z-media-bg);
-	will-change: transform;    /* постоянный слой: после «вздоха» и нажатия фото с сердцем не перерисовываются — без рывка в последнем кадре */
-	/* слой делает фото отдельным уровнем: поднимаем его над ссылкой карточки (её ::after, z-index 1), но клики по фото
-	   пропускаем к ссылке — ловит только кнопка «Избранное» */
-	z-index: 2;
-	pointer-events: none;
-}
-.home-concept__media .z-fav { pointer-events: auto; }
-.home-concept__img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	transition: transform .6s var(--z-ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-	.home-concept:hover .home-concept__img { transform: scale(1.03); }
-}
-.home-concept__info {
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-	padding-top: 8px;
-}
-.home-concept__palette-row {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-}
-.home-concept__palette-row > span {
-	flex: 1 1 0;
-	min-width: 0;
-	text-align: right;
-}
-.home-palette {
-	display: flex;
-	gap: 4px;
-}
-.home-palette li {
-	width: 25px;
-	height: 25px;
-	border-radius: 50%; corner-shape: round;
-	background: var(--c);
-	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05);
-}
-.home-concept__text {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-}
-.home-concept__title {
-	font-size: 20px;
-	line-height: 28px;
-	font-weight: 500;
-	letter-spacing: -0.015em;
-}
-.home-concept__title a {
-	color: inherit;
-	text-decoration: none;
-}
-/* вся карточка — ссылка */
-.home-concept__title a::after {
-	content: '';
-	position: absolute;
-	inset: 0;
-	z-index: 1;
-}
-.home-concept__title a:focus-visible { outline: none; }
-.home-concept__title a:focus-visible::after { outline: 2px solid var(--z-accent); outline-offset: 4px; border-radius: calc(var(--z-radius) * var(--z-rk, 1)); }
-
-/* =========================================================================
    ДИЗАЙН И ВДОХНОВЕНИЕ
    ========================================================================= */
 
@@ -189,7 +105,7 @@
 .home-ideas__main { grid-column: 6 / span 7; }
 
 .home-concepts .z-grid { row-gap: 40px; }
-.home-concepts .home-concept { grid-column: span 4; }
+.home-concepts .z-concept { grid-column: span 4; }
 
 /* =========================================================================
    CTA-строки (заголовок + текст и кнопка)
@@ -1061,59 +977,6 @@
 .home-hero__thought--3 { left: 18%; top: 60%; }
 .home-hero__thought--4 { left: 64%; top: 60%; }
 
-/* стиль — из дизайн-системы проекта: светлая подложка background/page/default (#f2f3f5) с прозрачностью
-   и размытием, скругление --z-radius, типографика как у якорных ссылок глав, иконка arrow-circle-down */
-.home-hero__thought-link {
-	--z-a: var(--z-text-strong);
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	padding: 16px 44px 16px 16px;
-	border: 1px solid rgba(255, 255, 255, .5);
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: rgba(242, 243, 245, .82);
-	-webkit-backdrop-filter: blur(24px) saturate(1.4);
-	backdrop-filter: blur(24px) saturate(1.4);
-	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 12px 32px -16px rgba(5, 30, 80, .24);
-	text-decoration: none;
-	transition: background-color var(--z-dur-ui) ease, box-shadow var(--z-dur-ui) ease;
-}
-.home-hero__thought-title {
-	font-size: 16px;
-	line-height: 16px;
-	font-weight: 600;
-	transition: color var(--z-dur-ui) ease;
-}
-.home-hero__thought-text {
-	font-size: 14px;
-	line-height: 16px;
-	font-weight: 500;
-	color: rgba(2, 18, 45, .72); /* text&icon/neutral/medium, плотнее — читается поверх фото */
-}
-/* иконка без встроенной прозрачности (у arrow-circle-down.svg opacity .6 — при наведении акцент выглядел бледным) */
-.home-hero__thought-icon {
-	position: absolute;
-	top: 18px;
-	right: 16px;
-	width: 20px;
-	height: 20px;
-	background: var(--z-text-medium);
-	-webkit-mask: url(icons/arrow-circle-down-solid.svg) center / 20px 20px no-repeat;
-	mask: url(icons/arrow-circle-down-solid.svg) center / 20px 20px no-repeat;
-	transition: background-color var(--z-dur-ui) ease;
-}
-.home-hero__thought:hover .home-hero__thought-link,
-.home-hero__thought-link:focus-visible {
-	background: rgba(255, 255, 255, .94);
-	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 18px 40px -16px rgba(5, 30, 80, .3);
-}
-.home-hero__thought:hover .home-hero__thought-title,
-.home-hero__thought-link:focus-visible .home-hero__thought-title { color: var(--z-accent); }
-.home-hero__thought:hover .home-hero__thought-icon,
-.home-hero__thought-link:focus-visible .home-hero__thought-icon { background: var(--z-accent); }
-.home-hero__thought-link:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 3px; }
-
 /* низ баннера: CTA справа, без затемнения */
 .home-hero__bottom {
 	position: absolute;
@@ -1141,8 +1004,8 @@
 	.home-hero__thought { width: 200px; }
 	.home-hero__thought--1, .home-hero__thought--3 { left: 5%; }
 	.home-hero__thought--2, .home-hero__thought--4 { left: auto; right: 5%; }
-	.home-hero__thought-link { padding: 14px 40px 14px 14px; }
-	.home-hero__thought-icon { top: 16px; right: 14px; }
+	.z-hero-card { padding: 14px 40px 14px 14px; }
+	.z-hero-card__icon { top: 16px; right: 14px; }
 	.home-hero__bottom { flex-direction: row; padding: 24px; }
 }
 
@@ -1157,7 +1020,7 @@
 	}
 	.home-hero__thought,
 	.home-hero__thought--1, .home-hero__thought--2, .home-hero__thought--3, .home-hero__thought--4 { position: static; width: auto; }
-	.home-hero__thought-link { height: 100%; }
+	.z-hero-card { height: 100%; }
 	.home-hero__bottom { position: relative; padding: 0; }
 }
 /* телефон: фото квадратное, во всю ширину экрана, со скруглением; «мысли» наезжают на фото на ~половину высоты, ниже CTA */
@@ -1168,7 +1031,7 @@
 		margin-top: -60px; /* наезд на фото ≈ половина высоты карточки (с учётом gap 12px) */
 	}
 	/* белая карточка проекта (surface/island) с мягкой тенью — читается и на фото, и на белом фоне */
-	.home-hero__thought-link {
+	.z-hero-card {
 		gap: 8px;
 		padding: 12px;
 		border-color: transparent;
@@ -1177,9 +1040,9 @@
 		backdrop-filter: none;
 		box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 8px 24px -10px rgba(5, 30, 80, .22);
 	}
-	.home-hero__thought-title { padding-right: 24px; font-size: 14px; line-height: 16px; } /* место под иконку только у заголовка */
-	.home-hero__thought-text { font-size: 12px; line-height: 16px; }
-	.home-hero__thought-icon { top: 11px; right: 10px; }
+	.z-hero-card__title { padding-right: 24px; font-size: 14px; line-height: 16px; } /* место под иконку только у заголовка */
+	.z-hero-card__text { font-size: 12px; line-height: 16px; }
+	.z-hero-card__icon { top: 11px; right: 10px; }
 	.home-hero__bottom { flex-direction: column; align-items: stretch; }
 }
 
@@ -1633,35 +1496,6 @@
 	.home-furnish--v2 .home-furnish__list .home-furnish__item--1 .z-category__media { height: 240px; }
 }
 
-/* ---------- Карточки интерьеров: название окрашивается в цвет темы при наведении на карточку ---------- */
-.home-concept .home-concept__title a {
-	--z-a: var(--z-text-strong);
-	transition: color .3s var(--z-ease-drawer);
-}
-.home-concept:hover .home-concept__title a,
-.home-concept .home-concept__title a:focus-visible { --z-a: var(--z-accent); }
-
-/* отклик карточки: фото коротко «вздыхает», от сердца (правый верхний угол) расходится круглая волна цвета темы */
-.home-concept__media::after {
-	content: '';
-	position: absolute;
-	z-index: 1;
-	top: 34px;                 /* центр волны — центр кнопки избранного */
-	left: calc(100% - 34px);
-	width: 260%;
-	aspect-ratio: 1;
-	border-radius: 50%; corner-shape: round;
-	pointer-events: none;
-	background: radial-gradient(closest-side, rgba(232, 67, 48, 0) 58%, rgba(232, 67, 48, .42) 80%, rgba(232, 67, 48, .12) 92%, rgba(232, 67, 48, 0) 100%);
-	transform: translate(-50%, -50%) scale(0);
-	opacity: 0;
-}
-.home-concept:is(.is-saved, .is-unsaved) .home-concept__media { animation: z-fav-sigh .6s var(--z-ease-drawer); }
-.home-concept.is-saved .home-concept__media::after { animation: z-fav-glare .9s var(--z-ease-intro) .05s; }
-@media (prefers-reduced-motion: reduce) {
-	.home-concept:is(.is-saved, .is-unsaved) .home-concept__media, .home-concept.is-saved .home-concept__media::after { animation: none; }
-}
-
 /* ---------- «Как это работает»: вместо круглой play — стеклянная пилюля «Как работает система» по центру превью ---------- */
 .home-how__pill {
 	position: absolute;
@@ -1825,9 +1659,4 @@
 }
 
 /* ---------- Нажатие на карточки-ссылки (v10): медиа чуть сжимается, нажатие на «Избранное» карточку не трогает ---------- */
-.home-concept__media { transition: scale var(--z-dur-press) var(--z-ease-out); }
-.home-concept:not(:has(.z-fav:active)):active .home-concept__media { scale: .99; }
-/* к их переходам (фон и тень, 0.2 с) добавляем scale — длительность берётся та же по кругу списка */
-.home-hero__thought-link { transition-property: background-color, box-shadow, scale; }
-.home-hero__thought-link:active { scale: .98; }
 

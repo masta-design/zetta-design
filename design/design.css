@@ -1,0 +1,43 @@
+/* ZETTA — Интерьеры (заглавная раздела): стили страницы.
+   Подключать после shared/tokens.css, base.css, components.css.
+   Классы страницы — с префиксом dsn-, общие — z- (design/shared/README.md). Токены — только var(--z-*).
+   Каталог (ряды, карточки, широкий контейнер) — общий слой v23. Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
+
+/* ---------- Первый экран: без фото, крупный заголовок, растёт с шириной экрана ---------- */
+.dsn-hero { padding-top: 48px; }   /* как шапка вложенных разделов */
+.dsn-hero__inner {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 24px 32px;
+}
+.dsn-hero__text {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 1280px;
+}
+/* свой кегль страницы: 60 на 1440, 80 на 1920, не больше 96; на телефоне — 40 */
+.z-page .dsn-hero__title {
+	font-size: clamp(52px, 4.2vw, 96px);
+	line-height: 1.05;
+	letter-spacing: -0.045em;
+}
+
+/* ---------- Ссылки на разделы — под абзацем хиро, общие разделы-кнопки z-subnav (как на вложенных страницах) ---------- */
+.z-page .dsn-links { margin-top: 16px; } /* до абзаца 32: 16 (gap колонки) + 16 */
+
+/* первый ряд — с обычным отступом секции после хиро */
+.dsn-hero + .dsn-row { padding-top: var(--z-section); }
+
+
+/* =========================================================================
+   АДАПТИВ
+   ========================================================================= */
+
+@media (max-width: 767px) {
+	.dsn-hero { padding-top: 24px; }
+	.dsn-hero__inner { flex-direction: column; align-items: stretch; }
+	.dsn-hero__btn { width: 100%; }
+	.z-page .dsn-hero__title { font-size: 40px; line-height: 44px; letter-spacing: -0.04em; }
+}

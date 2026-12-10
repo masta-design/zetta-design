@@ -7,7 +7,11 @@
 		{ slug: 'center', title: 'Центр интерьерных решений' },
 		{ slug: 'studio', title: 'Дизайн-студия' },
 		{ slug: 'about', title: 'О ZETTA HOME' },
-		{ slug: 'repair', title: 'Ремонт' }
+		{ slug: 'repair', title: 'Ремонт' },
+		{ slug: 'design', title: 'Интерьеры' },
+		{ slug: 'ideas', title: 'Идеи интерьеров' },
+		{ slug: 'estimates', title: 'Интерьеры со сметой' },
+		{ slug: 'flats', title: 'Квартиры со сметой' }
 	];
 
 	var path = location.pathname;
