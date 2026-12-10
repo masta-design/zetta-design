@@ -628,7 +628,7 @@
 	</section>
 
 	<!-- ===================== КАК ВЫБИРАЕТСЯ ПОДРЯДЧИК ===================== -->
-	<section data-section="contractor" class="z-section home-contractor" id="home-contractor">
+	<section data-section="contractor" class="z-section z-auction home-contractor" id="home-contractor">
 		<div class="container z-grid">
 			<div class="z-split-head">
 				<div class="z-heading">
@@ -638,64 +638,64 @@
 				<p class="z-split-head__text z-text-md z-muted">Стоимость рассчитывается по&nbsp;единому заданию и&nbsp;прайсам на&nbsp;стандартные работы. На&nbsp;аукционе подрядчики могут предложить скидку.</p>
 			</div>
 
-			<!-- фото до/после покраски (2800×1200): курсор работает как валик — под ним проявляется покрашенная стена (home.js, data-home-paint).
+			<!-- фото до/после покраски (2800×1200): курсор работает как валик — под ним проявляется покрашенная стена (shared/js/z-paint.js, data-z-paint).
 			     На телефоне стена прокрашивается сама, когда блок появляется на экране. Поверх — блок ЦПР -->
-			<div class="home-contractor__media" data-home-paint data-after="images/after.jpg">
-				<img class="home-contractor__img" src="images/before.jpg" alt="Маляр красит стену в шалфейный цвет в светлой квартире на этапе чистовой отделки" width="2800" height="1200" loading="lazy">
-				<canvas class="home-contractor__paint" aria-hidden="true"></canvas>
-				<img class="home-contractor__roller" src="images/roll.webp" alt="" aria-hidden="true" width="164" height="212">
-				<a href="#" class="home-contractor__passport" aria-label="Цифровой паспорт ремонта: что входит">
-					<span class="home-contractor__passport-title">Цифровой паспорт ремонта</span>
-					<span class="home-contractor__passport-sub">Одна технология и&nbsp;состав работ<br>для&nbsp;всех участников</span>
-					<span class="home-contractor__passport-icon" aria-hidden="true"></span>
+			<div class="z-auction__media" data-z-paint data-after="../shared/media/paint-after.jpg">
+				<img class="z-auction__img" src="../shared/media/paint-before.jpg" alt="Маляр красит стену в шалфейный цвет в светлой квартире на этапе чистовой отделки" width="2800" height="1200" loading="lazy">
+				<canvas class="z-auction__paint" aria-hidden="true"></canvas>
+				<img class="z-auction__roller" src="../shared/media/paint-roller.webp" alt="" aria-hidden="true" width="164" height="212">
+				<a href="#" class="z-auction__passport" aria-label="Цифровой паспорт ремонта: что входит">
+					<span class="z-auction__passport-title">Цифровой паспорт ремонта</span>
+					<span class="z-auction__passport-sub">Одна технология и&nbsp;состав работ<br>для&nbsp;всех участников</span>
+					<span class="z-auction__passport-icon" aria-hidden="true"></span>
 				</a>
 			</div>
 
 			<!-- пример аукциона: заголовок H3, подпись и карточки компаний -->
-			<div class="home-offers home-offers--grid">
-				<div class="home-offers__head">
+			<div class="z-auction__offers">
+				<div class="z-auction__offers-head">
 					<h3 class="z-h3">Пример механики аукциона в&nbsp;личном кабинете</h3>
 					<p class="z-text-md z-muted">Сравнивайте стоимость, сроки, рейтинг и&nbsp;отзывы. Все предложения&nbsp;— на&nbsp;полный объём ремонта.</p>
 				</div>
 				<!-- статичный пример: кнопки и радиокнопки не кликаются. На десктопе 3 карточки целиком и 3 под градиентом, на телефоне и планшете — лента -->
-				<div class="home-bids">
-					<ul class="home-bids__list" aria-label="Пример предложений подрядчиков">
-						<li class="home-bid home-bid--active">
-							<p class="home-bid__name"><span class="home-bid__radio" aria-hidden="true"></span>«Профи Ремонт»</p>
-							<dl class="home-bid__info">
+				<div class="z-bids">
+					<ul class="z-bids__list" aria-label="Пример предложений подрядчиков">
+						<li class="z-bid z-bid--active">
+							<p class="z-bid__name"><span class="z-bid__radio" aria-hidden="true"></span>«Профи Ремонт»</p>
+							<dl class="z-bid__info">
 								<div><dt>Гарантия</dt><dd>18&nbsp;мес.</dd></div>
 								<div><dt>Опыт</dt><dd>9&nbsp;лет</dd></div>
 								<div><dt>Проектов</dt><dd>67</dd></div>
 								<div><dt>Сроки</dt><dd>01.05&nbsp;–&nbsp;01.07 (8&nbsp;недель)</dd></div>
 								<div><dt>Стоимость</dt><dd>548&nbsp;000&nbsp;₽</dd></div>
 							</dl>
-							<span class="z-btn z-btn--accent z-btn--sm home-bid__btn" aria-hidden="true">Связаться<img src="icons/tg-16.svg" alt="" width="16" height="16"></span>
+							<span class="z-btn z-btn--accent z-btn--sm z-bid__btn" aria-hidden="true">Связаться<img src="../shared/icons/tg-16.svg" alt="" width="16" height="16"></span>
 						</li>
-						<li class="home-bid">
-							<p class="home-bid__name"><span class="home-bid__radio" aria-hidden="true"></span>«СтройМастер»</p>
-							<dl class="home-bid__info">
+						<li class="z-bid">
+							<p class="z-bid__name"><span class="z-bid__radio" aria-hidden="true"></span>«СтройМастер»</p>
+							<dl class="z-bid__info">
 								<div><dt>Гарантия</dt><dd>24&nbsp;мес.</dd></div>
 								<div><dt>Опыт</dt><dd>12&nbsp;лет</dd></div>
 								<div><dt>Проектов</dt><dd>134</dd></div>
 								<div><dt>Сроки</dt><dd>15.05&nbsp;–&nbsp;24.07 (10&nbsp;недель)</dd></div>
 								<div><dt>Стоимость</dt><dd>592&nbsp;000&nbsp;₽</dd></div>
 							</dl>
-							<span class="z-btn z-btn--neutral z-btn--sm home-bid__btn" aria-hidden="true">Посмотреть КП</span>
+							<span class="z-btn z-btn--neutral z-btn--sm z-bid__btn" aria-hidden="true">Посмотреть КП</span>
 						</li>
-						<li class="home-bid">
-							<p class="home-bid__name"><span class="home-bid__radio" aria-hidden="true"></span>«АртБилд»</p>
-							<dl class="home-bid__info">
+						<li class="z-bid">
+							<p class="z-bid__name"><span class="z-bid__radio" aria-hidden="true"></span>«АртБилд»</p>
+							<dl class="z-bid__info">
 								<div><dt>Гарантия</dt><dd>12&nbsp;мес.</dd></div>
 								<div><dt>Опыт</dt><dd>6&nbsp;лет</dd></div>
 								<div><dt>Проектов</dt><dd>41</dd></div>
 								<div><dt>Сроки</dt><dd>01.06&nbsp;–&nbsp;27.07 (8&nbsp;недель)</dd></div>
 								<div><dt>Стоимость</dt><dd>571&nbsp;000&nbsp;₽</dd></div>
 							</dl>
-							<span class="z-btn z-btn--neutral z-btn--sm home-bid__btn" aria-hidden="true">Посмотреть КП</span>
+							<span class="z-btn z-btn--neutral z-btn--sm z-bid__btn" aria-hidden="true">Посмотреть КП</span>
 						</li>
-						<li class="home-bid">
-							<p class="home-bid__name"><span class="home-bid__radio" aria-hidden="true"></span>«РемМастер+»</p>
-							<dl class="home-bid__info">
+						<li class="z-bid">
+							<p class="z-bid__name"><span class="z-bid__radio" aria-hidden="true"></span>«РемМастер+»</p>
+							<dl class="z-bid__info">
 								<div><dt>Гарантия</dt><dd>36&nbsp;мес.</dd></div>
 								<div><dt>Опыт</dt><dd>18&nbsp;лет</dd></div>
 								<div><dt>Проектов</dt><dd>287</dd></div>
@@ -703,9 +703,9 @@
 								<div><dt>Стоимость</dt><dd>1&nbsp;240&nbsp;000&nbsp;₽</dd></div>
 							</dl>
 						</li>
-						<li class="home-bid">
-							<p class="home-bid__name"><span class="home-bid__radio" aria-hidden="true"></span>«ДомСтрой»</p>
-							<dl class="home-bid__info">
+						<li class="z-bid">
+							<p class="z-bid__name"><span class="z-bid__radio" aria-hidden="true"></span>«ДомСтрой»</p>
+							<dl class="z-bid__info">
 								<div><dt>Гарантия</dt><dd>18&nbsp;мес.</dd></div>
 								<div><dt>Опыт</dt><dd>7&nbsp;лет</dd></div>
 								<div><dt>Проектов</dt><dd>89</dd></div>
@@ -713,9 +713,9 @@
 								<div><dt>Стоимость</dt><dd>615&nbsp;000&nbsp;₽</dd></div>
 							</dl>
 						</li>
-						<li class="home-bid">
-							<p class="home-bid__name"><span class="home-bid__radio" aria-hidden="true"></span>«МастерКоманда»</p>
-							<dl class="home-bid__info">
+						<li class="z-bid">
+							<p class="z-bid__name"><span class="z-bid__radio" aria-hidden="true"></span>«МастерКоманда»</p>
+							<dl class="z-bid__info">
 								<div><dt>Гарантия</dt><dd>24&nbsp;мес.</dd></div>
 								<div><dt>Опыт</dt><dd>10&nbsp;лет</dd></div>
 								<div><dt>Проектов</dt><dd>112</dd></div>
@@ -742,40 +742,40 @@
 			</div>
 
 			<!-- v2: сравнение — колонка «С ZETTA HOME» единой белой панелью -->
-			<div class="home-vs" role="table" aria-label="Обычно или с ZETTA HOME">
-				<div class="home-vs__row home-vs__row--head" role="row">
-					<span class="home-vs__label" role="columnheader"><span class="z-visually-hidden">Критерий</span></span>
-					<div class="home-vs__self" role="columnheader">
+			<div class="z-vs" role="table" aria-label="Обычно или с ZETTA HOME">
+				<div class="z-vs__row z-vs__row--head" role="row">
+					<span class="z-vs__label" role="columnheader"><span class="z-visually-hidden">Критерий</span></span>
+					<div class="z-vs__self" role="columnheader">
 						<span class="z-h3">Обычно</span>
 					</div>
-					<div class="home-vs__zetta" role="columnheader">
-						<img class="home-vs__logo" src="icons/logo-zetta-home-dark.svg" alt="ZETTA HOME" width="250" height="42">
+					<div class="z-vs__zetta" role="columnheader">
+						<img class="z-vs__logo" src="../shared/icons/logo-zetta-home-dark.svg" alt="ZETTA HOME" width="250" height="42">
 					</div>
 				</div>
-				<div class="home-vs__row" role="row">
-					<span class="home-vs__label" role="rowheader">Цена</span>
-					<p class="home-vs__self" role="cell">Стоимость меняется в&nbsp;процессе, зависит от&nbsp;скрытых работ и&nbsp;растёт до&nbsp;последнего дня</p>
-					<p class="home-vs__zetta" role="cell">Прозрачная структура стоимости и&nbsp;понятный диапазон бюджета до&nbsp;старта, не&nbsp;меняется после заключения договора</p>
+				<div class="z-vs__row" role="row">
+					<span class="z-vs__label" role="rowheader">Цена</span>
+					<p class="z-vs__self" role="cell">Стоимость меняется в&nbsp;процессе, зависит от&nbsp;скрытых работ и&nbsp;растёт до&nbsp;последнего дня</p>
+					<p class="z-vs__zetta" role="cell">Прозрачная структура стоимости и&nbsp;понятный диапазон бюджета до&nbsp;старта, не&nbsp;меняется после заключения договора</p>
 				</div>
-				<div class="home-vs__row" role="row">
-					<span class="home-vs__label" role="rowheader">Подрядчики</span>
-					<p class="home-vs__self" role="cell">Ищете бригаду через знакомых или наугад. Разные подрядчики, разные правила и&nbsp;непрозрачное качество</p>
-					<p class="home-vs__zetta" role="cell">Подрядчики сами конкурируют за&nbsp;ваш проект, работают по&nbsp;единым технологиям и&nbsp;конкурируют честно</p>
+				<div class="z-vs__row" role="row">
+					<span class="z-vs__label" role="rowheader">Подрядчики</span>
+					<p class="z-vs__self" role="cell">Ищете бригаду через знакомых или наугад. Разные подрядчики, разные правила и&nbsp;непрозрачное качество</p>
+					<p class="z-vs__zetta" role="cell">Подрядчики сами конкурируют за&nbsp;ваш проект, работают по&nbsp;единым технологиям и&nbsp;конкурируют честно</p>
 				</div>
-				<div class="home-vs__row" role="row">
-					<span class="home-vs__label" role="rowheader">Материалы и&nbsp;мебель</span>
-					<p class="home-vs__self" role="cell">Слишком много решений без&nbsp;понимания совместимости и&nbsp;результата. Недели, потраченные на&nbsp;магазины и&nbsp;поиск</p>
-					<p class="home-vs__zetta" role="cell">Система предлагает совместимые решения под&nbsp;ваш проект. Отделка, мебель и&nbsp;декор подбираются за&nbsp;один визит в&nbsp;Центр</p>
+				<div class="z-vs__row" role="row">
+					<span class="z-vs__label" role="rowheader">Материалы и&nbsp;мебель</span>
+					<p class="z-vs__self" role="cell">Слишком много решений без&nbsp;понимания совместимости и&nbsp;результата. Недели, потраченные на&nbsp;магазины и&nbsp;поиск</p>
+					<p class="z-vs__zetta" role="cell">Система предлагает совместимые решения под&nbsp;ваш проект. Отделка, мебель и&nbsp;декор подбираются за&nbsp;один визит в&nbsp;Центр</p>
 				</div>
-				<div class="home-vs__row" role="row">
-					<span class="home-vs__label" role="rowheader">Реализация</span>
-					<p class="home-vs__self" role="cell">Результат зависит от&nbsp;человеческого фактора и&nbsp;ручного управления</p>
-					<p class="home-vs__zetta" role="cell">Система использует проверенные сценарии реализации и&nbsp;единые правила работы</p>
+				<div class="z-vs__row" role="row">
+					<span class="z-vs__label" role="rowheader">Реализация</span>
+					<p class="z-vs__self" role="cell">Результат зависит от&nbsp;человеческого фактора и&nbsp;ручного управления</p>
+					<p class="z-vs__zetta" role="cell">Система использует проверенные сценарии реализации и&nbsp;единые правила работы</p>
 				</div>
-				<div class="home-vs__row home-vs__row--last" role="row">
-					<span class="home-vs__label" role="rowheader">Контроль</span>
-					<p class="home-vs__self" role="cell">Проблемы обнаруживаются слишком поздно</p>
-					<p class="home-vs__zetta" role="cell">Каждый этап фиксируется и&nbsp;проверяется внутри системы</p>
+				<div class="z-vs__row z-vs__row--last" role="row">
+					<span class="z-vs__label" role="rowheader">Контроль</span>
+					<p class="z-vs__self" role="cell">Проблемы обнаруживаются слишком поздно</p>
+					<p class="z-vs__zetta" role="cell">Каждый этап фиксируется и&nbsp;проверяется внутри системы</p>
 				</div>
 			</div>
 		</div>
@@ -798,13 +798,13 @@
 	<!-- ===================== ЛИЧНЫЙ КАБИНЕТ ===================== -->
 	<section data-section="manage" class="z-section z-section--pt0 home-manage home-manage--v2" id="home-manage">
 		<div class="container">
-			<div class="home-manage__inner z-grid">
-				<div class="home-manage__text">
+			<div class="home-manage__inner z-grid z-showcase">
+				<div class="z-showcase__text">
 					<div class="z-heading">
 						<p class="z-eyebrow">Управление проектом</p>
 						<h2 class="z-h2">Личный кабинет.<br>Весь проект перед вами.</h2>
 					</div>
-					<div class="home-manage__body">
+					<div class="z-showcase__body">
 						<p class="z-text-md z-muted">Сроки, закупки, документы и&nbsp;ход ремонта&nbsp;— в&nbsp;одном месте</p>
 						<ul class="home-features">
 							<li class="home-features__item"><span class="home-features__icon home-features__icon--calendar" aria-hidden="true"></span><span class="home-features__text"><strong>Понятно, что и&nbsp;когда происходит</strong><span class="z-muted">Этапы проекта, сроки закупок и&nbsp;ближайшие действия.</span></span></li>
@@ -813,7 +813,7 @@
 						</ul>
 					</div>
 				</div>
-				<figure class="home-manage__demo">
+				<figure class="z-showcase__media">
 					<!-- Демо интерфейса ЛК: вкладки переключаются (home.js, data-home-lk), кнопки внутри — иллюстрация -->
 					<div class="home-lk home-window" data-home-lk>
 						<div class="home-lk__head">
@@ -989,6 +989,7 @@
 <script src="../shared/js/z-fav.js" defer></script>
 <script src="../shared/js/z-dots.js" defer></script>
 <script src="../shared/js/z-gallery.js" defer></script>
+<script src="../shared/js/z-paint.js" defer></script>
 <!-- preview-only -->
 <!-- временная навигация по страницам макета -->
 <script src="../preview/nav.js" defer></script>

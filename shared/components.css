@@ -1966,3 +1966,564 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	align-items: flex-start;
 	gap: 24px;
 }
+
+/* =========================================================================
+   v20 — блоки, вынесенные для страницы «Ремонт»
+   ========================================================================= */
+
+/* ---------- Видео слева от рассказа (z-story__media): «О ZETTA HOME» why, «Ремонт» contract ----------
+   Видео z-speaker в колонках 1–5, подпись под ним по центру; текст справа — .z-story__content.
+   Секции — класс z-story: на планшете текст на всю ширину, видео 7 колонок; на телефоне всё в столбик. */
+.z-story__media {
+	grid-column: 1 / span 5;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.z-story__caption { text-align: center; }
+
+/* ---------- Роли / этапы с номерами (z-roles): «О ZETTA HOME» roles, «Ремонт» prep и pay ----------
+   Шапка слева (колонки 1–5) держится при прокрутке, справа (7–12) — список с номерами 01., 02. …
+   В шапке может быть видео z-speaker (.z-roles__media) — меньше, чем в рассказе z-story. */
+.z-roles__head {
+	grid-column: 1 / span 5;
+	align-self: start;
+	position: sticky;
+	top: calc(var(--z-sticky-top, 0px) + 32px);
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+.z-roles__media {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: min(320px, 100%);
+	margin-top: 16px;
+}
+.z-roles__caption { text-align: center; }
+.z-roles__list {
+	grid-column: 7 / span 6;
+	display: flex;
+	flex-direction: column;
+	gap: 56px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.z-role {
+	display: flex;
+	gap: 24px;
+}
+.z-role::before { display: none; }
+.z-role__num {
+	flex: none;
+	width: 56px;
+	color: var(--z-text-weak);
+}
+.z-role__body {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.z-role__body > a { align-self: flex-start; } /* ссылка — по ширине текста */
+
+/* ---------- Текст и демо рядом (z-showcase): главная manage, «Ремонт» cpr и wiki ----------
+   Текст в колонках 1–5, демо или иллюстрация — 7–12 с подписью по центру. */
+.z-showcase {
+	row-gap: 48px;
+}
+.z-showcase__text {
+	grid-column: 1 / span 5;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+.z-showcase__body {
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+}
+.z-showcase__media {
+	grid-column: 7 / span 6;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	text-align: center;
+}
+
+/* ---------- Аукцион подрядчиков (z-auction): главная contractor, «Ремонт» contractor ----------
+   Широкое фото покраски (js/z-paint.js, data-z-paint): курсор-валик красит стену, на таче — сама.
+   Поверх фото — карточка-ссылка ЦПР. Ниже — пример аукциона: карточки компаний z-bid (статичное демо). */
+.z-auction .z-grid { row-gap: 48px; }
+.z-auction .z-split-head { padding-bottom: 0; } /* до фото — 48 */
+.z-auction__media {
+	position: relative;
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 2800 / 1182;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	overflow: hidden;
+	background: var(--z-bg-gray);
+}
+.z-auction__img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 50%;
+}
+.z-auction__paint {
+	position: absolute;
+	top: 0;
+	left: 0;
+	pointer-events: none;
+}
+.z-auction__roller {
+	position: absolute;
+	z-index: 2;
+	top: 0;
+	left: 0;
+	height: auto;
+	transform-origin: 50% 11.8%; /* центр барабана */
+	opacity: 0;
+	pointer-events: none;
+	filter: drop-shadow(0 6px 10px rgba(5, 30, 80, .25));
+	transition: opacity .2s;
+	will-change: transform;
+}
+.z-auction__media.is-rolling .z-auction__roller { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+	.z-auction__media[data-z-paint].is-rolling { cursor: none; }
+	.z-auction__media[data-z-paint].is-rolling .z-auction__passport { cursor: pointer; }
+}
+@media (hover: none), (pointer: coarse) {
+	.z-auction__roller { display: none; }
+}
+/* карточка ЦПР поверх фото — светлое стекло, как «мысли» в хиро главной */
+.z-auction__passport {
+	--z-a: var(--z-text-strong);
+	position: absolute;
+	z-index: 3; /* выше валика (z-index: 2) */
+	left: 32px;
+	bottom: 32px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	width: max-content;
+	max-width: calc(100% - 64px);
+	padding: 16px 48px 16px 16px; /* справа — место под стрелку */
+	border: 1px solid rgba(255, 255, 255, .5);
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: rgba(242, 243, 245, .82);
+	-webkit-backdrop-filter: blur(24px) saturate(1.4);
+	backdrop-filter: blur(24px) saturate(1.4);
+	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 12px 32px -16px rgba(5, 30, 80, .24);
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color var(--z-dur-ui) ease, box-shadow var(--z-dur-ui) ease;
+	transition-property: background-color, box-shadow, scale; /* нажатие — scale, длительность та же */
+}
+.z-auction__passport:active { scale: .98; }
+.z-auction__passport-icon {
+	position: absolute;
+	top: 18px;
+	right: 16px;
+	width: 20px;
+	height: 20px;
+	background: var(--z-text-medium);
+	-webkit-mask: url(icons/arrow-circle-down-solid.svg) center / 20px 20px no-repeat;
+	mask: url(icons/arrow-circle-down-solid.svg) center / 20px 20px no-repeat;
+	rotate: -90deg;
+	transition: background-color var(--z-dur-ui) ease;
+}
+.z-auction__passport:hover,
+.z-auction__passport:focus-visible {
+	background: rgba(255, 255, 255, .94);
+	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 18px 40px -16px rgba(5, 30, 80, .3);
+}
+.z-auction__passport:hover .z-auction__passport-title,
+.z-auction__passport:focus-visible .z-auction__passport-title { color: var(--z-accent); }
+.z-auction__passport:hover .z-auction__passport-icon,
+.z-auction__passport:focus-visible .z-auction__passport-icon { background: var(--z-accent); }
+.z-auction__passport:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 3px; }
+.z-auction__passport-title {
+	transition: color var(--z-dur-ui) ease;
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 600;
+	color: var(--z-text-strong);
+}
+.z-auction__passport-sub {
+	font-size: 14px;
+	line-height: 16px;
+	font-weight: 500;
+	color: rgba(2, 18, 45, .72);
+}
+/* пример аукциона: заголовок и подпись над карточками */
+.z-auction__offers {
+	grid-column: 1 / -1;
+	align-self: start;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.z-auction__offers-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; } /* с gap — 32 до карточек */
+
+/* карточки компаний: 3 колонки, второй ряд обрезан на 96px и уходит под белый градиент */
+.z-bids { position: relative; }
+.z-bids__list {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-rows: auto 96px;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	overflow: hidden;
+}
+.z-bids::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 128px;
+	pointer-events: none;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .036) 13%, rgba(255, 255, 255, .147) 27%, rgba(255, 255, 255, .332) 40%, rgba(255, 255, 255, .557) 53%, rgba(255, 255, 255, .768) 67%, rgba(255, 255, 255, .918) 80%, rgba(255, 255, 255, .991) 93%, #fff 100%);
+}
+.z-bid {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+	align-self: start;
+	min-width: 0;
+	padding: 24px;
+	border: 1px solid var(--z-border-weak);
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-surface-island);
+}
+.z-bid:nth-child(-n+3) { align-self: stretch; } /* первый ряд — одной высоты, кнопки по низу */
+.z-bid--active {
+	border-color: transparent;
+	background: var(--z-surface-neutral);
+}
+.z-page .z-bid__name {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 -12px; /* до списка — 12px */
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 600;
+	color: var(--z-text-strong);
+}
+.z-bid__radio {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	border: 1px solid var(--z-border-default);
+	border-radius: 50%; corner-shape: round;
+	background: #fff center / 16px 16px no-repeat;
+}
+.z-bid--active .z-bid__radio {
+	border-color: var(--z-accent);
+	background-color: var(--z-accent);
+	background-image: url(icons/check.svg);
+}
+.z-bid__info {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+	margin: 0;
+	font-size: 14px;
+	line-height: 16px;
+}
+.z-bid__info > div { display: flex; gap: 8px; }
+.z-bid__info dt { flex: none; width: 76px; color: var(--z-text-medium); }
+.z-bid__info dd { flex: 1 1 0; min-width: 0; margin: 0; font-weight: 600; color: var(--z-text-strong); }
+/* кнопки — .z-btn--sm, статичные (демо) */
+.z-bid__btn {
+	min-width: 138px;
+	pointer-events: none;
+	margin-top: auto; /* по нижней границе карточки */
+}
+.z-bid__btn.z-btn--accent { min-width: 124px; }
+
+/* ---------- Таблица «Обычно / ZETTA HOME» (z-vs): главная repair, «Ремонт» compare ----------
+   Строка: подпись 1–2, «Обычно» 3–7 (обводка, крестик), ZETTA HOME 8–12 (серая карточка, галочка). */
+.z-vs {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.z-vs__row {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: var(--z-gap);
+}
+.z-vs__label { grid-column: 1 / span 2; padding-top: 17px; color: var(--z-text-medium); } /* вровень с первой строкой ячеек */
+.z-vs__self { grid-column: 3 / span 5; }
+.z-vs__zetta { grid-column: 8 / span 5; }
+.z-vs__self,
+.z-vs__zetta {
+	padding: 16px 20px;
+	border-radius: calc(16px * var(--z-rk, 1));
+}
+.z-vs__self {
+	border: 1px solid var(--z-border-weak);
+	color: var(--z-text-medium);
+}
+.z-vs__zetta {
+	border: 1px solid transparent; /* та же высота, что у блоков с обводкой */
+	background: var(--z-bg-gray);
+	color: var(--z-text-strong);
+}
+.z-vs__row--head .z-vs__self,
+.z-vs__row--head .z-vs__zetta {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.z-vs__row--head .z-vs__self { border-color: transparent; }
+.z-vs__row--head .z-vs__self .z-h3 { color: var(--z-text-strong); }
+.z-vs__row--head .z-vs__zetta {
+	border-color: transparent;
+	background: transparent;
+}
+.z-vs__logo {
+	display: block;
+	width: 166px; /* высота ~28px — по строке заголовка 32px */
+	height: auto;
+	margin: 2px 0;
+}
+.z-vs__row:not(.z-vs__row--head) .z-vs__self,
+.z-vs__row:not(.z-vs__row--head) .z-vs__zetta {
+	padding-left: 48px;
+	background-repeat: no-repeat;
+	background-position: 20px 18px; /* по центру первой строки текста */
+	background-size: 16px 16px;
+}
+.z-vs__row:not(.z-vs__row--head) .z-vs__self { background-image: url(icons/vs-cross.svg); }
+.z-vs__row:not(.z-vs__row--head) .z-vs__zetta { background-image: url(icons/vs-check.svg); }
+
+/* ---------- Условия и доп. услуги (z-terms): Студия terms, «Ремонт» services ----------
+   Слева (1–5) заголовок и тексты, справа (7–12) список услуг с ценами — белые островки (секция серая). */
+.z-terms__head { grid-column: 1 / span 5; }
+.z-page .z-terms__head .z-text-md { margin-top: 16px; }
+.z-page .z-terms__head .z-h2 + .z-text-md { margin-top: 24px; }
+.z-page .z-terms__head .z-btn { margin-top: 40px; }
+.z-terms__extra { grid-column: 7 / span 6; }
+.z-page .z-prices {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 24px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.z-page .z-prices:first-child { margin-top: 0; }
+.z-page .z-prices__row {
+	display: flex;
+	justify-content: space-between;
+	gap: 24px;
+	margin: 0;
+	padding: 20px 24px;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-surface-island);
+	font-size: 16px;
+	line-height: 24px;
+}
+.z-prices__row::before { content: none; }
+.z-prices__row > span > span { display: block; margin-top: 2px; }
+.z-prices__price { flex: none; text-align: right; white-space: nowrap; }
+
+/* ---------- Зачёт стоимости (z-credit): крупная цифра «50%» и текст, без подложки — Студия plans, «Ремонт» offset ----------
+   Колонки 2–11 сетки (subgrid): цифра 4 колонки, текст 6. Отступ сверху задаёт страница. */
+.z-credit {
+	grid-column: 2 / span 10;
+	display: grid;
+	grid-template-columns: subgrid;
+	column-gap: 32px; /* от «50%» до текста */
+	align-items: start;
+}
+/* цифра — свой крупный размер только для этого блока (~180px на 1440, не меньше 112px) */
+.z-page .z-credit__value {
+	grid-column: span 4;
+	font-size: clamp(112px, 12.5vw, 180px);
+	line-height: .85;
+	font-weight: 400;
+	letter-spacing: -0.07em;
+	font-variant-numeric: tabular-nums;
+	color: var(--z-accent);
+	text-align: right; /* ближе к тексту и к центру секции */
+	white-space: nowrap;
+}
+.z-credit__value span { font-size: .5em; letter-spacing: -0.03em; vertical-align: .62em; }
+.z-credit__text { grid-column: span 6; }
+.z-page .z-credit__text .z-text-md { margin-top: 12px; }
+
+/* ---------- Команда в плашке (z-team): Центр team, «Ремонт» team ----------
+   Плашка с обводкой без заливки: слева медиа (1–5), справа текст по центру между медиа и краем плашки. */
+.z-team {
+	align-items: center;
+	background: none;
+	border: 1px solid var(--z-border-weak);
+}
+.z-team__media {
+	grid-column: 1 / span 5;
+	align-self: start; /* ниже текста справа — прижато к его верху */
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: calc(12px * var(--z-rk, 1));
+}
+/* текст по центру между правым краем медиа и правым краем плашки: область расширена на отступ плашки и зазор колонок */
+.z-team .z-plaque__body {
+	grid-column: 6 / -1;
+	justify-self: center;
+	width: min(560px, 100%);
+	margin: 0 -48px 0 calc(-1 * var(--z-gap));
+}
+.z-team__head {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.z-team__item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.z-team__title {
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 600;
+}
+
+/* ---------- адаптив блоков v20 ---------- */
+@media (max-width: 1023px) {
+	.z-story .z-grid { row-gap: var(--z-stack); }
+	.z-story .z-story__content { grid-column: 1 / -1; }
+	.z-story .z-story__media { grid-column: 1 / span 7; }
+
+	.z-roles .z-grid { row-gap: var(--z-stack); }
+	.z-roles__head,
+	.z-roles__list { grid-column: 1 / -1; }
+	.z-roles__head { position: static; }
+	.z-roles__list { gap: 40px; }
+
+	.z-showcase__text,
+	.z-showcase__media { grid-column: 1 / -1; }
+	.z-showcase__media { max-width: 640px; }
+
+	.z-auction__passport { left: 24px; bottom: 24px; }
+	/* лента карточек со снапом, все 6 целиком, без градиента */
+	.z-bids::after { display: none; }
+	.z-page .z-bids__list {
+		display: flex;
+		margin: 0 -16px;
+		padding: 0 16px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding-left: 16px;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+	.z-bids__list::-webkit-scrollbar { display: none; }
+	.z-bid {
+		flex: 0 0 300px;
+		align-self: stretch;
+		scroll-snap-align: start;
+	}
+
+	.z-vs__label { grid-column: 1 / -1; padding: 8px 0 8px; }
+	.z-vs__row--head .z-vs__label { display: none; }
+	.z-vs__self { grid-column: 1 / span 6; }
+	.z-vs__zetta { grid-column: 7 / span 6; }
+
+	.z-terms__head, .z-terms__extra { grid-column: 1 / -1; }
+	.z-terms__extra { margin-top: 40px; }
+
+	.z-credit { grid-column: 1 / -1; }
+	.z-page .z-credit__value { grid-column: 1 / span 5; }
+	.z-credit__text { grid-column: 6 / -1; }
+
+	.z-team__media { grid-column: 1 / -1; }
+	.z-team .z-plaque__body { grid-column: 1 / -1; justify-self: stretch; width: auto; margin: 0; }
+}
+
+@media (max-width: 767px) {
+	.z-story .z-story__media { grid-column: 1 / -1; }
+
+	.z-role { gap: 16px; }
+	.z-role__num { width: 40px; }
+
+	.z-showcase { row-gap: var(--z-stack); }
+
+	.z-auction .z-grid { row-gap: var(--z-stack); }
+	/* фото до краёв экрана, карточка ЦПР — под фото с наездом (иначе закрыла бы маляра) */
+	.z-auction__media { display: block; aspect-ratio: auto; overflow: visible; background: none; }
+	.z-auction__img {
+		position: relative;
+		inset: auto;
+		width: calc(100% + 32px);
+		max-width: none;
+		margin: 0 -16px;
+		height: auto;
+		aspect-ratio: 1 / 1;
+		border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+		object-position: 78% 50%; /* кадр 1:1 — по маляру и покрашенной полосе */
+	}
+	.z-auction__media .z-auction__paint { left: -16px; } /* холст покраски — ровно поверх фото */
+	.z-auction__passport {
+		position: relative;
+		left: auto;
+		bottom: auto;
+		width: auto;
+		max-width: none;
+		margin-top: -42px;
+		padding: 12px 44px 12px 14px;
+		border-color: transparent;
+		background: var(--z-surface-island);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 8px 24px -10px rgba(5, 30, 80, .22);
+	}
+	.z-auction__passport-icon { top: 14px; right: 12px; }
+	.z-bid { flex-basis: 82%; }
+
+	/* таблица: шапка скрыта, в каждой строке — подпись, «Обычно», карточка ZETTA */
+	.z-vs__row--head { display: none; }
+	.z-vs { gap: 16px; }
+	.z-vs__row { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+	.z-vs__label, .z-vs__self, .z-vs__zetta { grid-column: 1 / -1 !important; }
+	.z-vs__label { padding: 0 0 4px; font-weight: 500; color: var(--z-text-strong); }
+	.z-vs__self::before, .z-vs__zetta::before {
+		display: block;
+		margin-bottom: 2px;
+		font-size: 12px;
+		line-height: 16px;
+		font-weight: 500;
+		text-transform: uppercase;
+	}
+	.z-vs__self::before { content: 'Обычно'; color: var(--z-text-weak); }
+	.z-vs__zetta::before { content: 'ZETTA HOME'; color: var(--z-accent); }
+	.z-vs__row:not(.z-vs__row--head) .z-vs__self,
+	.z-vs__row:not(.z-vs__row--head) .z-vs__zetta { padding-left: 44px; background-position: 16px 36px; }
+
+	.z-credit { display: block; }
+	.z-page .z-credit__value { margin-bottom: 24px; text-align: left; }
+
+	.z-page .z-prices__row { flex-direction: column; gap: 4px; padding: 16px; }
+	.z-prices__price { text-align: left; white-space: normal; }
+}

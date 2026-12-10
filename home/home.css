@@ -681,12 +681,6 @@
 }
 .home-auction__passport-title { font-weight: 600; }
 
-.home-offers {
-	grid-column: 7 / span 4;
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
-}
 .home-offers__list {
 	display: flex;
 	flex-direction: column;
@@ -722,22 +716,6 @@
    ЛИЧНЫЙ КАБИНЕТ
    ========================================================================= */
 
-.home-manage__inner {
-	padding-top: var(--z-section);
-	border-top: 1px solid var(--z-border-weak);
-	row-gap: 48px;
-}
-.home-manage__text {
-	grid-column: 1 / span 5;
-	display: flex;
-	flex-direction: column;
-	gap: 24px;
-}
-.home-manage__body {
-	display: flex;
-	flex-direction: column;
-	gap: 32px;
-}
 .home-features {
 	display: flex;
 	flex-direction: column;
@@ -749,13 +727,6 @@
 	gap: 4px;
 }
 .home-features strong { font-weight: 600; }
-.home-manage__demo {
-	grid-column: 8 / span 5;
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-	text-align: center;
-}
 .home-lk {
 	padding: 32px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
@@ -889,7 +860,6 @@
 	.home-visit__main, .home-visit__side,
 	.home-calc__params, .home-calc__result,
 	.home-repair__intro, .home-repair__img,
-	.home-manage__text, .home-manage__demo,
 	.z-faq__intro, .z-faq__list,
 	.z-split-head > .z-heading, .z-split-head__text {
 		grid-column: 1 / -1;
@@ -947,9 +917,7 @@
 	.home-compare__head > .home-compare__zetta { grid-column: 7 / span 6; padding-left: 8px; }
 	.home-compare__card > .home-compare__zetta { padding-left: 8px; }
 	.home-auction { grid-column: 1 / span 6; }
-	.home-offers { grid-column: 7 / span 6; }
 
-	.home-manage__demo { max-width: 640px; }
 
 	.home-about__fact,
 	.home-about__text { grid-column: 1 / span 7; }
@@ -1026,7 +994,6 @@
 	.home-compare__card > .home-compare__self::before { content: 'Самостоятельно'; color: var(--z-text-weak); }
 	.home-compare__card > .home-compare__zetta::before { content: 'С ZETTA HOME'; color: var(--z-accent); }
 
-	.home-manage .z-grid,
 	.home-about .z-grid,
 	.z-faq .z-grid { row-gap: var(--z-stack); }
 	.home-lk { padding: 20px 16px; }
@@ -1222,11 +1189,7 @@
 
 /* Подпись главы над шагом «Как это работает» */
 
-/* ЛК: верхняя линия больше не нужна — главу отмечает метка */
-.home-manage--v2 .home-manage__inner {
-	padding-top: 0;
-	border-top: 0;
-}
+
 
 /* ---------- Запись в Центр: контакты + большая карта ---------- */
 
@@ -1440,71 +1403,8 @@
 }
 .home-picks__list .home-mini:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 
-/* ---------- Ремонт: сравнение и аукцион ----------
-   Сетка строк: подпись 1–2, «Самостоятельно» 3–7, «С ZETTA HOME» 8–12.
-   Строки разделены зазором 8px. «Самостоятельно» — прозрачные блоки с лёгкой обводкой,
-   «С ZETTA HOME» — карточки в цвет темы со светлым текстом. */
+/* Таблица «Обычно / ZETTA HOME» — shared z-vs; раскладка ЛК «текст + демо» — shared z-showcase (v20) */
 
-.home-vs {
-	grid-column: 1 / -1;
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-}
-.home-vs__row {
-	display: grid;
-	grid-template-columns: repeat(12, minmax(0, 1fr));
-	column-gap: var(--z-gap);
-}
-.home-vs__label { grid-column: 1 / span 2; padding-top: 17px; color: var(--z-text-medium); } /* вровень с первой строкой ячеек */
-.home-vs__self { grid-column: 3 / span 5; }
-.home-vs__zetta { grid-column: 8 / span 5; }
-
-.home-vs__self,
-.home-vs__zetta {
-	padding: 16px 20px;
-	border-radius: calc(16px * var(--z-rk, 1));
-}
-.home-vs__self {
-	border: 1px solid var(--z-border-weak);
-	color: var(--z-text-medium);
-}
-.home-vs__zetta {
-	border: 1px solid transparent; /* та же высота, что у блоков с обводкой */
-	background: var(--z-bg-gray);
-	color: var(--z-text-strong);
-}
-
-/* шапка: «Обычно» без обводки, ZETTA HOME — логотип */
-.home-vs__row--head .home-vs__self,
-.home-vs__row--head .home-vs__zetta {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-}
-.home-vs__row--head .home-vs__self { border-color: transparent; }
-.home-vs__row--head .home-vs__self .z-h3 { color: var(--z-text-strong); }
-/* заголовок ZETTA — без фона, как «Самостоятельно»; вместо текста логотип */
-.home-vs__row--head .home-vs__zetta {
-	border-color: transparent;
-	background: transparent;
-}
-.home-vs__logo {
-	display: block;
-	width: 166px; /* высота ~28px — по строке заголовка 32px */
-	height: auto;
-	margin: 2px 0;
-}
-
-.home-offers--grid {
-	grid-column: 1 / -1;
-	align-self: start;
-	gap: 16px;
-}
-
-/* ---------- Личный кабинет: глава на сером фоне (.z-chapter--gray) + живой макет ---------- */
-
-.home-manage--v2 .home-manage__demo { grid-column: 7 / span 6; }
 /* больше воздуха в списке преимуществ под заголовком */
 .home-manage--v2 .home-features { gap: 28px; }
 .home-manage--v2 .home-features li { gap: 6px; }
@@ -1682,13 +1582,6 @@
    ========================================================================= */
 
 @media (max-width: 1023px) {
-	.home-vs__label { grid-column: 1 / -1; padding: 8px 0 8px; }
-	.home-vs__row--head .home-vs__label { display: none; }
-	.home-vs__self { grid-column: 1 / span 6; }
-	.home-vs__zetta { grid-column: 7 / span 6; }
-
-	.home-manage--v2 .home-manage__demo { grid-column: 1 / -1; max-width: 640px; }
-
 	.home-about2__content { grid-column: 6 / span 7; }
 
 
@@ -1710,23 +1603,6 @@
 	.home-place__map { min-height: 320px; }
 	.home-place__route { left: 12px; bottom: 28px; } /* над подписью OSM */
 	.home-place__info > div { grid-template-columns: 110px minmax(0, 1fr); }
-
-	/* Сравнение: шапка скрыта, в каждой строке — подпись, «Самостоятельно», белая карточка ZETTA */
-	.home-vs__row--head { display: none; }
-	.home-vs { gap: 16px; }
-	.home-vs__row { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
-	.home-vs__label, .home-vs__self, .home-vs__zetta { grid-column: 1 / -1 !important; }
-	.home-vs__label { padding: 0 0 4px; font-weight: 500; color: var(--z-text-strong); }
-	.home-vs__self::before, .home-vs__zetta::before {
-		display: block;
-		margin-bottom: 2px;
-		font-size: 12px;
-		line-height: 16px;
-		font-weight: 500;
-		text-transform: uppercase;
-	}
-	.home-vs__self::before { content: 'Обычно'; color: var(--z-text-weak); }
-	.home-vs__zetta::before { content: 'ZETTA HOME'; color: var(--z-accent); }
 
 	.home-lk__photos { grid-template-columns: repeat(2, 112px); }
 
@@ -1923,303 +1799,15 @@
 .z-slider-wrap__head .home-options__label { margin-bottom: 0; }
 
 
-/* ---------- Как выбирается подрядчик: заголовок + текст и ЦПР справа, широкое фото, пример аукциона в 3 колонки ---------- */
+/* ---------- Как выбирается подрядчик: аукцион — shared z-auction, покраска — shared/js/z-paint.js (v20) ---------- */
 /* глава 03 на сером фоне — секция белая, как «Ремонт и исполнители» */
 .z-chapter--gray .home-contractor { background: #fff; }
-.home-contractor .z-grid { row-gap: 48px; }
-/* шапка без своего нижнего отступа: до фото — 48px, как от заголовка до контента в других секциях */
-.home-contractor .z-split-head { padding-bottom: 0; }
-/* блок ЦПР поверх фото — в левом нижнем углу, без подложки */
-/* стиль — как у карточек-«мыслей» в хиро: светлое стекло, размытие, тень, скругление; типографика оттуда же */
-.home-contractor__passport {
-	--z-a: var(--z-text-strong);
-	position: absolute;
-	z-index: 3; /* выше валика-курсора (z-index: 2) — валик проходит под карточкой */
-	left: 32px;
-	bottom: 32px;
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 4px;
-	width: max-content; /* по ширине текста, без пустого места справа */
-	max-width: calc(100% - 64px);
-	padding: 16px 48px 16px 16px; /* справа — место под стрелку, как в карточках хиро */
-	border: 1px solid rgba(255, 255, 255, .5);
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: rgba(242, 243, 245, .82);
-	-webkit-backdrop-filter: blur(24px) saturate(1.4);
-	backdrop-filter: blur(24px) saturate(1.4);
-	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 12px 32px -16px rgba(5, 30, 80, .24);
-	text-decoration: none;
-	cursor: pointer;
-	transition: background-color var(--z-dur-ui) ease, box-shadow var(--z-dur-ui) ease;
-}
-/* стрелка — та же иконка, что в карточках хиро, повёрнута вправо */
-.home-contractor__passport-icon {
-	position: absolute;
-	top: 18px;
-	right: 16px;
-	width: 20px;
-	height: 20px;
-	background: var(--z-text-medium);
-	-webkit-mask: url(icons/arrow-circle-down-solid.svg) center / 20px 20px no-repeat;
-	mask: url(icons/arrow-circle-down-solid.svg) center / 20px 20px no-repeat;
-	rotate: -90deg;
-	transition: background-color var(--z-dur-ui) ease;
-}
-/* наведение — как у карточек хиро: подложка ярче, заголовок и стрелка в цвет темы */
-.home-contractor__passport:hover,
-.home-contractor__passport:focus-visible {
-	background: rgba(255, 255, 255, .94);
-	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 18px 40px -16px rgba(5, 30, 80, .3);
-}
-.home-contractor__passport:hover .home-contractor__passport-title,
-.home-contractor__passport:focus-visible .home-contractor__passport-title { color: var(--z-accent); }
-.home-contractor__passport:hover .home-contractor__passport-icon,
-.home-contractor__passport:focus-visible .home-contractor__passport-icon { background: var(--z-accent); }
-.home-contractor__passport:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 3px; }
-.home-contractor__passport-title {
-	transition: color var(--z-dur-ui) ease;
-	font-size: 16px;
-	line-height: 24px;
-	font-weight: 600;
-	color: var(--z-text-strong);
-}
-.home-contractor__passport-sub {
-	font-size: 14px;
-	line-height: 16px;
-	font-weight: 500;
-	color: rgba(2, 18, 45, .72);
-}
-/* фото: пропорции фото хиро */
-.home-contractor__media {
-	position: relative;
-	grid-column: 1 / -1;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	aspect-ratio: 2800 / 1182;
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	overflow: hidden;
-	background: var(--z-bg-gray);
-}
-.home-contractor__img {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	object-position: 50% 50%;
-}
-
-@media (max-width: 1023px) {
-	.home-contractor__passport { left: 24px; bottom: 24px; }
-}
-@media (max-width: 767px) {
-	.home-contractor .z-grid { row-gap: var(--z-stack); }
-	.home-contractor__media { aspect-ratio: 1 / 1; }
-	/* на телефоне блок ЦПР закрыл бы маляра — ставим его под фото */
-	.home-contractor__media { display: block; aspect-ratio: auto; overflow: visible; background: none; }
-	/* фото до краёв экрана, как в хиро: выходим за поля .container (16px); 100vw не используем — даёт горизонтальный скролл */
-	.home-contractor__img {
-		position: relative;
-		inset: auto;
-		width: calc(100% + 32px);
-		max-width: none;
-		margin: 0 -16px;
-		height: auto;
-		aspect-ratio: 1 / 1;
-		border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	}
-	.home-contractor__media .home-contractor__paint { left: -16px; } /* холст покраски — ровно поверх фото */
-	/* как карточки хиро на телефоне: белая карточка проекта с мягкой тенью */
-	/* наезд на фото ≈ половина высоты карточки, как у «мыслей» в хиро */
-	.home-contractor__passport {
-		position: relative;
-		left: auto;
-		bottom: auto;
-		width: auto;
-		max-width: none;
-		margin-top: -42px;
-		padding: 12px 44px 12px 14px;
-		border-color: transparent;
-		background: var(--z-surface-island);
-		-webkit-backdrop-filter: none;
-		backdrop-filter: none;
-		box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 8px 24px -10px rgba(5, 30, 80, .22);
-	}
-	.home-contractor__passport-icon { top: 14px; right: 12px; }
-}
-
-/* пример аукциона: заголовок и подпись над карточками */
-.home-offers__head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; } /* с gap 16px — 32px до карточек */
 
 /* аукцион → «Ремонт и исполнители» (обе белые): как «Управление» → «О компании» — отступ секции + полуторный */
 #home-repair { padding-top: calc(var(--z-section) * 1.5); }
 
-/* ---------- Таблица сравнения: крестики в колонке «Обычно», галочки у ZETTA HOME ---------- */
-.home-vs__row:not(.home-vs__row--head) .home-vs__self,
-.home-vs__row:not(.home-vs__row--head) .home-vs__zetta {
-	padding-left: 48px;
-	background-repeat: no-repeat;
-	background-position: 20px 18px; /* по центру первой строки текста */
-	background-size: 16px 16px;
-}
-.home-vs__row:not(.home-vs__row--head) .home-vs__self { background-image: url(icons/vs-cross.svg); }
-.home-vs__row:not(.home-vs__row--head) .home-vs__zetta { background-image: url(icons/vs-check.svg); }
-@media (max-width: 767px) {
-	/* на телефоне над текстом подпись колонки — значок на уровне текста под ней */
-	.home-vs__row:not(.home-vs__row--head) .home-vs__self,
-	.home-vs__row:not(.home-vs__row--head) .home-vs__zetta { padding-left: 44px; background-position: 16px 36px; }
-}
-
-/* ---------- Покраска стены курсором (home.js, data-home-paint) ---------- */
-.home-contractor__paint {
-	position: absolute;
-	top: 0;
-	left: 0;
-	pointer-events: none;
-}
-/* на устройствах с мышью вместо курсора — валик (home.js) */
-@media (hover: hover) and (pointer: fine) {
-	.home-contractor__media[data-home-paint].is-rolling { cursor: none; }
-	.home-contractor__media[data-home-paint].is-rolling .home-contractor__passport { cursor: pointer; }
-}
-.home-contractor__roller {
-	position: absolute;
-	z-index: 2;
-	top: 0;
-	left: 0;
-	height: auto;
-	transform-origin: 50% 11.8%; /* центр барабана */
-	opacity: 0;
-	pointer-events: none;
-	filter: drop-shadow(0 6px 10px rgba(5, 30, 80, .25));
-	transition: opacity .2s;
-	will-change: transform;
-}
-.home-contractor__media.is-rolling .home-contractor__roller { opacity: 1; }
-@media (hover: none), (pointer: coarse) {
-	.home-contractor__roller { display: none; }
-}
-
-
-@media (max-width: 767px) {
-	/* на телефоне кадр 1:1 — центр по маляру и покрашенной полосе */
-	.home-contractor__img { object-position: 78% 50%; }
-}
-
 /* «Как выбирается подрядчик»: без нижнего отступа секции */
 .home-contractor { padding-bottom: 0; }
-
-/* ---------- Пример аукциона: карточки компаний (статичные, без кликов) ---------- */
-/* 3 колонки; второй ряд обрезан на 96px и уходит под белый градиент */
-.home-bids { position: relative; }
-.home-bids__list {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	grid-template-rows: auto 96px;
-	gap: 8px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	overflow: hidden;
-}
-.home-bids::after {
-	content: '';
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	height: 128px;
-	pointer-events: none;
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .036) 13%, rgba(255, 255, 255, .147) 27%, rgba(255, 255, 255, .332) 40%, rgba(255, 255, 255, .557) 53%, rgba(255, 255, 255, .768) 67%, rgba(255, 255, 255, .918) 80%, rgba(255, 255, 255, .991) 93%, #fff 100%);
-}
-.home-bid {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 24px;
-	align-self: start;
-	min-width: 0;
-	padding: 24px;
-	border: 1px solid var(--z-border-weak);
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: var(--z-surface-island);
-}
-.home-bid:nth-child(-n+3) { align-self: stretch; } /* первый ряд — одной высоты, кнопки по низу */
-.home-bid--active {
-	border-color: transparent;
-	background: var(--z-surface-neutral);
-}
-.home .home-bid__name { /* специфичность выше сброса .home p { margin: 0 } */
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	margin: 0 0 -12px; /* до списка — 12px */
-	font-size: 16px;
-	line-height: 24px;
-	font-weight: 600;
-	color: var(--z-text-strong);
-}
-.home-bid__radio {
-	flex: none;
-	width: 16px;
-	height: 16px;
-	border: 1px solid var(--z-border-default);
-	border-radius: 50%; corner-shape: round;
-	background: #fff center / 16px 16px no-repeat;
-}
-.home-bid--active .home-bid__radio {
-	border-color: var(--z-accent);
-	background-color: var(--z-accent);
-	background-image: url(icons/check.svg);
-}
-.home-bid__info {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	width: 100%;
-	margin: 0;
-	font-size: 14px;
-	line-height: 16px;
-}
-.home-bid__info > div { display: flex; gap: 8px; }
-.home-bid__info dt { flex: none; width: 76px; color: var(--z-text-medium); }
-.home-bid__info dd { flex: 1 1 0; min-width: 0; margin: 0; font-weight: 600; color: var(--z-text-strong); }
-/* кнопки карточки — .z-btn--sm (статичные, демо); ширина — чтобы подписи «Посмотреть КП» и «Связаться» стояли ровно */
-.home-bid__btn {
-	min-width: 138px;
-	pointer-events: none; /* демо: без ховера */
-	margin-top: auto; /* прижата к нижней границе карточки */
-}
-.home-bid__btn.z-btn--accent { min-width: 124px; }
-
-/* телефон и планшет: все 6 карточек целиком — горизонтальная лента со снапом, без градиента */
-@media (max-width: 1023px) {
-	.home-bids::after { display: none; }
-	.home .home-bids__list { /* выше сброса .home ul */
-		display: flex;
-		margin: 0 -16px;
-		padding: 0 16px;
-		overflow-x: auto;
-		scroll-snap-type: x mandatory;
-		scroll-padding-left: 16px;
-		scrollbar-width: none;
-		-webkit-overflow-scrolling: touch;
-	}
-	.home-bids__list::-webkit-scrollbar { display: none; }
-	.home-bid {
-		flex: 0 0 300px;
-		align-self: stretch;
-		scroll-snap-align: start;
-	}
-}
-@media (max-width: 767px) {
-	.home-bid { flex-basis: 82%; }
-}
-
-
 
 /* заглушка футера для превью — удалить при переносе в Битрикс */
 .home-footer-stub {
@@ -2240,6 +1828,6 @@
 .home-concept__media { transition: scale var(--z-dur-press) var(--z-ease-out); }
 .home-concept:not(:has(.z-fav:active)):active .home-concept__media { scale: .99; }
 /* к их переходам (фон и тень, 0.2 с) добавляем scale — длительность берётся та же по кругу списка */
-.home-hero__thought-link, .home-contractor__passport { transition-property: background-color, box-shadow, scale; }
-.home-hero__thought-link:active, .home-contractor__passport:active { scale: .98; }
+.home-hero__thought-link { transition-property: background-color, box-shadow, scale; }
+.home-hero__thought-link:active { scale: .98; }
 

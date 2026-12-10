@@ -137,14 +137,6 @@ html:has(.abt) { scroll-behavior: smooth; }
 	gap: 12px;
 	margin-top: 16px;
 }
-.abt-why__media {
-	grid-column: 1 / span 5;
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-}
-.abt-why__media .z-speaker { aspect-ratio: 4 / 5; }
-.abt-why__caption { text-align: center; }
 
 /* =========================================================================
    КАК УСТРОЕНА СИСТЕМА: свёрстанные иллюстрации 01, 03, 04 (размеры в cqw — масштабируются от ширины
@@ -722,39 +714,7 @@ html:has(.abt) { scroll-behavior: smooth; }
    ДОГОВОРЁННОСТИ: заголовок слева, справа три роли с номерами — без подложки и разделителей
    ========================================================================= */
 
-.abt-roles__head {
-	grid-column: 1 / span 5;
-	align-self: start;
-	position: sticky;
-	top: calc(var(--z-sticky-top, 0px) + 32px);
-	display: flex;
-	flex-direction: column;
-	gap: 24px;
-}
-.abt-roles__list {
-	grid-column: 7 / span 6;
-	display: flex;
-	flex-direction: column;
-	gap: 56px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-.abt-role {
-	display: flex;
-	gap: 24px;
-}
-.abt-role::before { display: none; }
-.abt-role__num {
-	flex: none;
-	width: 56px;
-	color: var(--z-text-weak);
-}
-.abt-role__body {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-}
+/* раскладка — shared z-roles (v20) */
 
 /* =========================================================================
    АДАПТИВ
@@ -765,9 +725,6 @@ html:has(.abt) { scroll-behavior: smooth; }
 	.abt-hero__aside { grid-column: 1 / -1; }
 
 
-	.abt-why .z-grid { row-gap: var(--z-stack); }
-	.abt-why__content { grid-column: 1 / -1; }
-	.abt-why__media { grid-column: 1 / span 7; }
 
 	.abt-srows .z-grid { row-gap: var(--z-stack); }
 	.abt-srows__head,
@@ -793,11 +750,6 @@ html:has(.abt) { scroll-behavior: smooth; }
 	.abt-team__list { grid-column: 1 / -1; }
 	.abt-team__list { --abt-card: calc((100% - 8px * 2) / 2.4); }
 
-	.abt-roles .z-grid { row-gap: var(--z-stack); }
-	.abt-roles__head,
-	.abt-roles__list { grid-column: 1 / -1; }
-	.abt-roles__head { position: static; }
-	.abt-roles__list { gap: 40px; }
 }
 
 @media (max-width: 767px) {
@@ -810,7 +762,6 @@ html:has(.abt) { scroll-behavior: smooth; }
 	.abt-hero__body { row-gap: 24px; }
 
 
-	.abt-why__media { grid-column: 1 / -1; }
 
 	.abt-srows__list { gap: 40px; }
 	.abt-srow { row-gap: 20px; }
@@ -840,6 +791,4 @@ html:has(.abt) { scroll-behavior: smooth; }
 		scroll-padding-left: 16px;
 	}
 
-	.abt-role { gap: 16px; }
-	.abt-role__num { width: 40px; }
 }

@@ -6,7 +6,8 @@
 		{ slug: 'home', title: 'Главная' },
 		{ slug: 'center', title: 'Центр интерьерных решений' },
 		{ slug: 'studio', title: 'Дизайн-студия' },
-		{ slug: 'about', title: 'О ZETTA HOME' }
+		{ slug: 'about', title: 'О ZETTA HOME' },
+		{ slug: 'repair', title: 'Ремонт' }
 	];
 
 	var path = location.pathname;

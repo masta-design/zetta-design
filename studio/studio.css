@@ -470,66 +470,10 @@
 /* ---------- подпись под тарифами ---------- */
 .std-plans__notes { grid-column: 4 / span 6; margin-top: 24px; text-align: center; } /* одна подпись по центру страницы */
 
-/* ---------- зачёт стоимости: как акция — крупная цифра без подложки ---------- */
-.std-credit {
-	grid-column: 2 / span 10;
-	display: grid;
-	grid-template-columns: subgrid;
-	column-gap: 32px; /* от «50%» до текста */
-	align-items: start; /* «50%» и текст — по верхнему краю */
-	margin-top: 96px;
-}
-/* цифра — отдельный крупный размер только для этого блока */
-.z-page .std-credit__value {
-	grid-column: span 4;
-	/* ~180px на 1440, плавно меньше с шириной экрана, не меньше 112px */
-	font-size: clamp(112px, 12.5vw, 180px);
-	line-height: .85;
-	font-weight: 400;
-	letter-spacing: -0.07em;
-	font-variant-numeric: tabular-nums;
-	color: var(--z-accent);
-	text-align: right; /* ближе к тексту и к центру секции */
-	white-space: nowrap;
-}
-.std-credit__value span { font-size: .5em; letter-spacing: -0.03em; vertical-align: .62em; }
-.std-credit__text { grid-column: span 6; }
-.z-page .std-credit__text .z-text-md { margin-top: 12px; }
+/* ---------- зачёт стоимости «50%» — shared z-credit (v20); здесь только отступ от подписи под тарифами ---------- */
+.std-credit { margin-top: 96px; }
 
-/* =========================================================================
-   УСЛОВИЯ И ДОПОЛНИТЕЛЬНЫЕ УСЛУГИ — без обводок и линий
-   ========================================================================= */
-
-.std-terms__head { grid-column: 1 / span 5; }
-.z-page .std-terms__head .z-text-md { margin-top: 16px; }
-.z-page .std-terms__head .z-h2 + .z-text-md { margin-top: 24px; }
-
-.z-page .std-terms__head .z-btn { margin-top: 40px; }
-
-/* дополнительные услуги: каждая строка — белый островок, между ними 8 px */
-.std-terms__extra { grid-column: 7 / span 6; }
-.z-page .std-extra {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	margin: 24px 0 0;
-	padding: 0;
-	list-style: none;
-}
-.z-page .std-extra__row {
-	display: flex;
-	justify-content: space-between;
-	gap: 24px;
-	margin: 0;
-	padding: 20px 24px;
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: var(--z-surface-island);
-	font-size: 16px;
-	line-height: 24px;
-}
-.std-extra__row::before { content: none; }
-.std-extra__row > span > span { display: block; margin-top: 2px; }
-.std-extra__price { flex: none; text-align: right; white-space: nowrap; }
+/* условия и дополнительные услуги — shared z-terms, z-prices (v20) */
 
 /* ---------- адаптив тарифов и условий ---------- */
 
@@ -552,21 +496,12 @@
 	.std-plans__intro, .std-calc { grid-column: 1 / -1; }
 	.std-plans--calc .z-split-head { row-gap: 40px; padding-bottom: 56px; }
 
-	.std-credit { grid-column: 1 / -1; margin-top: 64px; }
-	.z-page .std-credit__value { grid-column: 1 / span 5; }
-	.std-credit__text { grid-column: 6 / -1; }
-
-	.std-terms__head, .std-terms__extra { grid-column: 1 / -1; }
-	.std-terms__extra { margin-top: 40px; }
+	.std-credit { margin-top: 64px; }
 }
 
 @media (max-width: 767px) {
 	.std-plans--calc .z-split-head { row-gap: 32px; padding-bottom: 40px; }
 	.std-plans__notes { grid-column: 1 / -1; }
 
-	.std-credit { display: block; margin-top: 56px; }
-	.z-page .std-credit__value { margin-bottom: 24px; text-align: left; }
-
-	.z-page .std-extra__row { flex-direction: column; gap: 4px; padding: 16px; }
-	.std-extra__price { text-align: left; white-space: normal; }
+	.std-credit { margin-top: 56px; }
 }

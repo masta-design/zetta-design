@@ -19,49 +19,7 @@
 /* текст под заголовком секции */
 .ctr-lead { max-width: 520px; }
 
-/* сплошная плашка «Персональный менеджер»: справа два абзаца со своими заголовками */
-/* слева видео 4:3, справа заголовок с подзаголовком и два абзаца */
-.ctr-team {
-	align-items: center;
-	background: none;
-	border: 1px solid var(--z-border-weak);
-}
-.ctr-team__video {
-	grid-column: 1 / span 5;
-	align-self: start; /* ниже текста справа — прижато к его верху */
-	width: 100%;
-	height: auto;
-	aspect-ratio: 4 / 3;
-	object-fit: cover;
-	display: block;
-	border-radius: calc(12px * var(--z-rk, 1));
-}
-/* текст по центру между правым краем видео и правым краем плашки: область расширена на отступ плашки и зазор колонок */
-.ctr-team .z-plaque__body {
-	grid-column: 6 / -1;
-	justify-self: center;
-	width: min(560px, 100%);
-	margin: 0 -48px 0 calc(-1 * var(--z-gap));
-}
-.ctr-team__head {
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-}
-.ctr-team__item {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-}
-.ctr-team__title {
-	font-size: 16px;
-	line-height: 24px;
-	font-weight: 600;
-}
-@media (max-width: 1023px) {
-	.ctr-team__video { grid-column: 1 / -1; }
-	.ctr-team .z-plaque__body { grid-column: 1 / -1; justify-self: stretch; width: auto; margin: 0; }
-}
+/* плашка «Персональный менеджер» — shared z-team (v20) */
 
 /* три колонки сразу под шапкой секции: верхний отступ даёт сама шапка */
 .ctr-visit .z-journey__step,

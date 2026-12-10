@@ -185,3 +185,53 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 **Метка** `span.z-chip.z-chip--accent|--neutral|--success|--warn|--outline` (внутри можно иконку, зазор 6).
 **Радио-чипы**: класс `z-chips` на форме/группе — все `z-radio` внутри становятся пилюлями.
 **Надзаголовок акцентный**: `z-eyebrow z-eyebrow--accent`. **Рассказ рядом с видео**: `div.z-story__content` (колонки 7–12).
+
+## v20 — блоки для страницы «Ремонт»
+
+**Видео слева от рассказа** (`z-story`): на секции класс `z-story` (адаптив); в `.container.z-grid` —
+`div.z-story__media` > `button.z-video.z-speaker` + `p.z-story__caption.z-text-sm.z-muted`, затем `div.z-story__content`.
+Пример — «О ZETTA HOME» why, «Ремонт» contract.
+
+**Роли / этапы с номерами** (`z-roles`): на секции `z-roles`; `div.z-roles__head` (липкий) > `div.z-heading` + `p` текст
+[+ `div.z-roles__media` > `z-speaker` + `p.z-roles__caption` — видео 320 px]; `ol.z-roles__list` > `li.z-role` >
+`span.z-role__num.z-h3` «01.» + `div.z-role__body` > [`p.z-eyebrow.z-eyebrow--accent`] + `h3.z-h3` + `p` [+ ссылка].
+Пример — «О ZETTA HOME» roles, «Ремонт» prep и pay.
+
+**Текст и демо рядом** (`z-showcase`): `div.container.z-grid.z-showcase` (или `z-grid` внутри обёртки) >
+`div.z-showcase__text` > `div.z-heading` + `div.z-showcase__body` (зазор 32) и `figure.z-showcase__media` (демо, подпись
+`figcaption` по центру). Пример — главная manage, «Ремонт» cpr и wiki.
+
+**Аукцион подрядчиков** (`z-auction` на секции; `js/z-paint.js`): после `z-split-head` —
+```html
+<div class="z-auction__media" data-z-paint data-after="../shared/media/paint-after.jpg">
+  <img class="z-auction__img" src="../shared/media/paint-before.jpg" alt="…">
+  <canvas class="z-auction__paint" aria-hidden="true"></canvas>
+  <img class="z-auction__roller" src="../shared/media/paint-roller.webp" alt="" aria-hidden="true" width="164" height="212">
+  <a href="#…" class="z-auction__passport"><span class="z-auction__passport-title">…</span>
+    <span class="z-auction__passport-sub">…</span><span class="z-auction__passport-icon" aria-hidden="true"></span></a>
+</div>
+<div class="z-auction__offers">
+  <div class="z-auction__offers-head"><h3 class="z-h3">…</h3><p class="z-text-md z-muted">…</p></div>
+  <div class="z-bids"><ul class="z-bids__list">
+    <li class="z-bid z-bid--active"><p class="z-bid__name"><span class="z-bid__radio" aria-hidden="true"></span>«…»</p>
+      <dl class="z-bid__info"><div><dt>…</dt><dd>…</dd></div>…</dl>
+      <span class="z-btn z-btn--accent z-btn--sm z-bid__btn" aria-hidden="true">…</span></li> …
+  </ul></div>
+</div>
+```
+Карточки — статичное демо: 3 колонки + обрезанный второй ряд под градиентом; ≤1023 — лента со снапом.
+
+**Таблица «Обычно / ZETTA HOME»** (`z-vs`, role="table"): `div.z-vs__row.z-vs__row--head` (пустая `z-vs__label`, `z-vs__self` >
+`span.z-h3` «Обычно», `z-vs__zetta` > `img.z-vs__logo` `shared/icons/logo-zetta-home-dark.svg`), затем строки
+`div.z-vs__row` > `span.z-vs__label` + `p.z-vs__self` + `p.z-vs__zetta`. Пример — главная repair, «Ремонт» compare.
+
+**Условия и доп. услуги** (`z-terms`, секция серая): `div.z-terms__head` > `h2.z-h2` + `p.z-text-md.z-muted` … [+ `z-btn`];
+`div.z-terms__extra` > [`h3.z-h3`] + `ul.z-prices` > `li.z-prices__row` > `span` название [+ `span.z-text-sm.z-muted` пояснение]
++ `span.z-prices__price` цена [+ `span.z-text-sm.z-muted` минимум]. Пример — Студия terms, «Ремонт» services.
+
+**Зачёт стоимости «50%»** (`z-credit`, в `z-grid`): `div.z-credit` > `p.z-credit__value` `50<span>%</span>` (aria-hidden)
++ `div.z-credit__text` > `h3.z-h3` + `p`. Отступ сверху — страница. Пример — Студия plans, «Ремонт» offset.
+
+**Команда в плашке** (`z-team`): `div.z-plaque.z-team` > `video|img.z-team__media` (4:3) + `div.z-plaque__body` >
+[`div.z-team__head`] + `div.z-team__item` > `p|h3.z-team__title` + `p`. Слева можно своё медиа (колонки 1–5).
+Пример — Центр team, «Ремонт» team (фото с подписью).

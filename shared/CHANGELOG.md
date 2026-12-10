@@ -2,6 +2,15 @@
 
 Новые сверху. Последняя версия и подключение — в `README.md`.
 
+- **20** — 2026-12-10. Для страницы «Ремонт» вынесены: `z-roles` («О ZETTA HOME» roles, было `abt-roles__*`, `abt-role*`;
+  новое — видео в шапке `z-roles__media`), `z-story__media` / `__caption` + секция `z-story` («О ZETTA HOME» why, было
+  `abt-why__media/__caption`), `z-showcase` (раскладка ЛК главной, было `home-manage__inner/__text/__body/__demo`),
+  `z-auction` + `z-bids` + `js/z-paint.js` (аукцион главной, было `home-contractor__*`, `home-offers*`, `home-bid*`,
+  `data-home-paint` → `data-z-paint`), `z-vs` (таблица главной, было `home-vs*`), `z-terms` + `z-prices` (Студия, было
+  `std-terms__*`, `std-extra*`), `z-credit` (Студия, было `std-credit__*`), `z-team` (Центр, было `ctr-team*`).
+  Иконки `arrow-circle-down-solid`, `vs-cross`, `vs-check`, `logo-zetta-home-dark`, `tg-16` и фото покраски
+  (`media/paint-before|after.jpg`, `paint-roller.webp`) — копии в `shared/`. Главная, Центр, Студия, «О ZETTA HOME» —
+  без видимых различий (compare.html 1440/1024/768/360).
 - **19** — 2026-12-10. Аудит консистентности. Токены: `--z-stack` (40/32 — колонки встают друг под друга),
   `--z-card-pad` (32 / 24 20 — поля карточек на планшете и телефоне), `--z-accent-weak`, `--z-success(-weak)`,
   `--z-media-bg(-cool)`. Новое: `z-slider` (ползунок площади, главная + Студия), `z-checks(--plus)` (список с галочками,

@@ -3,9 +3,9 @@
 /* Блоки, которые проявляются при прокрутке (shared/js/z-reveal.js). Первый экран не включать. */
 window.Z_REVEAL = {
 	selectors: [
-		'.abt-why__content', '.abt-why__media',
+		'.z-story__content', '.z-story__media',
 		'.abt-srows__head', '.abt-srow', '.z-plaque',
-		'.abt-team__head', '.abt-expert', '.abt-roles__head', '.abt-role',
+		'.abt-team__head', '.abt-expert', '.z-roles__head', '.z-role',
 		'.z-form__intro', '.z-form__card'
 	],
 	groups: ['.abt-team__list'], // лента экспертов проявляется целиком

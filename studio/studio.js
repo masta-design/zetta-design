@@ -128,7 +128,7 @@ window.Z_REVEAL = {
 
 	// появление блоков секций plans и terms — дополняем список выше (z-reveal.js подключён позже)
 	if (window.Z_REVEAL && window.Z_REVEAL.selectors) {
-		window.Z_REVEAL.selectors.push('.std-calc', '.std-plans__notes', '.std-credit', '.std-terms__head', '.std-terms__extra');
+		window.Z_REVEAL.selectors.push('.std-calc', '.std-plans__notes', '.z-credit', '.z-terms__head', '.z-terms__extra');
 	}
 
 	var NBSP = ' ';
