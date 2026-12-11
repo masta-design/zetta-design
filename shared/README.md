@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **25** (2026-12-11, общее появление и наведение карточек первого экрана).
+Версия: **26** (2026-12-11, галерея в лайтбоксе Fancybox — `z-gallery.js`).
 Номер версии поднимаем при каждом изменении, которое затрагивает страницы: запись — в `CHANGELOG.md` (новые сверху),
 строку «Версия» выше и подключение ниже — обновить. Разметка компонентов — `COMPONENTS.md`.
 
@@ -28,6 +28,10 @@
 <script src="../shared/js/z-form.js" defer></script>      <!-- если есть форма записи z-form -->
 <script src="../shared/js/z-paint.js" defer></script>     <!-- если есть аукцион z-auction (покраска стены) -->
 <script src="../shared/js/z-filters.js" defer></script>   <!-- если есть фильтры каталога z-filters -->
+<!-- галерея в лайтбоксе [data-z-gallery]: сначала Fancybox (CDN), затем z-gallery.js; в <head> — fancybox.css -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6/dist/fancybox/fancybox.css">
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6/dist/fancybox/fancybox.umd.js" defer></script>
+<script src="../shared/js/z-gallery.js" defer></script>
 <script src="../shared/js/z-reveal.js?v=5" defer></script>  <!-- появление при прокрутке, последним -->
 ```
 

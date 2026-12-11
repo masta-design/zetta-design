@@ -4,7 +4,7 @@
 window.Z_REVEAL = {
 	selectors: [
 		'.z-split-head', '.z-steps', '.z-plaque', '.rep-proj__folder', '.z-journey__step',
-		'.z-roles__head', '.z-role', '.z-showcase__text', '.z-showcase__media',
+		'.rep-prep__head', '.rep-prep__media', '.z-roles__head', '.z-role', '.z-showcase__text', '.z-showcase__media',
 		'.rep-budget', '.z-credit', '.z-auction__media', '.z-auction__offers', '.z-story__media', '.z-story__content',
 		'.z-terms__head', '.z-terms__extra', '.z-vs', '.rep-cab__device', '.rep-cab__cards',
 		'.z-faq__intro', '.z-faq__list', '.z-form__intro', '.z-form__card'

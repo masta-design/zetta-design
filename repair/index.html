@@ -17,10 +17,17 @@
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="../shared/components.css">
 <link rel="stylesheet" href="repair.css">
+<!-- лайтбокс галерей (Fancybox, fancyapps.com) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6/dist/fancybox/fancybox.css">
 <!-- до первой отрисовки прячем блоки ниже первого экрана, пока z-reveal.js не расставит появление; страховка — 3 с -->
 <script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
 </head>
 <body>
+<!-- preview-only -->
+<header class="preview-header-stub" aria-hidden="true">
+	<div class="container"><span class="preview-header-stub__logo"></span><span class="preview-header-stub__menu"><span></span><span></span><span></span><span></span></span></div>
+</header>
+<!-- /preview-only -->
 
 <!-- Хэдер сайта -->
 
@@ -37,8 +44,8 @@
 				<div class="z-hero__aside">
 					<p class="z-text-md z-muted">Заранее опишем весь ремонт квартиры в&nbsp;цифровом паспорте ремонта (ЦПР). По&nbsp;одному заданию сравните компании на&nbsp;аукционе, согласуете цену и&nbsp;будете контролировать результат в&nbsp;личном кабинете.</p>
 					<div class="z-btns">
-						<a href="#rep-final" class="z-btn z-btn--accent">Обсудить мой ремонт →</a>
-						<a href="#rep-cpr" class="z-btn z-btn--neutral">Цифровой паспорт ремонта ↓</a>
+						<a href="#rep-final" class="z-btn z-btn--accent">Обсудить мой ремонт</a>
+						<a href="#rep-cpr" class="z-btn z-btn--neutral">Цифровой паспорт ремонта</a>
 					</div>
 				</div>
 			</div>
@@ -103,95 +110,44 @@
 		</div>
 	</section>
 
-	<!-- ===================== ОДИН ПРОЕКТ: папка-островок, внутри связанные шаги в ряд.
-	     Текст прототипа разбит на шаги дословно. Иллюстрации — свёрстанные, без текста. ===================== -->
+	<!-- ===================== ОДИН ПРОЕКТ: папка по Figma 3398:13584 — ярлык и задняя стенка сверху,
+	     внутри заголовок и внизу 4 шага в ряд, связанные стрелками ===================== -->
 	<section data-section="project" class="z-section z-section--pt0 rep-proj">
 		<div class="container">
 			<div class="rep-proj__folder">
-				<span class="rep-proj__tab" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M1.75 4.25c0-.55.45-1 1-1h3.5l1.5 1.5h5.5c.55 0 1 .45 1 1v6.5c0 .55-.45 1-1 1H2.75c-.55 0-1-.45-1-1z"/></svg></span>
+				<span class="rep-proj__back" aria-hidden="true"></span>
 				<h2 class="z-h2 rep-proj__title">Один проект связывает все решения</h2>
 				<ol class="rep-proj__steps">
-					<li class="rep-proj__step">
-						<span class="rep-art rep-art--plan" aria-hidden="true">
-							<svg class="rep-art__plan" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M4 4h112v82H4z"/><path d="M4 50h38v36M42 50V4M76 4v30h40M76 34v18h-14v34M90 52h26" stroke-width=".8"/><rect class="rep-art__furn" x="10" y="12" width="24" height="12" rx="2"/><rect class="rep-art__furn" x="50" y="62" width="20" height="14" rx="2"/><rect class="rep-art__furn" x="84" y="10" width="24" height="16" rx="2"/></svg>
-							<span class="rep-art__swatches"><span class="rep-art__swatch"></span><span class="rep-art__swatch"></span><span class="rep-art__swatch"></span></span>
-						</span>
-						<span class="rep-proj__node"></span>
-						<div class="rep-proj__body"><span class="rep-proj__num">01</span><p class="z-text-md">Выбранная мебель и&nbsp;отделка учитываются в&nbsp;планах и&nbsp;технологии ремонта.</p></div>
-					</li>
-					<li class="rep-proj__step">
-						<span class="rep-art rep-art--doc" aria-hidden="true">
-							<span class="rep-art__sheet">
-								<span class="rep-art__line rep-art__line--title"></span>
-								<span class="rep-art__row"><span class="rep-art__tick"></span><span class="rep-art__line"></span></span>
-								<span class="rep-art__row"><span class="rep-art__tick"></span><span class="rep-art__line rep-art__line--short"></span></span>
-								<span class="rep-art__row"><span class="rep-art__tick"></span><span class="rep-art__line"></span></span>
-							</span>
-						</span>
-						<span class="rep-proj__node"></span>
-						<div class="rep-proj__body"><span class="rep-proj__num">02</span><p class="z-text-md">Исполнители работают по&nbsp;этому заданию</p></div>
-					</li>
-					<li class="rep-proj__step">
-						<span class="rep-art rep-art--buy" aria-hidden="true">
-							<span class="rep-art__row"><span class="rep-art__dot is-done"></span><span class="rep-art__line"></span><svg class="rep-art__box" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2.5 5 8 2.5 13.5 5v6L8 13.5 2.5 11z"/><path d="M2.5 5 8 7.5 13.5 5M8 7.5v6"/></svg></span>
-							<span class="rep-art__row is-current"><span class="rep-art__dot"></span><span class="rep-art__line rep-art__line--short"></span><svg class="rep-art__box" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2.5 5 8 2.5 13.5 5v6L8 13.5 2.5 11z"/><path d="M2.5 5 8 7.5 13.5 5M8 7.5v6"/></svg></span>
-							<span class="rep-art__row"><span class="rep-art__dot"></span><span class="rep-art__line"></span><svg class="rep-art__box" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2.5 5 8 2.5 13.5 5v6L8 13.5 2.5 11z"/><path d="M2.5 5 8 7.5 13.5 5M8 7.5v6"/></svg></span>
-						</span>
-						<span class="rep-proj__node"></span>
-						<div class="rep-proj__body"><span class="rep-proj__num">03</span><p class="z-text-md">Закупки связаны с&nbsp;этапами</p></div>
-					</li>
-					<li class="rep-proj__step">
-						<span class="rep-art rep-art--chat" aria-hidden="true">
-							<span class="rep-art__msg">
-								<span class="rep-art__avatar"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="9" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6z"/></svg></span>
-								<span class="rep-art__bubble"><span class="rep-art__line"></span><span class="rep-art__line rep-art__line--short"></span></span>
-							</span>
-							<span class="rep-art__bubble rep-art__bubble--own"><span class="rep-art__line"></span></span>
-						</span>
-						<span class="rep-proj__node"></span>
-						<div class="rep-proj__body"><span class="rep-proj__num">04</span><p class="z-text-md">Персональный менеджер сопровождает проект</p></div>
-					</li>
-					<li class="rep-proj__step">
-						<span class="rep-art rep-art--lk" aria-hidden="true">
-							<span class="rep-art__sheet">
-								<span class="rep-art__line rep-art__line--title"></span>
-								<span class="rep-art__bar"><span class="rep-art__fill"></span></span>
-								<span class="rep-art__row"><span class="rep-art__dot is-done"></span><span class="rep-art__line"></span></span>
-								<span class="rep-art__row"><span class="rep-art__dot"></span><span class="rep-art__line rep-art__line--short"></span></span>
-							</span>
-						</span>
-						<span class="rep-proj__node"></span>
-						<div class="rep-proj__body"><span class="rep-proj__num">05</span><p class="z-text-md">Решения, документы и&nbsp;результаты сохраняются в&nbsp;личном кабинете.</p></div>
-					</li>
+					<li class="rep-proj__step"><span class="rep-proj__node"></span><p class="z-text-md">Мебель и&nbsp;отделку, которые вы&nbsp;выбрали, мы&nbsp;закладываем в&nbsp;план и&nbsp;технологию ремонта.</p></li>
+					<li class="rep-proj__step"><span class="rep-proj__node"></span><p class="z-text-md">Исполнители работают по&nbsp;этому плану, а&nbsp;материалы закупаются под каждый этап.</p></li>
+					<li class="rep-proj__step"><span class="rep-proj__node"></span><p class="z-text-md">Весь проект ведёт персональный менеджер.</p></li>
+					<li class="rep-proj__step"><span class="rep-proj__node"></span><p class="z-text-md">Решения, документы и&nbsp;результаты хранятся в&nbsp;личном кабинете.</p></li>
 				</ol>
 			</div>
 		</div>
 	</section>
 
-	<!-- ===================== СНАЧАЛА — РЕШЕНИЯ: roles «О ZETTA HOME» (z-roles), в шапке — видео z-speaker поменьше ===================== -->
-	<section data-section="prep" class="z-section z-roles rep-prep" id="rep-prep">
+	<!-- ===================== СНАЧАЛА — РЕШЕНИЯ: по Figma 3401:14739 — шапка по центру, ниже видео слева и шаги z-role справа ===================== -->
+	<section data-section="prep" class="z-section z-section--pt0 rep-prep" id="rep-prep">
 		<div class="container z-grid">
-			<div class="z-roles__head">
-				<div class="z-heading">
-					<h2 class="z-h2">Сначала&nbsp;— решения для вашей квартиры</h2>
-				</div>
+			<div class="rep-prep__head">
+				<h2 class="z-h2">Сначала&nbsp;— решения<br>для вашей квартиры</h2>
 				<p class="z-text-md z-muted">Состав и&nbsp;технология ремонта зависят от&nbsp;ваших потребностей, выбранной отделки и&nbsp;особенностей помещения.</p>
-				<div class="z-roles__media">
-					<!-- ролик — заглушка: пришлёт клиент; постер из прототипа -->
-					<button type="button" class="z-video z-speaker" aria-label="Смотреть видео: замер и стандарты ремонта" data-demo>
-						<img class="z-video__img z-speaker__img" src="video/roles-poster.jpg" alt="" width="720" height="1280" loading="lazy">
-						<span class="z-speaker__overlay">
-							<span class="z-video-pill z-speaker__pill"><span class="z-video-pill__icon"><img src="../shared/icons/play-20.svg" alt="" width="20" height="20"></span>Смотреть</span>
-							<span class="z-speaker__person">
-								<span class="z-speaker__name">Замер и&nbsp;стандарты ремонта</span>
-								<span class="z-speaker__role">Эксперт по&nbsp;ремонту ZETTA HOME</span>
-							</span>
-						</span>
-					</button>
-					<p class="z-roles__caption z-text-sm z-muted">Как замер и&nbsp;техническое задание помогают подготовить ремонт.</p>
-				</div>
 			</div>
-			<ol class="z-roles__list">
+			<div class="rep-prep__media">
+				<!-- видео: беззвучная петля, по клику — полное со звуком (shared/js/z-video.js) -->
+				<button type="button" class="z-video z-speaker" aria-label="Смотреть видео: замер и стандарты ремонта" data-z-video="video/prep.mp4">
+					<video class="z-video__img z-speaker__img" src="video/prep-loop.mp4" poster="video/prep-poster.jpg" width="720" height="1280" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+					<span class="z-speaker__overlay">
+						<span class="z-video-pill z-speaker__pill"><span class="z-video-pill__icon"><img src="../shared/icons/play-20.svg" alt="" width="20" height="20"></span>Смотреть обращение</span>
+						<span class="z-speaker__person">
+							<span class="z-speaker__name">Замер и&nbsp;стандарты ремонта</span>
+							<span class="z-speaker__role">Эксперт по&nbsp;ремонту ZETTA HOME</span>
+						</span>
+					</span>
+				</button>
+			</div>
+			<ol class="z-roles__list rep-prep__list">
 				<li class="z-role">
 					<span class="z-role__num z-h3">01.</span>
 					<div class="z-role__body">
@@ -226,7 +182,7 @@
 	</section>
 
 	<!-- ===================== ЦПР: manage главной (z-showcase); справа — место под иллюстрацию ЦПР (этап 6, пока обложка из прототипа) ===================== -->
-	<section data-section="cpr" class="z-section z-section--pt0" id="rep-cpr">
+	<section data-section="cpr" class="z-section rep-section--loose" id="rep-cpr">
 		<div class="container z-grid z-showcase">
 			<div class="z-showcase__text">
 				<div class="z-heading">
@@ -244,62 +200,45 @@
 							<li>Ведомости товаров и&nbsp;объёмов работ, технологии ремонта и&nbsp;единое ТЗ&nbsp;для аукциона</li>
 						</ul>
 					</div>
-					<p class="z-text-sm z-muted">Замер и&nbsp;детальные инженерные проекты заказываются отдельно. ЦПР остаётся у&nbsp;вас&nbsp;— его можно передать выбранному на&nbsp;аукционе или своему подрядчику.</p>
-					<div class="z-btns">
-						<a href="#" class="z-btn z-btn--secondary">Посмотреть пример ЦПР</a>
-						<a href="#rep-final" class="z-btn z-btn--neutral">Обсудить подготовку ЦПР</a>
-					</div>
+					<p class="z-text-md z-muted">Замер и&nbsp;детальные инженерные проекты заказываются отдельно. ЦПР остаётся у&nbsp;вас&nbsp;— его можно передать выбранному на&nbsp;аукционе или своему подрядчику.</p>
 				</div>
 			</div>
-			<!-- Иллюстрация ЦПР: стопка листов паспорта — обложка (фото) и за ней планы, схема, ведомость.
-			     При наведении мышью листы слегка расходятся (repair.css). Позже — клик и модалка с галереей. -->
+			<!-- Иллюстрация ЦПР по Figma 3403:15050: папка-книжка — обложка, под ней лист «Состав работ», сзади страницы и тёмная крышка.
+			     Обложка кликабельна: при наведении мышью и фокусе чуть приоткрывается (repair.css). Клик — галерея страниц примера (z-gallery.js, Fancybox). -->
 			<figure class="z-showcase__media rep-cpr">
-				<div class="rep-cpr__art" data-demo>
-					<div class="rep-cpr__stack" aria-hidden="true">
-						<span class="rep-cpr__sheet" style="--i: 3">
-							<span class="rep-cpr__head"><span>Ведомость объёмов работ</span><span>стр. 38</span></span>
-							<span class="rep-cpr__table">
-								<span class="rep-cpr__tr"><span></span><span></span><span></span></span>
-								<span class="rep-cpr__tr"><span></span><span></span><span></span></span>
-								<span class="rep-cpr__tr"><span></span><span></span><span></span></span>
-								<span class="rep-cpr__tr"><span></span><span></span><span></span></span>
-								<span class="rep-cpr__tr"><span></span><span></span><span></span></span>
-							</span>
+				<a href="images/cpr/page-01.webp" class="rep-cpr__art" aria-label="Смотреть страницы примера цифрового паспорта ремонта" data-z-gallery="images/cpr/page-01.webp | Обложка паспорта; images/cpr/page-02.webp | Состав проекта; images/cpr/page-03.webp | План помещения; images/cpr/page-05.webp | План пола; images/cpr/page-06.webp | План потолка; images/cpr/page-08.webp | Развёртка стен; images/cpr/page-20.webp | План розеток и выводов питания; images/cpr/page-25.webp | Развёртка стен кухни-гостиной; images/cpr/page-35.webp | Визуализация спальни; images/cpr/page-40.webp | Визуализация ванной">
+					<span class="rep-cpr__book" aria-hidden="true">
+						<span class="rep-cpr__back"></span>
+						<span class="rep-cpr__pages"></span>
+						<span class="rep-cpr__inner"></span>
+						<span class="rep-cpr__cover">
+							<img class="rep-cpr__logo" src="../shared/icons/logo-zetta-home-dark.svg" alt="" width="250" height="42">
+							<span class="rep-cpr__title">Цифровой<br>паспорт<br><span>ремонта</span></span>
+							<span class="rep-cpr__open">Открыть ЦПР</span>
 						</span>
-						<span class="rep-cpr__sheet" style="--i: 2">
-							<span class="rep-cpr__head"><span>Схема электрики</span><span>стр. 21</span></span>
-							<svg class="rep-cpr__plan" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M4 4h112v82H4z"/><path d="M4 50h38v36M42 50V4M76 4v30h40M76 34v18h-14v34M90 52h26" stroke-width=".8"/><g class="rep-cpr__dots"><circle cx="12" cy="40" r="2.2"/><circle cx="34" cy="12" r="2.2"/><circle cx="58" cy="44" r="2.2"/><circle cx="84" cy="42" r="2.2"/><circle cx="108" cy="62" r="2.2"/><circle cx="24" cy="78" r="2.2"/></g><path class="rep-cpr__wire" d="M12 40V22h22V12M34 22h24v22h26v18h24" stroke-width=".7" stroke-dasharray="2 2"/></svg>
-						</span>
-						<span class="rep-cpr__sheet" style="--i: 1">
-							<span class="rep-cpr__head"><span>План расстановки мебели</span><span>стр. 9</span></span>
-							<svg class="rep-cpr__plan" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M4 4h112v82H4z"/><path d="M4 50h38v36M42 50V4M76 4v30h40M76 34v18h-14v34M90 52h26" stroke-width=".8"/><g class="rep-cpr__furn"><rect x="10" y="12" width="24" height="12" rx="2"/><rect x="50" y="62" width="20" height="14" rx="2"/><rect x="84" y="10" width="24" height="16" rx="2"/><rect x="10" y="60" width="14" height="20" rx="2"/></g></svg>
-						</span>
-						<span class="rep-cpr__sheet rep-cpr__sheet--cover" style="--i: 0">
-							<img src="images/cpr-cover.jpg" alt="" width="1400" height="990" loading="lazy">
-						</span>
-					</div>
-				</div>
-				<figcaption class="rep-cpr__caption z-text-sm z-muted">
-					<span>Реальный пример: 47 страниц, включая планировку, чертежи и&nbsp;визуализации</span>
-					<a href="#" class="z-link">Скачать пример в&nbsp;PDF</a>
+					</span>
+				</a>
+				<figcaption class="rep-cpr__caption">
+					<p class="z-text-md z-muted">Реальный пример: 47 страниц, включая планировку, чертежи и&nbsp;визуализации</p>
+					<!-- скачивает файл примера; ссылку на файл поставят программисты -->
+					<a href="#" class="z-btn z-btn--neutral" download>Скачать пример в&nbsp;PDF</a>
 				</figcaption>
 			</figure>
 		</div>
 	</section>
 
-	<!-- ===================== ПОДГОТОВКА ЦПР: плашка z-team, как team Центра; слева фото с подписью ===================== -->
+	<!-- ===================== ПОДГОТОВКА ЦПР: плашка z-team по Figma 3403:15275 — слева заголовок, пункты и кнопка ===================== -->
 	<section data-section="team" class="z-section z-section--pt0">
 		<div class="container">
 			<div class="z-plaque z-team rep-team">
-				<figure class="rep-team__person">
-					<img class="rep-team__img" src="images/cpr-team.jpg" alt="Подготовка цифрового паспорта ремонта" width="480" height="853" loading="lazy">
-					<figcaption>
-						<h3 class="z-h3">Подготовка ЦПР</h3>
-						<p class="z-text-md z-muted">Собираем размеры, выбранные решения и&nbsp;технологии в&nbsp;планы, ведомости и&nbsp;единое задание для исполнителя.</p>
-						<p class="z-text-sm z-muted">ЦПР можно заказать отдельно и&nbsp;использовать со&nbsp;своим исполнителем.</p>
-						<p class="z-text-sm z-muted">В пакеты дизайн-студии «Готов к&nbsp;ремонту» и&nbsp;«Полный проект с&nbsp;3D» ЦПР уже включён.</p>
-					</figcaption>
-				</figure>
+				<div class="rep-team__text">
+					<h2 class="z-h2">Подготовка ЦПР</h2>
+					<ul class="z-checks z-text-md">
+						<li>ЦПР можно заказать отдельно и&nbsp;использовать со&nbsp;своим исполнителем.</li>
+						<li>В&nbsp;пакеты дизайн-студии «Готов к&nbsp;ремонту» и&nbsp;«Полный проект с&nbsp;3D» ЦПР уже включён.</li>
+					</ul>
+					<a href="#rep-final" class="z-btn z-btn--accent">Обсудить подготовку ЦПР</a>
+				</div>
 				<div class="z-plaque__body">
 					<div class="z-team__item">
 						<h3 class="z-team__title">Полная смета вместо разрозненных расчётов</h3>
@@ -318,8 +257,8 @@
 		</div>
 	</section>
 
-	<!-- ===================== СТОИМОСТЬ ЦПР: один островок — ползунок площади + два расчёта (как plans Студии) ===================== -->
-	<section data-section="budget" class="z-section" id="rep-budget">
+	<!-- ===================== СТОИМОСТЬ ЦПР по Figma 3403:15458: белый островок — сверху площадь и кнопка, ниже два расчёта через линию ===================== -->
+	<section data-section="budget" class="z-section z-section--gray" id="rep-budget">
 		<div class="container z-grid">
 			<div class="z-split-head">
 				<div class="z-heading">
@@ -331,45 +270,44 @@
 			<!-- островок: площадь меняет обе суммы (repair.js). Стоимость = ставка × площадь, не ниже минимума:
 			     ставка — data-rep-rate, минимум — data-rep-min у карточки -->
 			<form class="rep-budget" data-rep-budget onsubmit="return false">
-				<div class="rep-budget__area z-slider-wrap" data-rep-area-row>
-					<div class="z-slider-wrap__head">
-						<label class="rep-budget__label" for="rep-area">Площадь квартиры</label>
-						<label class="z-slider__value" for="rep-area"><input class="z-slider__input" id="rep-area" type="number" inputmode="numeric" min="10" max="200" value="77" data-rep-area><span>м²</span></label>
+				<div class="rep-budget__island">
+					<div class="rep-budget__area z-slider-wrap" data-rep-area-row>
+						<div class="z-slider-wrap__head">
+							<label class="rep-budget__label" for="rep-area">Площадь квартиры</label>
+							<label class="z-slider__value" for="rep-area"><input class="z-slider__input" id="rep-area" type="number" inputmode="numeric" min="10" max="200" value="77" data-rep-area><span>м²</span></label>
+						</div>
+						<div class="z-slider">
+							<span class="z-slider__fill" aria-hidden="true"></span>
+							<input class="z-slider__range" type="range" min="10" max="200" step="1" value="77" aria-label="Площадь квартиры, м²" data-rep-range>
+						</div>
 					</div>
-					<div class="z-slider">
-						<span class="z-slider__fill" aria-hidden="true"></span>
-						<input class="z-slider__range" type="range" min="10" max="200" step="1" value="77" aria-label="Площадь квартиры, м²" data-rep-range>
-					</div>
-				</div>
+					<a href="#rep-final" class="z-btn z-btn--accent rep-budget__cta">Обсудить подготовку ЦПР</a>
 
-				<p class="rep-budget__label rep-budget__start">Отправная точка</p>
-				<article class="rep-budget__plan" data-rep-rate="2500" data-rep-min="200000">
-					<h3 class="z-h3">Идеи с&nbsp;сайта для каждого помещения</h3>
-					<p class="rep-budget__term z-text-md z-muted">20 рабочих дней</p>
-					<p class="rep-budget__total z-h2" data-rep-total>200&nbsp;000&nbsp;₽</p>
-					<p class="rep-budget__calc z-text-sm z-muted"><span data-rep-formula>2&nbsp;500&nbsp;₽/м² × 77&nbsp;м²</span><br><span class="rep-budget__min">Минимум 200&nbsp;000&nbsp;₽ за&nbsp;заказ</span></p>
-				</article>
-				<article class="rep-budget__plan" data-rep-rate="2000" data-rep-min="180000">
-					<h3 class="z-h3">Ваш дизайн-проект</h3>
-					<p class="rep-budget__term z-text-md z-muted">20 рабочих дней</p>
-					<p class="rep-budget__total z-h2" data-rep-total>180&nbsp;000&nbsp;₽</p>
-					<p class="rep-budget__calc z-text-sm z-muted"><span data-rep-formula>2&nbsp;000&nbsp;₽/м² × 77&nbsp;м²</span><br><span class="rep-budget__min">Минимум 180&nbsp;000&nbsp;₽ за&nbsp;заказ</span></p>
-				</article>
+					<article class="rep-budget__plan" data-rep-rate="2500" data-rep-min="200000">
+						<h3 class="z-h3">Идеи с&nbsp;сайта для каждого помещения</h3>
+						<p class="rep-budget__term z-text-md z-muted">20 рабочих дней</p>
+						<p class="rep-budget__total z-h2" data-rep-total>200&nbsp;000&nbsp;₽</p>
+						<p class="rep-budget__calc z-text-sm z-muted"><span data-rep-formula>2&nbsp;500&nbsp;₽/м² × 77&nbsp;м²</span><br><span class="rep-budget__min">Минимум 200&nbsp;000&nbsp;₽ за&nbsp;заказ</span></p>
+					</article>
+					<article class="rep-budget__plan" data-rep-rate="2000" data-rep-min="180000">
+						<h3 class="z-h3">Ваш дизайн-проект</h3>
+						<p class="rep-budget__term z-text-md z-muted">20 рабочих дней</p>
+						<p class="rep-budget__total z-h2" data-rep-total>180&nbsp;000&nbsp;₽</p>
+						<p class="rep-budget__calc z-text-sm z-muted"><span data-rep-formula>2&nbsp;000&nbsp;₽/м² × 77&nbsp;м²</span><br><span class="rep-budget__min">Минимум 180&nbsp;000&nbsp;₽ за&nbsp;заказ</span></p>
+					</article>
+				</div>
 
 				<div class="rep-budget__foot">
 					<p class="z-text-sm z-muted">Расчёт: ставка × площадь, но&nbsp;не&nbsp;ниже минимальной стоимости заказа. ЦПР включает ведомости, расчёт и&nbsp;единое техническое задание. Замер и&nbsp;инженерные проекты оплачиваются отдельно. Срок указан без времени на&nbsp;согласования.</p>
-					<div class="rep-budget__btns">
-						<a href="#rep-final" class="z-btn z-btn--accent">Обсудить подготовку ЦПР</a>
-						<!-- скачивает файл прайса; ссылку на файл поставят программисты -->
-						<a href="#" class="z-link z-text-md" download>Скачать полный прайс и&nbsp;состав услуг</a>
-					</div>
+					<!-- скачивает файл прайса; ссылку на файл поставят программисты -->
+					<a href="#" class="z-link z-text-md" download>Скачать полный прайс и&nbsp;состав услуг</a>
 				</div>
 			</form>
 		</div>
 	</section>
 
 	<!-- ===================== 50%: зачёт стоимости, как в plans Студии (z-credit) ===================== -->
-	<section data-section="offset" class="z-section z-section--pt0">
+	<section data-section="offset" class="z-section rep-offset">
 		<div class="container z-grid">
 			<div class="z-credit">
 				<p class="z-credit__value" aria-hidden="true">50<span>%</span></p>
@@ -397,7 +335,7 @@
 	</section>
 
 	<!-- ===================== КАК СТОИМОСТЬ СТАНОВИТСЯ СОГЛАСОВАННОЙ: как visit Центра (z-journey) ===================== -->
-	<section data-section="cost" class="z-section rep-cost">
+	<section data-section="cost" class="z-section z-section--pt0 rep-cost">
 		<div class="container z-grid">
 			<div class="z-split-head">
 				<div class="z-heading">
@@ -420,15 +358,11 @@
 				<h3 class="z-h3">Смета фиксируется до&nbsp;старта</h3>
 				<p class="z-text-md z-muted">Подтверждённая цена согласованного объёма работ закрепляется в&nbsp;договоре. Исполнитель выполняет ремонт по&nbsp;этой смете и&nbsp;заданию.</p>
 			</div>
-			<div class="rep-cost__note">
-				<p class="z-text-md">Стоимость согласованного объёма работ фиксируется в&nbsp;договоре после выбора подрядчика.</p>
-				<p class="z-text-sm z-muted">Изменения задания и&nbsp;дополнительные работы согласуются отдельно до&nbsp;выполнения. Стоимость товаров и&nbsp;условия поставок подтверждаются при заказе.</p>
-			</div>
 		</div>
 	</section>
 
 	<!-- ===================== АУКЦИОН: contractor главной (z-auction), свой только текст над картинкой; карточки — демо как на главной ===================== -->
-	<section data-section="contractor" class="z-section z-section--pt0 z-auction" id="rep-contractor">
+	<section data-section="contractor" class="z-section rep-section--loose z-auction" id="rep-contractor">
 		<div class="container z-grid">
 			<div class="z-split-head">
 				<div class="z-heading">
@@ -436,7 +370,6 @@
 					<h2 class="z-h2">Проверенные исполнители<br>конкурируют за&nbsp;ваш проект</h2>
 				</div>
 				<div class="z-split-head__text">
-					<p class="z-text-md z-muted">Вы выбираете компанию, которая отвечает за&nbsp;весь ремонт&nbsp;— от&nbsp;начала до&nbsp;конца.</p>
 					<p class="z-text-md z-muted">Участники проходят проверку ZETTA HOME и&nbsp;получают единый ЦПР. Стоимость стандартных работ рассчитывается по&nbsp;заранее предоставленным прайсам; на&nbsp;аукционе компании могут улучшить предложение, например дать скидку. Вы&nbsp;сравниваете итоговую цену, сроки, рейтинги и&nbsp;отзывы.</p>
 				</div>
 			</div>
@@ -545,7 +478,7 @@
 	</section>
 
 	<!-- ===================== ПЛАТИТЕ ЗА ПРИНЯТОЕ: roles «О ZETTA HOME» (z-roles) ===================== -->
-	<section data-section="pay" class="z-section z-roles" id="rep-pay">
+	<section data-section="pay" class="z-section z-section--pt0 z-roles" id="rep-pay">
 		<div class="container z-grid">
 			<div class="z-roles__head">
 				<div class="z-heading">
@@ -598,7 +531,7 @@
 	</section>
 
 	<!-- ===================== ДОГОВОР: why «О ZETTA HOME» — видео слева (z-story__media), текст справа (z-story__content) ===================== -->
-	<section data-section="contract" class="z-section z-story rep-contract">
+	<section data-section="contract" class="z-section z-section--pt0 z-story rep-contract">
 		<div class="container z-grid">
 			<div class="z-story__media">
 				<!-- ролик — заглушка: пришлёт клиент; постер из прототипа -->
@@ -628,7 +561,7 @@
 	</section>
 
 	<!-- ===================== ЛИЧНЫЙ КАБИНЕТ: z-choice (start главной), слева мокап телефона — экран по выбранному пункту ===================== -->
-	<section data-section="cabinet" class="z-section z-choice rep-cab">
+	<section data-section="cabinet" class="z-section z-section--pt0 z-choice rep-cab">
 		<div class="container z-grid">
 			<div class="z-split-head">
 				<div class="z-heading">
@@ -642,7 +575,7 @@
 			<div class="rep-cab__device">
 				<div class="rep-phone" data-rep-phone data-demo aria-hidden="true">
 					<div class="rep-phone__screen">
-						<div class="rep-phone__status"><span>9:41</span><span class="rep-phone__sys"><i></i><i></i><i></i></span></div>
+						<div class="rep-phone__status"><span>9:41</span><span class="rep-phone__sys"><i></i></span></div>
 						<p class="rep-phone__flat">Квартира на&nbsp;Лесной, 64&nbsp;м²</p>
 						<div class="rep-phone__views">
 
@@ -891,16 +824,12 @@
 							<li>Контроль качества и&nbsp;приёмку</li>
 						</ul>
 					</div>
-					<p class="z-text-sm z-muted">Технологическая карта ремонта на&nbsp;сайте</p>
-					<div class="z-btns">
-						<a href="https://wiki.zettahome.ru/doku.php?id=start" class="z-btn z-btn--secondary" target="_blank" rel="noopener">Открыть Вики</a>
-					</div>
 				</div>
 			</div>
-			<!-- Иллюстрация Вики: вертикальная книга — корешок, обложка с логотипом, обрез страниц справа и снизу -->
+			<!-- Иллюстрация Вики: вертикальная книга в левом верхнем углу островка (корешок, обложка с логотипом, обрез страниц), кнопка — в правом нижнем -->
 			<figure class="z-showcase__media rep-wiki">
-				<div class="rep-wiki__art">
-					<div class="rep-book" role="img" aria-label="Книга «Википедия ремонта» ZETTA HOME">
+				<a href="https://wiki.zettahome.ru/doku.php?id=start" class="rep-wiki__art" target="_blank" rel="noopener">
+					<span class="rep-book" aria-hidden="true">
 						<span class="rep-book__back"></span>
 						<span class="rep-book__pages"></span>
 						<span class="rep-book__cover">
@@ -908,8 +837,9 @@
 							<img class="rep-book__logo" src="icons/logo-zetta-home.svg" alt="" width="250" height="42">
 							<span class="rep-book__title">Википедия<br>ремонта</span>
 						</span>
-					</div>
-				</div>
+					</span>
+					<span class="rep-wiki__label">Открыть википедию</span>
+				</a>
 			</figure>
 		</div>
 	</section>
@@ -943,10 +873,19 @@
 				<div class="z-form__block">
 					<p class="z-text-md z-muted">Расскажите, что уже выбрано и&nbsp;что предстоит решить. Менеджер поможет определить следующий шаг: подбор материалов, замер, подготовку ЦПР или аукцион исполнителей.</p>
 					<p class="z-text-md z-muted">Есть свой дизайн-проект? Загрузите его заранее&nbsp;— изучим и&nbsp;подготовим предварительный расчёт до&nbsp;встречи.</p>
-					<p class="z-text-md">Центр интерьерных решений<br>Москва, Аминьевское шоссе, 6 · ТЦ&nbsp;«Квартал», 2 этаж<br><a href="tel:+74951387338" class="z-link">+7 (495) 138-73-38</a></p>
 					<a href="../center/" class="z-link z-text-md">Подробнее об&nbsp;Интерьерном центре</a>
 				</div>
-				<img class="z-form__img" src="../about/images/meet-kitchen.webp" alt="Кухня и обеденная зона в интерьерном центре" width="1440" height="810" loading="lazy">
+				<!-- адрес и кнопки — как в блоке start Центра интерьерных решений -->
+				<div class="rep-final__place">
+					<div class="rep-final__addr">
+						<p class="z-text-md">Москва, Аминьевское шоссе,&nbsp;6</p>
+						<p class="z-text-md z-muted">ТЦ&nbsp;«Квартал», 2&nbsp;этаж, бесплатная парковка.<br>Ориентируйтесь на&nbsp;вывеску ZETTA&nbsp;HOME.</p>
+					</div>
+					<div class="z-btns z-btns--wrap">
+						<a href="#" class="z-btn z-btn--neutral">Построить маршрут</a>
+						<a href="tel:+74951387338" class="z-btn z-btn--neutral" aria-label="Позвонить в Центр: +7 495 138-73-38">+7&nbsp;(495)&nbsp;138-73-38</a>
+					</div>
+				</div>
 			</div>
 
 			<!-- форма — демо: проверка полей, маска телефона, файлы и экран «Заявка отправлена» только показывают состояния (shared/js/z-form.js);
@@ -1043,6 +982,8 @@
 <!-- /preview-only -->
 
 <script src="repair.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6/dist/fancybox/fancybox.umd.js" defer></script>
+<script src="../shared/js/z-gallery.js" defer></script>
 <script src="../shared/js/z-choice.js" defer></script>
 <script src="../shared/js/z-faq.js" defer></script>
 <script src="../shared/js/z-paint.js" defer></script>

@@ -1,22 +1,18 @@
-/* ZETTA — общий слой: галерея [data-z-gallery] — в мобильной ленте счётчик «N / всего» следует за прокруткой */
+/* ZETTA — общий слой: галерея в лайтбоксе (Fancybox, fancyapps.com).
+   Разметка: ссылка с data-z-gallery="картинка1 | подпись; картинка2 | подпись; …" (подпись необязательна) —
+   по клику лайтбокс со всеми картинками по порядку, листание со сдвигом, подпись под картинкой. href ссылки — первая картинка (без JS она откроется сама).
+   Подключение на странице: fancybox.css и fancybox.umd.js (CDN @fancyapps/ui@6), затем этот файл. */
 (function () {
 	'use strict';
-	document.querySelectorAll('[data-z-gallery]').forEach(function (gallery) {
-		var track = gallery.querySelector('.z-gallery__track');
-		var current = gallery.querySelector('[data-z-gallery-current]');
-		if (!track || !current) return;
-		var items = track.children;
-		var ticking = false;
-		function update() {
-			ticking = false;
-			var first = items[0];
-			if (!first) return;
-			var step = first.getBoundingClientRect().width + 8; // ширина фото + зазор
-			var index = Math.round(track.scrollLeft / step);
-			current.textContent = String(Math.min(index, items.length - 1) + 1);
-		}
-		track.addEventListener('scroll', function () {
-			if (!ticking) { ticking = true; requestAnimationFrame(update); }
-		}, { passive: true });
+
+	document.addEventListener('click', function (e) {
+		var link = e.target.closest('[data-z-gallery]');
+		if (!link || !window.Fancybox) return; // без библиотеки остаётся обычный переход по href
+		e.preventDefault();
+		var items = link.getAttribute('data-z-gallery').split(';').map(function (item) {
+			var part = item.split('|');
+			return { src: part[0].trim(), type: 'image', caption: (part[1] || '').trim() };
+		});
+		window.Fancybox.show(items, { Carousel: { transition: 'slide' } });
 	});
 })();

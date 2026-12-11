@@ -59,6 +59,20 @@ body .z-page { --z-sticky-top: 16px; }
 	.container { padding-left: 16px; padding-right: 16px; }
 }
 
+/* Заглушка хэдера сайта: белая полоса 80 px с тонкой тенью снизу (только превью; на сайте — шаблонный) */
+.preview-header-stub {
+	position: relative;
+	z-index: 5;
+	height: 80px;
+	background: #fff;
+	box-shadow: 0 1px 0 rgba(5, 30, 80, .1);
+}
+.preview-header-stub .container { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.preview-header-stub__logo { width: 140px; height: 20px; border-radius: 4px; background: rgba(5, 30, 80, .1); }
+.preview-header-stub__menu { display: flex; gap: 24px; }
+.preview-header-stub__menu span { width: 72px; height: 10px; border-radius: 4px; background: rgba(5, 30, 80, .07); }
+@media (max-width: 767px) { .preview-header-stub { height: 56px; } .preview-header-stub__menu span:not(:last-child) { display: none; } .preview-header-stub__menu span { width: 24px; } }
+
 /* Заглушка футера сайта для новых страниц (только превью; на сайте — шаблонные) */
 .preview-footer-stub {
 	padding: 56px 0 40px;

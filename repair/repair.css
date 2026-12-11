@@ -47,29 +47,39 @@
 	.rep-hero__cards .z-hero-card__icon { right: 10px; }
 }
 
-/* ---------- Подготовка ЦПР: плашка shared z-team; слева вместо видео — фото специалиста с подписью ---------- */
+/* ---------- Подготовка ЦПР: плашка shared z-team; слева заголовок, пункты с галочками и кнопка (Figma 3403:15275) ---------- */
 
-.rep-team__person {
+.rep-team__text {
 	grid-column: 1 / span 5;
 	align-self: start;
-	display: grid;
-	grid-template-columns: 160px minmax(0, 1fr);
-	gap: 8px 24px;
-	align-items: start;
-	margin: 0;
-}
-.rep-team__img {
-	width: 100%;
-	height: auto;
-	aspect-ratio: 160 / 190;
-	object-fit: cover;
-	border-radius: calc(12px * var(--z-rk, 1));
-}
-.rep-team__person figcaption {
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
+	align-items: flex-start;
+	gap: 24px;
 }
+
+/* ---------- Сначала — решения: шапка по центру, ниже видео (колонки 2–6) и шаги (7–11) — Figma 3401:14739 ---------- */
+
+.rep-prep .z-grid { row-gap: 64px; }
+.rep-prep__head {
+	grid-column: 4 / span 6;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	text-align: center;
+}
+/* видео — на высоту списка шагов, не шире 450 */
+.rep-prep__media {
+	grid-column: 2 / span 5;
+	display: flex;
+	justify-content: center;
+}
+.rep-prep__media .z-speaker {
+	width: min(450px, 100%);
+	aspect-ratio: auto;
+	min-height: 100%;
+}
+.rep-prep .rep-prep__list { grid-column: 7 / span 5; gap: 48px; }
 
 /* ---------- ЦПР и Вики (shared z-showcase): заголовок списка и список с галочками ---------- */
 
@@ -79,125 +89,179 @@
 	gap: 16px;
 }
 
-/* поле иллюстраций ЦПР и Вики: серый островок 4:3, контейнер для cqw — рисунок масштабируется с колонкой */
-.rep-cpr__art,
+/* поле иллюстрации Вики: серый островок 4:3 — весь кликабелен; книга и надпись по центру, контейнер для cqw */
 .rep-wiki__art {
-	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2.5cqw;
 	aspect-ratio: 4 / 3;
 	border-radius: calc(16px * var(--z-rk, 1));
 	background: var(--z-bg-gray);
 	container-type: inline-size;
-	--rep-move: var(--z-dur-panel) var(--z-ease-out);
+	color: var(--z-text-strong);
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color var(--z-dur-ui) var(--z-ease-out);
 	--rep-shadow: 0 2cqw 4cqw -1.6cqw rgba(5, 30, 80, .26), 0 .3cqw .9cqw rgba(5, 30, 80, .08);
+	--rep-move: var(--z-dur-panel) var(--z-ease-out);
+}
+.rep-wiki__label { font-size: 16px; line-height: 24px; font-weight: 500; }
+.rep-wiki__art:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 4px; }
+.rep-wiki__art:active .rep-book { scale: .98; }
+/* наведение и фокус: обложка чуть приоткрывается вокруг корешка */
+@media (hover: hover) and (pointer: fine) {
+	.rep-wiki__art:hover { background-image: linear-gradient(var(--z-surface-neutral), var(--z-surface-neutral)); }
+	.rep-wiki__art:hover .rep-book__cover { transform: rotateY(-8deg); }
+}
+.rep-wiki__art:focus-visible .rep-book__cover { transform: rotateY(-8deg); }
+@media (prefers-reduced-motion: reduce) {
+	.rep-wiki__art { --rep-move: 0s linear; }
 }
 
-/* ---------- ЦПР: стопка листов паспорта (как папка ЦПР в system-rows «О ZETTA HOME», подробнее) ----------
-   Листы А4 альбомом; задние сдвинуты вверх-вправо — видна полоса с названием листа.
-   --i — номер листа от обложки (0) вглубь; при наведении мышью сдвиг и поворот растут — стопка приоткрывается. */
-.rep-cpr__stack {
-	position: absolute;
-	left: 10cqw;
-	bottom: 7cqw;
-	width: 66cqw;
-	aspect-ratio: 1400 / 990;
+/* увеличенный отступ над секцией: prep → cpr, cost → contractor — вместе с нижним отступом предыдущей 1,5 × --z-section */
+.rep-section--loose { padding-top: calc(var(--z-section) * .5); }
+
+/* ---------- 50%: цифра и текст — группой по центру секции, по вертикали — по центру ---------- */
+@media (min-width: 768px) {
+	.rep-offset .z-credit {
+		grid-column: 1 / -1;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 40px;
+	}
+	.rep-offset .z-credit__text { flex: 0 1 560px; }
 }
-.rep-cpr__sheet {
-	--dx: 4%;
-	--dy: -8%;
-	--dr: .6deg;
+
+/* ---------- ЦПР: книжка-паспорт (Figma 3403:15050) ----------
+   Сзади тёмная крышка и белые страницы, под обложкой — лист «Состав работ». Все размеры — в cqw от ширины колонки
+   (100cqw = 704 px макета), рисунок масштабируется целиком. Обложка — ссылка на пример: при наведении мышью и фокусе
+   приоткрывается вокруг левого края (rotateY; точка зрения справа — так открытый край уходит влево и виден лист под ней). */
+.rep-cpr__art {
+	position: relative;
+	display: block;
+	aspect-ratio: 704 / 494;
+	container-type: inline-size;
+	color: var(--z-text-strong);
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+	--rep-move: var(--z-dur-panel) var(--z-ease-out);
+}
+.rep-cpr__book {
+	position: absolute;
+	left: 3.4cqw;
+	top: 2.1cqw;
+	width: 91.1cqw;
+	aspect-ratio: 641 / 450;
+	perspective: 240cqw;
+	perspective-origin: 250% 50%;
+	transition: scale var(--z-dur-press) var(--z-ease-out);
+}
+.rep-cpr__back,
+.rep-cpr__pages,
+.rep-cpr__inner,
+.rep-cpr__cover {
 	position: absolute;
 	inset: 0;
-	z-index: calc(10 - var(--i));
-	display: flex;
-	flex-direction: column;
-	gap: 2cqw;
-	padding: 1.6cqw 2.4cqw;
-	overflow: hidden;
-	border-radius: calc(6px * var(--z-rk, 1));
+}
+.rep-cpr__back {
+	translate: 1.9cqw 1.9cqw;
+	border-radius: calc(3.7cqw * var(--z-rk, 1));
+	background: var(--z-surface-secondary);
+	box-shadow: 0 3.3cqw 6.6cqw rgba(5, 30, 80, .28), 0 .4cqw 1.2cqw rgba(5, 30, 80, .08);
+}
+.rep-cpr__pages {
+	translate: 1.5cqw 1.5cqw;
+	border-radius: calc(2.8cqw * var(--z-rk, 1));
 	background: var(--z-surface-island);
-	box-shadow: 0 0 0 1px rgba(5, 30, 80, .06), 0 .4cqw 1.4cqw rgba(5, 30, 80, .1);
-	color: var(--z-text-weak);
-	transform: translate(calc(var(--dx) * var(--i)), calc(var(--dy) * var(--i))) rotate(calc(var(--dr) * var(--i)));
-	transition: transform var(--rep-move);
+	box-shadow: 0 .3cqw 1.1cqw rgba(5, 30, 80, .12);
 }
-.rep-cpr__sheet--cover {
-	padding: 0;
-	box-shadow: var(--rep-shadow);
+/* лист под обложкой — чистый: обложка приоткрывается чуть-чуть, надписей не видно */
+.rep-cpr__inner {
+	translate: .7cqw .7cqw;
+	border-radius: calc(2.8cqw * var(--z-rk, 1));
+	background: var(--z-bg-gray);
+	box-shadow: 0 .3cqw .6cqw rgba(5, 30, 80, .12);
 }
-.rep-cpr__sheet--cover img {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
+/* обложка: логотип, название, акцентные полосы в углах и кнопка-пилюля */
+.rep-cpr__cover {
+	overflow: hidden;
+	border-radius: calc(2.3cqw * var(--z-rk, 1));
+	background:
+		linear-gradient(225deg, var(--z-accent) 0 20cqw, color-mix(in srgb, var(--z-accent) 60%, transparent) 20cqw 25cqw, transparent 25cqw),
+		linear-gradient(45deg, var(--z-accent) 0 7cqw, color-mix(in srgb, var(--z-accent) 60%, transparent) 7cqw 11.5cqw, color-mix(in srgb, var(--z-accent) 40%, transparent) 11.5cqw 15cqw, transparent 15cqw),
+		var(--z-surface-island);
+	box-shadow: 0 .55cqw 2.2cqw rgba(5, 30, 80, .14);
+	transform-origin: left center;
+	transition: transform var(--rep-move), box-shadow var(--rep-move);
 }
-/* полоса листа: название и номер страницы — её видно над передним листом */
-.rep-cpr__head {
-	display: flex;
-	justify-content: space-between;
-	gap: 2cqw;
-	font-size: 1.8cqw;
-	line-height: 1.3;
-	font-weight: 500;
-	color: var(--z-text-strong);
+.rep-cpr__logo {
+	position: absolute;
+	left: 8.3cqw;
+	top: 8.3cqw;
+	width: 29.8cqw;
+	height: auto;
 }
-.rep-cpr__head > span + span { font-weight: 400; color: var(--z-text-medium); }
-.rep-cpr__plan {
-	flex: 1;
-	min-height: 0;
-	width: 100%;
-	color: var(--z-text-weak);
+.rep-cpr__title {
+	position: absolute;
+	left: 7.7cqw;
+	top: 19.5cqw;
+	font-size: 7.7cqw;
+	line-height: 7.6cqw;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	text-transform: uppercase;
 }
-.rep-cpr__furn { fill: var(--z-accent-weak); stroke: var(--z-accent); }
-.rep-cpr__dots { fill: var(--z-accent); stroke: none; }
-.rep-cpr__wire { stroke: var(--z-accent); }
-/* ведомость: строки таблицы — серые полосы в трёх колонках */
-.rep-cpr__table {
-	display: flex;
-	flex-direction: column;
-	gap: 1.6cqw;
-}
-.rep-cpr__tr {
-	display: grid;
-	grid-template-columns: 1fr 5fr 2fr;
-	gap: 1.6cqw;
-	padding-bottom: 1.6cqw;
-	border-bottom: 1px solid var(--z-border-weak);
-}
-.rep-cpr__tr > span {
-	height: 1cqw;
+.rep-cpr__title > span { color: var(--z-accent); }
+.rep-cpr__open {
+	position: absolute;
+	right: 4.8cqw;
+	bottom: 3.8cqw;
+	padding: 1.7cqw 2.8cqw;
 	border-radius: 999px;
 	corner-shape: round;
-	background: var(--z-surface-neutral);
+	background: var(--z-surface-secondary);
+	color: var(--z-text-invert);
+	font-size: 2cqw;
+	line-height: 3.4cqw;
+	font-weight: 600;
+	text-transform: uppercase;
+	transition: background-color var(--z-dur-ui) var(--z-ease-out);
 }
-.rep-cpr__tr:nth-child(even) > span:nth-child(2) { margin-right: 30%; }
+/* приоткрыть обложку: наведение мышью и фокус с клавиатуры; нажатие — лёгкое сжатие */
+@media (hover: hover) and (pointer: fine) {
+	.rep-cpr__art:hover .rep-cpr__cover { transform: rotateY(-7deg); box-shadow: 0 1.2cqw 4cqw rgba(5, 30, 80, .22); }
+	.rep-cpr__art:hover .rep-cpr__open { background: var(--z-surface-secondary-hover); }
+}
+.rep-cpr__art:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 4px; border-radius: calc(16px * var(--z-rk, 1)); }
+.rep-cpr__art:focus-visible .rep-cpr__cover { transform: rotateY(-7deg); }
+.rep-cpr__art:active .rep-cpr__book { scale: .98; }
+@media (prefers-reduced-motion: reduce) {
+	.rep-cpr__art { --rep-move: 0s linear; }
+}
 
-/* подпись: факт и ссылка на PDF — две строки по центру */
+/* подпись и кнопка PDF — по центру под книжкой */
 .rep-cpr__caption {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 4px;
-}
-
-/* наведение (только мышь): обложка чуть уходит влево-вниз, листы за ней расходятся */
-@media (hover: hover) and (pointer: fine) {
-	.rep-cpr__art:hover .rep-cpr__sheet { --dx: 6%; --dy: -11%; --dr: 1.4deg; }
-	.rep-cpr__art:hover .rep-cpr__sheet--cover { transform: translate(-2%, 2%) rotate(-1.2deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-	.rep-cpr__art { --rep-move: 0s linear; }
+	gap: 16px;
+	margin-top: 4px;
 }
 
 /* ---------- Вики: вертикальная книга — корешок, обложка с логотипом, обрез страниц ---------- */
 .rep-book {
 	--rep-r: calc(10px * var(--z-rk, 1));
 	--rep-r-spine: calc(3px * var(--z-rk, 1));
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	width: 40cqw;
+	position: relative;
+	display: block;
+	width: 34cqw;
 	aspect-ratio: 3 / 4;
-	translate: -52% -50%; /* обрез справа — книга чуть левее центра, вместе с ним по центру */
+	perspective: 120cqw;
+	perspective-origin: 200% 50%;
+	transition: scale var(--z-dur-press) var(--z-ease-out);
 }
 .rep-book__back,
 .rep-book__pages,
@@ -228,6 +292,8 @@
 	background: linear-gradient(160deg, var(--z-surface-secondary-hover), var(--z-surface-secondary) 60%);
 	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04);
 	color: var(--z-text-invert);
+	transform-origin: left center;
+	transition: transform var(--rep-move);
 }
 /* корешок: полоса слева, бороздка сгиба и блик — книга читается объёмной */
 .rep-book__spine {
@@ -243,24 +309,11 @@
 	height: auto;
 }
 .rep-book__title {
-	position: relative;
-	padding-top: 2.4cqw;
 	font-size: 4.4cqw;
 	line-height: 1.1;
 	font-weight: 600;
 	letter-spacing: -.02em;
 }
-/* акцентная черта над названием — как на обложке ЦПР */
-.rep-book__title::before {
-	content: '';
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 6cqw;
-	height: .5cqw;
-	background: var(--z-accent);
-}
-
 /* ---------- Договор (shared z-story): три пункта под текстом ---------- */
 
 .rep-contract__item {
@@ -269,21 +322,23 @@
 	gap: 8px;
 }
 
-/* ---------- Стоимость ЦПР: один серый островок — площадь сверху, под ней два расчёта (как тарифы Студии) ---------- */
+/* ---------- Стоимость ЦПР (Figma 3403:15458): секция серая, белый островок — сверху площадь и кнопка,
+   ниже два расчёта через вертикальную линию; под островком пояснение и ссылка на прайс ---------- */
 
 .rep-budget {
 	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+.rep-budget__island {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 8px; /* между карточками — как у тарифов Студии */
-	padding: 32px;
-	border: 1px solid var(--z-border-weak);
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: var(--z-bg-gray);
+	background: var(--z-surface-island);
 }
-.rep-budget__area,
-.rep-budget__start,
-.rep-budget__foot { grid-column: 1 / -1; }
+.rep-budget__area { padding: 32px 48px; }
+.rep-budget__cta { align-self: center; justify-self: end; margin-right: 48px; }
 /* подпись — как у расчёта главной и Студии */
 .rep-budget__label {
 	display: block;
@@ -291,249 +346,131 @@
 	line-height: 20px;
 	color: var(--z-text-medium);
 }
-.z-page .rep-budget__start { margin-top: 32px; }
 
 /* площадь: заливка и ручка — по --fill (repair.js) */
 [data-rep-area-row] { --fill: 35.3%; } /* 77 м² до запуска скрипта */
 
-/* карточка расчёта: название, срок, сумма, формула */
+/* расчёт: название, срок, сумма, формула; между расчётами — линия */
 .rep-budget__plan {
 	display: flex;
 	flex-direction: column;
-	padding: 32px;
-	border-radius: calc(12px * var(--z-rk, 1));
-	background: var(--z-surface-island);
+	padding: 48px;
+	border-top: 1px solid var(--z-border-weak);
 }
+.rep-budget__plan + .rep-budget__plan { border-left: 1px solid var(--z-border-weak); }
 .z-page .rep-budget__term { margin-top: 8px; }
 .z-page .rep-budget__total { margin-top: 40px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .z-page .rep-budget__calc { margin-top: 8px; }
 .rep-budget__min { transition: color var(--z-dur-ui) var(--z-ease-out); }
 .rep-budget__plan.is-min .rep-budget__min { color: var(--z-text-strong); } /* сработал минимум — строка заметнее */
 
-/* низ: пояснение слева, кнопка и ссылка справа */
+/* под островком: пояснение слева, ссылка на прайс справа */
 .rep-budget__foot {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 24px 8px;
-	align-items: center;
-	margin-top: 32px;
+	gap: 16px 8px;
+	align-items: start;
 }
 .rep-budget__foot > p { padding-right: 32px; }
-.rep-budget__btns {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: flex-end;
-	gap: 16px 32px;
-}
+.rep-budget__foot > a { justify-self: end; }
 
-/* ---------- Стоимость: итог под тремя колонками ---------- */
+/* ---------- Стоимость: шаги без верхнего отступа ---------- */
 
 .rep-cost .z-journey__step { padding-top: 0; }
-.rep-cost__note {
-	grid-column: 1 / -1;
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	margin-top: 48px;
-}
 
-/* ---------- Один проект (этап 3): иллюстрации шагов ----------
-   Свёрстанные картинки без текста: план с мебелью и образцами отделки, задание, закупки по этапам,
-   чат с менеджером, личный кабинет. Цвета — токены, мелкие размеры внутри иллюстраций — числами. */
-
-.rep-art {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 10px;
-	aspect-ratio: 4 / 3;
-	padding: 20px;
-	border-radius: calc(12px * var(--z-rk, 1));
-	background: var(--z-surface-island);
-	color: var(--z-text-weak);
-	overflow: hidden;
-}
-.rep-art__line {
-	display: block;
-	width: 100%;
-	height: 6px;
-	border-radius: 999px;
-	corner-shape: round;
-	background: var(--z-surface-neutral);
-}
-.rep-art__line--short { max-width: 60%; }
-.rep-art__line--title { height: 8px; max-width: 50%; background: var(--z-border-default); }
-.rep-art__row {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-.rep-art__row .rep-art__line { flex: 1; width: auto; }
-.rep-art__sheet {
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
-	padding: 16px;
-	border: 1px solid var(--z-border-weak);
-	border-radius: calc(8px * var(--z-rk, 1));
-	background: var(--z-surface-island);
-}
-
-/* план квартиры с мебелью и образцы отделки */
-.rep-art__plan { flex: 1; width: 100%; min-height: 0; }
-.rep-art__furn { fill: var(--z-accent-weak); stroke: var(--z-accent); }
-.rep-art__swatches { display: flex; gap: 6px; }
-.rep-art__swatch {
-	width: 16px;
-	height: 16px;
-	border-radius: 50%;
-	corner-shape: round;
-	background: var(--z-media-bg);
-}
-.rep-art__swatch:nth-child(2) { background: var(--z-media-bg-cool); }
-.rep-art__swatch:nth-child(3) { background: var(--z-surface-secondary); }
-
-/* задание: пункты с галочками */
-.rep-art__tick {
-	position: relative;
-	flex: none;
-	width: 14px;
-	height: 14px;
-	border-radius: 50%;
-	corner-shape: round;
-	background: var(--z-success-weak);
-}
-.rep-art__tick::after {
-	content: '';
-	position: absolute;
-	left: 5px;
-	top: 3px;
-	width: 3px;
-	height: 6px;
-	border: solid var(--z-success);
-	border-width: 0 1.5px 1.5px 0;
-	rotate: 45deg;
-}
-
-/* закупки по этапам: этап — точка, поставка — коробка; текущий этап — акцентный */
-.rep-art--buy { gap: 16px; }
-.rep-art__dot {
-	flex: none;
-	width: 10px;
-	height: 10px;
-	border: 2px solid var(--z-border-default);
-	border-radius: 50%;
-	corner-shape: round;
-}
-.rep-art__dot.is-done { border-color: var(--z-success); background: var(--z-success); }
-.rep-art__box { flex: none; width: 16px; height: 16px; }
-.rep-art__row.is-current .rep-art__dot { border-color: var(--z-accent); }
-.rep-art__row.is-current .rep-art__line { background: var(--z-accent-weak); }
-.rep-art__row.is-current .rep-art__box { color: var(--z-accent); }
-
-/* менеджер: аватар и сообщения */
-.rep-art__msg { display: flex; align-items: flex-start; gap: 8px; }
-.rep-art__avatar {
-	flex: none;
-	display: flex;
-	align-items: flex-end;
-	justify-content: center;
-	width: 28px;
-	height: 28px;
-	border-radius: 50%;
-	corner-shape: round;
-	background: var(--z-media-bg-cool);
-	overflow: hidden;
-}
-.rep-art__avatar svg { width: 22px; height: 22px; }
-.rep-art__bubble {
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-	padding: 10px 12px;
-	border-radius: calc(10px * var(--z-rk, 1));
-	background: var(--z-bg-gray);
-}
-.rep-art__bubble--own { flex: none; align-self: flex-end; width: 60%; background: var(--z-accent-weak); }
-.rep-art__bubble--own .rep-art__line { background: var(--z-border-weak); }
-
-/* личный кабинет: ход проекта */
-.rep-art__bar {
-	height: 8px;
-	border-radius: 999px;
-	corner-shape: round;
-	background: var(--z-surface-neutral);
-	overflow: hidden;
-}
-.rep-art__fill { display: block; width: 60%; height: 100%; background: var(--z-success); }
-
-/* ---------- Один проект: папка-островок, шаги в ряд связаны линией ---------- */
+/* ---------- Один проект: папка (Figma 3398:13584) ----------
+   Сзади — тёмная стенка: ярлык слева (маска icons/folder-tab.svg) и полоса над передней стенкой.
+   Спереди — светлая стенка: заголовок сверху, внизу 4 шага, связанные стрелками.
+   Стенки — псевдоэлементы и span с z-index: -1 внутри isolation: isolate (порядок слоёв — по разметке). */
 
 .rep-proj__folder {
+	--rep-tab-h: 64px;   /* высота ярлыка */
+	--rep-strip: 32px;   /* видимая полоса задней стенки над передней */
+	--rep-back: linear-gradient(var(--z-border-default) 0 0), var(--z-media-bg-cool); /* задняя стенка темнее передней */
 	position: relative;
+	isolation: isolate;
 	display: flex;
 	flex-direction: column;
-	gap: 48px;
-	margin-top: 24px; /* место под ярлык папки */
+	justify-content: space-between;
+	gap: 64px;
+	min-height: 600px; /* высота папки по макету: между заголовком и шагами — свободный лист */
+	margin-top: calc(var(--rep-tab-h) + var(--rep-strip));
 	padding: 48px;
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	border-top-left-radius: 0;
+}
+/* полоса задней стенки: на всю ширину, уходит под переднюю стенку */
+.rep-proj__folder::before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	left: 0;
+	right: 0;
+	top: calc(-1 * var(--rep-strip));
+	height: calc(var(--rep-strip) * 2);
+	border-radius: 0 calc(24px * var(--z-rk, 1)) 0 0;
+	background: var(--rep-back);
+}
+/* передняя стенка */
+.rep-proj__folder::after {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border-radius: calc(24px * var(--z-rk, 1));
 	background: var(--z-bg-gray);
 }
-.rep-proj__tab {
+/* ярлык задней стенки */
+.rep-proj__back {
 	position: absolute;
-	bottom: 100%;
+	z-index: -1;
 	left: 0;
-	display: flex;
-	align-items: center;
-	width: 160px;
-	height: 24px;
-	padding-left: 24px;
-	border-radius: calc(12px * var(--z-rk, 1)) calc(12px * var(--z-rk, 1)) 0 0;
-	background: var(--z-bg-gray);
-	color: var(--z-text-weak);
+	bottom: calc(100% + var(--rep-strip));
+	width: min(414px, 60%);
+	height: var(--rep-tab-h);
+	background: var(--rep-back);
+	-webkit-mask: url(icons/folder-tab.svg) 0 0 / 100% 100% no-repeat;
+	mask: url(icons/folder-tab.svg) 0 0 / 100% 100% no-repeat;
 }
 .rep-proj__title { max-width: 50%; }
 .rep-proj__steps {
 	display: grid;
-	grid-template-columns: repeat(5, minmax(0, 1fr));
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 32px var(--z-gap);
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
-.rep-proj__step {
+.z-page .rep-proj__step {
 	display: flex;
 	flex-direction: column;
-	gap: 16px;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
 }
-/* узел цепочки: точка и линия к следующему шагу */
-.rep-proj__node { position: relative; height: 12px; }
+.rep-proj__step::before { display: none; }
+/* узел: точка и стрелка до конца колонки */
+.rep-proj__node {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 24px;
+}
 .rep-proj__node::before {
 	content: '';
-	position: absolute;
-	left: 0;
-	top: 0;
-	width: 12px;
-	height: 12px;
+	flex: none;
+	width: 24px;
+	height: 24px;
 	border-radius: 50%;
 	corner-shape: round;
 	background: var(--z-accent);
-	box-shadow: 0 0 0 4px var(--z-accent-weak);
 }
 .rep-proj__step:not(:last-child) .rep-proj__node::after {
 	content: '';
-	position: absolute;
-	left: 24px;
-	top: 6px;
-	width: calc(100% + var(--z-gap) - 36px);
-	height: 1px;
-	background: var(--z-border-default);
+	flex: 1;
+	height: 8px;
+	background: var(--z-border-weak);
+	-webkit-mask: linear-gradient(#000 0 0) left center / calc(100% - 1px) 1px no-repeat, url(icons/arrow-head.svg) right center / 5px 8px no-repeat;
+	mask: linear-gradient(#000 0 0) left center / calc(100% - 1px) 1px no-repeat, url(icons/arrow-head.svg) right center / 5px 8px no-repeat;
 }
-.rep-proj__body { display: flex; flex-direction: column; gap: 4px; }
-.rep-proj__num { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--z-text-medium); }
 
 /* ---------- Личный кабинет (этап 5): z-choice + мокап телефона ----------
    Слева телефон, справа пункты z-choice 2×3; выбранный пункт меняет экран (repair.js, data-rep-screen).
@@ -659,7 +596,8 @@
 	border-radius: calc(12px * var(--z-rk, 1));
 	background: var(--z-surface-island);
 }
-.rep-ui-card--accent { gap: 0; background: var(--z-accent-weak); }
+.rep-ui-card--accent { gap: 0; background: var(--z-accent); color: var(--z-accent-invert); }
+.z-page .rep-ui-card--accent .rep-ui__meta { color: inherit; opacity: .8; }
 .z-page .rep-ui__row {
 	display: flex;
 	align-items: center;
@@ -772,7 +710,7 @@
 	border-radius: calc(12px * var(--z-rk, 1));
 	background: var(--z-surface-island);
 }
-.z-page .rep-ui-msg--own { align-self: flex-end; background: var(--z-accent-weak); }
+.z-page .rep-ui-msg--own { align-self: flex-end; background: var(--z-accent); color: var(--z-accent-invert); }
 
 /* статичные кнопка и поле ввода */
 .rep-ui-btn, .rep-ui-field {
@@ -784,6 +722,21 @@
 .rep-ui-btn { background: var(--z-surface-secondary); color: var(--z-text-invert); font-weight: 500; text-align: center; }
 .rep-ui-field { border: 1px solid var(--z-border-weak); background: var(--z-surface-island); color: var(--z-text-weak); }
 
+/* ---------- Финал: адрес и кнопки, как в блоке start Центра ---------- */
+
+.rep-final__place {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+}
+.rep-final__addr {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.rep-final__addr > :first-child { font-weight: 500; }
+
 /* =========================================================================
    АДАПТИВ
    ========================================================================= */
@@ -792,48 +745,46 @@
 	/* кабинет: телефон по центру над пунктами; зазор от шапки задаёт z-split-head */
 	.rep-cab .z-grid { row-gap: 0; }
 	.rep-cab__device { grid-column: 1 / -1; display: flex; justify-content: center; margin-bottom: var(--z-stack); }
-	.rep-team__person { grid-column: 1 / -1; }
-	/* стоимость ЦПР: пояснение, под ним кнопка и ссылка */
+	.rep-team__text { grid-column: 1 / -1; }
+	/* сначала — решения: шапка, видео и шаги друг под другом */
+	.rep-prep .z-grid { row-gap: var(--z-stack); }
+	.rep-prep__head,
+	.rep-prep__media,
+	.rep-prep .rep-prep__list { grid-column: 1 / -1; }
+	.rep-prep__media .z-speaker { aspect-ratio: 4 / 5; min-height: 0; }
+	.rep-prep .rep-prep__list { gap: 40px; }
+	/* стоимость ЦПР: пояснение, под ним ссылка */
 	.rep-budget__foot { grid-template-columns: minmax(0, 1fr); }
 	.rep-budget__foot > p { padding-right: 0; }
-	.rep-budget__btns { justify-content: flex-start; }
-	/* один проект: шаги столбиком — точка с вертикальной линией, иллюстрация, текст */
-	.rep-proj__folder { gap: 32px; padding: var(--z-card-pad); }
+	.rep-budget__foot > a { justify-self: start; }
+	/* один проект: шаги столбиком — точка, справа текст, между точками вертикальная линия */
+	.rep-proj__folder { min-height: 0; gap: 40px; padding: var(--z-card-pad); }
 	.rep-proj__title { max-width: none; }
-	.rep-proj__steps { grid-template-columns: minmax(0, 1fr); }
-	.rep-proj__step {
+	.rep-proj__steps { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+	.z-page .rep-proj__step {
 		display: grid;
-		grid-template-columns: 12px minmax(0, 200px) minmax(0, 1fr);
-		gap: 16px 24px;
-		align-items: start;
+		grid-template-columns: 24px minmax(0, 1fr);
+		column-gap: 16px;
 	}
-	.rep-proj__node { grid-column: 1; grid-row: 1; align-self: stretch; height: auto; }
-	.rep-proj__step > .rep-art { grid-column: 2; grid-row: 1; }
-	.rep-proj__body { grid-column: 3; grid-row: 1; }
+	.rep-proj__node { flex-direction: column; height: auto; }
 	.rep-proj__step:not(:last-child) .rep-proj__node::after {
-		left: 6px;
-		top: 24px;
 		width: 1px;
-		height: calc(100% + 32px - 36px);
+		height: auto;
+		margin-bottom: -24px; /* линия доходит до следующей точки через зазор шагов */
+		-webkit-mask: none;
+		mask: none;
 	}
 }
 
 @media (max-width: 767px) {
 	.rep-phone { height: 600px; }
-	/* ЦПР: названия листов крупнее (иначе ~6 px), полосы листов выше, номера страниц скрыты */
-	.rep-cpr__sheet { --dy: -11%; padding-top: 1cqw; }
-	.rep-cpr__head { font-size: 3.2cqw; }
-	.rep-cpr__head > span + span { display: none; }
-	.rep-team__person { grid-template-columns: 120px minmax(0, 1fr); }
-	.rep-proj__step { grid-template-columns: 12px minmax(0, 1fr); column-gap: 16px; }
-	.rep-proj__node { grid-row: 1 / span 2; }
-	.rep-proj__step > .rep-art { max-width: 240px; }
-	.rep-proj__body { grid-column: 2; grid-row: 2; }
-	.rep-cost__note { margin-top: 32px; }
-	/* стоимость ЦПР: карточки друг под другом, поля как у калькулятора главной */
-	.rep-budget { grid-template-columns: minmax(0, 1fr); padding: 24px 16px; }
-	.rep-budget__plan { padding: 24px; }
+	/* папка: ярлык и полоса ниже */
+	.rep-proj__folder { --rep-tab-h: 40px; --rep-strip: 20px; }
+	/* стоимость ЦПР: площадь, кнопка и расчёты друг под другом */
+	.rep-budget__island { grid-template-columns: minmax(0, 1fr); }
+	.rep-budget__area { padding: 24px 16px; }
+	.rep-budget__cta { justify-self: stretch; margin: 0 16px 24px; }
+	.rep-budget__plan { padding: 24px 16px; }
+	.rep-budget__plan + .rep-budget__plan { border-left: 0; }
 	.z-page .rep-budget__total { margin-top: 24px; }
-	.z-page .rep-budget__start, .rep-budget__foot { margin-top: 24px; }
-	.rep-budget__btns > .z-btn { flex: 1 1 100%; }
 }
