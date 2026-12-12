@@ -81,7 +81,7 @@
 }
 .rep-prep .rep-prep__list { grid-column: 7 / span 5; gap: 48px; }
 
-/* ---------- ЦПР и Вики (shared z-showcase): заголовок списка и список с галочками ---------- */
+/* ---------- ЦПР и Вики: заголовок списка и список с галочками ---------- */
 
 .rep-showcase__list {
 	display: flex;
@@ -89,30 +89,46 @@
 	gap: 16px;
 }
 
-/* поле иллюстрации Вики: серый островок 4:3 — весь кликабелен; книга и надпись по центру, контейнер для cqw */
-.rep-wiki__art {
+/* Одинаковые интервалы между сравнением, Вики и FAQ. */
+.rep-compare,
+.rep-wiki { padding-bottom: calc(var(--z-section) * 1.5); }
+
+/* Вики: книга слева, весь текст справа. */
+.rep-wiki__body {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: var(--z-gap); /* как между шестой и седьмой колонками FAQ */
+	align-items: start;
+}
+.rep-wiki__text {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 2.5cqw;
-	aspect-ratio: 4 / 3;
-	border-radius: calc(16px * var(--z-rk, 1));
-	background: var(--z-bg-gray);
-	container-type: inline-size;
-	color: var(--z-text-strong);
+	align-items: flex-start;
+	gap: 24px;
+}
+.rep-wiki__art {
+	display: block;
+	justify-self: center;
+	width: min(84%, 274px);
 	text-decoration: none;
+	container-type: inline-size;
 	-webkit-tap-highlight-color: transparent;
-	transition: background-color var(--z-dur-ui) var(--z-ease-out);
-	--rep-shadow: 0 2cqw 4cqw -1.6cqw rgba(5, 30, 80, .26), 0 .3cqw .9cqw rgba(5, 30, 80, .08);
 	--rep-move: var(--z-dur-panel) var(--z-ease-out);
 }
-.rep-wiki__label { font-size: 16px; line-height: 24px; font-weight: 500; }
+@media (min-width: 1440px) {
+	.rep-wiki__body { grid-template-columns: subgrid; }
+	.rep-wiki__art {
+		grid-column: 1 / span 6;
+		justify-self: end;
+		margin-right: 96px;
+	}
+	.rep-wiki__text { grid-column: 7 / span 5; }
+}
 .rep-wiki__art:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 4px; }
 .rep-wiki__art:active .rep-book { scale: .98; }
 /* наведение и фокус: обложка чуть приоткрывается вокруг корешка */
 @media (hover: hover) and (pointer: fine) {
-	.rep-wiki__art:hover { background-image: linear-gradient(var(--z-surface-neutral), var(--z-surface-neutral)); }
 	.rep-wiki__art:hover .rep-book__cover { transform: rotateY(-8deg); }
 }
 .rep-wiki__art:focus-visible .rep-book__cover { transform: rotateY(-8deg); }
@@ -251,15 +267,16 @@
 	margin-top: 4px;
 }
 
-/* ---------- Вики: вертикальная книга — корешок, обложка с логотипом, обрез страниц ---------- */
+/* Вики: 100cqw — ширина обложки. Обрез и задняя крышка выступают справа и снизу. */
 .rep-book {
+	--rep-shadow: 0 5.88cqw 11.76cqw -4.71cqw rgba(5, 30, 80, .26), 0 0.88cqw 2.65cqw rgba(5, 30, 80, .08);
 	--rep-r: calc(10px * var(--z-rk, 1));
 	--rep-r-spine: calc(3px * var(--z-rk, 1));
 	position: relative;
 	display: block;
-	width: 34cqw;
+	width: 100%;
 	aspect-ratio: 3 / 4;
-	perspective: 120cqw;
+	perspective: 352.94cqw;
 	perspective-origin: 200% 50%;
 	transition: scale var(--z-dur-press) var(--z-ease-out);
 }
@@ -271,24 +288,24 @@
 }
 /* задняя крышка — тёмный кант справа и снизу */
 .rep-book__back {
-	inset: 1.6cqw -2.6cqw -1.6cqw 1.2cqw;
+	inset: 4.71cqw -7.65cqw -4.71cqw 3.53cqw;
 	background: var(--z-surface-secondary);
 	box-shadow: var(--rep-shadow);
 }
 /* блок страниц — тонкие полосы обреза */
 .rep-book__pages {
-	inset: .8cqw -1.6cqw -.8cqw .8cqw;
+	inset: 2.35cqw -4.71cqw -2.35cqw 2.35cqw;
 	background:
-		repeating-linear-gradient(90deg, var(--z-surface-island) 0 .35cqw, var(--z-border-weak) .35cqw .45cqw),
+		repeating-linear-gradient(90deg, var(--z-surface-island) 0 1.03cqw, var(--z-border-weak) 1.03cqw 1.32cqw),
 		var(--z-surface-island);
 }
 .rep-book__cover {
 	inset: 0;
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
+	align-items: flex-start;
 	overflow: hidden;
-	padding: 4.4cqw 3.6cqw 4.4cqw 7.6cqw; /* слева — корешок */
+	padding: 12.94cqw 5cqw 11cqw 22.35cqw; /* слева — корешок */
 	background: linear-gradient(160deg, var(--z-surface-secondary-hover), var(--z-surface-secondary) 60%);
 	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04);
 	color: var(--z-text-invert);
@@ -299,17 +316,25 @@
 .rep-book__spine {
 	position: absolute;
 	inset: 0 auto 0 0;
-	width: 4.6cqw;
+	width: 13.53cqw;
 	background: linear-gradient(90deg, rgba(0, 0, 0, .35), rgba(255, 255, 255, .06) 70%, rgba(0, 0, 0, .3));
 	box-shadow: 1px 0 0 rgba(255, 255, 255, .08);
 }
 .rep-book__logo {
 	display: block;
-	width: 17cqw;
+	width: 50cqw;
 	height: auto;
 }
+.rep-wiki__label {
+	display: block;
+	/* Выступ задней обложки и зазор до ссылки. */
+	margin-top: calc(4.71cqw + 16px);
+	width: 107.65%;
+	text-align: center;
+}
 .rep-book__title {
-	font-size: 4.4cqw;
+	margin-top: auto;
+	font-size: 11cqw;
 	line-height: 1.1;
 	font-weight: 600;
 	letter-spacing: -.02em;
@@ -910,6 +935,8 @@
 }
 
 @media (max-width: 767px) {
+	.rep-wiki__body { grid-template-columns: minmax(0, 1fr); gap: var(--z-stack); }
+	.rep-wiki__art { justify-self: start; max-width: 188px; }
 	.rep-phone { height: 600px; }
 	/* папка: ярлык и полоса ниже */
 	.rep-proj__folder { --rep-pad: 20px; --rep-tab-h: 40px; --rep-strip: 20px; }
