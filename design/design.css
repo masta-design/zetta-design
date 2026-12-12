@@ -43,3 +43,8 @@
 
 /* шапки рядов: между заголовком и описанием — только gap 16 (без общего margin 8 из base.css) */
 .z-row-head .z-heading > .z-h2 ~ * { margin-top: 0; }
+
+/* В ленте не растягиваем фото шире исходника. */
+@media (max-width: 767px) {
+	.dsn-row .z-row > .z-concept { flex-basis: min(80%, 550px); }
+}

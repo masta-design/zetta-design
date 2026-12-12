@@ -1641,3 +1641,17 @@
 
 /* ---------- Нажатие на карточки-ссылки (v10): медиа чуть сжимается, нажатие на «Избранное» карточку не трогает ---------- */
 
+
+@media (max-width: 575px) {
+	/* Координаты точек остаются относительно фотографии. */
+	.home-picks__scene { overflow: visible; margin-bottom: 64px; }
+	.home-picks__img { border-radius: inherit; corner-shape: var(--z-corner, round); }
+	.home-picks__hint {
+		top: 100%;
+		bottom: auto;
+		padding: 8px 0 0;
+		background: none;
+		color: var(--z-text-medium);
+		text-align: left;
+	}
+}

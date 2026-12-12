@@ -5,3 +5,13 @@
    Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
 
 /* Своих стилей пока нет: страница целиком собрана из общего слоя. */
+
+/* Счётчик и самый длинный вариант сортировки должны помещаться вместе. */
+@media (min-width: 768px) {
+	.z-filters { container: flats-filters / inline-size; }
+}
+.z-filters__side { flex-shrink: 0; }
+@container flats-filters (width < 960px) {
+	.z-filters__bar { flex-direction: column; align-items: stretch; }
+	.z-filters__side { justify-content: space-between; }
+}

@@ -109,12 +109,36 @@
 	function format(d) {
 		if (!d) return '';
 		var out = '+7 (' + d.slice(0, 3);
-		if (d.length >= 3) out += ') ' + d.slice(3, 6);
-		if (d.length >= 6) out += '-' + d.slice(6, 8);
-		if (d.length >= 8) out += '-' + d.slice(8, 10);
+		if (d.length > 3) out += ') ' + d.slice(3, 6);
+		if (d.length > 6) out += '-' + d.slice(6, 8);
+		if (d.length > 8) out += '-' + d.slice(8, 10);
 		return out;
 	}
-	phone.addEventListener('input', function () { phone.value = format(digits(phone.value)); });
+	// При удалении через разделитель захватываем и соседнюю цифру.
+	phone.addEventListener('beforeinput', function (e) {
+		var start = phone.selectionStart;
+		if (start !== phone.selectionEnd || !phone.value.startsWith('+7 (')) return;
+		var end = start;
+		if (e.inputType === 'deleteContentBackward') {
+			while (start > 4 && !/\d/.test(phone.value[start - 1])) start--;
+			if (start > 4 && start !== end) phone.setSelectionRange(start - 1, end);
+		} else if (e.inputType === 'deleteContentForward') {
+			while (end < phone.value.length && !/\d/.test(phone.value[end])) end++;
+			if (end > start) phone.setSelectionRange(start, end + 1);
+		}
+	});
+	phone.addEventListener('input', function () {
+		// Привязываем курсор к цифрам, чтобы разделители не мешали редактированию.
+		var count = digits(phone.value.slice(0, phone.selectionStart)).length;
+		var value = format(digits(phone.value));
+		phone.value = value;
+		var pos = value ? 4 : 0;
+		while (count && pos < value.length) {
+			if (/\d/.test(value[pos])) count--;
+			pos++;
+		}
+		phone.setSelectionRange(pos, pos);
+	});
 	phone.addEventListener('focus', function () { if (!phone.value) phone.value = '+7 ('; });
 	phone.addEventListener('blur', function () { if (!digits(phone.value)) phone.value = ''; });
 

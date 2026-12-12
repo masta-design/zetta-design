@@ -489,7 +489,13 @@
 /* В высоту паспорта входит выступ задней обложки, у материалов
    компенсируем прозрачный край исходного кадра. */
 .rep-proj__art .z-pass { width: 69cqw; margin-bottom: 1.6cqw; }
-.rep-proj__art .z-lk { height: 50cqw; justify-content: space-between; }
+/* В миниатюре оставляем только текущий этап и одно действие. */
+.rep-proj__art .z-lk { height: 50cqw; justify-content: space-between; gap: 1cqw; padding: 3cqw; }
+.rep-proj__art .z-lk__name { font-size: 6cqw; }
+.rep-proj__art .z-lk__label { font-size: 5cqw; }
+.rep-proj__art .z-lk__row { border: 0; padding: 0; }
+.rep-proj__art .z-lk__swap { justify-items: start; }
+.rep-proj__art :is(.z-lk__status, .z-lk__accept) { font-size: 5.5cqw; padding: 1cqw 3cqw; }
 .rep-proj__goods {
 	width: 78cqw;
 	height: auto;
@@ -935,8 +941,10 @@
 }
 
 @media (max-width: 767px) {
+	.rep-prep__head { text-align: left; }
+	.rep-cpr__caption { align-items: flex-start; }
 	.rep-wiki__body { grid-template-columns: minmax(0, 1fr); gap: var(--z-stack); }
-	.rep-wiki__art { justify-self: start; max-width: 188px; }
+	.rep-wiki__art { justify-self: start; max-width: clamp(188px, 40vw, 274px); }
 	.rep-phone { height: 600px; }
 	/* папка: ярлык и полоса ниже */
 	.rep-proj__folder { --rep-pad: 20px; --rep-tab-h: 40px; --rep-strip: 20px; }

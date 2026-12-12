@@ -505,3 +505,27 @@
 
 	.std-credit { margin-top: 56px; }
 }
+
+/* Три карточки с номером и длинным заголовком требуют около 300 px каждая. */
+.std-start > .container { container: std-start / inline-size; }
+@container std-start (width < 928px) {
+	.std-start .z-choice__cards { grid-template-columns: minmax(0, 1fr); }
+	.std-start .z-choice__card { min-height: 0; padding: 24px; }
+}
+@media (max-width: 767px) {
+	.std-plans__notes { text-align: left; }
+	.std-result__dots { align-items: center; }
+	.std-result__arrow {
+		width: 44px;
+		height: 44px;
+		margin-inline: 8px;
+		border: 0;
+		border-radius: 50%;
+		corner-shape: round;
+		background: var(--z-surface-island);
+		color: var(--z-text-strong);
+		font-size: 20px;
+		cursor: pointer;
+	}
+	.std-result__arrow:active { scale: .96; }
+}

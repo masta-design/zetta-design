@@ -4,10 +4,17 @@
 
 .z-btns {
 	display: flex;
+	flex-wrap: wrap;
+	max-width: 100%;
 	gap: 8px;
 	align-items: center;
 }
-.z-btns--wrap { flex-wrap: wrap; }
+/* Если пара не помещается с полными отступами, переносим кнопку целиком. */
+.z-btns > .z-btn {
+	flex: 0 0 max-content;
+	max-width: 100%;
+	white-space: normal;
+}
 
 .z-btn {
 	display: inline-flex;
@@ -313,8 +320,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	.z-split-head > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
 	.z-split-head { padding-bottom: 32px; row-gap: 24px; }
 
-	.z-btns { flex-wrap: wrap; }
-	.z-btns > .z-btn { flex: 1 1 auto; }
+	.z-btns > .z-btn { flex-grow: 1; }
 	.z-btn { white-space: normal; }
 
 	.z-faq__intro { gap: 24px; }
@@ -799,6 +805,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 32px var(--z-gap);
 }
+[data-section="picks"] .container:has(> .z-steps--3) { container: steps / inline-size; }
 .z-steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .z-steps__item {
 	display: flex;
@@ -965,7 +972,11 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	.z-hero__title, .z-hero__aside { grid-column: 1 / -1; }
 	.z-hero__media { height: 520px; min-height: 0; }
 
-	.z-steps, .z-steps--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.z-steps:not(.z-steps--3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	@container steps (width < 840px) {
+		.z-steps--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.z-steps--3 > :last-child { grid-column: 1 / -1; max-width: 56ch; }
+	}
 
 	.z-journey__step,
 	.z-journey__step--1 { grid-column: 1 / -1; padding-top: 28px; padding-left: 0; padding-right: 0; }
@@ -3599,3 +3610,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 .is-live > .z-project-art .z-lk__fill { transform: scaleX(1); transition-delay: .1s; }
 .is-live > .z-project-art :is(.z-lk__was, .z-lk__accept) { opacity: 0; translate: 0 -40%; }
 .is-live > .z-project-art :is(.z-lk__now, .z-lk__swap > .z-lk__status) { opacity: 1; translate: 0 0; }
+
+@media (max-width: 767px) {
+	.z-showcase__media > figcaption { text-align: left; }
+}

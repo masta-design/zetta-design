@@ -73,6 +73,12 @@ window.Z_REVEAL = {
 	[].forEach.call(sec.querySelectorAll('.std-result__dot'), function (dot) {
 		dot.addEventListener('click', function () { var n = +dot.dataset.g; show(n, n > cur ? 1 : -1); });
 	});
+	sec.querySelector('.std-result__dots').addEventListener('click', function (e) {
+		var arrow = e.target.closest('[data-dir]');
+		if (!arrow) return;
+		var dir = Number(arrow.dataset.dir);
+		show(cur + dir, dir);
+	});
 	var sx = null, sy = 0;
 	desk.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
 	desk.addEventListener('touchend', function (e) {
