@@ -3349,3 +3349,253 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 @media (max-width: 1023px) {
 	.z-duo__item, .z-duo--3 .z-duo__item { grid-column: 1 / -1; padding: var(--z-card-pad); }
 }
+
+/* Иллюстрации проекта: паспорт и личный кабинет */
+.z-project-art {
+	container-type: inline-size;
+	--z-art-move: var(--z-dur-panel) var(--z-ease-drawer);
+	--z-art-shadow: 0 2.4cqw 4.8cqw -2cqw rgba(5, 30, 80, .28), 0 .3cqw .9cqw rgba(5, 30, 80, .08);
+}
+/* ---------- 03 / Реализация: папка «Цифровой паспорт ремонта» ---------- */
+.z-pass {
+	position: relative;
+	width: 66cqw;
+
+	aspect-ratio: 1530 / 1073;
+	perspective: 160cqw;
+	--z-art-r: calc(10px * var(--z-rk, 1));
+}
+.z-pass__back,
+.z-pass__sheet,
+.z-pass__cover {
+	position: absolute;
+	inset: 0;
+	border-radius: var(--z-art-r);
+}
+/* задняя крышка папки — графит, выступает снизу и справа */
+.z-pass__back {
+	inset: 1.6cqw -1.6cqw -1.6cqw 1.6cqw;
+	background: var(--z-surface-secondary);
+	box-shadow: var(--z-art-shadow);
+}
+.z-pass__sheet {
+	background: var(--z-surface-island);
+	box-shadow: 0 .2cqw .8cqw rgba(5, 30, 80, .12);
+	transition: transform var(--z-art-move);
+}
+.z-pass__sheet--2 { transform: translate(1cqw, 1cqw); }
+.z-pass__sheet--1 {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 2cqw;
+	padding: 4cqw 2cqw 4cqw 36cqw; /* слева — место под открытую обложку: список по центру видимой части */
+	transform: translate(.5cqw, .5cqw);
+	background: var(--z-bg-gray); /* под закрытой обложкой — серый, при открытии белеет: глубина */
+	transition: background-color var(--z-art-move);
+	font-size: 2.1cqw;
+	line-height: 1.3;
+	color: var(--z-text-medium);
+}
+.z-pass__sheet-title {
+	margin-bottom: .6cqw;
+	font-size: 2.6cqw;
+	font-weight: 600;
+	color: var(--z-text-strong);
+}
+.z-pass__row {
+	display: flex;
+	align-items: center;
+	gap: 1.2cqw;
+}
+.z-pass__row::before {
+	content: '';
+	flex: none;
+	width: 2.4cqw;
+	height: 2.4cqw;
+	border: 1px solid var(--z-border-default);
+	border-radius: 50%;
+	corner-shape: round;
+}
+.z-pass__row.is-done::before {
+	border-color: var(--z-accent);
+	/* галочка — белая (check-16 из shared тёмная) */
+	background: var(--z-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 70% no-repeat;
+}
+
+/* обложка — по эскизу клиента: логотип, заголовок, оранжевые диагонали, план квартиры */
+.z-pass__cover {
+	overflow: hidden;
+	padding: 6cqw;
+	background: var(--z-surface-island);
+	box-shadow: 0 .4cqw 1.6cqw rgba(5, 30, 80, .14);
+	transform-origin: 0 50%;
+	transition: transform var(--z-art-move);
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	color: var(--z-text-strong);
+	font-weight: 600;
+	text-transform: uppercase;
+}
+.z-pass__band {
+	position: absolute;
+	background: linear-gradient(135deg, var(--z-accent-strong), var(--z-accent));
+}
+.z-pass__band--top {
+	inset: 0 0 auto auto;
+	width: 64%;
+	height: 78%;
+	clip-path: polygon(22% 0, 100% 0, 100% 100%);
+	color: var(--z-surface-island);
+}
+.z-pass__plan {
+	position: absolute;
+	top: 9%;
+	right: 7%;
+	width: 36%;
+	opacity: .85;
+}
+.z-pass__band--bottom {
+	inset: auto auto 0 0;
+	width: 20%;
+	height: 22%;
+	clip-path: polygon(0 0, 100% 100%, 0 100%);
+	opacity: .9;
+}
+/* Обложка сама обрезает затемнение по своему контуру. */
+.z-pass__cover::after {
+	content: '';
+	position: absolute;
+	inset: -1px;
+	background: rgb(5, 30, 80);
+	opacity: 0;
+	transition: opacity var(--z-art-move);
+	pointer-events: none;
+}
+/* логотип сайта (как в шапке), маленький */
+.z-pass__logo {
+	position: relative;
+	display: block;
+	width: 21.6cqw;
+	height: auto;
+}
+.z-pass__title span { color: var(--z-accent); }
+/* заголовок — внизу слева, «Объект» — в правом нижнем углу, отступы как у логотипа */
+.z-pass__title {
+	position: relative;
+	margin-top: auto;
+	margin-bottom: 2.2cqw; /* ~10 px выше прежнего */
+	font-size: 5.6cqw;
+	line-height: .98;
+	letter-spacing: -.03em;
+}
+.z-pass__object {
+	position: absolute;
+	right: 6cqw;
+	bottom: 6cqw;
+	font-size: 2.3cqw;
+	line-height: 1.3;
+	font-weight: 500;
+	text-transform: none;
+}
+/* ---------- 04 / Управление: упрощённый личный кабинет ---------- */
+.z-lk {
+	display: flex;
+	flex-direction: column;
+	gap: 2.4cqw;
+	width: 76cqw;
+	padding: 4.4cqw;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-surface-island);
+	/* тонкая обводка-тень в 1 px отделяет белую карточку от светлого фона */
+	box-shadow: 0 0 0 1px rgba(5, 30, 80, .08), var(--z-art-shadow);
+	font-size: 2.2cqw;
+	line-height: 1.35;
+	color: var(--z-text-strong);
+	transition: transform var(--z-art-move);
+}
+.z-lk__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2cqw;
+}
+.z-lk__name { font-size: 3.2cqw; font-weight: 500; letter-spacing: -.02em; }
+.z-lk__badge,
+.z-lk__status,
+.z-lk__accept {
+	padding: .6cqw 1.8cqw;
+	border-radius: 999px;
+	corner-shape: round;
+	font-size: 1.9cqw;
+	font-weight: 500;
+	white-space: nowrap;
+}
+.z-lk__badge { background: var(--z-accent); color: var(--z-accent-invert); }
+.z-lk__progress {
+	display: flex;
+	flex-direction: column;
+	gap: 1.2cqw;
+	padding-bottom: .8cqw;
+}
+.z-lk__label {
+	display: flex;
+	justify-content: space-between;
+	color: var(--z-text-medium);
+}
+/* подписи прогресса и статуса сменяют друг друга на месте (одна ячейка сетки) */
+.z-lk__steps,
+.z-lk__swap { display: grid; justify-items: end; }
+.z-lk__steps > *,
+.z-lk__swap > * {
+	grid-area: 1 / 1;
+	transition: opacity var(--z-dur-ui) var(--z-ease-out), translate var(--z-dur-ui) var(--z-ease-out);
+}
+.z-lk__now,
+.z-lk__swap > .z-lk__status { opacity: 0; translate: 0 40%; }
+.z-lk__bar {
+	height: 1cqw;
+	border-radius: 999px;
+	corner-shape: round;
+	background: var(--z-surface-neutral);
+	overflow: hidden;
+}
+.z-lk__fill {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--z-accent);
+	transform: scaleX(.62);
+	transform-origin: 0 50%;
+	transition: transform var(--z-art-move);
+}
+.z-lk__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2cqw;
+	padding-top: 2.2cqw;
+	border-top: 1px solid var(--z-border-weak);
+}
+.z-lk__status.is-ok { background: var(--z-surface-neutral); color: var(--z-text-strong); }
+.z-lk__status.is-ok::before {
+	content: '';
+	display: inline-block;
+	width: 1.8cqw;
+	height: 1.8cqw;
+	margin: 0 .8cqw -.3cqw 0;
+	background: var(--z-success); /* как в ЛК главной */
+	-webkit-mask: url(icons/check-16.svg) center / contain no-repeat;
+	mask: url(icons/check-16.svg) center / contain no-repeat;
+}
+.z-lk__accept { background: var(--z-surface-secondary); color: var(--z-text-invert); }
+
+.is-live > .z-project-art .z-pass__cover { transform: rotateY(-62deg); }
+.is-live > .z-project-art .z-pass__cover::after { opacity: .08; }
+.is-live > .z-project-art .z-pass__sheet--1 { background: var(--z-surface-island); }
+
+.is-live > .z-project-art .z-lk { transform: translateY(-1cqw); }
+.is-live > .z-project-art .z-lk__fill { transform: scaleX(1); transition-delay: .1s; }
+.is-live > .z-project-art :is(.z-lk__was, .z-lk__accept) { opacity: 0; translate: 0 -40%; }
+.is-live > .z-project-art :is(.z-lk__now, .z-lk__swap > .z-lk__status) { opacity: 1; translate: 0 0; }

@@ -392,8 +392,8 @@
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	gap: 64px;
-	min-height: 600px; /* высота папки по макету: между заголовком и шагами — свободный лист */
+	gap: 40px;
+	min-height: 600px;
 	margin-top: calc(var(--rep-tab-h) + var(--rep-strip));
 	padding: 48px;
 }
@@ -405,7 +405,7 @@
 	left: 0;
 	right: 0;
 	top: calc(-1 * var(--rep-strip));
-	height: calc(var(--rep-strip) * 2);
+	height: calc(var(--rep-strip) + 24px * var(--z-rk, 1));
 	border-radius: 0 calc(24px * var(--z-rk, 1)) 0 0;
 	background: var(--rep-back);
 }
@@ -432,6 +432,7 @@
 }
 .rep-proj__title { max-width: 50%; }
 .rep-proj__steps {
+	--rep-dot: 12px;
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 32px var(--z-gap);
@@ -447,18 +448,104 @@
 	padding: 0;
 }
 .rep-proj__step::before { display: none; }
+/* Все рисунки занимают половину ширины поля по высоте. До линии
+   этапов остаётся 16px: 8px под полем и 8px между элементами шага. */
+.rep-proj__art {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr);
+	place-items: end start;
+	min-height: 0;
+	width: min(100%, 300px);
+	aspect-ratio: 2;
+	margin-bottom: 8px;
+	pointer-events: none;
+}
+.rep-proj__art > * { pointer-events: auto; }
+/* В высоту паспорта входит выступ задней обложки, у материалов
+   компенсируем прозрачный край исходного кадра. */
+.rep-proj__art .z-pass { width: 69cqw; margin-bottom: 1.6cqw; }
+.rep-proj__art .z-lk { height: 50cqw; justify-content: space-between; }
+.rep-proj__goods {
+	width: 78cqw;
+	height: auto;
+	margin-bottom: -1cqw;
+	transform-origin: center bottom;
+}
+.rep-proj__chat {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	width: 94%;
+	gap: 4cqw;
+	font-size: 4.6cqw;
+	line-height: 1.3;
+	font-weight: 500;
+}
+.rep-proj__bubble, .rep-proj__typing {
+	padding: 4cqw 5cqw;
+	border-radius: calc(12px * var(--z-rk, 1));
+	border-bottom-left-radius: 0;
+	background: var(--z-surface-island);
+	box-shadow: var(--z-art-shadow);
+}
+.rep-proj__bubble:first-child, .rep-proj__typing {
+	align-self: flex-end;
+	background: var(--z-accent);
+	color: var(--z-accent-invert);
+	border-radius: calc(12px * var(--z-rk, 1));
+	border-bottom-right-radius: 0;
+}
+.rep-proj__typing {
+	position: absolute;
+	top: calc(100% + 4cqw);
+	right: 0;
+	display: flex;
+	gap: 1.4cqw;
+	opacity: 0;
+}
+.rep-proj__typing i {
+	width: 1.8cqw;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	corner-shape: round;
+	background: currentColor;
+}
+@keyframes rep-dot {
+	from { opacity: .4; }
+	to { opacity: 1; translate: 0 -45%; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	.rep-proj__goods { transition: transform var(--z-art-move); }
+	.rep-proj__step.is-live .rep-proj__goods { transform: scale(1.06); }
+	/* При раскрытии нижний край обложки и индикатор не перекрывают стрелку. */
+	.rep-proj__art .z-pass, .rep-proj__chat { transition: translate var(--z-art-move); }
+	.rep-proj__step.is-live .z-pass { translate: 0 -25%; }
+	.rep-proj__step.is-live .rep-proj__chat { translate: 0 -14cqw; }
+	.rep-proj__typing {
+		translate: 0 50%;
+		transition: opacity var(--z-dur-panel) var(--z-ease-drawer), translate var(--z-art-move);
+	}
+	.rep-proj__step.is-live .rep-proj__typing { opacity: 1; translate: 0 0; }
+	.rep-proj__step.is-live .rep-proj__typing i {
+		animation: rep-dot var(--z-dur-panel) var(--z-ease-drawer) infinite alternate;
+	}
+	.rep-proj__step.is-live .rep-proj__typing i:nth-child(2) { animation-delay: calc(var(--z-dur-panel) / -3); }
+	.rep-proj__step.is-live .rep-proj__typing i:nth-child(3) { animation-delay: calc(var(--z-dur-panel) * -2 / 3); }
+}
+
 /* узел: точка и стрелка до конца колонки */
 .rep-proj__node {
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	height: 24px;
+	height: var(--rep-dot);
 }
 .rep-proj__node::before {
 	content: '';
 	flex: none;
-	width: 24px;
-	height: 24px;
+	width: var(--rep-dot);
+	height: var(--rep-dot);
 	border-radius: 50%;
 	corner-shape: round;
 	background: var(--z-accent);
@@ -757,29 +844,76 @@
 	.rep-budget__foot { grid-template-columns: minmax(0, 1fr); }
 	.rep-budget__foot > p { padding-right: 0; }
 	.rep-budget__foot > a { justify-self: start; }
-	/* один проект: шаги столбиком — точка, справа текст, между точками вертикальная линия */
-	.rep-proj__folder { min-height: 0; gap: 40px; padding: var(--z-card-pad); }
+}
+
+@media (max-width: 1023px), (any-pointer: coarse) {
+	.rep-proj__folder {
+		--rep-pad: 32px;
+		--rep-tab-h: 48px;
+		--rep-strip: 24px;
+		min-height: 0;
+		gap: 24px;
+		padding: var(--z-card-pad);
+	}
 	.rep-proj__title { max-width: none; }
-	.rep-proj__steps { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+}
+
+/* На узком экране с мышью этапы читаются сверху вниз. */
+@media (max-width: 1023px) {
+	.rep-proj__steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1023px) and (not (any-pointer: coarse)) {
 	.z-page .rep-proj__step {
 		display: grid;
-		grid-template-columns: 24px minmax(0, 1fr);
+		grid-template-columns: var(--rep-dot) minmax(0, 1fr);
 		column-gap: 16px;
 	}
-	.rep-proj__node { flex-direction: column; height: auto; }
+	.rep-proj__art, .rep-proj__step p { grid-column: 2; }
+	/* Поворот остаётся в пределах ряда, без пустого места над паспортом. */
+	.rep-proj__art .z-pass { transition: scale var(--z-art-move); }
+	.rep-proj__step.is-live .z-pass { translate: none; scale: .76; }
+	/* В списке индикатор помещается рядом с последней репликой. */
+	.rep-proj__step.is-live .rep-proj__chat { translate: none; }
+	.rep-proj__typing { top: auto; bottom: 0; }
+	.rep-proj__node { grid-area: 1 / 1 / 3 / 2; flex-direction: column; height: auto; }
 	.rep-proj__step:not(:last-child) .rep-proj__node::after {
 		width: 1px;
-		height: auto;
-		margin-bottom: -24px; /* линия доходит до следующей точки через зазор шагов */
-		-webkit-mask: none;
+		margin-bottom: -24px;
 		mask: none;
+	}
+	@media (min-width: 768px) {
+		.z-page .rep-proj__step { grid-template-columns: var(--rep-dot) 300px 1fr; }
+		.rep-proj__step p { grid-column: 3; align-self: center; }
+	}
+}
+
+/* Поля принадлежат ленте: при свайпе обрезает только край папки. */
+@media (any-pointer: coarse) {
+	.rep-proj__folder { padding-inline: 0; }
+	.rep-proj__title { padding-inline: var(--rep-pad); }
+	.z-page .rep-proj__steps {
+		grid-template-columns: none;
+		grid-auto-flow: column;
+		grid-auto-columns: min(84%, 288px);
+		padding-inline: var(--rep-pad);
+		overflow-x: auto;
+		scroll-padding-inline: var(--rep-pad);
+		scroll-snap-type: x mandatory;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
+	}
+	.z-page .rep-proj__step { scroll-snap-align: start; padding: 16px 0; }
+	.rep-proj__step:last-child { scroll-snap-align: end; }
+	@media (min-width: 1024px) {
+		.z-page .rep-proj__steps { grid-auto-columns: calc((100% - 3 * var(--z-gap)) / 3.2); }
 	}
 }
 
 @media (max-width: 767px) {
 	.rep-phone { height: 600px; }
 	/* папка: ярлык и полоса ниже */
-	.rep-proj__folder { --rep-tab-h: 40px; --rep-strip: 20px; }
+	.rep-proj__folder { --rep-pad: 20px; --rep-tab-h: 40px; --rep-strip: 20px; }
+	.rep-proj__back { width: min(260px, 60%); }
 	/* стоимость ЦПР: площадь, кнопка и расчёты друг под другом */
 	.rep-budget__island { grid-template-columns: minmax(0, 1fr); }
 	.rep-budget__area { padding: 24px 16px; }

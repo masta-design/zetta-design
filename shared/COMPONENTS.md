@@ -293,3 +293,54 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 
 **Две плашки:** `div.z-grid.z-duo` > 2 × `div.z-duo__item` > `h2|h3.z-h3` + `p.z-text-md.z-muted` + `a.z-btn`; ≤1023 — друг под другом.
 
+
+## Иллюстрации проекта — z-project-art
+
+Класс `is-live` на родителе запускает раскрытие паспорта или приёмку этапа.
+
+```html
+<span class="z-project-art" aria-hidden="true">
+	<span class="z-pass">
+		<span class="z-pass__back"></span>
+		<span class="z-pass__sheet z-pass__sheet--2"></span>
+		<span class="z-pass__sheet z-pass__sheet--1">
+			<span class="z-pass__sheet-title">Состав работ</span>
+			<span class="z-pass__row is-done">Демонтаж</span>
+			<span class="z-pass__row is-done">Электрика</span>
+			<span class="z-pass__row is-done">Подготовка стен</span>
+			<span class="z-pass__row">Чистовая отделка</span>
+		</span>
+		<span class="z-pass__cover">
+			<span class="z-pass__band z-pass__band--top">
+				<!-- обмерный план квартиры — линии -->
+				<svg class="z-pass__plan" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M4 4h112v82H4z"/><path d="M4 50h38v36M42 50V4M76 4v30h40M76 34v18h-14v34M90 52h26" stroke-width=".8"/><circle cx="23" cy="25" r="7" stroke-width=".7"/><path d="M53 60h18v14H53z" stroke-width=".7"/><path d="M82 12h26v14H82z" stroke-width=".6"/></svg>
+			</span>
+			<span class="z-pass__band z-pass__band--bottom"></span>
+			<img class="z-pass__logo" src="../shared/icons/logo-zetta-home-dark.svg" alt="" width="250" height="42">
+			<span class="z-pass__title">Цифровой<br>паспорт<br><span>ремонта</span></span>
+			<span class="z-pass__object">Объект: квартира</span>
+		</span>
+	</span>
+</span>
+```
+
+```html
+<span class="z-project-art" aria-hidden="true">
+	<span class="z-lk">
+		<span class="z-lk__head"><span class="z-lk__name">Моя квартира</span><span class="z-lk__badge">Идёт ремонт</span></span>
+		<span class="z-lk__progress">
+			<span class="z-lk__label"><span>Ход ремонта</span><span class="z-lk__steps"><span class="z-lk__was">Этап 3 из&nbsp;4</span><span class="z-lk__now">Этап 4 из&nbsp;4</span></span></span>
+			<span class="z-lk__bar"><span class="z-lk__fill"></span></span>
+		</span>
+		<span class="z-lk__row"><span class="z-lk__item">Демонтаж</span><span class="z-lk__status is-ok">Принят</span></span>
+		<span class="z-lk__row"><span class="z-lk__item">Электрика</span><span class="z-lk__status is-ok">Принят</span></span>
+		<span class="z-lk__row z-lk__row--current">
+			<span class="z-lk__item">Подготовка стен</span>
+			<span class="z-lk__swap">
+				<span class="z-lk__accept">Принять этап</span>
+				<span class="z-lk__status is-ok">Принят</span>
+			</span>
+		</span>
+	</span>
+</span>
+```

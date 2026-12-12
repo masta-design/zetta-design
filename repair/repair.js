@@ -13,6 +13,28 @@ window.Z_REVEAL = {
 	media: ['.z-showcase__media', '.z-auction__media'] // крупные фото — без расфокуса
 };
 
+/* На сенсорных устройствах, включая гибридные, оставляем статичные рисунки. */
+(function () {
+	const steps = document.querySelector('.rep-proj__steps');
+	if (!steps) return;
+	const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+	const touch = matchMedia('(any-pointer: coarse)');
+	function reset() {
+		steps.querySelectorAll('.is-live').forEach(step => step.classList.remove('is-live'));
+	}
+	steps.addEventListener('pointerover', event => {
+		if (event.pointerType !== 'mouse' || !motion.matches || touch.matches) return;
+		const step = event.target.closest('.rep-proj__step');
+		if (step) step.classList.add('is-live');
+	});
+	steps.addEventListener('pointerout', event => {
+		const step = event.target.closest('.rep-proj__step');
+		if (step && !step.contains(event.relatedTarget)) step.classList.remove('is-live');
+	});
+	motion.addEventListener('change', reset);
+	touch.addEventListener('change', reset);
+})();
+
 /* Стоимость ЦПР (секция budget): площадь меняет обе суммы.
    Стоимость = ставка × площадь, но не ниже минимума заказа; ставка — data-rep-rate, минимум — data-rep-min у карточки.
    Ползунок синхронизирован с полем, как расчёт Студии (studio.js); заливка дорожки — через --fill. */
