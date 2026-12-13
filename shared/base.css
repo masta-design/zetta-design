@@ -99,9 +99,9 @@
 	text-decoration: underline;
 	text-decoration-color: rgba(232, 67, 48, .3);
 	text-underline-offset: 3px;
-	transition: text-decoration-color .2s;
+	transition: text-decoration-color var(--z-dur-ui) var(--z-ease-out);
 }
-.z-link:hover { text-decoration-color: currentColor; }
+@media (hover: hover) { .z-link:hover { text-decoration-color: currentColor; } }
 
 /* =========================================================================
    АДАПТИВ

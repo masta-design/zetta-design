@@ -25,6 +25,7 @@
 			full.setAttribute('aria-label', btn.getAttribute('aria-label').replace('Смотреть видео: ', ''));
 			box.appendChild(full);
 			btn.replaceWith(box);
+			btn.dispatchEvent(new CustomEvent('z-video-open'));  // z-loop.js прячет кнопку паузы
 			var p = full.play();
 			if (p && p.catch) p.catch(function () {}); // браузер может не дать стартовать со звуком — останутся кнопки управления
 			full.focus();
@@ -44,7 +45,8 @@
 				btn.classList.add('is-returning'); // мягкое проявление заставки
 				setTimeout(function () { btn.classList.remove('is-returning'); }, 700);
 				if (hadFocus) btn.focus({ preventScroll: true });
-				if (teaser && !reduceMotion) {
+				btn.dispatchEvent(new CustomEvent('z-video-close'));
+				if (teaser && !reduceMotion && !('zLoopPaused' in teaser.dataset)) {  // остановленную пользователем заставку не запускаем
 					teaser.currentTime = 0;
 					var tp = teaser.play();
 					if (tp && tp.catch) tp.catch(function () {});
