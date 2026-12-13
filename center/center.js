@@ -33,8 +33,11 @@ window.Z_REVEAL = {
 		v.setAttribute('data-cur', k);
 		v.poster = v.getAttribute('data-' + k + '-poster');
 		v.src = v.getAttribute('data-' + k);
-		var p = v.play();
-		if (p && p.catch) p.catch(function () {});
+		if ('zLoopPaused' in v.dataset) v.pause(); // остановлено: новый файл сам не запускается
+		else {
+			var p = v.play();
+			if (p && p.catch) p.catch(function () {});
+		}
 	}
 	pick();
 	if (mq.addEventListener) mq.addEventListener('change', pick);
