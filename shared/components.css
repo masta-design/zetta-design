@@ -93,9 +93,9 @@ a.z-btn:active, button.z-btn:active { scale: .97; }
 }
 @media (hover: hover) { .z-seg__item:hover span { color: var(--z-text-strong); } }
 .z-seg__item input:checked + span {
-	background: #fff;
+	background: var(--z-surface-island);
 	color: var(--z-text-strong);
-	box-shadow: 0 1px 2px rgba(5, 30, 80, .08), 0 2px 8px -2px rgba(5, 30, 80, .12);
+	box-shadow: var(--z-shadow-soft);
 }
 .z-seg__item input:focus-visible + span { outline: 2px solid var(--z-accent); outline-offset: 1px; }
 /* белая плашка переезжает к выбранному пункту (2–4 пункта). Без :has() — прежняя смена фона у пункта */
@@ -116,8 +116,8 @@ a.z-btn:active, button.z-btn:active { scale: .97; }
 		width: calc((100% - var(--z-seg-p) * (var(--z-seg-n) + 1)) / var(--z-seg-n));
 		border-radius: calc(8px * var(--z-rk, 1));
 		corner-shape: var(--z-corner); /* общее правило из base.css до псевдоэлементов не доходит */
-		background: #fff;
-		box-shadow: 0 1px 2px rgba(5, 30, 80, .08), 0 2px 8px -2px rgba(5, 30, 80, .12);
+		background: var(--z-surface-island);
+		box-shadow: var(--z-shadow-soft);
 		transform: translateX(calc(var(--z-seg-i) * (100% + var(--z-seg-p))));
 		transition: transform var(--z-dur-panel) var(--z-ease-drawer);
 	}
@@ -181,7 +181,7 @@ a.z-btn:active, button.z-btn:active { scale: .97; }
 	width: 64px;
 	height: 64px;
 	border-radius: 50%; corner-shape: round;
-	background: #fff;
+	background: var(--z-surface-island);
 	transform: translate(-50%, -50%);
 	transition: transform var(--z-dur-ui) var(--z-ease-out);
 }
@@ -222,7 +222,7 @@ a.z-btn:active, button.z-btn:active { scale: .97; }
 	-webkit-mask: url(icons/play-20.svg) center / contain no-repeat;
 	mask: url(icons/play-20.svg) center / contain no-repeat;
 }
-@media (hover: hover) { .z-loop-btn:hover { background: rgba(22, 24, 28, .78); } }
+@media (hover: hover) { .z-loop-btn:hover { background: var(--z-glass-dark); } }
 .z-loop-btn:active { scale: .94; }
 .z-loop-btn:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 @media (max-width: 767px) {
@@ -261,7 +261,7 @@ a.z-btn:active, button.z-btn:active { scale: .97; }
 	margin-top: 2px;
 	border: 1px solid var(--z-border-default);
 	border-radius: 50%; corner-shape: round;
-	background: #fff center / 16px 16px no-repeat;
+	background: var(--z-surface-island) center / 16px 16px no-repeat;
 	transition: background-color var(--z-dur-ui) var(--z-ease-out), border-color var(--z-dur-ui) var(--z-ease-out);
 }
 input:checked + .z-radio__mark {
@@ -399,7 +399,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	width: 44px;
 	height: 44px;
 	border-radius: 50%; corner-shape: round;
-	background: #fff;
+	background: var(--z-surface-island);
 	box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
 	transition: transform var(--z-dur-panel) var(--z-ease-drawer);
 }
@@ -761,7 +761,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	border: 1px solid transparent;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 	background: var(--z-surface-island);
-	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 8px 24px -10px rgba(5, 30, 80, .22);
+	box-shadow: var(--z-shadow-card);
 	text-decoration: none;
 }
 @media (min-width: 768px) {
@@ -770,7 +770,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 		background: rgba(242, 243, 245, .82);
 		-webkit-backdrop-filter: blur(24px) saturate(1.4);
 		backdrop-filter: blur(24px) saturate(1.4);
-		box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 12px 32px -16px rgba(5, 30, 80, .24);
+		box-shadow: var(--z-shadow-float);
 	}
 }
 .z-page .z-hero-card {
@@ -803,12 +803,12 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 }
 .z-hero-card:focus-visible {
 	background: rgba(255, 255, 255, .94);
-	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 18px 40px -16px rgba(5, 30, 80, .3);
+	box-shadow: var(--z-shadow-raise);
 }
 @media (hover: hover) {
 	.z-hero-card:hover {
 		background: rgba(255, 255, 255, .94);
-		box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 18px 40px -16px rgba(5, 30, 80, .3);
+		box-shadow: var(--z-shadow-raise);
 	}
 }
 .z-hero-card:focus-visible .z-hero-card__title { color: var(--z-accent); }
@@ -979,7 +979,7 @@ a.z-steps__title {
 	padding: 9px 16px;
 	border: 1px solid rgba(242, 243, 245, .14);
 	border-radius: 999px; corner-shape: round;
-	background: rgba(22, 24, 28, .78);
+	background: var(--z-glass-dark);
 	-webkit-backdrop-filter: blur(12px) saturate(1.4);
 	backdrop-filter: blur(12px) saturate(1.4);
 	box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
@@ -1249,94 +1249,9 @@ a.z-steps__title {
 	.z-choice .z-choice__lead { line-height: 22px; }
 }
 
-/* ---------- Финальный CTA (v3, с главной): графит футера с тёплым свечением, точечная сетка под курсором ----------
-   Секция: section.z-section.z-final[data-z-dots] > .container > .z-final__card.z-grid
-   (.z-dots + .z-final__text + .z-final__actions). Модуль js/z-dots.js. */
-
-/* плавное движение подсветки сетки */
-@property --gx { syntax: '<percentage>'; inherits: true; initial-value: 72%; }
-@property --gy { syntax: '<percentage>'; inherits: true; initial-value: 40%; }
-
-.z-final {
-	--z-footer-bg: #16181c; /* цвет тёмного футера сайта */
-	--z-dots-color: #ffb4a6;
-	--z-dots-opacity: .35;
-	position: relative;
-	overflow: hidden;
-	padding: calc(var(--z-section) * 1.25) 0;
-	background:
-		radial-gradient(70% 90% at 100% 100%, rgba(232, 67, 48, .32), rgba(232, 67, 48, 0) 70%),
-		radial-gradient(50% 60% at 0% 0%, rgba(232, 67, 48, .08), rgba(232, 67, 48, 0) 70%),
-		var(--z-footer-bg);
-	box-shadow: inset 0 -1px rgba(255, 255, 255, .08); /* тонкая линия на стыке с футером */
-	color: var(--z-text-invert);
-	isolation: isolate;
-}
-.z-final__text {
-	grid-column: 1 / span 7;
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 24px;
-}
-.z-final__title {
-	text-wrap: balance;
-	font-size: 60px; /* как .z-h1 */
-	line-height: 66px;
-	font-weight: 400;
-	letter-spacing: -0.045em;
-	color: inherit;
-}
-.z-final__actions {
-	grid-column: 9 / span 4;
-	align-self: end;
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-}
-.z-final__btn {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
-	padding: 20px 24px;
-	border-radius: calc(8px * var(--z-rk, 1));
-	font-size: 16px;
-	line-height: 24px;
-	font-weight: 500;
-	text-decoration: none;
-	transition: background-color var(--z-dur-panel) var(--z-ease-drawer), border-color var(--z-dur-panel) var(--z-ease-out), scale var(--z-dur-press) var(--z-ease-out);
-}
-.z-final__btn:active { scale: .97; }
-.z-final__btn svg { flex: none; transition: transform var(--z-dur-panel) var(--z-ease-drawer); }
-@media (hover: hover) and (pointer: fine) {
-	.z-final__btn:hover svg { transform: translate(2px, -2px); }
-}
-.z-final__text > .z-text-md { max-width: 480px; }
-.z-final .z-final__title { color: #fff; }
-.z-final .z-final__text .z-eyebrow { color: rgba(242, 243, 245, .55); }
-.z-final .z-final__text > .z-text-md { color: rgba(242, 243, 245, .72); }
-/* акцент — только в главной кнопке */
-.z-final__btn--primary { --z-a: var(--z-accent-invert); background: var(--z-accent); }
-@media (hover: hover) { .z-final__btn--primary:hover { background: var(--z-accent-strong); } }
-.z-final__btn--dark { --z-a: #fff; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
-@media (hover: hover) { .z-final__btn--dark:hover { background: rgba(255, 255, 255, .14); } }
-.z-final__btn:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 3px; }
-
-@media (max-width: 1439px) {
-	.z-final__title { font-size: 52px; line-height: 58px; }
-}
-@media (max-width: 1023px) {
-	.z-final__text { grid-column: 1 / -1; }
-	.z-final__actions { grid-column: 1 / span 7; margin-top: 40px; }
-	.z-final__title { font-size: 44px; line-height: 50px; }
-}
 @media (max-width: 767px) {
 	.z-seg { --z-seg-p: 2px; }
 	.z-seg__item span { padding: 12px 2px; font-size: 12px; }
-	.z-final__title { font-size: 34px; line-height: 40px; letter-spacing: -0.04em; }
-	.z-final__actions { margin-top: 32px; }
-	.z-final__btn { padding: 16px 20px; }
 }
 
 /* =========================================================================
@@ -1575,9 +1490,6 @@ a.z-steps__title {
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 }
 
-/* выделенная фраза в тексте */
-.z-strong { font-weight: 600; color: var(--z-text-strong); }
-
 
 /* избранное в форме (v34): зона со сплошной обводкой, по центру кнопка — «Выбрать идеи» (избранное пустое) или «Выбрать из избранного»;
    выбранные в панели z-pick идеи — мини-карточками, под ними «Изменить выбор». Состояния рисует js/z-form.js */
@@ -1720,7 +1632,7 @@ a.z-steps__title {
 	padding: 0 16px;
 	border: 1px solid var(--z-border-weak);
 	border-radius: calc(12px * var(--z-rk, 1));
-	background: #fff;
+	background: var(--z-surface-island);
 	font: inherit;
 	font-size: 16px;
 	line-height: 24px;
@@ -1759,7 +1671,7 @@ a.z-steps__title {
 	padding: 24px;
 	border: 1px dashed var(--z-border-default);
 	border-radius: calc(12px * var(--z-rk, 1));
-	background: #fff;
+	background: var(--z-surface-island);
 	text-align: center;
 	cursor: pointer;
 	transition: border-color var(--z-dur-ui) var(--z-ease-out), background-color var(--z-dur-ui) var(--z-ease-out), box-shadow var(--z-dur-ui) var(--z-ease-out);
@@ -1814,7 +1726,7 @@ a.z-steps__title {
 	padding: 10px 8px 10px 12px;
 	border: 1px solid var(--z-border-weak);
 	border-radius: calc(12px * var(--z-rk, 1));
-	background: #fff;
+	background: var(--z-surface-island);
 	animation: z-file-in var(--z-dur-panel) var(--z-ease-intro);
 }
 @keyframes z-file-in { from { opacity: 0; transform: translateY(-4px); } }
@@ -1909,7 +1821,7 @@ a.z-steps__title {
 	margin-top: 1px;
 	border: 1px solid var(--z-border-default);
 	border-radius: calc(4px * var(--z-rk, 1));
-	background: #fff center / 14px 14px no-repeat;
+	background: var(--z-surface-island) center / 14px 14px no-repeat;
 	transition: background-color var(--z-dur-ui) var(--z-ease-out), border-color var(--z-dur-ui) var(--z-ease-out);
 }
 @media (hover: hover) { .z-check:hover .z-check__mark { border-color: var(--z-accent); } }
@@ -1960,7 +1872,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-pick[open] { display: flex; flex-direction: column; }
 .z-pick.is-open { translate: 0 0; }
 .z-pick::backdrop {
-	background: rgba(22, 24, 28, .4);
+	background: var(--z-scrim);
 	opacity: 0;
 	transition: opacity var(--z-dur-panel) var(--z-ease-drawer);
 }
@@ -2073,7 +1985,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	width: 48px;
 	height: 48px;
 	border-radius: 50%; corner-shape: round;
-	background: rgba(22, 24, 28, .4);
+	background: var(--z-scrim);
 	-webkit-backdrop-filter: blur(8px);
 	backdrop-filter: blur(8px);
 	color: var(--z-text-invert);
@@ -2294,7 +2206,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	padding: 5px 10px;
 	border: 1px solid var(--z-border-default);
 	border-radius: calc(8px * var(--z-rk, 1));
-	background: #fff;
+	background: var(--z-surface-island);
 	cursor: text;
 	transition: border-color var(--z-dur-ui) var(--z-ease-out);
 	font-size: 16px;
@@ -2346,7 +2258,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	width: 6px;
 	height: 22px;
 	border-radius: calc(3px * var(--z-rk, 1));
-	background: #fff;
+	background: var(--z-surface-island);
 	box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
 	translate: 0 -50%;
 	transition: height var(--z-dur-ui) var(--z-ease-out);
@@ -2653,7 +2565,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	background: rgba(242, 243, 245, .82);
 	-webkit-backdrop-filter: blur(24px) saturate(1.4);
 	backdrop-filter: blur(24px) saturate(1.4);
-	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 12px 32px -16px rgba(5, 30, 80, .24);
+	box-shadow: var(--z-shadow-float);
 	text-decoration: none;
 	cursor: pointer;
 	transition: background-color var(--z-dur-ui) var(--z-ease-out), box-shadow var(--z-dur-ui) var(--z-ease-out);
@@ -2674,12 +2586,12 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-auction__passport:focus-visible {
 	background: rgba(255, 255, 255, .94);
-	box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 18px 40px -16px rgba(5, 30, 80, .3);
+	box-shadow: var(--z-shadow-raise);
 }
 @media (hover: hover) {
 	.z-auction__passport:hover {
 		background: rgba(255, 255, 255, .94);
-		box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 18px 40px -16px rgba(5, 30, 80, .3);
+		box-shadow: var(--z-shadow-raise);
 	}
 }
 .z-auction__passport:focus-visible .z-auction__passport-title { color: var(--z-accent); }
@@ -2765,7 +2677,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	height: 16px;
 	border: 1px solid var(--z-border-default);
 	border-radius: 50%; corner-shape: round;
-	background: #fff center / 16px 16px no-repeat;
+	background: var(--z-surface-island) center / 16px 16px no-repeat;
 }
 .z-bid--active .z-bid__radio {
 	border-color: var(--z-accent);
@@ -3035,7 +2947,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 		background: var(--z-surface-island);
 		-webkit-backdrop-filter: none;
 		backdrop-filter: none;
-		box-shadow: 0 1px 2px rgba(5, 30, 80, .06), 0 8px 24px -10px rgba(5, 30, 80, .22);
+		box-shadow: var(--z-shadow-card);
 	}
 	.z-auction__passport-icon { top: 14px; right: 12px; }
 	.z-bid { flex-basis: 82%; }
@@ -3476,7 +3388,6 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	translate: 0 0;
 	transition-delay: 0s;
 }
-.z-filter__panel--wide { width: 360px; }
 .z-filter__head { display: none; }
 .z-filter__body {
 	flex: 1 1 auto;
@@ -3601,7 +3512,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	width: 8px;
 	height: 22px;
 	border-radius: calc(3px * var(--z-rk, 1));
-	background: #fff;
+	background: var(--z-surface-island);
 	box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
 	translate: 0 -50%;
 }
@@ -3737,8 +3648,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-filter.is-applied .z-filter__num { background: var(--z-surface-island); color: var(--z-text-strong); }
 
 	/* шторка снизу */
-	.z-filter__panel,
-	.z-filter__panel--wide {
+	.z-filter__panel {
 		position: fixed;
 		z-index: 1001;
 		top: auto;
@@ -3779,7 +3689,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 		position: fixed;
 		z-index: 1000;
 		inset: 0;
-		background: rgba(22, 24, 28, .4);
+		background: var(--z-scrim);
 		opacity: 0;
 		visibility: hidden;
 		transition: opacity var(--z-dur-panel) var(--z-ease-drawer), visibility 0s var(--z-dur-panel);

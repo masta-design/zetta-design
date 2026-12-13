@@ -49,7 +49,7 @@
   <span class="z-video-pill"><span class="z-video-pill__icon"><img src="../shared/icons/play-20.svg" alt="" width="20" height="20"></span>Подпись</span>
 </button>
 ```
-Пропорции и размеры кнопки задаёт страница.
+Пропорции и размеры кнопки задаёт страница. Кнопку паузы у зацикленного видео (`video[autoplay][loop]`, и у заставки, и у обычного) ставит `js/z-loop.js` — `button.z-loop-btn` в правом верхнем углу; разметки не нужно.
 
 **FAQ** (`js/z-faq.js`): левая колонка залипает, справа аккордеон; открывать можно несколько вопросов.
 ```html
@@ -116,15 +116,6 @@
     </div> … (у остальных is-active нет, aria-expanded="false", body hidden)
   </div>
 </div></section>
-```
-
-**Финальный CTA** (v3, с главной): графит футера с тёплым свечением, точечная сетка под курсором (`js/z-dots.js`).
-```html
-<section class="z-section z-final" data-z-dots><div class="container"><div class="z-final__card z-grid">
-  <div class="z-dots" aria-hidden="true"></div>
-  <div class="z-final__text"><p class="z-eyebrow">…</p><h2 class="z-final__title">…</h2><p class="z-text-md">…</p></div>
-  <div class="z-final__actions"><a class="z-final__btn z-final__btn--primary">… <svg>↗</svg></a><a class="z-final__btn z-final__btn--dark">…</a></div>
-</div></div></section>
 ```
 
 **Заглушка фото** (v3): `<div class="… z-ph" role="img" aria-label="…"><span class="z-ph__label">Фото …</span></div>` — размеры задаёт страница.
@@ -297,7 +288,7 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 ```html
 <section class="z-catalog-head"><div class="container z-wide">
   <nav aria-label="Хлебные крошки"><ol class="z-crumbs"><li><a href="…">Главная</a></li><li><a href="…">Интерьеры</a></li></ol></nav>
-  <ul class="z-subnav" aria-label="Разделы"><li><a href="…" aria-current="page">Идеи интерьеров</a></li>…</ul>
+  <ul class="z-subnav" aria-label="Разделы"><li><a href="…" aria-current="page">Идеи интерьеров</a></li>…</ul>  <!-- js/z-subnav.js: на телефоне текущий — в видимой части ленты -->
   <div class="z-catalog-head__title"><h1 class="z-h1">…</h1><p class="z-text-md z-muted">…</p></div>
   <div class="z-filters" data-z-filters data-z-filters-target="#list" data-z-filters-more="#more" data-z-filters-empty="#empty" data-z-filters-page="12">
     <div class="z-filters__bar"><div class="z-filters__list"> …фильтры… </div><p class="z-filters__found">Найдено идей: <span data-z-found>15</span></p></div>
