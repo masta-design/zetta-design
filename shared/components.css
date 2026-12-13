@@ -9,11 +9,10 @@
 	gap: 8px;
 	align-items: center;
 }
-/* Если пара не помещается с полными отступами, переносим кнопку целиком. */
+/* Если пара не помещается, переносим кнопку целиком; текст в кнопке не переносится (v40) — подписи короткие. */
 .z-btns > .z-btn {
 	flex: 0 0 max-content;
 	max-width: 100%;
-	white-space: normal;
 }
 
 .z-btn {
@@ -364,7 +363,6 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	.z-split-head { padding-bottom: 32px; row-gap: 24px; }
 
 	.z-btns > .z-btn { flex-grow: 1; }
-	.z-btn { white-space: normal; }
 
 	.z-faq__intro { gap: 24px; }
 	.z-faq__item summary { padding: 16px; }
