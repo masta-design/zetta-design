@@ -186,41 +186,18 @@
    ========================================================================= */
 
 .std-plans .z-grid { align-items: stretch; column-gap: 8px; } /* тарифы через 8 px, как карточки «Когда нужен дизайнер» */
-/* шапка → тарифы вдвое больше типового (48 → 96 px) — по просьбе клиента */
-.std-plans .z-split-head { padding-bottom: 96px; }
+/* карточка тарифа: раскладка и поля — .std-tier ниже */
 .std-plan {
-	grid-column: span 4;
 	position: relative;
-	display: flex;
-	flex-direction: column;
-	padding: 40px 32px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 	background: var(--z-surface-neutral);
 }
 .std-plan__name { color: inherit; } /* размер — z-h3, как у заголовков карточек */
-.z-page .std-plan__goal { margin-top: 12px; min-height: 48px; }
-.z-page .std-plan__price {
-	display: flex;
-	align-items: baseline;
-	gap: 8px;
-	margin-bottom: 24px;
-}
-.std-plan__price-value {
-	font-size: 24px; /* как z-h3 */
-	line-height: 32px;
-	font-weight: 500;
-	letter-spacing: -0.025em;
-	white-space: nowrap;
-}
-.std-plan__price-unit { font-size: 14px; line-height: 20px; color: var(--z-text-medium); }
 .z-page .std-plan__list {
 	flex: 1;
-	margin: 40px 0 40px;
 	padding: 0;
 	list-style: none;
 }
-.std-plan__list > li:first-child::before { background: var(--z-text-weak); } /* «Всё из …» — серым */
-.z-page .std-plan__note { margin: 24px 0 0; min-height: 40px; } /* под кнопкой; одинаковая высота — кнопки на одной линии */
 
 /* главный тариф выше остальных на 24 px сверху и снизу (только в ряд, от 1024) */
 @media (min-width: 1024px) { .std-plan--main { margin: -24px 0; } }
@@ -240,9 +217,7 @@
 	color: #fff;
 }
 .std-plan--main .z-dots { opacity: .175; }
-.std-plan--main .z-muted,
-.std-plan--main .std-plan__price-unit { color: rgba(242, 243, 245, .6); }
-.std-plan--main .std-plan__list > li:first-child::before { background: rgba(242, 243, 245, .5); }
+.std-plan--main .z-muted { color: rgba(242, 243, 245, .6); }
 
 /* =========================================================================
    ШОУ-РУМ И КОМАНДА
@@ -294,10 +269,6 @@
    АДАПТИВ
    ========================================================================= */
 
-@media (max-width: 1439px) {
-	.std-plan { padding: 32px 24px; }
-}
-
 @media (max-width: 1023px) {
 	.std-help__head, .std-help__list { grid-column: 1 / -1; }
 	.std-help__head { position: static; margin-bottom: 40px; }
@@ -307,8 +278,6 @@
 	.std-desk { width: 100%; }
 
 	.std-plans .z-grid { row-gap: 8px; }
-	.std-plan { grid-column: 1 / -1; }
-	.std-plan__goal, .std-plan__note { min-height: 0; }
 
 	.std-show .z-grid { row-gap: var(--z-stack); }
 	.std-show__media, .std-show__content { grid-column: 1 / -1; }
@@ -317,8 +286,6 @@
 }
 
 @media (max-width: 767px) {
-
-	.std-plans .z-split-head { padding-bottom: 64px; }
 
 	.std-help__head { margin-bottom: 24px; }
 	.std-help__card { padding: 24px; }
@@ -431,7 +398,7 @@
 [data-std-area-row] { --fill: 17.9%; } /* значение по умолчанию до запуска скрипта */
 
 
-/* ---------- тарифы ---------- */
+/* ---------- тарифы (общее с .std-plan выше: фон, скругление, тёмный главный) ---------- */
 /* шесть строк (название, срок, стоимость, расчёт, кнопка, состав) общие для трёх карточек — верх выровнен */
 .std-tiers {
 	grid-column: 1 / -1;
@@ -461,13 +428,11 @@
 .z-page .std-tier__list > li { padding: 8px 0 8px 28px; }
 .std-tier__list > li::before { top: 12px; }
 .std-tier__list > li > span { display: block; margin-top: 2px; }
-.std-tier__list > li:first-child::before { background: var(--z-accent); } /* отменяем серый первый пункт из основных стилей std-plan */
 /* «Всё из …» — серым целиком: и галочка, и текст */
 .z-page .std-tier__list > li.std-tier__all { color: var(--z-text-weak); }
 .std-tier__list > li.std-tier__all::before { background: var(--z-text-weak); }
 
 /* главный тариф — тёмный (стили std-plan--main выше) */
-.std-plan--main .std-tier__list > li:first-child::before { background: var(--z-accent); }
 .z-page .std-plan--main .std-tier__list > li.std-tier__all { color: rgba(242, 243, 245, .4); }
 .std-plan--main .std-tier__list > li.std-tier__all::before { background: rgba(242, 243, 245, .4); }
 .std-plan--main.is-min .std-tier__min { color: #fff; }
