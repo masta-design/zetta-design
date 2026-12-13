@@ -982,7 +982,7 @@
 
 					<div class="z-form__head z-form__head--gap z-field--wide">
 						<h3 class="z-h3">Подготовимся к&nbsp;вашей встрече</h3>
-						<p class="z-text-sm z-muted">Выберите до&nbsp;пяти интерьеров из&nbsp;избранного или&nbsp;приложите свой проект. Готовые сметы и&nbsp;ваши изменения обсудим на&nbsp;встрече. <strong class="z-strong">Можно записаться без&nbsp;избранного или&nbsp;дизайн-проекта.</strong></p>
+						<p class="z-text-sm z-muted">Выберите до&nbsp;пяти интерьеров из&nbsp;избранного или&nbsp;приложите свой проект. Готовые сметы и&nbsp;ваши изменения обсудим на&nbsp;встрече.</p>
 					</div>
 
 					<!-- переключатель: что приложить к записи — избранное (по умолчанию) или свой дизайн-проект (shared/js/z-form.js) -->
@@ -991,20 +991,19 @@
 						<label class="z-seg__item"><input type="radio" name="attach" value="project"><span>Дизайн-проект</span></label>
 					</div>
 
-					<!-- избранное: пример — выбраны 5 интерьеров; вёрстка рассчитана на 0–5 (--n — сколько, --i — номер;
-					     пусто — три span вместо img в .z-form-fav__stack и текст «В избранном пока ничего нет») -->
-					<div class="z-form-fav z-field--wide" data-z-form-panel="fav">
-						<div class="z-form-fav__pics">
-							<div class="z-form-fav__stack" style="--n: 5" aria-hidden="true">
-								<img src="../about/images/fav-1.jpg" alt="" width="160" height="160" style="--i: 0">
-								<img src="../about/images/fav-2.jpg" alt="" width="160" height="160" style="--i: 1">
-								<img src="../about/images/fav-3.jpg" alt="" width="160" height="160" style="--i: 2">
-								<img src="../about/images/fav-4.jpg" alt="" width="160" height="160" style="--i: 3">
-								<img src="../about/images/fav-5.jpg" alt="" width="160" height="160" style="--i: 4">
+					<!-- избранное (демо, shared/js/z-form.js): избранное пустое — ссылка в каталог «Выбрать идеи»; есть — кнопка
+					     «Выбрать из избранного» открывает панель z-pick; выбранные 1–5 идей — мини-карточками и «Изменить выбор» -->
+					<div class="z-form-fav z-field--wide" data-z-form-panel="fav" data-z-pick-field>
+						<a href="../ideas/" class="z-btn z-btn--neutral" data-z-pick-empty>Выбрать идеи</a>
+						<button type="button" class="z-btn z-btn--neutral" data-z-pick-open data-z-pick-start hidden><span class="z-form-fav__icon" aria-hidden="true"></span>Выбрать из&nbsp;избранного</button>
+						<p class="z-form-fav__note z-text-sm z-muted" data-z-pick-note>Можно записаться без&nbsp;избранного или&nbsp;дизайн-проекта.</p>
+						<div class="z-form-fav__chosen" data-z-pick-chosen hidden>
+							<ul class="z-form-fav__list" aria-label="Идеи к&nbsp;заявке" data-z-pick-list></ul>
+							<div class="z-form-fav__bar">
+								<button type="button" class="z-btn z-btn--neutral z-btn--sm" data-z-pick-open>Изменить выбор</button>
+								<span class="z-text-sm z-muted" data-z-pick-count></span>
 							</div>
-							<p class="z-form-fav__count">В&nbsp;избранном 5 из&nbsp;5</p>
 						</div>
-						<a href="#" class="z-btn z-btn--neutral z-form-fav__btn"><span class="z-form-fav__icon" aria-hidden="true"></span>Выбрать из&nbsp;избранного</a>
 					</div>
 
 					<!-- загрузка: клик или перетаскивание файлов на зону (shared/js/z-form.js) -->
@@ -1034,6 +1033,25 @@
 					<p class="z-text-md z-muted">Менеджер позвонит и&nbsp;подтвердит время визита.</p>
 					<button type="button" class="z-btn z-btn--neutral" data-z-form-again>Заполнить заново</button>
 				</div>
+
+				<!-- панель выбора идей из избранного (демо, shared/js/z-form.js): карточки рисует скрипт из избранного посетителя -->
+				<dialog class="z-pick" aria-labelledby="z-pick-title" data-z-pick>
+					<div class="z-pick__head">
+						<div class="z-pick__titles">
+							<h2 class="z-h3" id="z-pick-title">Выберите идеи для&nbsp;встречи</h2>
+							<p class="z-text-sm z-muted" data-z-pick-total></p>
+						</div>
+						<button type="button" class="z-pick__close" aria-label="Закрыть без изменений" data-z-pick-close></button>
+					</div>
+					<ul class="z-pick__list" aria-label="Избранное" data-z-pick-cards></ul>
+					<div class="z-pick__foot">
+						<div class="z-pick__summary">
+							<ol class="z-pick__slots" aria-label="Выбранные идеи" data-z-pick-slots></ol>
+							<p class="z-pick__hint" aria-live="polite" data-z-pick-hint><span class="z-pick__status" data-z-pick-status></span><span class="z-pick__note" data-z-pick-note></span></p>
+						</div>
+						<button type="button" class="z-btn z-btn--accent z-pick__done" data-z-pick-done>Продолжить без&nbsp;идей</button>
+					</div>
+				</dialog>
 			</div>
 		</div>
 	</section>
@@ -1057,6 +1075,7 @@
 <script src="../shared/js/z-choice.js" defer></script>
 <script src="../shared/js/z-faq.js" defer></script>
 <script src="../shared/js/z-paint.js" defer></script>
+<script src="../shared/js/z-fav.js" defer></script>
 <script src="../shared/js/z-form.js" defer></script>
 <!-- preview-only -->
 <!-- временная навигация по страницам макета -->

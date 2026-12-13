@@ -1516,74 +1516,131 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 }
 
-/* избранное: выбранные интерьеры веером (1–5 шт., --n — сколько, --i — номер), справа счётчик и кнопка */
 /* выделенная фраза в тексте */
 .z-strong { font-weight: 600; color: var(--z-text-strong); }
 
-/* избранное: слева веер превью (0–5) и счётчик под ним по центру, справа кнопка; вся группа — по центру формы */
+
+/* избранное в форме (v34): зона со сплошной обводкой, по центру кнопка — «Выбрать идеи» (избранное пустое) или «Выбрать из избранного»;
+   выбранные в панели z-pick идеи — мини-карточками, под ними «Изменить выбор». Состояния рисует js/z-form.js */
 .z-form-fav {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: center;
-	gap: 32px 64px;
-}
-.z-form-fav__pics {
+	container-type: inline-size;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 8px;
+	justify-content: center;
+	gap: 16px;
+	min-height: 128px; /* как у зоны загрузки: при смене вкладки высота не прыгает */
+	padding: 24px;
+	border: 1px solid var(--z-border-default);
+	border-radius: calc(12px * var(--z-rk, 1));
 }
-.z-form-fav[hidden], .z-upload[hidden] { display: none; }
-/* пока панель меняет высоту (center.js): лишнее обрезано, содержимое прижато к верху и не сжимается */
+.z-form-fav[hidden], .z-upload[hidden], .z-form-fav [hidden] { display: none; }
+/* пока панель меняет высоту (z-form.js): лишнее обрезано, содержимое прижато к верху и не сжимается */
 .is-switching { overflow: clip; align-content: flex-start; }
 .is-switching > * { flex-shrink: 0; }
-.z-form-fav__stack {
+.z-form-fav__chosen {
+	align-self: stretch;
 	display: flex;
-	height: 78px;
-	padding-top: 4px;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
 }
-.z-form-fav__stack > img {
-	--c: calc(var(--i) - (var(--n) - 1) / 2); /* смещение от центра веера */
-	flex: none;
-	width: 64px;
-	height: 64px;
-	margin-left: -28px;
-	border: 2px solid #fff;
-	border-radius: calc(10px * var(--z-rk, 1));
-	object-fit: cover;
-	box-shadow: 0 1px 2px rgba(5, 30, 80, .1), 0 8px 16px -6px rgba(5, 30, 80, .3);
-	transform: translateY(calc(var(--c) * var(--c) * 3px)) rotate(calc(var(--c) * 7deg));
-	transition: transform .5s var(--z-ease-intro), margin .5s var(--z-ease-intro);
+/* мини-карточки: слева фото 4:3, справа название и подпись; в широкой зоне — две колонки, в узкой — одна */
+.z-form-fav__list {
+	align-self: stretch;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
-/* при наведении веер раскрывается */
-@media (hover: hover) and (pointer: fine) {
-	.z-form-fav:hover .z-form-fav__stack > img {
-		transform: translateY(calc(var(--c) * var(--c) * 4px)) rotate(calc(var(--c) * 10deg));
-	}
+.z-form-fav__item {
+	display: grid;
+	grid-template-columns: 72px minmax(0, 1fr) auto;
+	grid-template-rows: auto auto;
+	align-content: center;
+	column-gap: 16px;
+	row-gap: 2px;
+	min-width: 0;
 }
-.z-form-fav .z-form-fav__stack > img:first-child { margin-left: 0; }
-.z-form-fav__count {
-	font-size: 14px;
-	line-height: 20px;
+.z-form-fav__item.is-new { animation: z-file-in var(--z-dur-panel) var(--z-ease-out) calc(var(--i) * 40ms) backwards; }
+.z-form-fav__media {
+	grid-row: 1 / 3;
+	align-self: center;
+	display: block;
+	aspect-ratio: 4 / 3;
+	border-radius: calc(8px * var(--z-rk, 1));
+	overflow: hidden;
+	background: var(--z-media-bg);
+}
+.z-form-fav__title { align-self: end; }
+.z-form-fav__sub { align-self: start; }
+/* подпись в пустом блоке: под кнопкой, по центру */
+.z-form-fav__note { margin: 0; text-align: center; }
+/* крестик мини-карточки: виден всегда (на телефоне нет наведения), убирает идею из заявки */
+.z-form-fav__remove {
+	grid-column: 3;
+	grid-row: 1 / 3;
+	align-self: center;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%; corner-shape: round;
+	background: var(--z-surface-neutral);
 	color: var(--z-text-medium);
+	cursor: pointer;
+	transition: background-color var(--z-dur-ui), color var(--z-dur-ui), scale var(--z-dur-press) var(--z-ease-out);
 }
-/* пусто: три пустых места веером (span вместо img) */
-.z-form-fav__stack > span {
-	--c: calc(var(--i) - 1);
-	flex: none;
-	width: 64px;
-	height: 64px;
-	margin-left: -28px;
-	border: 1px dashed var(--z-border-default);
-	border-radius: calc(10px * var(--z-rk, 1));
-	background: var(--z-bg-gray);
-	transform: translateY(calc(var(--c) * var(--c) * 3px)) rotate(calc(var(--c) * 7deg));
+.z-form-fav__remove::before {
+	content: '';
+	width: 12px;
+	height: 12px;
+	background: currentColor;
+	-webkit-mask: url(icons/close.svg) center / contain no-repeat;
+	mask: url(icons/close.svg) center / contain no-repeat;
 }
-.z-form-fav .z-form-fav__stack > span:first-child { margin-left: 0; }
+.z-form-fav__remove:hover { background: var(--z-surface-neutral-hover); color: var(--z-text-strong); }
+.z-form-fav__remove:active { scale: .94; }
+.z-form-fav__remove:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+/* под списком: «Изменить выбор» и сколько выбрано */
+.z-form-fav__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+}
+.z-form-fav__bar > .z-btn { flex: none; }
+.z-form-fav__media img,
+.z-pick-card__media img,
+.z-pick__slot-btn img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+/* название и подпись — данные из избранного: длинные обрезаем, полный текст — в title карточки */
+.z-form-fav__title,
+.z-form-fav__sub {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.z-form-fav__title { font-size: 14px; line-height: 20px; font-weight: 500; }
+.z-form-fav__sub { font-size: 12px; line-height: 16px; color: var(--z-text-medium); }
+@container (min-width: 640px) {
+	.z-form-fav__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (prefers-reduced-motion: reduce) {
-	.z-form-fav__stack > img { transition: none; }
+	.z-form-fav__item.is-new { animation: none; }
 }
+@media (max-width: 767px) {
+	.z-form-fav { padding: 16px; }
+}
+
 .z-field {
 	display: flex;
 	flex-direction: column;
@@ -1813,6 +1870,340 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	background: currentColor;
 	-webkit-mask: url(icons/heart-solid.svg) center / contain no-repeat;
 	mask: url(icons/heart-solid.svg) center / contain no-repeat;
+}
+
+/* =========================================================================
+   ПАНЕЛЬ ВЫБОРА ИДЕЙ z-pick (v34, к форме z-form): <dialog> справа на всю высоту, на телефоне — на весь экран.
+   Карточки избранного в две колонки, внизу закреплены пять мест под выбранные, подсказка и кнопка. Поведение — js/z-form.js
+   ========================================================================= */
+
+/* страница под открытой панелью не прокручивается. Полосу прокрутки не резервируем через scrollbar-gutter:
+   fixed-панель и затемнение до этой полосы не доходят — справа оставалась пустая щель. Вместо неё
+   z-form.js отдаёт ширину полосы в --z-sbw, и сдвиг вёрстки гасит отступ справа */
+html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
+
+.z-pick {
+	position: fixed;
+	inset: 0 0 0 auto;
+	width: 864px;
+	max-width: 100%;
+	height: auto;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: var(--z-surface-island);
+	color: var(--z-text-strong);
+	overflow: hidden;
+	translate: 100% 0;
+	transition: translate var(--z-dur-panel) var(--z-ease-drawer);
+}
+.z-pick[open] { display: flex; flex-direction: column; }
+.z-pick.is-open { translate: 0 0; }
+.z-pick::backdrop {
+	background: rgba(22, 24, 28, .4);
+	opacity: 0;
+	transition: opacity var(--z-dur-panel) var(--z-ease-drawer);
+}
+.z-pick.is-open::backdrop { opacity: 1; }
+
+.z-pick__head {
+	flex: none;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px 32px 16px;
+	border-bottom: 1px solid var(--z-border-weak);
+}
+.z-pick__titles {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.z-pick__close {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	margin: -4px -4px 0 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%; corner-shape: round;
+	background: var(--z-surface-neutral);
+	color: var(--z-text-strong);
+	cursor: pointer;
+	transition: background-color var(--z-dur-ui), scale var(--z-dur-press) var(--z-ease-out);
+}
+.z-pick__close::before {
+	content: '';
+	width: 16px;
+	height: 16px;
+	background: currentColor;
+	-webkit-mask: url(icons/close.svg) center / contain no-repeat;
+	mask: url(icons/close.svg) center / contain no-repeat;
+}
+.z-pick__close:hover { background: var(--z-surface-neutral-hover); }
+.z-pick__close:active { scale: .94; }
+.z-pick__close:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+
+/* список избранного прокручивается между шапкой и закреплённым низом */
+.z-pick__list {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr)); /* две колонки — карточки крупнее */
+	align-content: start;
+	gap: 24px 16px;
+	margin: 0;
+	padding: 24px 32px 32px;
+	list-style: none;
+	overflow-y: auto;
+	scrollbar-width: thin; /* обычная полоса Windows (~17px) лишняя у правого края */
+	overscroll-behavior: contain;
+}
+
+/* карточка идеи: фото 4:3, в центре тёмный размытый круг с плюсом; выбранная — рамка и круг цвета темы с галочкой */
+.z-pick-card {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+.z-pick-card > * { transition: opacity var(--z-dur-ui) var(--z-ease-out); }
+.z-pick-card__media {
+	position: relative;
+	display: block;
+	aspect-ratio: 4 / 3;
+	margin-bottom: 8px;
+	border-radius: calc(12px * var(--z-rk, 1));
+	overflow: hidden;
+	background: var(--z-media-bg);
+	transition: scale var(--z-dur-press) var(--z-ease-out);
+}
+.z-pick-card__media::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border: 3px solid transparent;
+	border-radius: inherit;
+	corner-shape: var(--z-corner); /* рамка — бордером: идёт по суперэллипсу, inset-тень его не повторяет */
+	pointer-events: none;
+	transition: border-color var(--z-dur-ui) var(--z-ease-out), background-color var(--z-dur-ui) var(--z-ease-out);
+}
+/* выбранная заметна издалека: рамка 4 px, фото притемнено — оранжевый круг с галочкой на нём ярче */
+.z-pick-card[aria-pressed="true"] .z-pick-card__media::after {
+	border-width: 4px;
+	border-color: var(--z-accent);
+	background: rgba(22, 24, 28, .3);
+}
+.z-pick-card__mark {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%; corner-shape: round;
+	background: rgba(22, 24, 28, .4);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	color: var(--z-text-invert);
+	translate: -50% -50%;
+	transition: background-color var(--z-dur-ui) var(--z-ease-out);
+}
+.z-pick-card__mark::before {
+	content: '';
+	width: 20px;
+	height: 20px;
+	background: currentColor;
+	-webkit-mask: url(icons/plus-list.svg) center / contain no-repeat;
+	mask: url(icons/plus-list.svg) center / contain no-repeat;
+}
+.z-pick-card[aria-pressed="true"] .z-pick-card__mark { z-index: 1; background: var(--z-accent); color: var(--z-accent-invert); }
+.z-pick-card[aria-pressed="true"] .z-pick-card__mark::before {
+	width: 28px;
+	height: 28px;
+	-webkit-mask-image: url(icons/check-16.svg);
+	mask-image: url(icons/check-16.svg);
+}
+.z-pick-card__title {
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 500;
+	transition: color var(--z-dur-ui) var(--z-ease-out);
+}
+.z-pick-card__sub {
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--z-text-medium);
+}
+@media (hover: hover) and (pointer: fine) {
+	.z-pick-card:not([aria-disabled="true"]):hover .z-pick-card__title { color: var(--z-accent); }
+	.z-pick-card:not([aria-pressed="true"], [aria-disabled="true"]):hover .z-pick-card__mark { background: rgba(22, 24, 28, .6); }
+}
+.z-pick-card:not([aria-disabled="true"]):active .z-pick-card__media { scale: .98; }
+.z-pick-card:focus-visible { outline: none; }
+.z-pick-card:focus-visible .z-pick-card__media { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+/* выбрано пять: остальные карточки бледнеют и не нажимаются */
+.z-pick-card[aria-disabled="true"] { cursor: not-allowed; }
+.z-pick-card[aria-disabled="true"] > * { opacity: .4; }
+
+/* избранное опустело, пока панель открыта */
+.z-pick__empty {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	padding: 48px 0;
+	text-align: center;
+}
+.z-pick__empty-text { margin: 0; font-size: 16px; line-height: 24px; color: var(--z-text-medium); }
+
+/* закреплённый низ: пять мест, подсказка и кнопка — в одну строку; на телефоне кнопка уходит вниз на всю ширину */
+.z-pick__foot {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	padding: 16px 32px;
+	border-top: 1px solid var(--z-border-weak);
+	background: var(--z-surface-island);
+}
+.z-pick__summary {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+.z-pick__slots {
+	flex: none;
+	display: flex;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+/* свободное место — пунктир; занятое — фото и в углу кружок-крестик (виден всегда); нажатие убирает идею */
+.z-pick__slot {
+	position: relative;
+	width: 48px;
+	height: 48px;
+	border: 1px dashed var(--z-border-default);
+	border-radius: calc(8px * var(--z-rk, 1));
+	background: var(--z-bg-gray);
+}
+.z-pick__slot.is-filled { border: 0; background: none; }
+.z-pick__slot-btn {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: inherit;
+	background: var(--z-media-bg);
+	cursor: pointer;
+}
+.z-pick__slot.is-new .z-pick__slot-btn { animation: z-pick-in var(--z-dur-panel) var(--z-ease-out); }
+.z-pick__slot-btn img { border-radius: inherit; }
+.z-pick__slot-btn:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+.z-pick__remove {
+	position: absolute;
+	z-index: 1;
+	top: -6px;
+	right: -6px;
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%; corner-shape: round;
+	background: var(--z-text-strong);
+	box-shadow: 0 0 0 2px var(--z-surface-island);
+	color: var(--z-text-invert);
+	transition: background-color var(--z-dur-ui) var(--z-ease-out);
+}
+.z-pick__remove::before {
+	content: '';
+	width: 10px;
+	height: 10px;
+	background: currentColor;
+	-webkit-mask: url(icons/close.svg) center / contain no-repeat;
+	mask: url(icons/close.svg) center / contain no-repeat;
+}
+@media (hover: hover) and (pointer: fine) {
+	.z-pick__slot-btn:hover .z-pick__remove { background: var(--z-accent); color: var(--z-accent-invert); }
+}
+.z-pick__slot-btn:active { scale: .94; }
+.z-pick__slot-btn { transition: scale var(--z-dur-press) var(--z-ease-out); }
+@keyframes z-pick-in { from { opacity: 0; scale: .8; } }
+
+.z-pick__hint {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	margin: 0;
+}
+.z-pick__status { font-size: 16px; line-height: 24px; font-weight: 500; }
+.z-pick__note {
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--z-text-medium);
+	transition: color var(--z-dur-ui);
+}
+/* нажали на шестую: подсказка окрашивается и коротко вздрагивает */
+.z-pick__hint.is-alert .z-pick__note { color: var(--z-accent); animation: z-pick-nudge var(--z-dur-panel) var(--z-ease-out); }
+@keyframes z-pick-nudge { 25% { translate: -3px 0; } 75% { translate: 3px 0; } }
+
+/* кнопка в ряду с подсказкой не сжимается: сжимается и переносится подсказка */
+.z-pick__done { flex: none; }
+/* число выбранных на кнопке — плашкой, без разделителя; −4 px по вертикали — плашка 24 не раздувает строку 16, кнопка остаётся 48 */
+.z-pick__badge {
+	margin-block: -4px;
+	display: inline-grid;
+	place-items: center;
+	min-width: 24px;
+	height: 24px;
+	padding: 0 6px;
+	border-radius: 999px; corner-shape: round;
+	background: var(--z-accent-invert);
+	color: var(--z-accent);
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+	.z-pick { width: 600px; }
+	.z-pick__foot { flex-direction: column; align-items: stretch; gap: 16px; }
+	.z-pick__done { width: 100%; }
+}
+@media (max-width: 767px) {
+	.z-pick { width: 100%; }
+	.z-pick__head { padding: 16px 16px 12px; }
+	.z-pick__list { gap: 20px 12px; padding: 16px 16px 24px; }
+	.z-pick__foot { gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+	.z-pick__summary { flex-direction: column; align-items: flex-start; gap: 12px; }
+	.z-pick-card__mark { width: 40px; height: 40px; }
+	.z-pick-card[aria-pressed="true"] .z-pick-card__mark::before { width: 24px; height: 24px; }
+	.z-pick-card__title { font-size: 14px; line-height: 20px; }
+	.z-pick-card__sub { font-size: 12px; line-height: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.z-pick, .z-pick::backdrop { transition: none; }
+	.z-pick__slot.is-new .z-pick__slot-btn, .z-pick__hint.is-alert .z-pick__note { animation: none; }
 }
 
 @media (max-width: 1023px) {

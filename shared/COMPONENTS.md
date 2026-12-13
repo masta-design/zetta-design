@@ -69,6 +69,8 @@
 отмеченное — красное (проявляется за 0.15 с). Ховер 1.15 (с мышью); при нажатии сердце размер не меняет — откликается только фото.
 Отклик карточки — у предка с `data-z-fav-card`: класс `is-saved` (добавление) / `is-unsaved` (снятие); анимацию пишет страница
 (keyframes `z-fav-sigh` — «вздох» фото в обоих случаях, `z-fav-glare` — волна только при `is-saved`). Центр волны — 34 px от угла.
+Демо-хранилище (v34): `window.zFav.list() / has(id) / set(item, on)`, запись `{ id, title, sub, img }` из карточки `z-concept`
+(id — название и подпись), localStorage `zetta-fav-demo`; при изменении — событие `z-fav-change` на `document`. На сайте — система избранного сайта.
 
 **Точечная сетка** (`js/z-dots.js`): секция `data-z-dots`, внутри `<div class="z-dots" aria-hidden="true"></div>`;
 центр подсветки — `--gx`, `--gy`, цвет — `--z-dots-color`, яркость — `--z-dots-opacity`.
@@ -158,10 +160,35 @@
       <form class="z-form__fields" novalidate data-z-form> z-form__head, z-field, z-input, z-seg [data-z-form-seg],
         z-form-fav / z-upload [data-z-form-panel], z-check, кнопка </form>
       <div class="z-form-done" data-z-form-done hidden tabindex="-1"> … <button data-z-form-again>…</button></div>
+      <dialog class="z-pick" data-z-pick> … </dialog>  <!-- панель выбора идей, см. ниже -->
     </div>
   </div>
 </section>
 ```
+
+**Избранное в форме и панель выбора идей** (v34, `js/z-form.js` + `js/z-fav.js`; полная разметка — секция `form` в `home/index.html`).
+Зона избранного:
+```html
+<div class="z-form-fav z-field--wide" data-z-form-panel="fav" data-z-pick-field>
+  <a href="…каталог…" class="z-btn z-btn--neutral" data-z-pick-empty>Выбрать идеи</a>          <!-- избранное пустое -->
+  <button type="button" class="z-btn z-btn--neutral" data-z-pick-open data-z-pick-start hidden>…Выбрать из избранного</button>
+  <p class="z-form-fav__note z-text-sm z-muted" data-z-pick-note>Можно записаться без…</p>            <!-- скрыта, когда выбраны -->
+  <div class="z-form-fav__chosen" data-z-pick-chosen hidden>                                   <!-- выбраны 1–5 -->
+    <ul class="z-form-fav__list" data-z-pick-list>
+      <li class="z-form-fav__item" title="…"><span class="z-form-fav__media"><img …></span>
+        <span class="z-form-fav__title">…</span><span class="z-form-fav__sub">…</span><button class="z-form-fav__remove" data-id aria-label="Убрать «…»"></button><input type="hidden" name="fav[]" value="id"></li>
+    </ul>
+    <div class="z-form-fav__bar"><button type="button" class="z-btn z-btn--neutral z-btn--sm" data-z-pick-open>Изменить выбор</button>
+      <span class="z-text-sm z-muted" data-z-pick-count>Выбрано N из 5</span></div>
+  </div>
+</div>
+```
+Панель — `<dialog class="z-pick" data-z-pick>`: `z-pick__head` (заголовок `#z-pick-title`, `[data-z-pick-total]`, `z-pick__close`),
+`ul.z-pick__list[data-z-pick-cards]`, `z-pick__foot` (`div.z-pick__summary` с `ol.z-pick__slots` и `p.z-pick__hint` (`__status`, `__note`), кнопка `button.z-btn.z-btn--accent.z-pick__done[data-z-pick-done]`).
+Зона `z-form-fav` — сплошная обводка без заливки; выбранные — фото 72 px слева, название и подпись справа, в зоне от 640 px — в две колонки. Панель: карточки в две колонки; пустое избранное — `li.z-pick__empty` с ссылкой в каталог (рисует скрипт); крестик закрытия — «Закрыть без изменений».
+Карточку рисует скрипт: `<button class="z-pick-card" aria-pressed data-id> <span class="z-pick-card__media"><img><span class="z-pick-card__mark"></span></span>
+<span class="z-pick-card__title"> <span class="z-pick-card__sub"></button>`; при пяти выбранных у остальных `aria-disabled="true"`.
+Место внизу: `li.z-pick__slot` (пусто) / `.is-filled > button.z-pick__slot-btn > img + .z-pick__remove` (кружок-крестик, виден всегда). Карточка без номеров: плюс / галочка. Открыта — на `<html>` класс `z-pick-lock` и `--z-sbw` (ширина полосы прокрутки).
 
 **Радио-кружок:** `<label class="z-radio"><input type="radio" name="…"><span class="z-radio__mark"></span>Текст</label>`.
 

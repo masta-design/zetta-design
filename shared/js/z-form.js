@@ -223,3 +223,268 @@
 	if (form) form.addEventListener('reset', function () { setTimeout(function () { show(false); }); });
 	show(false);
 })();
+
+/* Избранное в форме (демо): идеи из избранного посетителя (window.zFav из js/z-fav.js) прикрепляются к заявке.
+   Состояния блока [data-z-pick-field]: избранное пустое — ссылка «Выбрать идеи» в каталог; есть избранное — кнопка
+   «Выбрать из избранного»; выбраны 1–5 — мини-карточки и «Изменить выбор». Выбор — в панели справа [data-z-pick]:
+   нажатие на карточку отмечает её, повторное снимает; крестик на мини-карточке убирает идею из заявки; внизу пять мест под выбранные и кнопка.
+   Закрытие без подтверждения выбор не меняет. Выбранное уходит с формой полями fav[] (id из избранного). */
+(function () {
+	var field = document.querySelector('[data-z-pick-field]');
+	var dlg = document.querySelector('[data-z-pick]');
+	if (!field || !dlg || !window.zFav) return;
+
+	var MAX = 5;
+	var empty = field.querySelector('[data-z-pick-empty]');
+	var start = field.querySelector('[data-z-pick-start]');
+	var chosenBox = field.querySelector('[data-z-pick-chosen]');
+	var chosenList = field.querySelector('[data-z-pick-list]');
+	var fieldNote = field.querySelector('[data-z-pick-note]');
+	var count = field.querySelector('[data-z-pick-count]');
+	var cards = dlg.querySelector('[data-z-pick-cards]');
+	var slots = dlg.querySelector('[data-z-pick-slots]');
+	var total = dlg.querySelector('[data-z-pick-total]');
+	var status = dlg.querySelector('[data-z-pick-status]');
+	var note = dlg.querySelector('[data-z-pick-note]');
+	var hint = dlg.querySelector('[data-z-pick-hint]');
+	var done = dlg.querySelector('[data-z-pick-done]');
+	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+	var chosen = [];   // прикреплено к заявке: id по порядку выбора
+	var draft = [];    // выбор в открытой панели
+	var added = null;  // последняя добавленная — её место внизу проявляется
+
+	/* 1 идея, 2 идеи, 5 идей */
+	function plural(n, one, few, many) {
+		var d = n % 10, h = n % 100;
+		if (d === 1 && h !== 11) return one;
+		if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return few;
+		return many;
+	}
+	function favs() {
+		var map = {};
+		zFav.list().forEach(function (x) { map[x.id] = x; });
+		return map;
+	}
+	function el(tag, cls, text) {
+		var e = document.createElement(tag);
+		if (cls) e.className = cls;
+		if (text) e.textContent = text;
+		return e;
+	}
+	function img(src) {
+		var i = el('img');
+		i.src = src;
+		i.alt = '';
+		i.loading = 'lazy';
+		return i;
+	}
+
+	/* ---------- блок в форме ---------- */
+	function renderField(fresh) {
+		var map = favs();
+		chosen = chosen.filter(function (id) { return map[id]; }); // убранное из избранного уходит и из заявки
+		var hasFav = Object.keys(map).length > 0;
+		empty.hidden = hasFav;
+		start.hidden = !hasFav || chosen.length > 0;
+		chosenBox.hidden = !chosen.length;
+		if (fieldNote) fieldNote.hidden = chosen.length > 0;
+		if (count) count.textContent = 'Выбрано ' + chosen.length + ' из\u00a0' + MAX;
+		chosenList.innerHTML = '';
+		chosen.forEach(function (id, i) {
+			var f = map[id];
+			var li = el('li', 'z-form-fav__item');
+			li.title = f.sub ? f.title + ', ' + f.sub : f.title;
+			if (fresh && !reduce.matches) {
+				li.classList.add('is-new');
+				li.style.setProperty('--i', i);
+			}
+			var media = el('span', 'z-form-fav__media');
+			media.appendChild(img(f.img));
+			li.appendChild(media);
+			li.appendChild(el('span', 'z-form-fav__title', f.title));
+			if (f.sub) li.appendChild(el('span', 'z-form-fav__sub', f.sub));
+			var rm = el('button', 'z-form-fav__remove');
+			rm.type = 'button';
+			rm.setAttribute('data-id', id);
+			rm.setAttribute('aria-label', 'Убрать «' + f.title + '»');
+			li.appendChild(rm);
+			var input = el('input');
+			input.type = 'hidden';
+			input.name = 'fav[]';
+			input.value = id;
+			li.appendChild(input);
+			chosenList.appendChild(li);
+		});
+	}
+
+	/* ---------- панель ---------- */
+	function renderCards() {
+		var list = zFav.list();
+		total.textContent = 'В избранном ' + list.length + '\u00a0' + plural(list.length, 'идея', 'идеи', 'идей');
+		cards.innerHTML = '';
+		/* избранное опустело (удалили на другой вкладке) — подсказка и ссылка в каталог */
+		if (!list.length) {
+			var li0 = el('li', 'z-pick__empty');
+			li0.appendChild(el('p', 'z-pick__empty-text', 'В\u00a0избранном пусто'));
+			var a = el('a', 'z-btn z-btn--neutral', 'Выбрать идеи');
+			a.href = empty.getAttribute('href');
+			li0.appendChild(a);
+			cards.appendChild(li0);
+		}
+		list.forEach(function (f) {
+			var li = el('li');
+			var b = el('button', 'z-pick-card');
+			b.type = 'button';
+			b.setAttribute('data-id', f.id);
+			var media = el('span', 'z-pick-card__media');
+			media.appendChild(img(f.img));
+			media.appendChild(el('span', 'z-pick-card__mark'));
+			b.appendChild(media);
+			b.appendChild(el('span', 'z-pick-card__title', f.title));
+			if (f.sub) b.appendChild(el('span', 'z-pick-card__sub', f.sub));
+			li.appendChild(b);
+			cards.appendChild(li);
+		});
+	}
+	function renderState() {
+		var map = favs();
+		var n = draft.length;
+		var full = n >= MAX;
+		cards.querySelectorAll('.z-pick-card').forEach(function (b) {
+			var id = b.getAttribute('data-id');
+			var pos = draft.indexOf(id);
+			var title = map[id] ? map[id].title : '';
+			b.setAttribute('aria-pressed', pos >= 0 ? 'true' : 'false');
+			if (full && pos < 0) b.setAttribute('aria-disabled', 'true');
+			else b.removeAttribute('aria-disabled');
+			b.setAttribute('aria-label', pos >= 0 ? title + ', выбрана' : title);
+		});
+		slots.innerHTML = '';
+		for (var i = 0; i < MAX; i++) {
+			var li = el('li', 'z-pick__slot');
+			var id = draft[i];
+			if (id && map[id]) {
+				li.classList.add('is-filled');
+				if (id === added) li.classList.add('is-new');
+				var b = el('button', 'z-pick__slot-btn');
+				b.type = 'button';
+				b.setAttribute('data-id', id);
+				b.setAttribute('aria-label', 'Убрать «' + map[id].title + '»');
+				b.appendChild(img(map[id].img));
+				b.appendChild(el('span', 'z-pick__remove'));
+				li.appendChild(b);
+			}
+			slots.appendChild(li);
+		}
+		hint.classList.remove('is-alert');
+		if (!n) {
+			status.textContent = 'Выберите от\u00a01 до\u00a05\u00a0идей';
+			note.textContent = 'Их обсудим на\u00a0встрече с\u00a0менеджером';
+		} else if (!full) {
+			var left = MAX - n;
+			status.textContent = 'Выбрано ' + n + ' из\u00a0' + MAX;
+			note.textContent = 'Можно добавить ещё ' + left + '\u00a0' + plural(left, 'идею', 'идеи', 'идей');
+		} else {
+			status.textContent = 'Выбрано 5 из\u00a05';
+			note.textContent = 'Вы добавили максимум идей';
+		}
+		/* без выбора можно продолжить: идеи для записи не обязательны */
+		done.innerHTML = '';
+		if (n) {
+			done.appendChild(document.createTextNode('Прикрепить к\u00a0заявке'));
+			done.appendChild(el('span', 'z-pick__badge', String(n)));
+		} else {
+			done.textContent = 'Продолжить без\u00a0идей';
+		}
+	}
+	function toggle(id) {
+		var pos = draft.indexOf(id);
+		added = null;
+		if (pos >= 0) draft.splice(pos, 1);
+		else if (draft.length < MAX) { draft.push(id); added = id; }
+		renderState();
+	}
+
+	/* открытие и закрытие: панель выезжает справа, страница под ней не прокручивается */
+	var timer;
+	function open() {
+		clearTimeout(timer);
+		draft = chosen.slice();
+		added = null;
+		renderCards();
+		renderState();
+		/* ширина полосы прокрутки страницы: её место займёт отступ справа (см. html.z-pick-lock) */
+		var root = document.documentElement;
+		root.style.setProperty('--z-sbw', (window.innerWidth - root.clientWidth) + 'px');
+		root.classList.add('z-pick-lock');
+		if (!dlg.open) dlg.showModal();
+		cards.scrollTop = 0;
+		void dlg.offsetWidth; // стартовое положение до класса — иначе панель не выедет
+		dlg.classList.add('is-open');
+	}
+	function close() {
+		if (!dlg.open || !dlg.classList.contains('is-open')) return;
+		dlg.classList.remove('is-open');
+		var ms = reduce.matches ? 0 : parseFloat(getComputedStyle(dlg).transitionDuration) * 1000 || 0;
+		timer = setTimeout(function () {
+			dlg.close();
+			document.documentElement.classList.remove('z-pick-lock');
+		}, ms);
+	}
+
+	field.addEventListener('click', function (e) {
+		if (e.target.closest('[data-z-pick-open]')) open();
+		var rm = e.target.closest('.z-form-fav__remove');
+		if (!rm) return;
+		var pos = chosen.indexOf(rm.getAttribute('data-id'));
+		chosen.splice(pos, 1);
+		renderField(false);
+		/* фокус — на соседний крестик, а если идей не осталось — на видимую кнопку блока */
+		var rest = chosenList.querySelectorAll('.z-form-fav__remove');
+		var next = rest[Math.min(pos, rest.length - 1)] ||
+			Array.prototype.filter.call(field.querySelectorAll('[data-z-pick-open]'), function (b) { return b.offsetParent; })[0];
+		if (next) next.focus();
+	});
+	cards.addEventListener('click', function (e) {
+		var b = e.target.closest('.z-pick-card');
+		if (!b) return;
+		if (b.getAttribute('aria-disabled') === 'true') {
+			/* шестая: подсказка вспыхивает цветом темы */
+			hint.classList.remove('is-alert');
+			void hint.offsetWidth;
+			hint.classList.add('is-alert');
+			return;
+		}
+		toggle(b.getAttribute('data-id'));
+	});
+	slots.addEventListener('click', function (e) {
+		var b = e.target.closest('.z-pick__slot-btn');
+		if (b) toggle(b.getAttribute('data-id'));
+	});
+	done.addEventListener('click', function () {
+		chosen = draft.slice();
+		renderField(true);
+		close();
+		/* фокус — на видимую кнопку блока: прежняя могла скрыться */
+		var next = Array.prototype.filter.call(field.querySelectorAll('[data-z-pick-open]'), function (b) { return b.offsetParent; })[0];
+		if (next) dlg.addEventListener('close', function () { next.focus(); }, { once: true });
+	});
+	dlg.querySelector('[data-z-pick-close]').addEventListener('click', close);
+	/* Esc — своё закрытие с анимацией вместо мгновенного */
+	dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+	/* щелчок по затемнению: событие приходит на сам dialog, содержимое его целиком закрывает */
+	dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+	/* закрыли в обход close() (браузер, повторный Esc) — снимаем блокировку прокрутки */
+	dlg.addEventListener('close', function () {
+		dlg.classList.remove('is-open');
+		document.documentElement.classList.remove('z-pick-lock');
+	});
+
+	document.addEventListener('z-fav-change', function () {
+		renderField(false);
+		if (dlg.open) { renderCards(); draft = draft.filter(function (id) { return favs()[id]; }); renderState(); }
+	});
+	var form = field.closest('form');
+	if (form) form.addEventListener('reset', function () { chosen = []; renderField(false); });
+	renderField(false);
+})();
