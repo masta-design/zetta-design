@@ -68,7 +68,7 @@
 	gap: 24px;
 	text-align: center;
 }
-/* видео — на высоту списка шагов, не шире 450 */
+/* видео — на высоту списка шагов (на 1440 и шире), не шире 450 */
 .rep-prep__media {
 	grid-column: 2 / span 5;
 	display: flex;
@@ -81,7 +81,12 @@
 	flex: 1;
 	aspect-ratio: auto;
 }
-.rep-prep .rep-prep__list { grid-column: 7 / span 5; gap: 48px; }
+.rep-prep .rep-prep__list { grid-column: 7 / span 5; gap: 32px; }
+/* на узком десктопе список шагов выше — видео не тянем за ним, держим 4:5 */
+@media (max-width: 1439px) {
+	.rep-prep__media { align-self: start; }
+	.rep-prep__media .z-speaker { flex: none; aspect-ratio: 4 / 5; }
+}
 
 /* ---------- ЦПР и Вики: заголовок списка и список с галочками ---------- */
 
@@ -260,11 +265,11 @@
 	.rep-cpr__art { --rep-move: 0s linear; }
 }
 
-/* подпись и кнопка PDF — по центру под книжкой */
+/* подпись и кнопка PDF — по левому краю блока */
 .rep-cpr__caption {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
+	align-items: flex-start;
 	gap: 16px;
 	margin-top: 4px;
 }
@@ -341,13 +346,23 @@
 	font-weight: 600;
 	letter-spacing: -.02em;
 }
-/* ---------- Договор (shared z-story): три пункта под текстом ---------- */
+/* ---------- Договор (shared z-story): три пункта под текстом — как список команды в show Студии ---------- */
 
-.rep-contract__item {
+.rep-contract__list {
+	align-self: stretch;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.z-page .rep-contract__item {
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
+	gap: 2px;
+	margin: 0;
+	padding: 12px 0;
 }
+.rep-contract__item::before { content: none; }
+.rep-contract__title { font-size: 16px; line-height: 24px; font-weight: 500; }
 
 /* ---------- Стоимость ЦПР (Figma 3403:15458): секция серая, белый островок — сверху площадь и кнопка,
    ниже два расчёта через вертикальную линию; под островком пояснение и ссылка на прайс ---------- */
@@ -401,13 +416,26 @@
 .rep-budget__foot > p { padding-right: 32px; }
 .rep-budget__foot > a { justify-self: end; }
 
+/* ---------- Платите за принятое: между пунктами 32 ---------- */
+
+.rep-pay .z-roles__list { gap: 32px; }
+
 /* ---------- Стоимость: шаги без верхнего отступа ---------- */
 
 .rep-cost .z-journey__step { padding-top: 0; }
+@media (max-width: 1023px) {
+	.rep-cost .z-journey__step + .z-journey__step { padding-top: 32px; }
+}
+
+/* ---------- Доп. услуги: длинная цена («10% от стоимости работ и материалов») переносится, а не вылезает ---------- */
+
+@media (min-width: 768px) {
+	.rep-services .z-prices__price { flex: 0 1 auto; max-width: 200px; white-space: normal; }
+}
 
 /* ---------- Один проект: папка (Figma 3398:13584) ----------
    Сзади — тёмная стенка: ярлык слева (маска icons/folder-tab.svg) и полоса над передней стенкой.
-   Спереди — светлая стенка: заголовок сверху, внизу 4 шага, связанные стрелками.
+   Спереди — светлая стенка: заголовок сверху, внизу 4 шага.
    Стенки — псевдоэлементы и span с z-index: -1 внутри isolation: isolate (порядок слоёв — по разметке). */
 
 .rep-proj__folder {
@@ -459,7 +487,6 @@
 }
 .rep-proj__title { max-width: 50%; }
 .rep-proj__steps {
-	--rep-dot: 12px;
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 32px var(--z-gap);
@@ -475,8 +502,7 @@
 	padding: 0;
 }
 .rep-proj__step::before { display: none; }
-/* Все рисунки занимают половину ширины поля по высоте. До линии
-   этапов остаётся 16px: 8px под полем и 8px между элементами шага. */
+/* Все рисунки занимают половину ширины поля по высоте. До текста — 28px: 20px под полем и 8px между элементами шага. */
 .rep-proj__art {
 	display: grid;
 	grid-template-rows: minmax(0, 1fr);
@@ -484,20 +510,13 @@
 	min-height: 0;
 	width: min(100%, 300px);
 	aspect-ratio: 2;
-	margin-bottom: 8px;
+	margin-bottom: 20px;
 	pointer-events: none;
 }
 .rep-proj__art > * { pointer-events: auto; }
 /* В высоту паспорта входит выступ задней обложки, у материалов
    компенсируем прозрачный край исходного кадра. */
 .rep-proj__art .z-pass { width: 69cqw; margin-bottom: 1.6cqw; }
-/* В миниатюре оставляем только текущий этап и одно действие. */
-.rep-proj__art .z-lk { height: 50cqw; justify-content: space-between; gap: 1cqw; padding: 3cqw; }
-.rep-proj__art .z-lk__name { font-size: 6cqw; }
-.rep-proj__art .z-lk__label { font-size: 5cqw; }
-.rep-proj__art .z-lk__row { border: 0; padding: 0; }
-.rep-proj__art .z-lk__swap { justify-items: start; }
-.rep-proj__art :is(.z-lk__status, .z-lk__accept) { font-size: 5.5cqw; padding: 1cqw 3cqw; }
 .rep-proj__goods {
 	width: 78cqw;
 	height: auto;
@@ -548,16 +567,104 @@
 	from { opacity: .4; }
 	to { opacity: 1; translate: 0 -45%; }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-	.rep-proj__goods { transition: transform var(--z-art-move); }
+/* ЛК: верх телефона из секции cabinet — экран «Этапы». Низ телефона растворяется, будто он выглядывает из поля.
+   Кегль — как у реплик чата в соседней иллюстрации. */
+.rep-proj__phone {
+	display: block;
+	width: 62cqw;
+	height: 50cqw;
+	padding: 2.2cqw 2.2cqw 0;
+	border-radius: calc(9cqw * var(--z-rk, 1)) calc(9cqw * var(--z-rk, 1)) 0 0;
+	background: var(--z-surface-secondary);
+	-webkit-mask: linear-gradient(#000 62%, transparent);
+	mask: linear-gradient(#000 62%, transparent);
+	font-size: 4.6cqw;
+	line-height: 1.3;
+	font-weight: 500;
+}
+.rep-proj__phone-screen {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 2.4cqw;
+	height: 100%;
+	padding: 8cqw 3.4cqw 0;
+	border-radius: calc(7cqw * var(--z-rk, 1)) calc(7cqw * var(--z-rk, 1)) 0 0;
+	background: var(--z-bg-gray);
+	overflow: hidden;
+}
+/* «островок» камеры */
+.rep-proj__phone-screen::before {
+	content: '';
+	position: absolute;
+	top: 2.2cqw;
+	left: 50%;
+	width: 14cqw;
+	height: 3.6cqw;
+	translate: -50% 0;
+	border-radius: 999px;
+	corner-shape: round;
+	background: var(--z-surface-secondary);
+}
+.rep-proj__phone-title { font-size: 5.6cqw; font-weight: 600; letter-spacing: -0.01em; }
+.rep-proj__phone-card, .rep-proj__phone-list {
+	display: flex;
+	flex-direction: column;
+	border-radius: calc(10px * var(--z-rk, 1));
+	background: var(--z-surface-island);
+}
+.rep-proj__phone-card { gap: 1.8cqw; padding: 2.6cqw 3cqw; }
+.rep-proj__phone-row { display: flex; justify-content: space-between; gap: 2cqw; }
+/* счётчик: «3 из 8» и «4 из 8» в одной ячейке, сменяют друг друга */
+.rep-proj__phone-count { display: grid; justify-items: end; color: var(--z-text-medium); font-weight: 400; }
+.rep-proj__phone-count > span { grid-area: 1 / 1; white-space: nowrap; }
+.rep-proj__phone-count > span + span { opacity: 0; }
+.rep-proj__phone-bar {
+	display: block;
+	height: 1.6cqw;
+	border-radius: 999px;
+	corner-shape: round;
+	background: var(--z-surface-neutral);
+	overflow: hidden;
+}
+.rep-proj__phone-bar > span {
+	display: block;
+	height: 100%;
+	background: var(--z-success);
+	transform: scaleX(.375);
+	transform-origin: 0 50%;
+}
+.rep-proj__phone-list { padding: 0 3cqw; }
+.rep-proj__phone-list > span {
+	display: flex;
+	align-items: center;
+	gap: 2.4cqw;
+	padding: 2.2cqw 0;
+}
+.rep-proj__phone-list > span + span { border-top: 1px solid var(--z-border-weak); }
+.rep-proj__phone-list > span::before {
+	content: '';
+	flex: none;
+	width: 2.8cqw;
+	height: 2.8cqw;
+	border: .6cqw solid var(--z-border-default);
+	border-radius: 50%;
+	corner-shape: round;
+}
+.rep-proj__phone-list > .is-done::before { border-color: var(--z-success); background: var(--z-success); }
+.rep-proj__phone-list > .is-now::before { border-color: var(--z-accent); }
+
+/* Анимации иллюстраций — только на широком экране с мышью (с 1024); на узком и сенсорном — статичные рисунки. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	/* уход курсора — быстрее появления: возврат за --z-dur-ui, раскрытие за --z-dur-panel */
+	.rep-proj__goods { transition: transform var(--z-dur-ui) var(--z-ease-drawer); }
 	.rep-proj__step.is-live .rep-proj__goods { transform: scale(1.06); }
-	/* При раскрытии нижний край обложки и индикатор не перекрывают стрелку. */
-	.rep-proj__art .z-pass, .rep-proj__chat { transition: translate var(--z-art-move); }
-	.rep-proj__step.is-live .z-pass { translate: 0 -25%; }
+	/* чат поднимается, чтобы под ним поместился индикатор набора */
+	.rep-proj__chat { transition: translate var(--z-dur-ui) var(--z-ease-drawer); }
 	.rep-proj__step.is-live .rep-proj__chat { translate: 0 -14cqw; }
 	.rep-proj__typing {
 		translate: 0 50%;
-		transition: opacity var(--z-dur-panel) var(--z-ease-drawer), translate var(--z-art-move);
+		transition: opacity var(--z-dur-ui) var(--z-ease-drawer), translate var(--z-dur-ui) var(--z-ease-drawer);
 	}
 	.rep-proj__step.is-live .rep-proj__typing { opacity: 1; translate: 0 0; }
 	.rep-proj__step.is-live .rep-proj__typing i {
@@ -565,31 +672,20 @@
 	}
 	.rep-proj__step.is-live .rep-proj__typing i:nth-child(2) { animation-delay: calc(var(--z-dur-panel) / -3); }
 	.rep-proj__step.is-live .rep-proj__typing i:nth-child(3) { animation-delay: calc(var(--z-dur-panel) * -2 / 3); }
-}
-
-/* узел: точка и стрелка до конца колонки */
-.rep-proj__node {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	height: var(--rep-dot);
-}
-.rep-proj__node::before {
-	content: '';
-	flex: none;
-	width: var(--rep-dot);
-	height: var(--rep-dot);
-	border-radius: 50%;
-	corner-shape: round;
-	background: var(--z-accent);
-}
-.rep-proj__step:not(:last-child) .rep-proj__node::after {
-	content: '';
-	flex: 1;
-	height: 8px;
-	background: var(--z-border-weak);
-	-webkit-mask: linear-gradient(#000 0 0) left center / calc(100% - 1px) 1px no-repeat, url(icons/arrow-head.svg) right center / 5px 8px no-repeat;
-	mask: linear-gradient(#000 0 0) left center / calc(100% - 1px) 1px no-repeat, url(icons/arrow-head.svg) right center / 5px 8px no-repeat;
+	/* ЛК: этап принят — точка зеленеет, шкала дорастает до 4 из 8, счётчик меняется с лёгким расфокусом */
+	.rep-proj__phone-bar > span { transition: transform var(--z-dur-ui) var(--z-ease-drawer); }
+	.rep-proj__phone-list > .is-now::before { transition: border-color var(--z-dur-ui) var(--z-ease-out), background-color var(--z-dur-ui) var(--z-ease-out); }
+	.rep-proj__phone-count > span {
+		transition: opacity var(--z-dur-ui) var(--z-ease-drawer), translate var(--z-dur-ui) var(--z-ease-drawer), filter var(--z-dur-ui) var(--z-ease-drawer);
+	}
+	.rep-proj__phone-count > span + span { translate: 0 40%; filter: blur(2px); }
+	.rep-proj__step.is-live .rep-proj__phone-bar > span { transform: scaleX(.5); }
+	.rep-proj__step.is-live .rep-proj__phone-list > .is-now::before { border-color: var(--z-success); background: var(--z-success); transition-duration: var(--z-dur-panel); }
+	.rep-proj__step.is-live .rep-proj__phone-count > span:first-child { opacity: 0; translate: 0 -40%; filter: blur(2px); }
+	.rep-proj__step.is-live .rep-proj__phone-count > span + span { opacity: 1; translate: 0 0; filter: none; }
+	.rep-proj__step.is-live :is(.rep-proj__goods, .rep-proj__chat, .rep-proj__typing, .rep-proj__phone-bar > span, .rep-proj__phone-count > span) {
+		transition-duration: var(--z-dur-panel);
+	}
 }
 
 /* ---------- Личный кабинет (этап 5): z-choice + мокап телефона ----------
@@ -862,9 +958,10 @@
    ========================================================================= */
 
 @media (max-width: 1023px) {
-	/* кабинет: телефон по центру над пунктами; зазор от шапки задаёт z-split-head */
+	/* кабинет: телефон слева, закреплён при прокрутке; пункты справа друг под другом */
 	.rep-cab .z-grid { row-gap: 0; }
-	.rep-cab__device { grid-column: 1 / -1; display: flex; justify-content: center; margin-bottom: var(--z-stack); }
+	.rep-cab__device { grid-column: 1 / span 6; position: sticky; top: var(--z-sticky-top); align-self: start; }
+	.rep-cab .rep-cab__cards { grid-column: 7 / -1; grid-template-columns: minmax(0, 1fr); }
 	.rep-team__text { grid-column: 1 / -1; }
 	/* сначала — решения: шапка, видео и шаги друг под другом */
 	.rep-prep .z-grid { row-gap: var(--z-stack); }
@@ -873,7 +970,6 @@
 	.rep-prep .rep-prep__list { grid-column: 1 / -1; }
 	.rep-prep__media .z-speaker { flex: none; aspect-ratio: 4 / 5; }
 	.rep-prep__media { margin-bottom: var(--z-stack); } /* вместе с row-gap — вдвое больше воздуха от видео до шагов */
-	.rep-prep .rep-prep__list { gap: 40px; }
 	/* стоимость ЦПР: пояснение, под ним ссылка */
 	.rep-budget__foot { grid-template-columns: minmax(0, 1fr); }
 	.rep-budget__foot > p { padding-right: 0; }
@@ -892,33 +988,12 @@
 	.rep-proj__title { max-width: none; }
 }
 
-/* На узком экране с мышью этапы читаются сверху вниз. */
+/* На узком экране с мышью — по два шага в ряд, текст сразу под рисунком; на телефоне — столбиком. */
 @media (max-width: 1023px) {
-	.rep-proj__steps { grid-template-columns: minmax(0, 1fr); }
+	.rep-proj__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 1023px) and (not (any-pointer: coarse)) {
-	.z-page .rep-proj__step {
-		display: grid;
-		grid-template-columns: var(--rep-dot) minmax(0, 1fr);
-		column-gap: 16px;
-	}
-	.rep-proj__art, .rep-proj__step p { grid-column: 2; }
-	/* Поворот остаётся в пределах ряда, без пустого места над паспортом. */
-	.rep-proj__art .z-pass { transition: scale var(--z-art-move); }
-	.rep-proj__step.is-live .z-pass { translate: none; scale: .76; }
-	/* В списке индикатор помещается рядом с последней репликой. */
-	.rep-proj__step.is-live .rep-proj__chat { translate: none; }
-	.rep-proj__typing { top: auto; bottom: 0; }
-	.rep-proj__node { grid-area: 1 / 1 / 3 / 2; flex-direction: column; height: auto; }
-	.rep-proj__step:not(:last-child) .rep-proj__node::after {
-		width: 1px;
-		margin-bottom: -24px;
-		mask: none;
-	}
-	@media (min-width: 768px) {
-		.z-page .rep-proj__step { grid-template-columns: var(--rep-dot) 300px 1fr; }
-		.rep-proj__step p { grid-column: 3; align-self: center; }
-	}
+@media (max-width: 767px) {
+	.rep-proj__steps { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Поля принадлежат ленте: при свайпе обрезает только край папки. */
@@ -945,10 +1020,11 @@
 
 @media (max-width: 767px) {
 	.rep-prep__head { text-align: left; }
-	.rep-cpr__caption { align-items: flex-start; }
 	.rep-wiki__body { grid-template-columns: minmax(0, 1fr); gap: var(--z-stack); }
 	.rep-wiki__art { justify-self: start; max-width: clamp(188px, 40vw, 274px); }
-	.rep-phone { height: 600px; }
+	/* кабинет: телефона нет, все пункты раскрыты (repair.js) */
+	.rep-cab__device { display: none; }
+	.rep-cab .rep-cab__cards { grid-column: 1 / -1; }
 	/* папка: ярлык и полоса ниже */
 	.rep-proj__folder { --rep-pad: 20px; --rep-tab-h: 40px; --rep-strip: 20px; }
 	.rep-proj__back { width: min(260px, 60%); }

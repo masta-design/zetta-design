@@ -3370,7 +3370,9 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	width: 66cqw;
 
 	aspect-ratio: 1530 / 1073;
-	perspective: 160cqw;
+	/* точка зрения справа, как у книжки ЦПР на «Ремонте»: приоткрытый край уходит влево */
+	perspective: 240cqw;
+	perspective-origin: 250% 50%;
 	--z-art-r: calc(10px * var(--z-rk, 1));
 }
 .z-pass__back,
@@ -3438,7 +3440,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	background: var(--z-surface-island);
 	box-shadow: 0 .4cqw 1.6cqw rgba(5, 30, 80, .14);
 	transform-origin: 0 50%;
-	transition: transform var(--z-art-move);
+	transition: transform var(--z-art-move), box-shadow var(--z-art-move);
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
@@ -3599,8 +3601,9 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 }
 .z-lk__accept { background: var(--z-surface-secondary); color: var(--z-text-invert); }
 
-.is-live > .z-project-art .z-pass__cover { transform: rotateY(-62deg); }
-.is-live > .z-project-art .z-pass__cover::after { opacity: .08; }
+/* обложка только слегка приоткрывается — как книжка ЦПР на «Ремонте» */
+.is-live > .z-project-art .z-pass__cover { transform: rotateY(-7deg); box-shadow: 0 .8cqw 2.8cqw rgba(5, 30, 80, .22); }
+.is-live > .z-project-art .z-pass__cover::after { opacity: .03; }
 .is-live > .z-project-art .z-pass__sheet--1 { background: var(--z-surface-island); }
 
 .is-live > .z-project-art .z-lk { transform: translateY(-1cqw); }

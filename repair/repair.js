@@ -13,11 +13,12 @@ window.Z_REVEAL = {
 	media: ['.z-showcase__media', '.z-auction__media'] // крупные фото — без расфокуса
 };
 
-/* На сенсорных устройствах, включая гибридные, оставляем статичные рисунки. */
+/* Иллюстрации «Один проект» оживают при наведении только с 1024 и с мышью;
+   на узких экранах и сенсорных устройствах, включая гибридные, — статичные рисунки. */
 (function () {
 	const steps = document.querySelector('.rep-proj__steps');
 	if (!steps) return;
-	const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+	const motion = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 	const touch = matchMedia('(any-pointer: coarse)');
 	function reset() {
 		steps.querySelectorAll('.is-live').forEach(step => step.classList.remove('is-live'));
@@ -140,4 +141,32 @@ window.Z_REVEAL = {
 
 	var first = cards.querySelector('.z-choice__card.is-active');
 	show(first ? first.dataset.repScreenTo : '1');
+
+	/* На телефоне и маленьком планшете телефона-мокапа нет (repair.css): все пункты раскрыты сразу.
+	   Все карточки — is-active, поэтому z-choice.js на клик не реагирует. Шире — снова открыт один пункт. */
+	var narrow = matchMedia('(max-width: 767px)');
+	var list = cards.querySelectorAll('.z-choice__card');
+	var kept = first;
+	function setCard(card, open) {
+		var toggle = card.querySelector('.z-choice__toggle');
+		card.classList.toggle('is-active', open);
+		toggle.setAttribute('aria-expanded', String(open));
+		card.querySelector('.z-choice__body').hidden = !open;
+	}
+	function apply() {
+		list.forEach(function (card) {
+			var toggle = card.querySelector('.z-choice__toggle');
+			if (narrow.matches) toggle.setAttribute('tabindex', '-1');
+			else toggle.removeAttribute('tabindex');
+		});
+		if (narrow.matches) {
+			kept = cards.querySelector('.z-choice__card.is-active') || kept;
+			list.forEach(function (card) { setCard(card, true); });
+		} else {
+			list.forEach(function (card) { setCard(card, card === kept); });
+			if (kept) show(kept.dataset.repScreenTo);
+		}
+	}
+	narrow.addEventListener('change', apply);
+	apply();
 })();
