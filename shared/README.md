@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **35** (2026-12-13, доступность скриптов: фильтры, форма, избранное, видео).
+Версия: **36** (2026-12-13, зоны нажатия на сенсорных экранах, текущий раздел `z-subnav` в видимой части ленты).
 Номер версии поднимаем при каждом изменении, которое затрагивает страницы: запись — в `CHANGELOG.md` (новые сверху),
 строку «Версия» выше и подключение ниже — обновить. Разметка компонентов — `COMPONENTS.md`.
 
@@ -28,6 +28,7 @@
 <script src="../shared/js/z-form.js" defer></script>      <!-- если есть форма записи z-form; перед ним — z-fav.js -->
 <script src="../shared/js/z-paint.js" defer></script>     <!-- если есть аукцион z-auction (покраска стены) -->
 <script src="../shared/js/z-filters.js" defer></script>   <!-- если есть фильтры каталога z-filters -->
+<script src="../shared/js/z-subnav.js" defer></script>    <!-- если есть разделы-пилюли z-subnav -->
 <!-- галерея в лайтбоксе [data-z-gallery]: сначала Fancybox (CDN), затем z-gallery.js; в <head> — fancybox.css -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6/dist/fancybox/fancybox.css">
 <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6/dist/fancybox/fancybox.umd.js" defer></script>
@@ -85,7 +86,7 @@
 | `z-wide` | на `.container`: на всю ширину экрана, не шире 2560 (каталог интерьеров) | |
 | `z-row`, `z-row-head` | ряд-превью 5 → 4 → 3 карточки, уже 1024 — лента; шапка ряда с кнопкой «Все…» | |
 | `z-cards`, `z-cards-more`, `z-cards-empty` | сетка каталога 5/4/3/2/1 в ряд, «Показать ещё», пустой результат | `z-filters.js` |
-| `z-catalog-head`, `z-crumbs`, `z-subnav` | шапка раздела: крошки, разделы-кнопки (ссылки-пилюли), заголовок | |
+| `z-catalog-head`, `z-crumbs`, `z-subnav` | шапка раздела: крошки, разделы-кнопки (ссылки-пилюли), заголовок | `z-subnav.js` |
 | `z-filters`, `z-filter`, `z-option`, `z-range`, `z-tag` | фильтры: выпадающие списки с «Применить», метки выбранного, «Сбросить все», шторка на телефоне | `z-filters.js` |
 | `z-duo` | две серые плашки рядом: заголовок, текст, кнопка | |
 | `z-hero` | хиро: заголовок, текст и кнопки, фото на всю ширину, интро | |

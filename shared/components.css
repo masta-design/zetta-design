@@ -4016,3 +4016,39 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (max-width: 767px) {
 	.z-showcase__media > figcaption { text-align: left; }
 }
+
+/* =========================================================================
+   ЗОНЫ НАЖАТИЯ НА СЕНСОРНЫХ ЭКРАНАХ (v36): не меньше 44 px, вид не меняется.
+   Мелкие кнопки получают невидимое поле вокруг (псевдоэлемент или поле с отрицательным отступом);
+   у лент с прокруткой вбок (они обрезают по вертикали) — запас 4 px сверху и снизу.
+   ========================================================================= */
+@media (max-width: 1023px) {
+	.z-gallery__all::after { content: ''; position: absolute; inset: -3px; }   /* 39 → 45 */
+}
+@media (max-width: 767px) {
+	/* крошки: 20 → 44 */
+	.z-crumbs a { padding-block: 12px; margin-block: -12px; }
+	/* разделы-пилюли и кнопки фильтров в лентах: 36 → 44 */
+	.z-filters__list,
+	.z-filters__tags { padding-top: 4px; padding-bottom: 4px; margin-top: -4px; margin-bottom: -4px; }
+	/* у ленты разделов отступ сверху задаёт место (шапка каталога, страница) — его не трогаем: лента выше на 8 px,
+	   место под ней прежнее (margin-bottom −8), а сама она поднята на 4 px */
+	.z-page .z-subnav { position: relative; top: -4px; padding-top: 4px; padding-bottom: 4px; margin-bottom: -8px; }
+	.z-filters__tags { margin-top: 8px; }
+	.z-subnav a,
+	.z-filter__btn,
+	.z-tag,
+	.z-filters__reset { position: relative; }
+	.z-subnav a::after { content: ''; position: absolute; inset: -4px -3px; }
+	.z-filter__btn::before,
+	.z-tag::before,
+	.z-filters__reset::before { content: ''; position: absolute; inset: -4px; }
+	.z-filter--sort .z-filter__btn::before { inset: -6px 0; }   /* 32 → 44 */
+	/* крестики панелей: 40 → 44 */
+	.z-filter__close { width: 44px; height: 44px; margin: -2px; }   /* иконка-маска по центру — вид тот же */
+	.z-pick__close { position: relative; }
+	.z-pick__close::after { content: ''; position: absolute; inset: -2px; }
+	/* крестик мини-карточки идеи в форме: 32 → 44 */
+	.z-form-fav__remove { position: relative; }
+	.z-form-fav__remove::after { content: ''; position: absolute; inset: -6px; }
+}
