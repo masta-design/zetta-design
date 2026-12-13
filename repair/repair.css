@@ -42,7 +42,7 @@
 		margin: -12px 0 0;
 	}
 	.rep-hero__cards > :last-child { grid-column: 1 / -1; }
-	.rep-hero__cards .z-hero-card { padding: 12px 34px 12px 12px; }
+	.rep-hero__cards .z-hero-card { min-height: 44px; padding: 12px 34px 12px 12px; }
 	.rep-hero__cards .z-hero-card__title { font-size: 14px; }
 	.rep-hero__cards .z-hero-card__icon { right: 10px; }
 }
@@ -973,7 +973,7 @@
 	/* стоимость ЦПР: пояснение, под ним ссылка */
 	.rep-budget__foot { grid-template-columns: minmax(0, 1fr); }
 	.rep-budget__foot > p { padding-right: 0; }
-	.rep-budget__foot > a { justify-self: start; }
+	.rep-budget__foot > a { justify-self: start; padding: 10px 0; margin: -10px 0; } /* зона нажатия 44px */
 }
 
 @media (max-width: 1023px), (any-pointer: coarse) {

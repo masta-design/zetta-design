@@ -143,7 +143,8 @@ window.Z_REVEAL = {
 	show(first ? first.dataset.repScreenTo : '1');
 
 	/* На телефоне и маленьком планшете телефона-мокапа нет (repair.css): все пункты раскрыты сразу.
-	   Все карточки — is-active, поэтому z-choice.js на клик не реагирует. Шире — снова открыт один пункт. */
+	   Все карточки — is-active, поэтому z-choice.js на клик не реагирует, а кнопки помечены как неактивные.
+	   Шире — снова открыт один пункт. */
 	var narrow = matchMedia('(max-width: 767px)');
 	var list = cards.querySelectorAll('.z-choice__card');
 	var kept = first;
@@ -156,12 +157,20 @@ window.Z_REVEAL = {
 	function apply() {
 		list.forEach(function (card) {
 			var toggle = card.querySelector('.z-choice__toggle');
-			if (narrow.matches) toggle.setAttribute('tabindex', '-1');
-			else toggle.removeAttribute('tabindex');
+			if (narrow.matches) {
+				toggle.setAttribute('tabindex', '-1');
+				toggle.setAttribute('aria-disabled', 'true');
+			} else {
+				toggle.removeAttribute('tabindex');
+				toggle.removeAttribute('aria-disabled');
+			}
 		});
 		if (narrow.matches) {
 			kept = cards.querySelector('.z-choice__card.is-active') || kept;
-			list.forEach(function (card) { setCard(card, true); });
+			list.forEach(function (card) {
+				setCard(card, true);
+				card.querySelector('.z-choice__toggle').removeAttribute('aria-expanded'); // сворачивать нечего
+			});
 		} else {
 			list.forEach(function (card) { setCard(card, card === kept); });
 			if (kept) show(kept.dataset.repScreenTo);
