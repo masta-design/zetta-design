@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **36** (2026-12-13, зоны нажатия на сенсорных экранах, текущий раздел `z-subnav` в видимой части ленты).
+Версия: **37** (2026-12-13, крупные номера — токен `--z-text-num`, контраст 3,2:1).
 Номер версии поднимаем при каждом изменении, которое затрагивает страницы: запись — в `CHANGELOG.md` (новые сверху),
 строку «Версия» выше и подключение ниже — обновить. Разметка компонентов — `COMPONENTS.md`.
 
@@ -38,7 +38,7 @@
 
 ## Токены (`tokens.css`, на `.z-page`)
 
-Цвета: `--z-text-strong / medium / weak / invert`, `--z-accent`, `--z-accent-strong`, `--z-accent-invert`,
+Цвета: `--z-text-strong / medium / weak / invert`, `--z-text-num` (крупные номера), `--z-accent`, `--z-accent-strong`, `--z-accent-invert`,
 `--z-surface-neutral(-hover)`, `--z-surface-secondary(-hover)`, `--z-surface-island`, `--z-border-weak / default`,
 `--z-bg-gray`, `--z-accent-weak`, `--z-success(-weak)`, подложки под фото `--z-media-bg(-cool)`.
 (`--z-footer-bg` пока задаёт главная в своём CSS.)

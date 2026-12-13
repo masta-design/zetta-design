@@ -819,7 +819,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	line-height: 56px;
 	font-weight: 400;
 	letter-spacing: -0.04em;
-	color: var(--z-text-weak);
+	color: var(--z-text-num);
 }
 .z-steps__body {
 	flex: 1 1 0;
@@ -1154,7 +1154,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 .z-choice__num {
 	flex: none;
 	font-variant-numeric: tabular-nums;
-	color: var(--z-text-weak);
+	color: var(--z-text-num);
 	transition: color .3s var(--z-ease-drawer);
 }
 .z-choice__copy {
@@ -2502,7 +2502,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-role__num {
 	flex: none;
 	width: 56px;
-	color: var(--z-text-weak);
+	color: var(--z-text-num);
 }
 .z-role__body {
 	display: flex;

@@ -18,6 +18,7 @@
 	--z-text-strong: #16181c;          /* text&icon/neutral/strong */
 	--z-text-medium: rgba(2, 18, 45, .6); /* text&icon/neutral/medium */
 	--z-text-weak: rgba(6, 32, 72, .35);  /* text&icon/neutral/weak */
+	--z-text-num: rgba(6, 32, 72, .5);    /* крупные номера шагов, выбора, ролей: контраст 3,2:1 на белом и сером (weak — 2,1:1) */
 	--z-text-invert: #f2f3f5;          /* text&icon/neutral/strong-invert */
 	--z-accent: #e84330;               /* surface/accent/default, text&icon/accent/default */
 	--z-accent-strong: #d63611;        /* text&icon/accent/strong — также hover акцентной кнопки */
