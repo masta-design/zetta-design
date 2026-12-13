@@ -54,7 +54,8 @@
    Листы проекта самые крупные, фото Боско вдвое меньше, мебель вдвое меньше фото.
    Стол — 70% ширины контейнера, по центру; раскладка нарочно неровная.
    Сдвиг предмета: --dx/--dy (толчок курсором, свойство translate — мягкое, 0.9 с); --lift/--s (подъём группы)
-   и --mx (уход в колоде на телефоне) — в transform, отзываются быстрее (0.4 с) */
+   и --mx (уход в колоде на телефоне) — в transform, отзываются быстрее (--z-dur-panel).
+   Раскладка при появлении (0.9–1.2 с, задержки) — как интро, вне правила 0,3 с; токенов для неё нет */
 .std-desk {
 	grid-column: 1 / -1;
 	position: relative;
@@ -70,7 +71,7 @@
 	width: var(--w);
 	height: auto;
 	display: block;
-	background: #fff;
+	background: var(--z-surface-island); /* бумага листа */
 	border-radius: calc(var(--br, 4px) * var(--z-rk, 1));
 	/* тень бумаги на столе: тонкий край, плотная контактная тень и мягкая полутень; свет сверху слева — тень вниз и чуть вправо */
 	box-shadow: var(--shadow);
@@ -79,8 +80,8 @@
 	transform: translate(var(--mx, 0px), var(--lift, 0px)) rotate(var(--r, 0deg)) scale(var(--s, 1));
 	/* порядок слоёв переключаем, только пока соседние бледные: наверх — с задержкой --zd (они успевают погаснуть),
 	   вниз — сразу (они ещё бледные и проявляются уже поверх) */
-	transition: translate .9s var(--z-ease-intro), transform .4s var(--z-ease-out),
-		opacity .25s ease-out, box-shadow .4s ease-out, z-index 0s linear var(--zd, 0s);
+	transition: translate .9s var(--z-ease-intro), transform var(--z-dur-panel) var(--z-ease-out),
+		opacity var(--z-dur-ui) var(--z-ease-out), box-shadow var(--z-dur-panel) var(--z-ease-out), z-index 0s linear var(--zd, 0s);
 	/* без will-change: иначе браузер держит предмет готовой картинкой и повёрнутые листы мылятся */
 	user-select: none;
 	-webkit-user-drag: none;
@@ -100,7 +101,7 @@
 	height: auto;
 	border-radius: 0;
 	filter: drop-shadow(0 1px 1px rgba(22, 24, 28, .16)) drop-shadow(1px 3px 4px rgba(22, 24, 28, .12));
-	transition: transform .6s var(--z-ease-intro), opacity .3s ease-out;
+	transition: transform .6s var(--z-ease-intro), opacity var(--z-dur-panel) var(--z-ease-out);
 	pointer-events: none;
 }
 .std-desk .std-desk__sticker--1 { left: -7%; top: 30%; width: 28%; transform: rotate(11deg); }
@@ -122,7 +123,7 @@
 .std-desk.is-laid .std-desk__item {
 	transition: translate .9s var(--z-ease-intro), /* толчок курсором — без задержки и во время раскладки */
 		transform 1.2s var(--z-ease-intro) calc(var(--i, 0) * 70ms),
-		opacity .5s ease-out calc(var(--i, 0) * 70ms),
+		opacity .5s var(--z-ease-out) calc(var(--i, 0) * 70ms),
 		box-shadow 1.2s var(--z-ease-intro) calc(var(--i, 0) * 70ms);
 }
 .std-desk.is-laid .std-desk__sticker--1 { transition-delay: 1s; }
@@ -162,7 +163,7 @@
 	--shadow: 0 0 0 .5px rgba(22, 24, 28, .06), 2px 6px 10px -4px rgba(22, 24, 28, .14), 6px 18px 28px -10px rgba(22, 24, 28, .22), 10px 32px 48px -20px rgba(22, 24, 28, .2);
 }
 /* :not(.z-reveal) — иначе этот transition перебивает появление при прокрутке */
-.std-result__item:not(.z-reveal) { transition: opacity .25s ease-out; }
+.std-result__item:not(.z-reveal) { transition: opacity var(--z-dur-ui) var(--z-ease-out); }
 .std-result[data-focus] .std-result__item { opacity: .45; }
 .std-result[data-focus="1"] .std-result__item[data-g="1"],
 .std-result[data-focus="2"] .std-result__item[data-g="2"],
@@ -312,7 +313,7 @@
 
 	.std-result[data-show] .std-result__dots { grid-column: 1 / -1; display: flex; justify-content: center; gap: 0; }
 	.std-result__dot {
-		height: 24px;
+		height: 44px; /* зона нажатия по высоте; по ширине точки стоят вплотную */
 		padding: 0 4px;
 		border: 0;
 		background: none;
@@ -325,18 +326,19 @@
 		height: 8px;
 		margin: auto;
 		border-radius: 50%;
+		corner-shape: round;
 		background: var(--z-border-default);
-		transition: width .3s var(--z-ease-drawer), background-color .3s; /* width оставлен: точка 8 px, transform сдвинул бы промежутки */
+		transition: width var(--z-dur-panel) var(--z-ease-drawer), background-color var(--z-dur-panel) var(--z-ease-out); /* width оставлен: точка 8 px, transform сдвинул бы промежутки */
 	}
 	.std-result[data-show="1"] .std-result__dot[data-g="1"]::before,
 	.std-result[data-show="2"] .std-result__dot[data-g="2"]::before,
-	.std-result[data-show="3"] .std-result__dot[data-g="3"]::before { width: 24px; border-radius: 999px; background: var(--z-text-strong); }
+	.std-result[data-show="3"] .std-result__dot[data-g="3"]::before { width: 24px; border-radius: 999px; corner-shape: round; background: var(--z-text-strong); }
 
 	/* все три подписи лежат в одной ячейке — высота по самой длинной, страница под колодой не прыгает */
 	.std-result[data-show] .std-result__item { grid-row: 4 !important; align-self: start; visibility: hidden; } /* !important — против .z-grid > * общего слоя */
 	.std-result[data-show="1"] .std-result__item[data-g="1"],
 	.std-result[data-show="2"] .std-result__item[data-g="2"],
-	.std-result[data-show="3"] .std-result__item[data-g="3"] { visibility: visible; animation: std-cap .3s ease-out; }
+	.std-result[data-show="3"] .std-result__item[data-g="3"] { visibility: visible; animation: std-cap var(--z-dur-panel) var(--z-ease-out); }
 
 
 	.std-show__img { height: 360px; }
@@ -346,7 +348,7 @@
 
 /* «меньше движения»: на столе и в колоде остаётся только смена прозрачности */
 @media (prefers-reduced-motion: reduce) {
-	.std-desk__item { transition: opacity .25s ease-out; }
+	.std-desk__item { transition: opacity var(--z-dur-ui) var(--z-ease-out); }
 	.std-result[data-focus] .std-desk__item[data-g] { --lift: 0px; --s: 1; }
 	.std-result[data-show] .std-desk__item[data-g] { --mx: 0px; }
 	.std-result[data-show] .std-result__item[data-g] { animation-name: z-fade; }
@@ -419,7 +421,7 @@
 .z-page .std-tier__term { margin-top: 8px; }
 .z-page .std-tier__total { margin-top: 40px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .z-page .std-tier__calc { margin-top: 8px; }
-.std-tier__min { transition: color .2s; }
+.std-tier__min { transition: color var(--z-dur-ui) var(--z-ease-out); }
 .std-tier.is-min .std-tier__min { color: var(--z-text-strong); } /* сработал минимум — строка становится заметной */
 .std-tier > .z-btn { margin-top: 32px; align-self: start; }
 
@@ -428,12 +430,12 @@
 .z-page .std-tier__list > li { padding: 8px 0 8px 28px; }
 .std-tier__list > li::before { top: 12px; }
 .std-tier__list > li > span { display: block; margin-top: 2px; }
-/* «Всё из …» — серым целиком: и галочка, и текст */
-.z-page .std-tier__list > li.std-tier__all { color: var(--z-text-weak); }
+/* «Всё из …» — серым целиком: галочка слабая, текст как пояснения (--z-text-weak не проходит по контрасту) */
+.z-page .std-tier__list > li.std-tier__all { color: var(--z-text-medium); }
 .std-tier__list > li.std-tier__all::before { background: var(--z-text-weak); }
 
 /* главный тариф — тёмный (стили std-plan--main выше) */
-.z-page .std-plan--main .std-tier__list > li.std-tier__all { color: rgba(242, 243, 245, .4); }
+.z-page .std-plan--main .std-tier__list > li.std-tier__all { color: rgba(242, 243, 245, .6); } /* как z-muted на тёмном */
 .std-plan--main .std-tier__list > li.std-tier__all::before { background: rgba(242, 243, 245, .4); }
 .std-plan--main.is-min .std-tier__min { color: #fff; }
 

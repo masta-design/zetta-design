@@ -50,6 +50,9 @@ window.Z_REVEAL = {
 	});
 
 	var cur = 1;
+	var dots = sec.querySelectorAll('.std-result__dot');
+	// текущая точка колоды — для чтения экрана
+	function mark() { [].forEach.call(dots, function (d) { if (+d.dataset.g === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }); }
 	function show(n, dir) {
 		n = (n + 2) % 3 + 1; // 0 → 3, 4 → 1
 		if (n === cur) return;
@@ -62,15 +65,17 @@ window.Z_REVEAL = {
 		sec.style.setProperty('--hx', (-dir * 48) + 'px');
 		sec.dataset.show = n;
 		cur = n;
+		mark();
 	}
 	function sync() {
 		if (mobile.matches) { sec.dataset.show = cur; delete sec.dataset.focus; }
 		else delete sec.dataset.show;
 	}
 	sync();
+	mark();
 	if (mobile.addEventListener) mobile.addEventListener('change', sync);
 
-	[].forEach.call(sec.querySelectorAll('.std-result__dot'), function (dot) {
+	[].forEach.call(dots, function (dot) {
 		dot.addEventListener('click', function () { var n = +dot.dataset.g; show(n, n > cur ? 1 : -1); });
 	});
 	sec.querySelector('.std-result__dots').addEventListener('click', function (e) {
