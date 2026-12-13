@@ -48,3 +48,15 @@
 @media (max-width: 767px) {
 	.dsn-row .z-row > .z-concept { flex-basis: min(80%, 550px); }
 }
+
+/* заголовки рядов — ссылки на разделы, тонкое полупрозрачное подчёркивание */
+.dsn-row__link {
+	--z-a: var(--z-text-strong);
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: rgba(22, 24, 28, .15);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 10px;
+	transition: text-decoration-color var(--z-dur-ui) var(--z-ease-out);
+}
+.dsn-row__link:hover { color: inherit; text-decoration-color: currentColor; }
