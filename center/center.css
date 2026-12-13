@@ -131,7 +131,7 @@
 	display: flex;
 	gap: 5px;
 	opacity: 0;
-	transition: opacity .2s;
+	transition: opacity var(--z-dur-ui) var(--z-ease-out);
 }
 .ctr-bubble__dots i {
 	width: 7px;
@@ -186,12 +186,7 @@
 	flex-direction: column;
 	gap: 4px;
 }
-.ctr-place__addr > :first-child,
-.ctr-place__phone { font-weight: 500; }
-.ctr-place__phone {
-	--z-a: var(--z-text-strong);
-	text-decoration: none;
-}
+.ctr-place__addr > :first-child { font-weight: 500; }
 
 /* =========================================================================
    АДАПТИВ
@@ -231,8 +226,6 @@
 
 	.ctr-visit .z-journey__step:not(.z-journey__step--1),
 	.ctr-before .z-journey__step:not(.z-journey__step--1) { padding-top: 16px; }
-
-	.ctr-include__card { padding: var(--z-card-pad); }
 
 	.ctr-wall { margin: 0 -16px; padding: 0 16px 8px; }
 	.ctr-wall img { width: 150px; }
