@@ -31,8 +31,8 @@
 <script src="../shared/js/z-filters.js" defer></script>   <!-- если есть фильтры каталога z-filters -->
 <script src="../shared/js/z-subnav.js" defer></script>    <!-- если есть разделы-пилюли z-subnav -->
 <!-- галерея в лайтбоксе [data-z-gallery]: сначала Fancybox (CDN), затем z-gallery.js; в <head> — fancybox.css -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6/dist/fancybox/fancybox.css">
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6/dist/fancybox/fancybox.umd.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.css">
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.js" defer></script>
 <script src="../shared/js/z-gallery.js" defer></script>
 <script src="../shared/js/z-reveal.js" defer></script>  <!-- появление при прокрутке, последним -->
 ```
