@@ -14,7 +14,8 @@ window.Z_REVEAL = {
 
 /* «Как устроена система»: иллюстрация строки оживает — класс .is-live на .abt-srow (состояния — в about.css).
    Мышь — после короткой паузы курсора на строке, чтобы пролёт через строки не раскрывал всё подряд; уход — сразу.
-   Клавиатура — при фокусе с клавиатуры. Тач (нет наведения) — один раз, когда строка показалась на экране. */
+   Клавиатура — при фокусе с клавиатуры. Тач (нет наведения) — один раз, когда строка показалась на экране.
+   До 1023 px иллюстрации не оживают. */
 (function () {
 	'use strict';
 	var list = document.querySelector('.abt-srows__list');
@@ -22,12 +23,19 @@ window.Z_REVEAL = {
 	var INTENT_MS = 70;      // пауза курсора на строке до оживления
 	var TOUCH_DELAY_MS = 600; // на таче — после появления блока (z-reveal), чтобы анимации не наложились
 	var timer = null;
+	var still = window.matchMedia('(max-width: 1023px)');
+	// сузили окно — ожившие строки возвращаются в покой
+	still.addEventListener('change', function () {
+		if (!still.matches) return;
+		clearTimeout(timer);
+		list.querySelectorAll('.is-live').forEach(function (row) { row.classList.remove('is-live'); });
+	});
 
 	function rowOf(node) { return node && node.closest ? node.closest('.abt-srow') : null; }
 
 	// мышь: pointerover/pointerout всплывают — один обработчик на список
 	list.addEventListener('pointerover', function (e) {
-		if (e.pointerType !== 'mouse') return;
+		if (e.pointerType !== 'mouse' || still.matches) return;
 		var row = rowOf(e.target);
 		if (!row || row.contains(e.relatedTarget)) return;
 		clearTimeout(timer);
@@ -43,6 +51,7 @@ window.Z_REVEAL = {
 
 	// клавиатура
 	list.addEventListener('focusin', function (e) {
+		if (still.matches) return;
 		var row = rowOf(e.target);
 		if (row && row.matches(':focus-visible')) row.classList.add('is-live');
 	});
@@ -56,9 +65,9 @@ window.Z_REVEAL = {
 	if (canHover || !('IntersectionObserver' in window)) return;
 	var io = new IntersectionObserver(function (entries) {
 		entries.forEach(function (entry) {
-			if (!entry.isIntersecting) return;
+			if (!entry.isIntersecting || still.matches) return;
 			io.unobserve(entry.target);
-			setTimeout(function () { entry.target.classList.add('is-live'); }, TOUCH_DELAY_MS);
+			setTimeout(function () { if (!still.matches) entry.target.classList.add('is-live'); }, TOUCH_DELAY_MS);
 		});
 	}, { threshold: 0.6 });
 	list.querySelectorAll('.abt-srow').forEach(function (row) { io.observe(row); });

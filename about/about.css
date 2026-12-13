@@ -66,18 +66,19 @@ html:has(.abt) { scroll-behavior: smooth; }
 	html:has(.abt) { scroll-behavior: auto; }
 }
 
-/* Сначала портрет, следом — знак и детали работы. */
+/* Сначала портрет, следом — детали работы и знак. Все фотографии открываются в одну сторону, снизу вверх,
+   знак — слева направо, как читается. Шаг короткий и затухает. */
 @keyframes abt-assemble {
-	from { clip-path: inset(var(--abt-cut, 0 100% 0 0)); }
+	from { clip-path: inset(var(--abt-cut, 100% 0 0)); }
 	to { clip-path: inset(0); }
 }
 @media (prefers-reduced-motion: no-preference) {
 	html:not(.z-intro-short) .abt-hero--intro .abt-hero__brand > * {
 		animation: abt-assemble calc(3 * var(--z-dur-panel)) var(--z-ease-intro) var(--abt-delay, 0s) backwards;
 	}
-	.abt-hero__logo { --abt-delay: var(--z-dur-press); }
-	.abt-hero__work { --abt-delay: var(--z-dur-ui); --abt-cut: 100% 0 0; }
-	.abt-hero__detail { --abt-delay: var(--z-dur-panel); --abt-cut: 0 0 100%; }
+	.abt-hero__work { --abt-delay: .06s; }
+	.abt-hero__detail { --abt-delay: .11s; }
+	.abt-hero__logo { --abt-delay: .17s; --abt-cut: 0 100% 0 0; }
 }
 
 /* Заголовок и правая колонка — как интро хиро главной (z-intro-text / z-intro-soft из shared, те же задержки),
@@ -94,6 +95,8 @@ html:has(.abt) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
 	.abt-hero--intro .abt-hero__line,
 	.abt-hero--intro .abt-hero__aside > * { animation: none; }
+	/* без движения — только мягкое проявление всего первого экрана */
+	.abt-hero--intro > .container { animation: z-fade var(--z-dur-panel) var(--z-ease-out); }
 }
 
 /* =========================================================================
@@ -244,7 +247,7 @@ html:has(.abt) { scroll-behavior: smooth; }
 .abt-srow.is-live .abt-boards:not(:has(.abt-board:hover)) .abt-board:nth-child(3) { transform: translateY(var(--abt-shift)); }
 
 /* доска под курсором крупнее, доски выше — вверх, ниже — вниз на её прирост (только мышь) */
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
 	.abt-board:hover { z-index: 1; transform: scale(var(--abt-grow)); }
 	.abt-board:has(~ .abt-board:hover) { transform: translateY(calc(var(--abt-shift) * -1)); }
 	.abt-board:hover ~ .abt-board { transform: translateY(var(--abt-shift)); }
@@ -262,9 +265,10 @@ html:has(.abt) { scroll-behavior: smooth; }
    При наведении: иллюстрация оживает, заголовок и ссылка красятся в цвет темы; стрелка не двигается
    ========================================================================= */
 
-/* увеличенный разрыв why → system-rows и team → roles: полтора шага секции (144 на 1440, 108 на планшете, 84 на телефоне)
+/* увеличенный разрыв why → system-rows, plaques → team и team → roles: полтора шага секции (144 на 1440, 108 на планшете, 84 на телефоне)
    — весь отступ снизу у предыдущей секции, следующая начинается без своего (z-section--pt0) */
 .abt-why,
+.abt-plaques,
 .abt-team { padding-bottom: calc(var(--z-section) * 1.5); }
 
 /* заголовок слева (колонки 1–5 — по ширине видео why) держится при прокрутке, как в roles */
@@ -526,7 +530,8 @@ html:has(.abt) { scroll-behavior: smooth; }
 	/* лента экспертов — до краёв экрана */
 	.abt-team__nav { display: none; }
 	.abt .abt-team__list {
-		--abt-card: 72%;
+		/* карточка не выше ~430px: на 766 видно три с небольшим, на телефоне — полторы */
+		--abt-card: clamp(200px, 30%, 240px);
 		gap: 8px;
 		margin: 0 -16px;
 		padding: 0 16px;

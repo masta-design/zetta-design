@@ -224,7 +224,7 @@
 	</section>
 
 	<!-- ===================== КОМАНДА: заголовок слева, эксперты лентой справа (9:16, позже — короткие видео) ===================== -->
-	<section data-section="team" class="z-section abt-team" id="abt-team">
+	<section data-section="team" class="z-section z-section--pt0 abt-team" id="abt-team">
 		<div class="container z-grid">
 			<div class="abt-team__head">
 				<div class="z-heading">
@@ -240,9 +240,9 @@
 			</div>
 			<ul class="abt-team__list" data-abt-team>
 				<li class="abt-expert">
-					<!-- карточка с видео: кнопка play (короткое видео специалиста — позже, файла пока нет) -->
-					<button type="button" class="z-video abt-expert__media" aria-label="Смотреть видео: персональный менеджер ZETTA HOME">
-						<img class="z-video__img" src="images/team-manager.jpg" alt="" width="900" height="1125" loading="lazy">
+					<!-- карточка с видео: заставка, по кнопке play — ролик со звуком (shared/js/z-video.js) -->
+					<button type="button" class="z-video abt-expert__media" aria-label="Смотреть видео: персональный менеджер ZETTA HOME" data-z-video="video/team-manager.mp4">
+						<img class="z-video__img" src="video/team-manager-poster.jpg" alt="" width="720" height="1280" loading="lazy">
 						<span class="z-video__play" aria-hidden="true"><img src="../shared/icons/play-20.svg" alt="" width="20" height="20"></span>
 					</button>
 					<h3 class="abt-expert__name">Персональный менеджер ведёт проект</h3>
