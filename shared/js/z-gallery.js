@@ -7,12 +7,32 @@
 
 	document.addEventListener('click', function (e) {
 		var link = e.target.closest('[data-z-gallery]');
-		if (!link || !window.Fancybox) return; // без библиотеки остаётся обычный переход по href
+		if (!link || !link.getAttribute('data-z-gallery') || !window.Fancybox) return; // без библиотеки остаётся обычный переход по href
+		// блок-галерея: открываем только по клику на фото или кнопку, с того снимка, на который нажали
+		var start = e.target.closest('[data-z-gallery-index]');
+		if (!start && link.tagName !== 'A') return;
 		e.preventDefault();
 		var items = link.getAttribute('data-z-gallery').split(';').map(function (item) {
 			var part = item.split('|');
 			return { src: part[0].trim(), type: 'image', caption: (part[1] || '').trim() };
 		});
-		window.Fancybox.show(items, { Carousel: { transition: 'slide' } });
+		window.Fancybox.show(items, {
+			startIndex: start ? Number(start.getAttribute('data-z-gallery-index')) : 0,
+			Carousel: { transition: 'slide' }
+		});
+	});
+
+	/* счётчик мобильной ленты z-gallery: номер фото, которое сейчас у левого края */
+	document.querySelectorAll('.z-gallery').forEach(function (gallery) {
+		var track = gallery.querySelector('.z-gallery__track');
+		var current = gallery.querySelector('[data-z-gallery-current]');
+		if (!track || !current) return;
+		track.addEventListener('scroll', function () {
+			var items = track.children;
+			var step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 0;
+			if (!step) return;
+			var end = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2; // последнее фото не доезжает до левого края
+			current.textContent = end ? items.length : Math.min(items.length, Math.round(track.scrollLeft / step) + 1);
+		}, { passive: true });
 	});
 })();

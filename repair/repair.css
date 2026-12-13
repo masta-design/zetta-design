@@ -72,12 +72,14 @@
 .rep-prep__media {
 	grid-column: 2 / span 5;
 	display: flex;
-	justify-content: center;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
 }
 .rep-prep__media .z-speaker {
 	width: min(450px, 100%);
+	flex: 1;
 	aspect-ratio: auto;
-	min-height: 100%;
 }
 .rep-prep .rep-prep__list { grid-column: 7 / span 5; gap: 48px; }
 
@@ -869,7 +871,8 @@
 	.rep-prep__head,
 	.rep-prep__media,
 	.rep-prep .rep-prep__list { grid-column: 1 / -1; }
-	.rep-prep__media .z-speaker { aspect-ratio: 4 / 5; min-height: 0; }
+	.rep-prep__media .z-speaker { flex: none; aspect-ratio: 4 / 5; }
+	.rep-prep__media { margin-bottom: var(--z-stack); } /* вместе с row-gap — вдвое больше воздуха от видео до шагов */
 	.rep-prep .rep-prep__list { gap: 40px; }
 	/* стоимость ЦПР: пояснение, под ним ссылка */
 	.rep-budget__foot { grid-template-columns: minmax(0, 1fr); }
@@ -957,3 +960,6 @@
 	.rep-budget__plan + .rep-budget__plan { border-left: 0; }
 	.z-page .rep-budget__total { margin-top: 24px; }
 }
+
+/* сюда ведёт «Цифровой паспорт ремонта» с главной */
+#rep-cpr { scroll-margin-top: var(--z-sticky-top); }

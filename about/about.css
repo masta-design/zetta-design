@@ -100,22 +100,13 @@ html:has(.abt) { scroll-behavior: smooth; }
    ПОЧЕМУ МЫ ЭТО СОЗДАЛИ: рассказ слева (1–6), видео руководителя справа (8–12)
    ========================================================================= */
 
-.abt-why__caption {
-	display: grid;
-	gap: 4px;
-}
-
 /* На планшете сохраняем рассказ рядом с вертикальным роликом. */
 @media (min-width: 768px) and (max-width: 1023px) {
 	.abt-why .z-story__media { grid-column: 1 / span 5; gap: 8px; }
 	.abt-why .z-speaker { aspect-ratio: 9 / 16; }
 	.abt-why .z-speaker__overlay { padding: 64px 12px 24px; }
-	.abt-why .z-story__content { grid-column: 6 / -1; align-self: start; gap: 16px; }
+	.abt-why .z-story__content { grid-column: 6 / -1; align-self: start; gap: 16px; padding-left: var(--z-gap); }
 	.abt-why .abt-why__exp { margin-top: 8px; }
-}
-
-@media (max-width: 767px) {
-	.abt-why .z-story__media { width: min(100%, 500px); }
 }
 
 /* «Опыт ZETTA — основа подхода»: отделён отступом, без подложки */

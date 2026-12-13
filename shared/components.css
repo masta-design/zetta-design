@@ -1041,6 +1041,11 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	.z-gallery__counter { display: block; }
 }
 
+/* фото сверх пяти видны только в мобильной ленте, на мозаике — в лайтбоксе */
+@media (min-width: 768px) {
+	.z-gallery__item.z-gallery__item--more { display: none; }
+}
+
 /* ---------- Заглушка фото (v3): место под фото, которое пришлёт клиент ---------- */
 
 .z-ph {
@@ -1327,7 +1332,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 .z-category:active .z-category__media { scale: .99; }
 
 /* =========================================================================
-   ВИДЕО-ОБРАЩЕНИЕ z-speaker (на базе z-video): вертикальное видео 4:5, внизу «Смотреть» и имя (из «О компании» главной, v13)
+   ВИДЕО-ОБРАЩЕНИЕ z-speaker (на базе z-video): вертикальное видео 4:5, на нём только кнопка «Смотреть», имя и роль — под видео (z-story__caption) (из «О компании» главной, v13)
    и ФАКТ-ЦИФРА z-fact: крупное число и подпись рядом («25+»)
    ========================================================================= */
 
@@ -1359,23 +1364,13 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	bottom: 0;
 	z-index: 1; /* над затемнением .z-video::after */
 	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 16px;
+	justify-content: center;
 	padding: 120px 24px 32px;
 	background: linear-gradient(to bottom, rgba(12, 14, 18, 0), rgba(12, 14, 18, .5));
 	color: var(--z-text-invert);
 	text-align: center;
 }
-.z-speaker__person {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 2px;
-	min-width: 0;
-}
 .z-speaker__name { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.015em; }
-.z-speaker__role { font-size: 14px; line-height: 20px; opacity: .75; }
 .z-speaker__pill { flex: none; color: var(--z-text-invert); }
 @media (hover: hover) and (pointer: fine) {
 	.z-speaker:hover .z-speaker__img { transform: scale(1.03); }
@@ -2066,7 +2061,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	flex-direction: column;
 	gap: 12px;
 }
-.z-story__caption { text-align: center; }
+.z-story__caption { display: grid; gap: 4px; text-align: center; }
 
 /* ---------- Роли / этапы с номерами (z-roles): «О ZETTA HOME» roles, «Ремонт» prep и pay ----------
    Шапка слева (колонки 1–5) держится при прокрутке, справа (7–12) — список с номерами 01., 02. …
@@ -2498,7 +2493,8 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 
 /* ---------- адаптив блоков v20 ---------- */
 @media (max-width: 1023px) {
-	.z-story .z-grid { row-gap: var(--z-stack); }
+	/* между видео и текстом воздуха вдвое больше обычного */
+	.z-story .z-grid { row-gap: calc(var(--z-stack) * 2); }
 	.z-story .z-story__content { grid-column: 1 / -1; }
 	.z-story .z-story__media { grid-column: 1 / span 7; }
 
@@ -2550,6 +2546,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 
 @media (max-width: 767px) {
 	.z-story .z-story__media { grid-column: 1 / -1; }
+	.z-story__media { width: min(100%, 500px); } /* видео не растягиваем на всю ширину */
 
 	.z-role { gap: 16px; }
 	.z-role__num { width: 40px; }

@@ -95,6 +95,8 @@
 
 **Галерея** (v2, `js/z-gallery.js`): мозаика 5 фото (`z-gallery__item--main` + 4), пилюля «Ещё N» `z-gallery__all`;
 на телефоне лента со снапом и счётчик `[data-z-gallery-current]`. Корень — `div.z-gallery[data-z-gallery]` > `.z-gallery__track`.
+Лайтбокс: в `data-z-gallery` корня — список `картинка | подпись; …`, у фото и кнопки — `data-z-gallery-index` (с какого снимка открыть);
+фото сверх пяти — `z-gallery__item--more`.
 
 **Выбор ситуации** (v3, «С чего начнём?» главной; `js/z-choice.js`): карточки-табы, открыта всегда одна.
 Секция `z-choice`: шапка `z-choice__head` слева (4 колонки) + карточки 2×2 справа; `z-choice--wide` — шапку берём `z-split-head`,
@@ -140,9 +142,9 @@
   <video class="z-video__img z-speaker__img" src="…-loop.mp4" poster="…" width="720" height="1280" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
   <span class="z-speaker__overlay">
     <span class="z-video-pill z-speaker__pill"><span class="z-video-pill__icon"><img src="../shared/icons/play-20.svg" alt="" width="20" height="20"></span>Смотреть обращение</span>
-    <span class="z-speaker__person"><span class="z-speaker__name">Имя</span><span class="z-speaker__role">Должность</span></span>
-  </span>
+    </span>
 </button>
+<div class="z-story__caption"><p class="z-speaker__name">Имя</p><p class="z-text-sm z-muted">Должность</p></div>
 ```
 
 **Факт-цифра** (v13): `<p class="z-fact"><span class="z-fact__value">25<span class="z-accent">+</span></span><span class="z-fact__text">лет опыта …</span></p>`

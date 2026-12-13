@@ -1451,7 +1451,7 @@
 	.home-lk__photos { grid-template-columns: repeat(2, 112px); }
 
 
-	.home-about--v2 .z-grid { row-gap: var(--z-stack); }
+	.home-about--v2 .z-grid { row-gap: calc(var(--z-stack) * 2); } /* от видео до текста — вдвое больше обычного */
 
 
 
@@ -1654,4 +1654,17 @@
 		color: var(--z-text-medium);
 		text-align: left;
 	}
+}
+
+/* якорь кнопок записи: форма не уезжает под шапку сайта */
+#home-form { scroll-margin-top: var(--z-sticky-top); }
+
+/* планшет: промежуток между видео и текстом вдвое шире; карточка интерьера не на всю ширину; мобильные пункты «Как это работает» компактнее */
+@media (min-width: 768px) and (max-width: 1023px) {
+	.home-about2__content { padding-left: var(--z-gap); }
+	.home-ideas__main { grid-column: 1 / span 7; }
+}
+@media (max-width: 767px) {
+	.home-how .z-steps__title { font-size: 16px; line-height: 24px; }
+	.home-how .z-steps__body .z-text-md { font-size: 14px; line-height: 20px; }
 }

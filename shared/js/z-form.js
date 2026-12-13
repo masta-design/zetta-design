@@ -213,6 +213,12 @@
 		running.push(a);
 	}
 	seg.addEventListener('change', function () { show(true); });
+	/* ссылка на форму с заранее выбранным пунктом: data-z-form-pick="project" */
+	document.addEventListener('click', function (e) {
+		var link = e.target.closest('[data-z-form-pick]');
+		var input = link && seg.querySelector('input[value="' + link.getAttribute('data-z-form-pick') + '"]');
+		if (input && !input.checked) { input.checked = true; show(false); }
+	});
 	var form = seg.closest('form');
 	if (form) form.addEventListener('reset', function () { setTimeout(function () { show(false); }); });
 	show(false);

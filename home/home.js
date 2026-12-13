@@ -15,7 +15,7 @@ window.Z_REVEAL = {
 		'.z-auction__media', '.z-auction__offers', '.z-vs',
 		'.z-showcase__text', '.z-showcase__media',
 		'.home-about2__media', '.home-about2__content',
-		'.z-faq__intro', '.z-faq__list', '.z-final__text', '.z-final__actions'
+		'.z-faq__intro', '.z-faq__list', '.z-form__intro', '.z-form__card'
 	],
 	groups: ['.home-furnish__list'], // мобильная лента категорий — целиком
 	// крупные фото — без расфокуса (блоки с видео и холстом определяются сами)
