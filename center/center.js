@@ -13,6 +13,15 @@ window.Z_REVEAL = {
 	media: ['.z-gallery', '.ctr-wall'] // крупные фото — без расфокуса
 };
 
+/* prefers-reduced-motion: оба видео стоят на постере; включить можно кнопкой z-loop.js, он читает ту же пометку zLoopPaused */
+(function () {
+	if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	document.querySelectorAll('.ctr video[autoplay][loop]').forEach(function (v) {
+		v.dataset.zLoopPaused = '';
+		v.pause();
+	});
+})();
+
 /* Хиро: видео-склейка. Широкий файл — от 768px, квадратный — на телефоне; грузится только нужный, при смене ширины переключается. */
 (function () {
 	var v = document.querySelector('[data-ctr-hero-video]');
