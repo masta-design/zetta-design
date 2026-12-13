@@ -3,6 +3,6 @@
 /* Блоки, которые проявляются при прокрутке (shared/js/z-reveal.js). Первый экран не включать.
    Ряды карточек появляются целиком (на планшете и телефоне это лента). */
 window.Z_REVEAL = {
-	selectors: ['.z-row-head', '.z-row', '.z-duo__item', '.z-plaque'],
+	selectors: ['.z-row-head', '.z-row', '.z-duo__item'],
 	groups: []
 };
