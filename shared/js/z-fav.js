@@ -40,6 +40,13 @@
 		return { id: t + '|' + s, title: t, sub: s, img: img.currentSrc || img.src };
 	}
 
+	/* состояние и подпись сердца: с названием карточки — иначе у всех сердец страницы одна подпись */
+	function label(btn, item, on) {
+		var t = item ? ' «' + item.title + '»' : '';
+		btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+		btn.setAttribute('aria-label', on ? 'Убрать' + t + ' из избранного' : 'Добавить' + t + ' в избранное');
+	}
+
 	/* Избранное: переключение и отклик карточки (добавление — «вздох» фото и волна, снятие — только «вздох»); сердце размер не меняет */
 	document.querySelectorAll('[data-z-fav]').forEach(function (btn) {
 		var fill = document.createElement('span');
@@ -48,10 +55,7 @@
 		var card = btn.closest('[data-z-fav-card]');
 		var item = itemOf(card);
 
-		function mark(on) {
-			btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-			btn.setAttribute('aria-label', on ? 'Убрать из избранного' : 'Добавить в избранное');
-		}
+		function mark(on) { label(btn, item, on); }
 		if (item) mark(zFav.has(item.id));
 
 		function restart(el, cls) {
@@ -82,9 +86,7 @@
 		document.querySelectorAll('[data-z-fav]').forEach(function (btn) {
 			var item = itemOf(btn.closest('[data-z-fav-card]'));
 			if (!item) return;
-			var on = zFav.has(item.id);
-			btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-			btn.setAttribute('aria-label', on ? 'Убрать из избранного' : 'Добавить в избранное');
+			label(btn, item, zFav.has(item.id));
 		});
 	});
 })();

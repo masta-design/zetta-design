@@ -36,12 +36,14 @@
 
 			function restore() {
 				stopIdle();
+				var hadFocus = box.contains(document.activeElement); // фокус был в плеере — вернём его на заставку
 				full.pause();
 				full.removeAttribute('src'); // освобождаем полное видео — браузер перестаёт его докачивать
 				full.load();
 				box.replaceWith(btn);
 				btn.classList.add('is-returning'); // мягкое проявление заставки
 				setTimeout(function () { btn.classList.remove('is-returning'); }, 700);
+				if (hadFocus) btn.focus({ preventScroll: true });
 				if (teaser && !reduceMotion) {
 					teaser.currentTime = 0;
 					var tp = teaser.play();

@@ -143,11 +143,35 @@
 	phone.addEventListener('blur', function () { if (!digits(phone.value)) phone.value = ''; });
 
 	function field(el) { return el.closest('.z-field, .z-check'); }
+	/* текст ошибки поля связываем с полем (aria-describedby): чтение экрана назовёт его вместе с полем.
+	   У согласия своего текста в разметке нет — добавляем, чтобы ошибка была не только цветом. */
+	var uid = 0;
+	function errorOf(el) {
+		var f = field(el);
+		var err = f.classList.contains('z-check') ? f.nextElementSibling : f.querySelector('.z-field__error');
+		if (f.classList.contains('z-check') && !(err && err.classList.contains('z-check__error'))) {
+			err = document.createElement('span'); // не p: сброс .z-page p снял бы отступ
+			err.className = 'z-check__error';
+			err.textContent = 'Нужно согласие на\u00a0обработку данных';
+			f.after(err);
+		}
+		if (err && !err.id) err.id = 'z-form-err-' + (++uid);
+		return err;
+	}
 	function check(el) {
 		var ok = el.type === 'checkbox' ? el.checked
 			: el === phone ? digits(el.value).length === 10
 			: el.value.trim() !== '';
 		field(el).classList.toggle('is-error', !ok);
+		var err = errorOf(el);
+		if (err) {
+			err.classList.toggle('is-shown', !ok);
+			var ids = (el.getAttribute('aria-describedby') || '').split(' ').filter(function (x) { return x && x !== err.id; });
+			if (!ok) ids.push(err.id);
+			if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+			else el.removeAttribute('aria-describedby');
+		}
+		if (ok) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true');
 		return ok;
 	}
 	var required = Array.prototype.slice.call(form.querySelectorAll('[required]'));
@@ -168,8 +192,17 @@
 	});
 	document.querySelector('[data-z-form-again]').addEventListener('click', function () {
 		form.reset();
+		required.forEach(function (el) {
+			field(el).classList.remove('is-error');
+			el.removeAttribute('aria-invalid');
+			var err = errorOf(el);
+			if (err) err.classList.remove('is-shown');
+		});
 		done.hidden = true;
 		form.hidden = false;
+		/* фокус — в первое поле: кнопка «Заполнить заново» скрылась вместе с экраном */
+		var first = form.querySelector('input:not([type="hidden"]), textarea');
+		if (first) first.focus();
 	});
 })();
 
@@ -459,7 +492,14 @@
 	});
 	slots.addEventListener('click', function (e) {
 		var b = e.target.closest('.z-pick__slot-btn');
-		if (b) toggle(b.getAttribute('data-id'));
+		if (!b) return;
+		var id = b.getAttribute('data-id');
+		var pos = draft.indexOf(id);
+		toggle(id);
+		/* место перерисовано — фокус на соседнее занятое место, а если пусто — на карточку этой идеи */
+		var rest = slots.querySelectorAll('.z-pick__slot-btn');
+		var next = rest[Math.min(pos, rest.length - 1)] || cards.querySelector('.z-pick-card[data-id="' + id.replace(/"/g, '\\"') + '"]');
+		if (next) next.focus();
 	});
 	done.addEventListener('click', function () {
 		chosen = draft.slice();

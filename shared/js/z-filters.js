@@ -31,6 +31,18 @@
 		var openF = null;
 		var sortF = root.querySelector('[data-z-sort]');
 		var sortKey = '', sortDir = 1;
+		var arrowNav = false; // выбор сортировки стрелками — список не закрываем
+
+		/* «Найдено …» и пустой результат объявляются чтением экрана */
+		var foundBox = found && found.closest('.z-filters__found');
+		if (foundBox && !foundBox.hasAttribute('role')) foundBox.setAttribute('role', 'status');
+		if (empty && !empty.hasAttribute('role')) empty.setAttribute('role', 'status');
+		function firstBtn() { return root.querySelector('.z-filter__btn'); }
+		function focusables(el) {
+			return $$(el, 'button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])').filter(function (x) {
+				return !x.disabled && x.offsetParent !== null;
+			});
+		}
 
 		function cardValues(card, key) { return (card.dataset[key] || '').split('|'); }
 		function typeOf(f) { return f.dataset.zType || 'multi'; }
@@ -212,8 +224,11 @@
 			f.classList.add('is-open');
 			root.classList.add('is-open');
 			f.querySelector('.z-filter__btn').setAttribute('aria-expanded', 'true');
-			if (phone.matches) document.documentElement.style.overflow = 'hidden';
 			var panel = f.querySelector('.z-filter__panel');
+			if (phone.matches) {
+				document.documentElement.style.overflow = 'hidden';
+				panel.setAttribute('aria-modal', 'true'); // на телефоне — лист поверх затемнения
+			}
 			panel.focus({ preventScroll: true });
 		}
 		function close(f, keepFocus) {
@@ -223,6 +238,7 @@
 			root.classList.remove('is-open');
 			var btn = f.querySelector('.z-filter__btn');
 			btn.setAttribute('aria-expanded', 'false');
+			f.querySelector('.z-filter__panel').removeAttribute('aria-modal');
 			document.documentElement.style.overflow = '';
 			if (openF === f) openF = null;
 			if (keepFocus) btn.focus({ preventScroll: true });
@@ -248,36 +264,70 @@
 			if (t) {
 				var key = t.dataset.key;
 				var ft = filters.filter(function (x) { return x.dataset.zFilter === key; })[0];
+				var pos = $$(tags, '.z-tag').indexOf(t);
 				state[key] = t.dataset.value ? (state[key] || []).filter(function (v) { return v !== t.dataset.value; }) : [];
 				write(ft);
 				run();
+				/* метка пропала — фокус на соседнюю, а если меток нет — на первый фильтр */
+				var rest = $$(tags, '.z-tag');
+				var next = rest[Math.min(pos, rest.length - 1)] || firstBtn();
+				if (next) next.focus();
 				return;
 			}
-			if (e.target.closest('[data-z-filters-reset]')) resetAll();
+			if (e.target.closest('[data-z-filters-reset]')) { resetAll(); if (firstBtn()) firstBtn().focus(); }
 		});
 		// «Сбросить фильтры» в пустом результате — вне корня
 		// сортировка применяется сразу при выборе
-		if (sortF) sortF.addEventListener('change', function (e) {
-			var v = e.target.value.split(':');
-			sortKey = v[0];
-			sortDir = parseInt(v[1], 10) || 1;
-			sortF.querySelector('[data-z-sort-label]').textContent = e.target.closest('.z-option').querySelector('.z-option__label').textContent;
-			close(sortF, true);
-			run();
-		});
+		if (sortF) {
+			/* мышью и касанием выбор закрывает список; стрелками — только переставляет карточки, закрывают Enter или Esc */
+			sortF.addEventListener('keydown', function (e) {
+				if (/^Arrow/.test(e.key)) arrowNav = true;
+				if (e.key === 'Enter' && openF === sortF && e.target.matches('input')) { e.preventDefault(); close(sortF, true); }
+			});
+			sortF.addEventListener('change', function (e) {
+				var v = e.target.value.split(':');
+				sortKey = v[0];
+				sortDir = parseInt(v[1], 10) || 1;
+				sortF.querySelector('[data-z-sort-label]').textContent = e.target.closest('.z-option').querySelector('.z-option__label').textContent;
+				if (!arrowNav) close(sortF, true);
+				arrowNav = false;
+				run();
+			});
+		}
 		if (empty) empty.addEventListener('click', function (e) {
-			if (e.target.closest('[data-z-filters-reset]')) resetAll();
+			if (!e.target.closest('[data-z-filters-reset]')) return;
+			resetAll();
+			if (firstBtn()) firstBtn().focus(); // кнопка сброса скрылась вместе с пустым блоком
 		});
 		document.addEventListener('click', function (e) {
 			if (openF && !openF.contains(e.target) && !(scrim && e.target === scrim)) close(openF);
 		});
 		document.addEventListener('keydown', function (e) {
 			if (e.key === 'Escape' && openF) close(openF, true);
+			/* на телефоне панель — модальный лист: Tab ходит по кругу внутри неё */
+			if (e.key === 'Tab' && openF && phone.matches) {
+				var list = focusables(openF.querySelector('.z-filter__panel'));
+				if (!list.length) return;
+				var first = list[0], last = list[list.length - 1], a = document.activeElement;
+				if (e.shiftKey && (a === first || !openF.contains(a) || a === openF.querySelector('.z-filter__panel'))) { e.preventDefault(); last.focus(); }
+				else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+			}
+		});
+		/* на широком экране панель — всплывающая: фокус ушёл за пределы фильтра — панель закрывается без применения */
+		root.addEventListener('focusout', function (e) {
+			if (!openF || phone.matches) return;
+			var to = e.relatedTarget;
+			if (to && !openF.contains(to)) close(openF);
 		});
 		if (more) more.addEventListener('click', function (e) {
 			if (!e.target.closest('button')) return;
+			var from = shown;
 			shown += pageSize;
 			render();
+			/* фокус — на первую подгруженную карточку: кнопка могла скрыться */
+			var card = matched[from];
+			var link = card && (card.matches('a[href]') ? card : card.querySelector('a[href]') || card.querySelector('button'));
+			if (link) link.focus();
 		});
 
 		run();

@@ -1465,6 +1465,17 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 .z-field.is-error .z-input { border-color: var(--z-accent); }
 .z-check.is-error { color: var(--z-accent); }
 .z-check.is-error .z-check__mark { border-color: var(--z-accent); }
+/* текст ошибки согласия (добавляет z-form.js под .z-check): не только цветом; отступ — до текста после галочки */
+.z-check__error {
+	display: none;
+	grid-column: 1 / -1;
+	margin-top: -16px;
+	padding-left: 30px;
+	font-size: 12px;
+	line-height: 16px;
+	color: var(--z-accent);
+}
+.z-check__error.is-shown { display: block; }
 
 /* экран «Заявка отправлена» */
 .z-form-done {
