@@ -1,45 +1,60 @@
 /*
- * Только для локального превью.
- * Повторяет нужную часть базы шаблона fresh-house (zettahome.ru): шрифт, сброс, .container и брейкпоинты.
- * На сайт этот файл НЕ переносится.
+ * Только для локального превью. На сайт этот файл НЕ переносится.
+ * Повторяет глобальные стили шаблона fresh-house (zettahome.ru) в том виде, какими они станут после правок
+ * программистов по docs/site-styles.md (решение 2026-12-13): сброс, body, заголовки, списки, ссылки,
+ * .container, брейкпоинты, шапка 80 + 1 px.
  */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
 
 /* reset.css шаблона (сокращённо) */
-html, body, div, span, h1, h2, h3, h4, p, a, img, strong, dl, dt, dd, ol, ul, li,
+html, body, div, span, h1, h2, h3, h4, h5, h6, p, a, img, strong, b, dl, dt, dd, ol, ul, li,
 fieldset, form, label, legend, figure, figcaption, section, summary, details {
 	margin: 0; padding: 0; border: 0; font: inherit; vertical-align: baseline;
 }
 ol, ul { list-style: none; }
 
-/* styles.css + template_styles.css шаблона — глобальные правила, которые попадут на главную */
+/* styles.css шаблона — после правок (site-styles.md, раздел 2) */
 body {
 	background: #fff;
-	color: #1A1A1A;
-	font: 16px / 26px 'Inter', Arial, sans-serif;
-	letter-spacing: -0.5px;
+	color: #16181c;
+	font: 16px / 24px 'Inter', Arial, sans-serif;
+	letter-spacing: normal;
 	min-width: 360px;
 }
-h1, h2, h3, h4, h5, h6 { color: #1A1A1A; }
-strong, b { font-weight: 700; }
-h1 { font-weight: 700; font-size: 30px; line-height: 36px; margin: 31px 0 23px; }
-h2 { font-weight: 700; font-size: 32px; line-height: 36px; margin: 31px 0 23px; }
-h3 { font-weight: 700; font-size: 16px; line-height: 24px; margin: 33px 0 25px; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { color: #16181c; }
+strong, b { font-weight: 600; }
+h1, .h1 { font-weight: 400; font-size: 60px; line-height: 66px; margin: 0; }
+h2, .h2 { font-weight: 400; font-size: 48px; line-height: 52px; margin: 0; }
+h3, .h3 { font-weight: 400; font-size: 24px; line-height: 32px; margin: 0; }
+h4, .h4 { font-weight: 500; font-size: 16px; line-height: 24px; margin: 0; }
+@media (max-width: 1439px) { h1, .h1 { font-size: 52px; line-height: 58px; } }
+@media (max-width: 1023px) {
+	h1, .h1 { font-size: 44px; line-height: 50px; }
+	h2, .h2 { font-size: 40px; line-height: 44px; }
+}
+@media (max-width: 767px) {
+	h1, .h1 { font-size: 34px; line-height: 40px; }
+	h2, .h2 { font-size: 30px; line-height: 34px; }
+	h3, .h3 { font-size: 20px; line-height: 28px; }
+}
 p { margin-bottom: 13px; }
+/* списки — как на сайте; правило ul/ol:not([id*="bx_"])>li:before удалено (site-styles.md, раздел 1) */
 ul, ol { padding: 0; margin: 26px 0 36px; }
 ul > li:first-of-type { margin-top: 0; }
 ul > li { margin: 8px 0 0 24px; list-style-type: disc; position: relative; }
 ol > li:first-of-type { margin-top: 0; }
 ol > li { margin: 8px 0 0 24px; list-style-type: decimal; position: relative; }
-h1, h2, h3, h4, h5, h6, p, ul, ol, li {
+h1, h2, h3, h4, h5, h6, p, ul, ol, li, .h1, .h2, .h3, .h4, .h5, .h6 {
 	&:first-child { margin-top: 0; }
 	&:last-child { margin-bottom: 0; }
 }
+
+/* template_styles.css — после правок: ссылки без веса (:where) */
 a { text-decoration: none; color: inherit; }
-a:not(.btn) { transition: color .3s ease; }
-a:not(.btn):hover { color: #FF6B35; }
+:where(a:not(.btn)) { transition: color 200ms cubic-bezier(.23, 1, .32, 1); }
+:where(a:not(.btn)):hover { color: #e84330; }
 
 .container {
 	margin: 0 auto;
@@ -52,26 +67,25 @@ a:not(.btn):hover { color: #FF6B35; }
 	.container { padding-left: 20px; padding-right: 20px; }
 }
 
-/* В превью нет хэдера сайта — липкие метки глав v2 прижимаем ближе к верху */
-body .z-page { --z-sticky-top: 16px; }
-
 @media (max-width: 767px) {
 	.container { padding-left: 16px; padding-right: 16px; }
 }
 
-/* Заглушка хэдера сайта: белая полоса 80 px с тонкой тенью снизу (только превью; на сайте — шаблонный) */
+/* Заглушка шапки сайта (только превью; на сайте — шаблонная #header):
+   липкая, 80 px + рамка 1 px на всех ширинах, как в header.css шаблона — под неё --z-sticky-top: 97px */
 .preview-header-stub {
-	position: relative;
-	z-index: 5;
-	height: 80px;
+	position: sticky;
+	top: 0;
+	z-index: 19;
+	height: 81px;
 	background: #fff;
-	box-shadow: 0 1px 0 rgba(5, 30, 80, .1);
+	border-bottom: 1px solid #f3f4f6;
 }
 .preview-header-stub .container { display: flex; align-items: center; justify-content: space-between; height: 100%; }
 .preview-header-stub__logo { width: 140px; height: 20px; border-radius: 4px; background: rgba(5, 30, 80, .1); }
 .preview-header-stub__menu { display: flex; gap: 24px; }
 .preview-header-stub__menu span { width: 72px; height: 10px; border-radius: 4px; background: rgba(5, 30, 80, .07); }
-@media (max-width: 767px) { .preview-header-stub { height: 56px; } .preview-header-stub__menu span:not(:last-child) { display: none; } .preview-header-stub__menu span { width: 24px; } }
+@media (max-width: 767px) { .preview-header-stub__menu span:not(:last-child) { display: none; } .preview-header-stub__menu span { width: 24px; } }
 
 /* Заглушка футера сайта для новых страниц (только превью; на сайте — шаблонные) */
 .preview-footer-stub {
