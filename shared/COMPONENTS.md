@@ -157,6 +157,16 @@
 </section>
 ```
 
+**Обязательное поле и файлы в форме** (`js/z-form.js`):
+- звёздочка в подписи: `<span class="z-field__label">Имя<span class="z-req" aria-hidden="true">*</span></span>`;
+- список выбранных файлов под `z-upload`: `<ul class="z-files" data-z-form-files hidden></ul>` — пункты `li.z-file`
+  (`z-file__icon` с расширением, `z-file__body` > `z-file__name` + `z-file__size`, кнопка `z-file__remove`) строит скрипт;
+  файл больше лимита — `.z-file.is-too-big` (рамка и размер акцентом);
+- текст ошибки согласия `span.z-check__error` скрипт ставит сам сразу после `.z-check`.
+
+**Короткое интро** (каталог и товары, где ходят часто): `<html class="z-intro-short">` — вместо полной постановки хиро
+только короткое проявление.
+
 **Избранное в форме и панель выбора идей** (v34, `js/z-form.js` + `js/z-fav.js`; полная разметка — секция `form` в `home/index.html`).
 Зона избранного:
 ```html

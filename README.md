@@ -10,8 +10,8 @@
 ```
 shared/          общий слой: tokens.css, base.css, components.css, js/ (z-*.js), icons/
 <страница>/      index.html, <страница>.css, <страница>.js, images/, video/, icons/
-preview/         только для просмотра: эмуляция базы шаблона fresh-house, serve.py
-tools/           build-pages.sh — сборка сайта Pages
+preview/         только для просмотра: стили сайта после правок (docs/site-styles.md), заглушки шапки и подвала, nav.js
+.github/         сборка сайта Pages: build_pages.py и pages.yml
 ```
 
 Страница подключает `../shared/tokens.css`, `base.css`, `components.css`, затем свои стили; скрипты страницы —
@@ -31,12 +31,14 @@ git push origin main home-v3
 ```
 
 Сборка — GitHub Actions (`.github/workflows/pages.yml`) при пуше в `main` и тегов. Локально:
-`bash tools/build-pages.sh _site`.
+`python .github/build_pages.py _site`.
 
 ## Просмотр локально
 
+Сервер превью — из метода проекта (конфигурация `preview` в `.claude/launch.json` корня проекта):
+
 ```
-python preview/serve.py 8090
+python <метод>/tools/serve.py 8090 <папка проекта>
 ```
 
 http://localhost:8090/home/ — сервер с поддержкой Range (нужна для перемотки видео).
