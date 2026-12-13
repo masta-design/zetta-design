@@ -47,9 +47,11 @@
 	--z-a: var(--z-text-strong);
 	color: inherit;
 	text-decoration: underline;
-	text-decoration-color: rgba(22, 24, 28, .15);
+	text-decoration-color: var(--z-border-weak);
 	text-decoration-thickness: 1px;
 	text-underline-offset: 10px;
 	transition: text-decoration-color var(--z-dur-ui) var(--z-ease-out);
 }
-.dsn-row__link:hover { color: inherit; text-decoration-color: currentColor; }
+@media (hover: hover) {
+	.dsn-row__link:hover { color: inherit; text-decoration-color: currentColor; }
+}
