@@ -2,30 +2,30 @@
 
 Версия: **40** (2026-12-14, текст в кнопке не переносится — подписи кнопок короткие).
 Номер версии поднимаем при каждом изменении, которое затрагивает страницы: запись — в `CHANGELOG.md` (новые сверху),
-строку «Версия» выше и подключение ниже — обновить. Разметка компонентов — `COMPONENTS.md`.
+строку «Версия» выше — обновить. Номера `?v=` у файлов в макете не ставим: их добавит Битрикс при вёрстке. Разметка компонентов — `COMPONENTS.md`.
 
 ## Подключение
 
 ```html
 <main class="z-page <страница>"> … </main>
 
-<link rel="stylesheet" href="../shared/tokens.css?v=2">
-<link rel="stylesheet" href="../shared/base.css?v=2">
-<link rel="stylesheet" href="../shared/components.css?v=25">
-<link rel="stylesheet" href="<страница>.css?v=1">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="<страница>.css">
 
 <!-- в <head>: прячет блоки ниже первого экрана, пока z-reveal.js не расставит появление -->
 <script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
 
 <!-- в конце body: сначала скрипт страницы (задаёт window.Z_REVEAL), потом модули -->
-<script src="<страница>.js?v=1" defer></script>
-<script src="../shared/js/z-choice.js?v=3" defer></script>  <!-- если есть выбор ситуации z-choice -->
-<script src="../shared/js/z-faq.js?v=4" defer></script>     <!-- если есть FAQ -->
-<script src="../shared/js/z-video.js?v=1" defer></script>   <!-- если есть видео с заставкой -->
+<script src="<страница>.js" defer></script>
+<script src="../shared/js/z-choice.js" defer></script>  <!-- если есть выбор ситуации z-choice -->
+<script src="../shared/js/z-faq.js" defer></script>     <!-- если есть FAQ -->
+<script src="../shared/js/z-video.js" defer></script>   <!-- если есть видео с заставкой -->
 <script src="../shared/js/z-loop.js" defer></script>      <!-- если есть зацикленные видео (autoplay loop): кнопка паузы -->
-<script src="../shared/js/z-fav.js?v=4" defer></script>     <!-- если есть «Избранное» -->
-<script src="../shared/js/z-dots.js?v=1" defer></script>    <!-- если есть точечная сетка -->
-<script src="../shared/js/z-gallery.js?v=1" defer></script> <!-- если есть галерея z-gallery -->
+<script src="../shared/js/z-fav.js" defer></script>     <!-- если есть «Избранное» -->
+<script src="../shared/js/z-dots.js" defer></script>    <!-- если есть точечная сетка -->
+<script src="../shared/js/z-gallery.js" defer></script> <!-- если есть галерея z-gallery -->
 <script src="../shared/js/z-form.js" defer></script>      <!-- если есть форма записи z-form; перед ним — z-fav.js -->
 <script src="../shared/js/z-paint.js" defer></script>     <!-- если есть аукцион z-auction (покраска стены) -->
 <script src="../shared/js/z-filters.js" defer></script>   <!-- если есть фильтры каталога z-filters -->
@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6/dist/fancybox/fancybox.css">
 <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6/dist/fancybox/fancybox.umd.js" defer></script>
 <script src="../shared/js/z-gallery.js" defer></script>
-<script src="../shared/js/z-reveal.js?v=5" defer></script>  <!-- появление при прокрутке, последним -->
+<script src="../shared/js/z-reveal.js" defer></script>  <!-- появление при прокрутке, последним -->
 ```
 
 ## Токены (`tokens.css`, на `.z-page`)
