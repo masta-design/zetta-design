@@ -225,16 +225,21 @@
 /* главный тариф выше остальных на 24 px сверху и снизу (только в ряд, от 1024) */
 @media (min-width: 1024px) { .std-plan--main { margin: -24px 0; } }
 
-/* главный тариф: тёмный, с точками и оранжевым свечением, как «Можно начать с разговора» (z-dots) */
+/* главный тариф: тёмный, с неподвижными точками (на курсор не реагируют) и оранжевым свечением */
 .std-plan--main {
 	--z-dots-color: #ffb4a6;
 	--z-dots-opacity: .35;
+	--gx: 72%;
+	--gy: 40%;
+	position: relative;
+	isolation: isolate;
 	overflow: hidden;
 	background:
 		radial-gradient(70% 70% at 100% 100%, rgba(232, 67, 48, .32), rgba(232, 67, 48, 0) 70%),
 		var(--z-surface-secondary);
 	color: #fff;
 }
+.std-plan--main .z-dots { opacity: .175; }
 .std-plan--main .z-muted,
 .std-plan--main .std-plan__price-unit { color: rgba(242, 243, 245, .6); }
 .std-plan--main .std-plan__list > li:first-child::before { background: rgba(242, 243, 245, .5); }
@@ -516,15 +521,17 @@
 	.std-plans__notes { text-align: left; }
 	.std-result__dots { align-items: center; }
 	.std-result__arrow {
+		display: grid;
+		place-items: center;
 		width: 44px;
 		height: 44px;
 		margin-inline: 8px;
+		padding: 0;
 		border: 0;
 		border-radius: 50%;
 		corner-shape: round;
-		background: var(--z-surface-island);
+		background: none;
 		color: var(--z-text-strong);
-		font-size: 20px;
 		cursor: pointer;
 	}
 	.std-result__arrow:active { scale: .96; }

@@ -1440,7 +1440,7 @@ a.z-steps__title:hover { text-decoration-color: currentColor; }
 	align-items: flex-start;
 	gap: 12px;
 }
-.z-form__block > .z-btn { margin-top: 8px; }
+.z-form__block > .z-btn { margin-top: 12px; } /* 12 + gap 12 = 24 от текста до кнопки на всех страницах */
 .z-form__card {
 	grid-column: 7 / span 6;
 	padding: 40px;
