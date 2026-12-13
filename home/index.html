@@ -169,7 +169,7 @@
 					<!-- заставка: 9 с без звука, обрезана сверху/снизу (без логотипа и субтитров), по кругу; по клику — полное видео со звуком -->
 					<video class="z-video__img" src="video/how-it-works-loop.mp4" poster="video/how-it-works-poster.jpg" width="1280" height="536" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
 					<span class="z-video-pill home-how__pill">
-						<span class="z-video-pill__icon"><img src="icons/play-20.svg" alt="" width="20" height="20"></span>
+						<span class="z-video-pill__icon"><img src="icons/play-20.svg" alt="" width="20" height="20" loading="lazy"></span>
 						Как&nbsp;работает система
 					</span>
 				</button>
@@ -346,7 +346,7 @@
 			</div>
 
 			<div class="home-picks__scene" data-demo data-home-picks data-home-picks-animate>
-				<img class="home-picks__img" src="images/picks-room.png" alt="Гостиная в серых тонах с диваном, ковром и тумбой под ТВ" width="1898" height="1173" loading="lazy">
+				<img class="home-picks__img" src="images/picks-room.webp" alt="Гостиная в серых тонах с диваном, ковром и тумбой под ТВ" width="1898" height="1173" loading="lazy">
 				<!-- Координаты точек — центр точки в % от картинки -->
 				<button type="button" data-key="sofa" class="home-hotspot is-active" style="--x:36.19%;--y:60.19%" aria-pressed="true"
 					data-name="Прямой диван Creatica LennoxCollapseDream" data-price="68 600 ₽ / шт." data-img="images/product-sofa.jpg" aria-label="Диван: посмотреть товар"></button>
@@ -355,7 +355,7 @@
 				<button type="button" data-key="pendant" class="home-hotspot" style="--x:48.69%;--y:21.68%" aria-pressed="false"
 					data-name="Подвесной светильник" data-price="12 490 ₽ / шт." data-img="images/product-pendant.jpg" aria-label="Подвесной светильник: посмотреть товар"></button>
 				<button type="button" data-key="armchair" class="home-hotspot" style="--x:56.81%;--y:50.04%" aria-pressed="false"
-					data-name="Кресло" data-price="32 900 ₽ / шт." data-img="images/product-armchair.png" aria-label="Кресло: посмотреть товар"></button>
+					data-name="Кресло" data-price="32 900 ₽ / шт." data-img="images/product-armchair.webp" aria-label="Кресло: посмотреть товар"></button>
 				<button type="button" data-key="coffee-table" class="home-hotspot" style="--x:53.08%;--y:70.04%" aria-pressed="false"
 					data-name="Журнальный столик" data-price="17 900 ₽ / шт." data-img="images/product-coffee-table.jpg" aria-label="Журнальный столик: посмотреть товар"></button>
 				<button type="button" data-key="rug" class="home-hotspot" style="--x:66.70%;--y:82.88%" aria-pressed="false"
@@ -387,7 +387,7 @@
 				<li><button type="button" class="home-mini" data-key="rug" aria-pressed="false" aria-label="Ковёр: показать на фото"><span class="home-mini__img"><img src="images/product-rug.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Ковёр</span><span class="z-muted">14&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
 				<li><button type="button" class="home-mini" data-key="coffee-table" aria-pressed="false" aria-label="Журнальный столик: показать на фото"><span class="home-mini__img"><img src="images/product-coffee-table.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Журнальный столик</span><span class="z-muted">17&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
 				<li><button type="button" class="home-mini" data-key="flooring" aria-pressed="false" aria-label="Напольное покрытие: показать на фото"><span class="home-mini__img"><img src="images/product-flooring.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Напольное покрытие</span><span class="z-muted">3&nbsp;490&nbsp;₽ / м²</span></span></button></li>
-				<li><button type="button" class="home-mini" data-key="armchair" aria-pressed="false" aria-label="Кресло: показать на фото"><span class="home-mini__img home-mini__img--cover"><img src="images/product-armchair.png" alt="" width="1254" height="1254" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Кресло</span><span class="z-muted">32&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
+				<li><button type="button" class="home-mini" data-key="armchair" aria-pressed="false" aria-label="Кресло: показать на фото"><span class="home-mini__img home-mini__img--cover"><img src="images/product-armchair.webp" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Кресло</span><span class="z-muted">32&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
 				<li><button type="button" class="home-mini" data-key="tv-stand" aria-pressed="false" aria-label="Тумба под ТВ: показать на фото"><span class="home-mini__img"><img src="images/product-tv-stand.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Тумба под&nbsp;ТВ</span><span class="z-muted">24&nbsp;900&nbsp;₽ / шт.</span></span></button></li>
 				<li><button type="button" class="home-mini" data-key="pendant" aria-pressed="false" aria-label="Подвесной светильник: показать на фото"><span class="home-mini__img"><img src="images/product-pendant.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-mini__text"><span class="home-mini__name">Подвесной светильник</span><span class="z-muted">12&nbsp;490&nbsp;₽ / шт.</span></span></button></li>
 			</ul>
@@ -680,7 +680,7 @@
 								<div><dt>Сроки</dt><dd>01.05&nbsp;–&nbsp;01.07 (8&nbsp;недель)</dd></div>
 								<div><dt>Стоимость</dt><dd>548&nbsp;000&nbsp;₽</dd></div>
 							</dl>
-							<span class="z-btn z-btn--accent z-btn--sm z-bid__btn" aria-hidden="true">Связаться<img src="../shared/icons/tg-16.svg" alt="" width="16" height="16"></span>
+							<span class="z-btn z-btn--accent z-btn--sm z-bid__btn" aria-hidden="true">Связаться<img src="../shared/icons/tg-16.svg" alt="" width="16" height="16" loading="lazy"></span>
 						</li>
 						<li class="z-bid">
 							<p class="z-bid__name"><span class="z-bid__radio" aria-hidden="true"></span>«СтройМастер»</p>
@@ -760,7 +760,7 @@
 						<span class="z-h3">Обычно</span>
 					</div>
 					<div class="z-vs__zetta" role="columnheader">
-						<img class="z-vs__logo" src="../shared/icons/logo-zetta-home-dark.svg" alt="ZETTA HOME" width="250" height="42">
+						<img class="z-vs__logo" src="../shared/icons/logo-zetta-home-dark.svg" alt="ZETTA HOME" width="250" height="42" loading="lazy">
 					</div>
 				</div>
 				<div class="z-vs__row" role="row">
@@ -850,8 +850,8 @@
 									<p class="z-text-sm z-muted">Подрядчик загрузил фотографии этапа. Посмотрите результат перед&nbsp;приёмкой.</p>
 									<!-- TODO: заменить на реальные фото этапа -->
 									<div class="home-lk__photos">
-										<span class="home-lk__photo"><img src="images/repair-workers.png" alt="" width="1536" height="1024" loading="lazy" style="object-position: 20% 40%"></span>
-										<span class="home-lk__photo"><img src="images/repair-workers.png" alt="" width="1536" height="1024" loading="lazy" style="object-position: 55% 60%"></span>
+										<span class="home-lk__photo"><img src="images/repair-workers.webp" alt="" width="960" height="640" loading="lazy" style="object-position: 20% 40%"></span>
+										<span class="home-lk__photo"><img src="images/repair-workers.webp" alt="" width="960" height="640" loading="lazy" style="object-position: 55% 60%"></span>
 									</div>
 									<div class="z-btns home-lk__btns">
 										<span class="z-btn z-btn--accent z-btn--sm">Принять этап</span>
@@ -872,7 +872,7 @@
 							<div class="home-lk__panel" id="lk-orders" role="tabpanel" aria-labelledby="lk-tab-orders" hidden>
 								<ul class="home-lk__list">
 									<li><span class="home-lk__thumb"><img src="images/product-sofa.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-lk__item-name">Прямой диван Creatica<span class="z-text-sm z-muted">Гостиная</span></span><span class="z-chip z-chip--success home-lk__status">Доставлено</span></li>
-									<li><span class="home-lk__thumb"><img src="images/product-armchair.png" alt="" width="1254" height="1254" loading="lazy"></span><span class="home-lk__item-name">Кресло<span class="z-text-sm z-muted">Кабинет</span></span><span class="z-chip z-chip--neutral home-lk__status">В&nbsp;пути</span></li>
+									<li><span class="home-lk__thumb"><img src="images/product-armchair.webp" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-lk__item-name">Кресло<span class="z-text-sm z-muted">Кабинет</span></span><span class="z-chip z-chip--neutral home-lk__status">В&nbsp;пути</span></li>
 									<li><span class="home-lk__thumb"><img src="images/product-pendant.jpg" alt="" width="1024" height="1024" loading="lazy"></span><span class="home-lk__item-name">Подвесной светильник<span class="z-text-sm z-muted">Гостиная</span></span><span class="z-chip z-chip--neutral home-lk__status">В&nbsp;пути</span></li>
 								</ul>
 							</div>
@@ -895,7 +895,7 @@
 					<!-- заставка: то же видео (9,6 с) без звука, по кругу, под полупрозрачным чёрным; по клику — со звуком, в конце — обратно к заставке (home.js) -->
 					<video class="z-video__img z-speaker__img" src="video/about-address-loop.mp4" poster="video/about-address-poster.jpg" width="720" height="1280" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
 					<span class="z-speaker__overlay">
-						<span class="z-video-pill z-speaker__pill"><span class="z-video-pill__icon"><img src="icons/play-20.svg" alt="" width="20" height="20"></span>Смотреть обращение</span>
+						<span class="z-video-pill z-speaker__pill"><span class="z-video-pill__icon"><img src="icons/play-20.svg" alt="" width="20" height="20" loading="lazy"></span>Смотреть обращение</span>
 					</span>
 				</button>
 				<div class="z-story__caption">
