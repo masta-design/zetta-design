@@ -236,6 +236,9 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 [+ `div.z-roles__media` > `z-speaker` + `p.z-roles__caption` — видео 320 px]; `ol.z-roles__list` > `li.z-role` >
 `span.z-role__num.z-h3` «01.» + `div.z-role__body` > [`p.z-eyebrow.z-eyebrow--accent`] + `h3.z-h3` + `p` [+ ссылка].
 Пример — «О ZETTA HOME» roles, «Ремонт» prep и pay.
+`div.z-roles__head` можно ставить и без секции `z-roles` — липкий заголовок слева в колонках 1–5 («О ZETTA HOME» system-rows).
+
+**Пункты с заголовком и пояснением** (`z-points`): `ul.z-points` > `li.z-points__item` > `span.z-points__title` + `span.z-text-sm.z-muted`. Сверху отступ 8 px; если под списком что-то есть — отступ снизу задаёт страница. Пример — «Ремонт» contract, Студия show.
 
 **Текст и демо рядом** (`z-showcase`): `div.container.z-grid.z-showcase` (или `z-grid` внутри обёртки) >
 `div.z-showcase__text` > `div.z-heading` + `div.z-showcase__body` (зазор 32) и `figure.z-showcase__media` (демо, подпись

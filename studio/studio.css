@@ -250,21 +250,8 @@
 		padding-inline: calc((100% + var(--z-gap)) / 12);
 	}
 }
-.std-team {
-	align-self: stretch;
-	margin: 8px 0;
-	padding: 0;
-	list-style: none;
-}
-.z-page .std-team__item {
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
-	margin: 0;
-	padding: 12px 0;
-}
-.std-team__item::before { content: none; }
-.std-team__role { font-size: 16px; line-height: 24px; font-weight: 500; }
+/* команда — shared z-points (v42); под списком кнопки — отступ 8 px, как раньше */
+.std-show .z-points { margin-bottom: 8px; }
 
 /* =========================================================================
    АДАПТИВ

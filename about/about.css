@@ -269,16 +269,7 @@ html:has(.abt) { scroll-behavior: smooth; }
 .abt-plaques,
 .abt-team { padding-bottom: calc(var(--z-section) * 1.5); }
 
-/* заголовок слева (колонки 1–5 — по ширине видео why) держится при прокрутке, как в roles */
-.abt-srows__head {
-	grid-column: 1 / span 5;
-	align-self: start;
-	position: sticky;
-	top: calc(var(--z-sticky-top, 0px) + 32px);
-	display: flex;
-	flex-direction: column;
-	gap: 24px;
-}
+/* заголовок слева держится при прокрутке — shared z-roles__head (v42) */
 /* строки — справа (колонки 7–12, как текст why выше), первая начинается вровень с заголовком */
 .abt-srows__list {
 	grid-column: 7 / -1;
@@ -445,9 +436,7 @@ html:has(.abt) { scroll-behavior: smooth; }
 
 
 	.abt-srows .z-grid { row-gap: var(--z-stack); }
-	.abt-srows__head,
 	.abt-srows__list { grid-column: 1 / -1; }
-	.abt-srows__head { position: static; }
 	.abt-srows__list { gap: 56px; }
 	.abt-srow { grid-template-columns: min(40%, 320px) minmax(0, 1fr); min-height: 0; }
 	/* заголовок над строками — строки по левому краю: иллюстрация прижата влево */

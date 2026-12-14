@@ -2412,6 +2412,24 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
    v20 — блоки, вынесенные для страницы «Ремонт»
    ========================================================================= */
 
+/* ---------- Пункты с заголовком и пояснением (z-points): «Ремонт» contract, Студия show (v42) ----------
+   Список без маркеров: в пункте строка 16/500 и пояснение под ней; между пунктами по 12 px сверху и снизу. */
+.z-points {
+	align-self: stretch;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.z-page .z-points__item {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: 12px 0;
+}
+.z-points__item::before { content: none; }
+.z-points__title { font-size: 16px; line-height: 24px; font-weight: 500; }
+
 /* ---------- Видео слева от рассказа (z-story__media): «О ZETTA HOME» why, «Ремонт» contract ----------
    Видео z-speaker в колонках 1–5, подпись под ним по центру; текст справа — .z-story__content.
    Секции — класс z-story: на планшете текст на всю ширину, видео 7 колонок; на телефоне всё в столбик. */

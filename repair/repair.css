@@ -346,23 +346,9 @@
 	font-weight: 600;
 	letter-spacing: -.02em;
 }
-/* ---------- Договор (shared z-story): три пункта под текстом — как список команды в show Студии ---------- */
+/* ---------- Договор (shared z-story): три пункта под текстом (z-points) ---------- */
 
-.rep-contract__list {
-	align-self: stretch;
-	margin: 8px 0 0;
-	padding: 0;
-	list-style: none;
-}
-.z-page .rep-contract__item {
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
-	margin: 0;
-	padding: 12px 0;
-}
-.rep-contract__item::before { content: none; }
-.rep-contract__title { font-size: 16px; line-height: 24px; font-weight: 500; }
+/* пункты — shared z-points (v42) */
 
 /* ---------- Стоимость ЦПР (Figma 3403:15458): секция серая, белый островок — сверху площадь и кнопка,
    ниже два расчёта через вертикальную линию; под островком пояснение и ссылка на прайс ---------- */

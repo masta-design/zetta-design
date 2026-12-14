@@ -4,7 +4,7 @@
 window.Z_REVEAL = {
 	selectors: [
 		'.z-story__content', '.z-story__media',
-		'.abt-srows__head', '.abt-srow', '.z-plaque',
+		'.abt-srow', '.z-plaque',
 		'.abt-team__head', '.abt-expert', '.z-roles__head', '.z-role',
 		'.z-form__intro', '.z-form__card'
 	],
