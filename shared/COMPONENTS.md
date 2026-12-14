@@ -72,7 +72,7 @@
 Демо-хранилище (v34): `window.zFav.list() / has(id) / set(item, on)`, запись `{ id, title, sub, img }` из карточки `z-concept`
 (id — название и подпись), localStorage `zetta-fav-demo`; при изменении — событие `z-fav-change` на `document`. На сайте — система избранного сайта.
 
-**Точечная сетка** (`js/z-dots.js`): секция `data-z-dots`, внутри `<div class="z-dots" aria-hidden="true"></div>`;
+**Точечная сетка** (без скрипта; `js/z-dots.js` удалён в v43): секция `data-z-dots`, внутри `<div class="z-dots" aria-hidden="true"></div>`;
 центр подсветки — `--gx`, `--gy`, цвет — `--z-dots-color`, яркость — `--z-dots-opacity`.
 
 **Хиро** (v2): заголовок слева, текст и кнопки справа, ниже фото во всю ширину контейнера (620/540/520 px,
