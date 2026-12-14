@@ -950,21 +950,6 @@
 /* «Как выбирается подрядчик»: без нижнего отступа секции */
 .home-contractor { padding-bottom: 0; }
 
-/* заглушка футера для превью — удалить при переносе в Битрикс */
-.home-footer-stub {
-	padding: 56px 0 40px;
-	background: #16181c;
-	color: rgba(242, 243, 245, .4);
-	font-size: 12px;
-	line-height: 16px;
-}
-.home-footer-stub__cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-bottom: 40px; }
-.home-footer-stub__cols span {
-	height: 72px;
-	border-radius: calc(8px * var(--z-rk, 1));
-	background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .08) 0 8px, transparent 8px 20px);
-}
-
 /* ---------- Нажатие на карточки-ссылки (v10): медиа чуть сжимается, нажатие на «Избранное» карточку не трогает ---------- */
 
 @media (max-width: 575px) {
