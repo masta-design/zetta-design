@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **43** (2026-12-14, удалён неподключённый `js/z-dots.js`).
+Версия: **44** (2026-12-14, переменные `--z-*` объявлены на `:root` — общие для сайта).
 Номер версии поднимаем при каждом изменении, которое затрагивает страницы: запись — в `CHANGELOG.md` (новые сверху),
 строку «Версия» выше — обновить. Номера `?v=` у файлов в макете не ставим: их добавит Битрикс при вёрстке. Разметка компонентов — `COMPONENTS.md`.
 
@@ -36,7 +36,7 @@
 <script src="../shared/js/z-reveal.js" defer></script>  <!-- появление при прокрутке, последним -->
 ```
 
-## Токены (`tokens.css`, на `.z-page`)
+## Токены (`tokens.css`, на `:root` и `.z-page`; шрифт и цвет текста — только на `.z-page`)
 
 Цвета: `--z-text-strong / medium / weak / invert`, `--z-text-num` (крупные номера), `--z-accent`, `--z-accent-strong`, `--z-accent-invert`,
 `--z-surface-neutral(-hover)`, `--z-surface-secondary(-hover)`, `--z-surface-island`, `--z-border-weak / default`,
