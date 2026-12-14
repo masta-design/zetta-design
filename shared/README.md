@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **44** (2026-12-14, переменные `--z-*` объявлены на `:root` — общие для сайта).
+Версия: **45** (2026-12-14, новая оранжевая палитра бренда; `--z-accent-text` для мелкого акцентного текста).
 Номер версии поднимаем при каждом изменении, которое затрагивает страницы: запись — в `CHANGELOG.md` (новые сверху),
 строку «Версия» выше — обновить. Номера `?v=` у файлов в макете не ставим: их добавит Битрикс при вёрстке. Разметка компонентов — `COMPONENTS.md`.
 
@@ -38,7 +38,7 @@
 
 ## Токены (`tokens.css`, на `:root` и `.z-page`; шрифт и цвет текста — только на `.z-page`)
 
-Цвета: `--z-text-strong / medium / weak / invert`, `--z-text-num` (крупные номера), `--z-accent`, `--z-accent-strong`, `--z-accent-invert`,
+Цвета: `--z-text-strong / medium / weak / invert`, `--z-text-num` (крупные номера), `--z-accent` (оранжевый 70: заливки, иконки, текст от 24 px), `--z-accent-text` (80: акцентный текст мельче 24 px), `--z-accent-strong`, `--z-accent-invert`,
 `--z-surface-neutral(-hover)`, `--z-surface-secondary(-hover)`, `--z-surface-island`, `--z-border-weak / default`,
 `--z-bg-gray`, `--z-accent-weak`, `--z-success(-weak)`, подложки под фото `--z-media-bg(-cool)`.
 Тени и затемнения: `--z-shadow-soft / card / float / raise`, `--z-scrim`, `--z-glass-dark`.

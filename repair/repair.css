@@ -886,7 +886,7 @@
 	height: 32px;
 	border-radius: calc(8px * var(--z-rk, 1));
 	background: var(--z-accent-weak);
-	color: var(--z-accent);
+	color: var(--z-accent-text);
 	font-size: 12px;
 	line-height: 16px;
 	font-weight: 600;

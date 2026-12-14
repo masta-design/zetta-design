@@ -81,7 +81,7 @@
 	text-transform: uppercase;
 	color: var(--z-text-medium);
 }
-.z-eyebrow--accent { color: var(--z-accent); }
+.z-eyebrow--accent { color: var(--z-accent-text); }
 .z-muted { color: var(--z-text-medium); }
 .z-accent { color: var(--z-accent); }
 
@@ -94,10 +94,10 @@
 .z-heading > .z-h2 ~ * { margin-top: 8px; }
 
 .z-link {
-	--z-a: var(--z-accent);
+	--z-a: var(--z-accent-text);
 	color: var(--z-a);
 	text-decoration: underline;
-	text-decoration-color: rgba(232, 67, 48, .3);
+	text-decoration-color: rgba(193, 38, 35, .3);
 	text-underline-offset: 3px;
 	transition: text-decoration-color var(--z-dur-ui) var(--z-ease-out);
 }

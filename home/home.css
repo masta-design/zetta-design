@@ -353,7 +353,7 @@
 }
 .home-lk__tab.is-active {
 	border-bottom-color: var(--z-accent);
-	color: var(--z-accent);
+	color: var(--z-accent-text);
 	font-weight: 500;
 }
 .home-lk__title { font-weight: 600; }
@@ -648,7 +648,7 @@
 }
 @media (hover: hover) {
 	.home-lk__tab:hover { color: var(--z-text-strong); }
-	.home-lk__tab.is-active:hover { color: var(--z-accent); }
+	.home-lk__tab.is-active:hover { color: var(--z-accent-text); }
 }
 .home-lk__tab:active { scale: .97; }
 .home-lk__tab:focus-visible { outline: 2px solid var(--z-accent); outline-offset: -2px; border-radius: calc(4px * var(--z-rk, 1)); }

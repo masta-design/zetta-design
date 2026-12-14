@@ -54,7 +54,7 @@ h1, h2, h3, h4, h5, h6, p, ul, ol, li, .h1, .h2, .h3, .h4, .h5, .h6 {
 /* template_styles.css — после правок: ссылки без веса (:where) */
 a { text-decoration: none; color: inherit; }
 :where(a:not(.btn)) { transition: color 200ms cubic-bezier(.23, 1, .32, 1); }
-:where(a:not(.btn)):hover { color: #e84330; }
+:where(a:not(.btn)):hover { color: #e93f2b; }
 
 .container {
 	margin: 0 auto;

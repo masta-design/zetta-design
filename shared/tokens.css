@@ -22,9 +22,10 @@
 	--z-text-weak: rgba(6, 32, 72, .35);  /* text&icon/neutral/weak */
 	--z-text-num: rgba(6, 32, 72, .5);    /* крупные номера шагов, выбора, ролей: контраст 3,2:1 на белом и сером (weak — 2,1:1) */
 	--z-text-invert: #f2f3f5;          /* text&icon/neutral/strong-invert */
-	--z-accent: #e84330;               /* surface/accent/default, text&icon/accent/default */
-	--z-accent-strong: #d63611;        /* text&icon/accent/strong — также hover акцентной кнопки */
-	--z-accent-invert: #fff2ed;        /* text&icon/accent/strong-invert */
+	--z-accent: #e93f2b;               /* оранжевый 70-theme: кнопки, плашки, иконки, крупный текст (от 24 px) — 4,0:1 на белом */
+	--z-accent-strong: #c12623;        /* оранжевый 80: hover акцентной кнопки */
+	--z-accent-text: #c12623;          /* оранжевый 80: акцентный текст мельче 24 px — 5,9:1 на белом, 5,3:1 на сером (70 — только 4,0 и 3,6) */
+	--z-accent-invert: #fff8f6;        /* оранжевый 10: светлый текст и иконки на акценте, светлая подложка */
 	--z-surface-neutral: rgba(5, 30, 80, .08);   /* surface/neutral/medium/default */
 	--z-surface-neutral-hover: rgba(5, 34, 91, .14);
 	--z-surface-secondary: #16181c;    /* surface/secondary/default */
@@ -33,7 +34,7 @@
 	--z-border-weak: rgba(5, 34, 91, .14);     /* border/neutral/weak */
 	--z-border-default: rgba(3, 33, 81, .23);  /* border/neutral/default */
 	--z-bg-gray: #f2f3f5;              /* background/page/default */
-	--z-accent-weak: #ffeae2;          /* surface/accent/weak */
+	--z-accent-weak: #ffece8;          /* оранжевый 20: светлая подложка */
 	--z-success: #16a34a;              /* text&icon/success */
 	--z-success-weak: #daf6e4;         /* text&icon/success-invert — подложка статуса «готово» */
 	--z-media-bg: #eeece5;             /* тёплая подложка под фото до загрузки */

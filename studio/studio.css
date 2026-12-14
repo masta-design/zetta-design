@@ -205,7 +205,7 @@
 
 /* главный тариф: тёмный, с неподвижными точками (на курсор не реагируют) и оранжевым свечением */
 .std-plan--main {
-	--z-dots-color: #ffb4a6;
+	--z-dots-color: #feb8a8;
 	--z-dots-opacity: .35;
 	--gx: 72%;
 	--gy: 40%;
@@ -213,7 +213,7 @@
 	isolation: isolate;
 	overflow: hidden;
 	background:
-		radial-gradient(70% 70% at 100% 100%, rgba(232, 67, 48, .32), rgba(232, 67, 48, 0) 70%),
+		radial-gradient(70% 70% at 100% 100%, rgba(233, 63, 43, .32), rgba(233, 63, 43, 0) 70%),
 		var(--z-surface-secondary);
 	color: #fff;
 }
