@@ -61,14 +61,14 @@
 									<div class="z-header__calls">
 										<a class="z-header__call" href="../center/?attach=project#ctr-form" data-z-header-project>
 											<span>
-												<span class="z-header__call-title">Загрузить дизайн-проект</span>
-												<span class="z-header__call-text">Если&nbsp;он у&nbsp;вас уже&nbsp;есть</span>
+												<span class="z-header__call-title">Есть свой дизайн-проект?</span>
+												<span class="z-header__call-text">Загрузите&nbsp;его&nbsp;— до&nbsp;встречи изучим проект и&nbsp;подготовим предварительный расчёт мебели, материалов и&nbsp;работ.</span>
 											</span>
 										</a>
 										<a class="z-header__call" href="../studio/">
 											<span>
-												<span class="z-header__call-title">Перейти в&nbsp;дизайн-студию</span>
-												<span class="z-header__call-text">Решения под&nbsp;вашу планировку</span>
+												<span class="z-header__call-title">Нужны решения под&nbsp;вашу планировку?</span>
+												<span class="z-header__call-text">Дизайнер нашей студии изменит проект или&nbsp;проработает вашу планировку. Это&nbsp;отдельная услуга.</span>
 											</span>
 										</a>
 									</div>
@@ -216,33 +216,55 @@
 	<!-- мобильное меню: до 1079 px -->
 	<div class="z-header__drawer" id="z-header-drawer" data-z-header-drawer>
 		<div class="z-header__drawer-scroll">
-			<nav class="container" aria-label="Меню">
+			<nav class="container z-header__cols" aria-label="Меню">
 				<ul class="z-header__rows">
-					<li>
+					<li class="z-header__plate">
 						<button type="button" class="z-header__row z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-interiors" data-z-header-fold>Интерьеры</button>
-						<div class="z-header__fold" id="z-header-m-interiors"><div>
-							<ul class="z-header__subrows">
-								<li><a class="z-header__subrow" href="../design/">Все интерьеры</a></li>
-								<li><a class="z-header__subrow" href="../ideas/"><img class="z-header__thumb" src="../design/images/lv-stone.webp" alt="" width="550" height="412" loading="lazy">Идеи интерьеров</a></li>
-								<li><a class="z-header__subrow" href="../estimates/"><img class="z-header__thumb" src="../design/images/kt-museum.webp" alt="" width="550" height="309" loading="lazy">Интерьеры со&nbsp;сметой</a></li>
-								<li><a class="z-header__subrow" href="../flats/"><img class="z-header__thumb" src="../design/images/fl-2.webp" alt="" width="550" height="410" loading="lazy">Квартиры со&nbsp;сметой</a></li>
-							</ul>
+						<div class="z-header__fold" id="z-header-m-interiors"><div><div class="z-header__body">
+							<a class="z-header__all" href="../design/">Все интерьеры</a>
+							<div class="z-header__cards">
+								<a class="z-header__card" href="../ideas/">
+									<span class="z-header__card-media"><img src="../design/images/lv-stone.webp" alt="" width="550" height="412" loading="lazy"></span>
+									<span class="z-header__card-title">Идеи интерьеров</span>
+									<span class="z-header__card-text">Найдите свой образ</span>
+								</a>
+								<a class="z-header__card" href="../estimates/">
+									<span class="z-header__card-media"><img src="../design/images/kt-museum.webp" alt="" width="550" height="309" loading="lazy"></span>
+									<span class="z-header__card-title">Интерьеры со&nbsp;сметой</span>
+									<span class="z-header__card-text">С&nbsp;мебелью, материалами и&nbsp;работами</span>
+								</a>
+								<a class="z-header__card" href="../flats/">
+									<span class="z-header__card-media"><img src="../design/images/fl-2.webp" alt="" width="550" height="410" loading="lazy"></span>
+									<span class="z-header__card-title">Квартиры со&nbsp;сметой</span>
+									<span class="z-header__card-text">Решения для&nbsp;всей квартиры</span>
+								</a>
+							</div>
 							<div class="z-header__recent" data-z-recent="3" hidden>
 								<p class="z-header__recent-title">Вы недавно смотрели</p>
 								<ul class="z-header__subrows" data-z-recent-list></ul>
 							</div>
-							<ul class="z-header__subrows z-header__subrows--calls">
-								<li><a class="z-header__subrow z-header__arrow" href="../center/?attach=project#ctr-form" data-z-header-project>Загрузить дизайн-проект</a></li>
-								<li><a class="z-header__subrow z-header__arrow" href="../studio/">Перейти в&nbsp;дизайн-студию</a></li>
-							</ul>
-						</div></div>
+							<div class="z-header__calls">
+								<a class="z-header__call" href="../center/?attach=project#ctr-form" data-z-header-project>
+									<span>
+										<span class="z-header__call-title">Есть свой дизайн-проект?</span>
+										<span class="z-header__call-text">Загрузите&nbsp;его&nbsp;— до&nbsp;встречи изучим проект и&nbsp;подготовим предварительный расчёт мебели, материалов и&nbsp;работ.</span>
+									</span>
+								</a>
+								<a class="z-header__call" href="../studio/">
+									<span>
+										<span class="z-header__call-title">Нужны решения под&nbsp;вашу планировку?</span>
+										<span class="z-header__call-text">Дизайнер нашей студии изменит проект или&nbsp;проработает вашу планировку. Это&nbsp;отдельная услуга.</span>
+									</span>
+								</a>
+							</div>
+						</div></div></div>
 					</li>
-					<li>
+					<li class="z-header__plate">
 						<button type="button" class="z-header__row z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-catalog" data-z-header-fold>Каталог товаров</button>
-						<div class="z-header__fold" id="z-header-m-catalog"><div>
-							<ul class="z-header__subrows" data-z-cats-mobile>
-								<li><a class="z-header__subrow" href="/catalog/">Весь каталог</a></li>
-								<li data-z-cat-mobile>
+						<div class="z-header__fold" id="z-header-m-catalog"><div><div class="z-header__body z-header__body--catalog">
+							<a class="z-header__all" href="/catalog/">Весь каталог</a>
+							<ul class="z-header__cats-m" data-z-cats-mobile>
+								<li class="z-header__cat-m" data-z-cat-mobile>
 									<button type="button" class="z-header__subrow z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-mebel-i-dekor" data-z-header-fold>Мебель и&nbsp;декор</button>
 									<div class="z-header__fold" id="z-header-m-mebel-i-dekor"><div>
 										<ul class="z-header__subrows">
@@ -262,7 +284,7 @@
 										</ul>
 									</div></div>
 								</li>
-								<li data-z-cat-mobile>
+								<li class="z-header__cat-m" data-z-cat-mobile>
 									<button type="button" class="z-header__subrow z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-finishnaya-otdelka" data-z-header-fold>Финишная отделка</button>
 									<div class="z-header__fold" id="z-header-m-finishnaya-otdelka"><div>
 										<ul class="z-header__subrows">
@@ -280,7 +302,7 @@
 										</ul>
 									</div></div>
 								</li>
-								<li data-z-cat-mobile>
+								<li class="z-header__cat-m" data-z-cat-mobile>
 									<button type="button" class="z-header__subrow z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-santekhnika" data-z-header-fold>Сантехника</button>
 									<div class="z-header__fold" id="z-header-m-santekhnika"><div>
 										<ul class="z-header__subrows">
@@ -293,7 +315,7 @@
 										</ul>
 									</div></div>
 								</li>
-								<li data-z-cat-mobile>
+								<li class="z-header__cat-m" data-z-cat-mobile>
 									<button type="button" class="z-header__subrow z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-chernovaya-otdelka" data-z-header-fold>Черновая отделка</button>
 									<div class="z-header__fold" id="z-header-m-chernovaya-otdelka"><div>
 										<ul class="z-header__subrows">
@@ -302,28 +324,41 @@
 										</ul>
 									</div></div>
 								</li>
-								<li><a class="z-header__subrow z-header__subrow--out" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>Кухни на&nbsp;заказ<span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></a></li>
-								<li><a class="z-header__subrow z-header__subrow--out" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>Корпусная мебель на&nbsp;заказ<span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></a></li>
 							</ul>
-						</div></div>
+							<div class="z-header__calls">
+								<a class="z-header__call z-header__call--out" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>
+									<span class="z-header__call-title">Кухни на&nbsp;заказ<span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></span>
+								</a>
+								<a class="z-header__call z-header__call--out" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>
+									<span class="z-header__call-title">Корпусная мебель на&nbsp;заказ<span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></span>
+								</a>
+							</div>
+						</div></div></div>
 					</li>
-					<li><a class="z-header__row" href="../center/">Центр интерьерных решений</a></li>
-					<li><a class="z-header__row" href="../repair/">Ремонт</a></li>
-					<li><a class="z-header__row" href="../about/">О&nbsp;ZETTA HOME</a></li>
-					<li><a class="z-header__row" href="../studio/">Дизайн-студия</a></li>
-					<li><a class="z-header__row" href="/articles/">Блог</a></li>
-					<li><a class="z-header__row" href="/contacts/">Контакты</a></li>
-					<li data-z-account="guest"><button type="button" class="z-header__row" aria-haspopup="dialog" data-z-login><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.6875 4.5C11.6875 3.75408 11.3912 3.03871 10.8637 2.51126C10.3363 1.98382 9.62092 1.6875 8.875 1.6875C8.12908 1.6875 7.41371 1.98382 6.88626 2.51126C6.35882 3.03871 6.0625 3.75408 6.0625 4.5C6.0625 5.24592 6.35882 5.96129 6.88626 6.48874C7.41371 7.01618 8.12908 7.3125 8.875 7.3125C9.62092 7.3125 10.3363 7.01618 10.8637 6.48874C11.3912 5.96129 11.6875 5.24592 11.6875 4.5ZM4.375 4.5C4.375 3.30653 4.84911 2.16193 5.69302 1.31802C6.53693 0.474106 7.68153 0 8.875 0C10.0685 0 11.2131 0.474106 12.057 1.31802C12.9009 2.16193 13.375 3.30653 13.375 4.5C13.375 5.69347 12.9009 6.83807 12.057 7.68198C11.2131 8.52589 10.0685 9 8.875 9C7.68153 9 6.53693 8.52589 5.69302 7.68198C4.84911 6.83807 4.375 5.69347 4.375 4.5ZM2.7332 16.3125H15.0168C14.7039 14.0871 12.7914 12.375 10.4816 12.375H7.26836C4.95859 12.375 3.04609 14.0871 2.7332 16.3125ZM1 16.9559C1 13.493 3.80547 10.6875 7.26836 10.6875H10.4816C13.9445 10.6875 16.75 13.493 16.75 16.9559C16.75 17.5324 16.2824 18 15.7059 18H2.04414C1.46758 18 1 17.5324 1 16.9559Z"/></svg>Войти в&nbsp;личный кабинет</button></li>
-					<li data-z-account="user" hidden>
+					<li class="z-header__plate"><a class="z-header__row" href="../center/">Центр интерьерных решений</a></li>
+					<li class="z-header__plate"><a class="z-header__row" href="../repair/">Ремонт</a></li>
+				</ul>
+				<!-- на планшете — справа, на телефоне — под разделами -->
+				<ul class="z-header__rows">
+					<li class="z-header__plate">
+						<ul class="z-header__side">
+							<li><a class="z-header__subrow" href="../about/">О&nbsp;ZETTA HOME</a></li>
+							<li><a class="z-header__subrow" href="../studio/">Дизайн-студия</a></li>
+							<li><a class="z-header__subrow" href="/articles/">Блог</a></li>
+							<li><a class="z-header__subrow" href="/contacts/">Контакты</a></li>
+						</ul>
+					</li>
+					<li class="z-header__plate" data-z-account="guest"><button type="button" class="z-header__row" aria-haspopup="dialog" data-z-login><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.6875 4.5C11.6875 3.75408 11.3912 3.03871 10.8637 2.51126C10.3363 1.98382 9.62092 1.6875 8.875 1.6875C8.12908 1.6875 7.41371 1.98382 6.88626 2.51126C6.35882 3.03871 6.0625 3.75408 6.0625 4.5C6.0625 5.24592 6.35882 5.96129 6.88626 6.48874C7.41371 7.01618 8.12908 7.3125 8.875 7.3125C9.62092 7.3125 10.3363 7.01618 10.8637 6.48874C11.3912 5.96129 11.6875 5.24592 11.6875 4.5ZM4.375 4.5C4.375 3.30653 4.84911 2.16193 5.69302 1.31802C6.53693 0.474106 7.68153 0 8.875 0C10.0685 0 11.2131 0.474106 12.057 1.31802C12.9009 2.16193 13.375 3.30653 13.375 4.5C13.375 5.69347 12.9009 6.83807 12.057 7.68198C11.2131 8.52589 10.0685 9 8.875 9C7.68153 9 6.53693 8.52589 5.69302 7.68198C4.84911 6.83807 4.375 5.69347 4.375 4.5ZM2.7332 16.3125H15.0168C14.7039 14.0871 12.7914 12.375 10.4816 12.375H7.26836C4.95859 12.375 3.04609 14.0871 2.7332 16.3125ZM1 16.9559C1 13.493 3.80547 10.6875 7.26836 10.6875H10.4816C13.9445 10.6875 16.75 13.493 16.75 16.9559C16.75 17.5324 16.2824 18 15.7059 18H2.04414C1.46758 18 1 17.5324 1 16.9559Z"/></svg>Войти в&nbsp;личный кабинет</button></li>
+					<li class="z-header__plate" data-z-account="user" hidden>
 						<button type="button" class="z-header__row z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-account" data-z-header-fold><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.375 4.5C4.375 3.30653 4.84911 2.16193 5.69302 1.31802C6.53693 0.474106 7.68153 0 8.875 0C10.0685 0 11.2131 0.474106 12.057 1.31802C12.9009 2.16193 13.375 3.30653 13.375 4.5C13.375 5.69347 12.9009 6.83807 12.057 7.68198C11.2131 8.52589 10.0685 9 8.875 9C7.68153 9 6.53693 8.52589 5.69302 7.68198C4.84911 6.83807 4.375 5.69347 4.375 4.5ZM1 16.9559C1 13.493 3.80547 10.6875 7.26836 10.6875H10.4816C13.9445 10.6875 16.75 13.493 16.75 16.9559C16.75 17.5324 16.2824 18 15.7059 18H2.04414C1.46758 18 1 17.5324 1 16.9559Z"/></svg>Личный кабинет</button>
-						<div class="z-header__fold" id="z-header-m-account"><div>
+						<div class="z-header__fold" id="z-header-m-account"><div><div class="z-header__body">
 							<ul class="z-header__subrows">
 								<li><a class="z-header__subrow" href="/lk/project/">Проекты</a></li>
 								<li><a class="z-header__subrow" href="/lk/contract/">Договоры</a></li>
 								<li><a class="z-header__subrow" href="/lk/history/">История взаимодействия</a></li>
 								<li><a class="z-header__subrow" href="#" data-z-logout>Выйти</a></li>
 							</ul>
-						</div></div>
+						</div></div></div>
 					</li>
 				</ul>
 			</nav>

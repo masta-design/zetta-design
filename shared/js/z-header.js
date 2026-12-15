@@ -193,15 +193,20 @@
 		box.style.setProperty('--z-header-subs', max + 'px');
 	}
 	$$(header, '[data-z-cats]').forEach(function (list) {
-		var timer;
-		/* небольшая задержка: по пути к подразделам курсор задевает соседние разделы */
-		list.addEventListener('pointerover', function (e) {
+		/* раздел меняется сразу под курсором. Исключение — курсор идёт вправо, к подразделам: соседние разделы,
+		   которые он задевает по пути, не перехватывают выбор, пока он не остановится */
+		var timer, x = null, y = null;
+		list.addEventListener('pointermove', function (e) {
 			if (e.pointerType !== 'mouse') return;
+			var toSubs = x !== null && e.clientX - x > Math.abs(e.clientY - y);
+			x = e.clientX;
+			y = e.clientY;
 			clearTimeout(timer);
 			var cat = e.target.closest('[data-z-cat]');
-			timer = setTimeout(function () { activate(cat); }, 100);
+			if (toSubs) timer = setTimeout(function () { activate(cat); }, 80);
+			else activate(cat);
 		});
-		list.addEventListener('pointerleave', function () { clearTimeout(timer); });
+		list.addEventListener('pointerleave', function () { clearTimeout(timer); x = y = null; });
 		list.addEventListener('focusin', function (e) {
 			/* касание тоже даёт фокус, но выбор раздела касанием — в обработчике нажатия */
 			if (!pointer) activate(e.target.closest('[data-z-cat]'));
@@ -297,11 +302,6 @@
 	narrow.addEventListener('change', function () { hide(true); closeMenu(); });
 	/* возврат кнопкой «Назад» из памяти браузера: страница не должна открыться с меню */
 	window.addEventListener('pageshow', function (e) { if (e.persisted) { hide(true); closeMenu(); } });
-
-	/* ---------- Тень под строкой, когда страница прокручена ---------- */
-	function stuck() { header.classList.toggle('is-stuck', window.scrollY > 0); }
-	window.addEventListener('scroll', stuck, { passive: true });
-	stuck();
 
 	/* ---------- Логотип: тёмная заливка входит и уходит слева направо ----------
 	   Начатое движение доходит до конца, иначе при быстром проходе курсора заливка перескочила бы. */
