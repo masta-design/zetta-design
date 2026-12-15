@@ -6,7 +6,7 @@
 <title>О ZETTA HOME — ZETTA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
+<!-- На сайте Inter подключён в весах 400;500;700 — для новых страниц нужен ещё 600 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- preview-only -->
 <!-- эмулирует базу шаблона fresh-house (.container, шрифт, сброс); на сайт не переносится -->
@@ -58,7 +58,7 @@
 	<section data-section="why" class="z-section z-section--pt0 z-story abt-why">
 		<div class="container z-grid">
 			<div class="z-story__media">
-				<!-- видео руководителя — то же, что в «О компании» на главной -->
+				<!-- видео руководителя (тот же ролик, что на главной) -->
 				<button type="button" class="z-video z-speaker" aria-label="Смотреть видео: о подходе к проекту — от руководителя ZETTA HOME" data-z-video="video/about-address.mp4">
 					<video class="z-video__img z-speaker__img" src="video/about-address-loop.mp4" poster="video/about-address-poster.jpg" width="720" height="1280" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
 					<span class="z-speaker__overlay">
@@ -103,7 +103,7 @@
 			</div>
 			<div class="abt-srows__list">
 				<a href="../design/" class="abt-srow">
-					<!-- стопка карточек идей интерьера (как в «Идеях» главной) — иллюстрация: при наведении раскрывается веером -->
+					<!-- иллюстрация: стопка карточек идей интерьера: при наведении раскрывается веером -->
 					<span class="abt-srow__media abt-art" aria-hidden="true">
 						<span class="abt-deck">
 							<span class="abt-deck__card" style="--i: 0"><img src="images/deck-wine.webp" alt="" width="640" height="480" loading="lazy"><span class="z-fav"></span></span>
@@ -136,7 +136,7 @@
 					</span>
 				</a>
 				<a href="../repair/" class="abt-srow">
-					<!-- папка «Цифровой паспорт ремонта» (по эскизу обложки): при наведении обложка приоткрывается, листы выдвигаются -->
+					<!-- иллюстрация: папка «Цифровой паспорт ремонта»: при наведении обложка приоткрывается, листы выдвигаются -->
 					<span class="abt-srow__media abt-srow__media--pass abt-art z-project-art" aria-hidden="true">
 						<span class="z-pass">
 							<span class="z-pass__back"></span>
@@ -168,7 +168,7 @@
 					</span>
 				</a>
 				<a href="#abt-roles" class="abt-srow">
-					<!-- упрощённый личный кабинет (по мотивам «Управления» главной): при наведении этап принимается, прогресс растёт -->
+					<!-- иллюстрация: упрощённый личный кабинет: при наведении этап принимается, прогресс растёт -->
 					<span class="abt-srow__media abt-srow__media--lk abt-art z-project-art" aria-hidden="true">
 						<span class="z-lk" data-demo>
 							<span class="z-lk__head"><span class="z-lk__name">Моя квартира</span><span class="z-lk__badge">Идёт ремонт</span></span>
@@ -223,7 +223,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== КОМАНДА: заголовок слева, эксперты лентой справа (9:16, позже — короткие видео) ===================== -->
+	<!-- ===================== КОМАНДА: заголовок слева, эксперты лентой справа (9:16) ===================== -->
 	<section data-section="team" class="z-section z-section--pt0 abt-team" id="abt-team">
 		<div class="container z-grid">
 			<div class="abt-team__head">
@@ -258,7 +258,7 @@
 					<h3 class="abt-expert__name">Эксперт готовит ремонт</h3>
 					<p class="z-text-sm z-muted">Помогает определить технологию, учесть особенности квартиры и&nbsp;подготовить требования к&nbsp;выполнению работ.</p>
 				</li>
-				<!-- четвёртая карточка — пример ленты: фото специалиста пока нет, серая заглушка -->
+				<!-- фото специалиста пока нет — серая заглушка -->
 				<li class="abt-expert">
 					<span class="abt-expert__media" aria-hidden="true"></span>
 					<h3 class="abt-expert__name">Дизайнер студии создаёт проект</h3>
@@ -307,7 +307,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ФОРМА ЗАПИСИ: как в Центре (z-form), текст и фото — свои ===================== -->
+	<!-- ===================== ФОРМА ЗАПИСИ (z-form) ===================== -->
 	<section data-section="form" class="z-section z-section--gray z-form" id="abt-form">
 		<div class="container z-grid">
 			<div class="z-form__intro">
@@ -324,7 +324,7 @@
 			</div>
 
 			<!-- форма — демо: проверка полей, маска телефона, файлы и экран «Заявка отправлена» только показывают состояния (shared/js/z-form.js);
-			     рабочую отправку настроят программисты -->
+			     отправку на сервер нужно подключить на сайте -->
 			<div class="z-form__card" data-z-form-card>
 				<form class="z-form__fields" action="#" novalidate data-z-form>
 					<div class="z-form__head z-field--wide">

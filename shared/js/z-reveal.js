@@ -1,11 +1,11 @@
 /*
  * ZETTA — общий слой: появление крупных блоков при прокрутке.
- * Apple-like: мягкий подъём, проявление и уход расфокуса. Один раз за загрузку страницы.
+ * Мягкий подъём, проявление и уход расфокуса. Один раз за загрузку страницы.
  * Список блоков задаёт страница до подключения этого файла:
  *   window.Z_REVEAL = { selectors: ['.page-block', …], groups: ['.page-carousel'], media: ['.page-photo'] };
  * groups — карусели, которые анимируются целиком (если не display: contents).
  * media — крупные фото-блоки: появляются без расфокуса (блоки с video/canvas определяются сами).
- * В <head> страницы — инлайн-скрипт, ставящий html.z-reveal-pending (см. шаблон страницы).
+ * В <head> страницы — инлайн-скрипт, ставящий html.z-reveal-pending (см. README.md, «Как подключить»).
  */
 (function () {
 	'use strict';
@@ -60,7 +60,7 @@
 		el.classList.add('is-revealed');
 		var done = false;
 		function end(e) {
-			// ждём именно подъём (transform, 0.7 с) — он длиннее прозрачности и расфокуса (0.6 с), иначе в конце был бы микрорывок
+			// ждём именно подъём (transform, 0.7 с) — он длиннее прозрачности и расфокуса (0.6 с), иначе в конце виден рывок
 			if (done || (e && (e.target !== el || e.propertyName !== 'transform'))) return;
 			done = true;
 			el.removeEventListener('transitionend', end);
@@ -89,5 +89,5 @@
 		if (isMedia(el)) el.classList.add('z-reveal--media');
 		io.observe(el);
 	});
-	unpend(); // теперь блоки скрыты классом home-reveal
+	unpend(); // теперь блоки скрыты классом z-reveal
 })();

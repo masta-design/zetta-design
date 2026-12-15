@@ -6,7 +6,7 @@
 <title>ZETTA HOME — Ремонт (в работе)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
+<!-- На сайте Inter подключён в весах 400;500;700 — для новых страниц нужен ещё 600 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- preview-only -->
 <!-- эмулирует базу шаблона fresh-house (.container, шрифт, сброс); на сайт не переносится -->
@@ -81,7 +81,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ТРИ ТЕЗИСА: как picks Центра (z-steps) ===================== -->
+	<!-- ===================== ТРИ ТЕЗИСА (z-steps) ===================== -->
 	<section data-section="picks" class="z-section rep-picks">
 		<div class="container z-grid">
 			<ol class="z-steps z-steps--3">
@@ -110,7 +110,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ОДИН ПРОЕКТ: папка по Figma 3398:13584 — ярлык и задняя стенка сверху,
+	<!-- ===================== ОДИН ПРОЕКТ: папка — ярлык и задняя стенка сверху,
 	     внутри заголовок и внизу 4 шага в ряд ===================== -->
 	<section data-section="project" class="z-section z-section--pt0 rep-proj">
 		<div class="container">
@@ -163,7 +163,7 @@
 					</li>
 					<li class="rep-proj__step">
 						<span class="rep-proj__art z-project-art" aria-hidden="true">
-							<!-- верх телефона из секции cabinet: экран «Этапы»; при наведении этап принимается — шкала и счётчик растут -->
+							<!-- верх телефона с экраном «Этапы»; при наведении этап принимается — шкала и счётчик растут -->
 							<span class="rep-proj__phone" data-demo>
 								<span class="rep-proj__phone-screen">
 									<span class="rep-proj__phone-title">Этапы</span>
@@ -186,7 +186,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== СНАЧАЛА — РЕШЕНИЯ: по Figma 3401:14739 — шапка по центру, ниже видео слева и шаги z-role справа ===================== -->
+	<!-- ===================== СНАЧАЛА — РЕШЕНИЯ: шапка по центру, ниже видео слева и шаги z-role справа ===================== -->
 	<section data-section="prep" class="z-section z-section--pt0 rep-prep" id="rep-prep">
 		<div class="container z-grid">
 			<div class="rep-prep__head">
@@ -240,7 +240,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ЦПР: manage главной (z-showcase); справа — место под иллюстрацию ЦПР (этап 6, пока обложка из прототипа) ===================== -->
+	<!-- ===================== ЦИФРОВОЙ ПАСПОРТ РЕМОНТА, ЦПР (z-showcase): слева текст, справа иллюстрация ===================== -->
 	<section data-section="cpr" class="z-section rep-section--loose" id="rep-cpr">
 		<div class="container z-grid z-showcase">
 			<div class="z-showcase__text">
@@ -262,7 +262,7 @@
 					<p class="z-text-md z-muted">Замер и&nbsp;детальные инженерные проекты заказываются отдельно. ЦПР остаётся у&nbsp;вас&nbsp;— его можно передать выбранному на&nbsp;аукционе или&nbsp;своему подрядчику.</p>
 				</div>
 			</div>
-			<!-- Иллюстрация ЦПР по Figma 3403:15050: папка-книжка — обложка, под ней лист «Состав работ», сзади страницы и тёмная крышка.
+			<!-- Иллюстрация ЦПР: папка-книжка — обложка, под ней лист «Состав работ», сзади страницы и тёмная крышка.
 			     Обложка кликабельна: при наведении мышью и фокусе чуть приоткрывается (repair.css). Клик — галерея страниц примера (z-gallery.js, Fancybox). -->
 			<figure class="z-showcase__media rep-cpr">
 				<a href="images/cpr/page-01.webp" class="rep-cpr__art" aria-label="Смотреть страницы примера цифрового паспорта ремонта" data-z-gallery="images/cpr/page-01.webp | Обложка паспорта; images/cpr/page-02.webp | Состав проекта; images/cpr/page-03.webp | План помещения; images/cpr/page-05.webp | План пола; images/cpr/page-06.webp | План потолка; images/cpr/page-08.webp | Развёртка стен; images/cpr/page-20.webp | План розеток и выводов питания; images/cpr/page-25.webp | Развёртка стен кухни-гостиной; images/cpr/page-35.webp | Визуализация спальни; images/cpr/page-40.webp | Визуализация ванной">
@@ -279,14 +279,14 @@
 				</a>
 				<figcaption class="rep-cpr__caption">
 					<p class="z-text-md z-muted">Реальный пример: 47 страниц, включая планировку, чертежи и&nbsp;визуализации</p>
-					<!-- скачивает файл примера; ссылку на файл поставят программисты -->
+					<!-- скачивает файл примера; href — заглушка, поставить ссылку на файл -->
 					<a href="#" class="z-btn z-btn--neutral" download data-demo>Скачать пример в&nbsp;PDF</a>
 				</figcaption>
 			</figure>
 		</div>
 	</section>
 
-	<!-- ===================== ПОДГОТОВКА ЦПР: плашка z-team по Figma 3403:15275 — слева заголовок, пункты и кнопка ===================== -->
+	<!-- ===================== ПОДГОТОВКА ЦПР: плашка z-team — слева заголовок, пункты и кнопка ===================== -->
 	<section data-section="team" class="z-section z-section--pt0">
 		<div class="container">
 			<div class="z-plaque z-team rep-team">
@@ -316,7 +316,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== СТОИМОСТЬ ЦПР по Figma 3403:15458: белый островок — сверху площадь и кнопка, ниже два расчёта через линию ===================== -->
+	<!-- ===================== СТОИМОСТЬ ЦПР: белый островок — сверху площадь и кнопка, ниже два расчёта через линию ===================== -->
 	<section data-section="budget" class="z-section z-section--gray" id="rep-budget">
 		<div class="container z-grid">
 			<div class="z-split-head">
@@ -358,14 +358,14 @@
 
 				<div class="rep-budget__foot">
 					<p class="z-text-sm z-muted">Расчёт: ставка × площадь, но&nbsp;не&nbsp;ниже минимальной стоимости заказа. ЦПР включает ведомости, расчёт и&nbsp;единое техническое задание. Замер и&nbsp;инженерные проекты оплачиваются отдельно. Срок указан без&nbsp;времени на&nbsp;согласования.</p>
-					<!-- скачивает файл прайса; ссылку на файл поставят программисты -->
+					<!-- скачивает файл прайса; href — заглушка, поставить ссылку на файл -->
 					<a href="#" class="z-link z-text-md" download data-demo>Скачать полный прайс и&nbsp;состав услуг</a>
 				</div>
 			</form>
 		</div>
 	</section>
 
-	<!-- ===================== 50%: зачёт стоимости, как в plans Студии (z-credit) ===================== -->
+	<!-- ===================== 50%: зачёт стоимости (z-credit) ===================== -->
 	<section data-section="offset" class="z-section rep-offset">
 		<div class="container z-grid">
 			<div class="z-credit">
@@ -378,7 +378,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ПЛАШКА: дизайн-проект (z-plaque, как в Центре) ===================== -->
+	<!-- ===================== ПЛАШКА: дизайн-проект (z-plaque) ===================== -->
 	<section data-section="design-plaque" class="z-section z-section--pt0">
 		<div class="container">
 			<div class="z-plaque">
@@ -393,7 +393,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== КАК СТОИМОСТЬ СТАНОВИТСЯ СОГЛАСОВАННОЙ: как visit Центра (z-journey) ===================== -->
+	<!-- ===================== КАК СТОИМОСТЬ СТАНОВИТСЯ СОГЛАСОВАННОЙ (z-journey) ===================== -->
 	<section data-section="cost" class="z-section z-section--pt0 rep-cost">
 		<div class="container z-grid">
 			<div class="z-split-head">
@@ -420,7 +420,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== АУКЦИОН: contractor главной (z-auction), свой только текст над картинкой; карточки — демо как на главной ===================== -->
+	<!-- ===================== АУКЦИОН (z-auction): карточки компаний — демо ===================== -->
 	<section data-section="contractor" class="z-section rep-section--loose z-auction" id="rep-contractor">
 		<div class="container z-grid">
 			<div class="z-split-head">
@@ -536,7 +536,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ПЛАТИТЕ ЗА ПРИНЯТОЕ: roles «О ZETTA HOME» (z-roles) ===================== -->
+	<!-- ===================== ПЛАТИТЕ ЗА ПРИНЯТОЕ (z-roles) ===================== -->
 	<section data-section="pay" class="z-section z-section--pt0 z-roles rep-pay" id="rep-pay">
 		<div class="container z-grid">
 			<div class="z-roles__head">
@@ -589,7 +589,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ДОГОВОР: why «О ZETTA HOME» — видео слева (z-story__media), текст справа (z-story__content) ===================== -->
+	<!-- ===================== ДОГОВОР: видео слева (z-story__media), текст справа (z-story__content) ===================== -->
 	<section data-section="contract" class="z-section z-section--pt0 z-story rep-contract">
 		<div class="container z-grid">
 			<div class="z-story__media">
@@ -611,7 +611,7 @@
 					<h2 class="z-h2">Договор защищает на&nbsp;каждом этапе</h2>
 				</div>
 				<p class="z-text-md z-muted">До&nbsp;начала ремонта закрепляем задание, смету и&nbsp;порядок работы. Договор задаёт правила для&nbsp;исполнителя и&nbsp;клиента.</p>
-				<!-- пункты — shared z-points -->
+				<!-- пункты — z-points из shared -->
 				<ul class="z-points">
 					<li class="z-points__item">
 						<span class="z-points__title">Что&nbsp;и&nbsp;за&nbsp;сколько делаем</span>
@@ -630,7 +630,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ЛИЧНЫЙ КАБИНЕТ: z-choice (start главной), слева мокап телефона — экран по выбранному пункту ===================== -->
+	<!-- ===================== ЛИЧНЫЙ КАБИНЕТ (z-choice): слева мокап телефона — экран по выбранному пункту ===================== -->
 	<section data-section="cabinet" class="z-section z-section--pt0 z-choice rep-cab">
 		<div class="container z-grid">
 			<div class="z-split-head">
@@ -807,7 +807,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ДОП. УСЛУГИ: terms Студии (z-terms, z-prices), серая ===================== -->
+	<!-- ===================== ДОП. УСЛУГИ (z-terms, z-prices) ===================== -->
 	<section data-section="services" class="z-section z-section--gray rep-services">
 		<div class="container z-grid">
 			<div class="z-terms__head">
@@ -827,7 +827,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== СРАВНЕНИЕ: таблица repair главной (z-vs), данные как на главной; свой только текст над ней ===================== -->
+	<!-- ===================== СРАВНЕНИЕ: таблица (z-vs), данные те же, что на главной ===================== -->
 	<section data-section="compare" class="z-section rep-compare">
 		<div class="container z-grid">
 			<div class="z-split-head">
@@ -913,7 +913,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== FAQ: как в Студии (shared z-faq) ===================== -->
+	<!-- ===================== FAQ (z-faq) ===================== -->
 	<section data-section="faq" class="z-section z-section--pt0 z-faq z-faq--v2">
 		<div class="container z-grid">
 			<div class="z-faq__intro">
@@ -931,7 +931,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ФИНАЛ: форма записи, как в Студии (z-form); тексты — из прототипа ===================== -->
+	<!-- ===================== ФОРМА ЗАПИСИ (z-form) ===================== -->
 	<section data-section="final" class="z-section z-section--gray z-form" id="rep-final">
 		<div class="container z-grid">
 			<div class="z-form__intro">
@@ -944,7 +944,7 @@
 					<p class="z-text-md z-muted">Есть свой дизайн-проект? Загрузите его заранее&nbsp;— изучим и&nbsp;подготовим предварительный расчёт до&nbsp;встречи.</p>
 					<a href="../center/" class="z-btn z-btn--secondary">Подробнее об&nbsp;Интерьерном центре</a>
 				</div>
-				<!-- адрес и кнопки — как в блоке start Центра интерьерных решений -->
+				<!-- адрес и кнопки -->
 				<div class="rep-final__place">
 					<div class="rep-final__addr">
 						<p class="z-text-md">Москва, Аминьевское шоссе,&nbsp;6</p>
@@ -958,7 +958,7 @@
 			</div>
 
 			<!-- форма — демо: проверка полей, маска телефона, файлы и экран «Заявка отправлена» только показывают состояния (shared/js/z-form.js);
-			     рабочую отправку настроят программисты -->
+			     отправку на сервер нужно подключить на сайте -->
 			<div class="z-form__card" data-z-form-card>
 				<form class="z-form__fields" action="#" novalidate data-z-form>
 					<div class="z-form__head z-field--wide">

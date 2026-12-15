@@ -9,7 +9,7 @@
 	gap: 8px;
 	align-items: center;
 }
-/* Если пара не помещается, переносим кнопку целиком; текст в кнопке не переносится (v40) — подписи короткие. */
+/* Если пара не помещается, переносим кнопку целиком; текст в кнопке не переносится — подписи короткие. */
 .z-btns > .z-btn {
 	flex: 0 0 max-content;
 	max-width: 100%;
@@ -97,7 +97,7 @@ a.z-btn:active, button.z-btn:active { scale: .97; }
 	box-shadow: var(--z-shadow-soft);
 }
 .z-seg__item input:focus-visible + span { outline: 2px solid var(--z-accent); outline-offset: 1px; }
-/* белая плашка переезжает к выбранному пункту (2–4 пункта). Без :has() — прежняя смена фона у пункта */
+/* белая плашка переезжает к выбранному пункту (2–4 пункта). Без поддержки :has() просто меняется фон пункта */
 @supports selector(:has(*)) {
 	.z-seg { --z-seg-n: 2; --z-seg-i: 0; position: relative; isolation: isolate; }
 	.z-seg:has(> label:nth-of-type(3)) { --z-seg-n: 3; }
@@ -121,7 +121,7 @@ a.z-btn:active, button.z-btn:active { scale: .97; }
 		transition: transform var(--z-dur-panel) var(--z-ease-drawer);
 	}
 	.z-seg__item span { transition: color var(--z-dur-panel) var(--z-ease-drawer); }
-	/* без отклика на нажатие — решение пользователя (2026-12-07) */
+	/* без отклика на нажатие */
 	.z-seg__item input:checked + span { background: none; box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -269,7 +269,7 @@ input:checked + .z-radio__mark {
 	background-image: url(icons/check.svg);
 }
 input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outline-offset: 2px; }
-/* Избранное (v12): тёмное полупрозрачное сердце с белой обводкой, без подложки (слои: заливка — фон, красная — .z-fav__fill, обводка — ::after).
+/* Избранное: тёмное полупрозрачное сердце с белой обводкой, без подложки (слои: заливка — фон, красная — .z-fav__fill, обводка — ::after).
    Зона нажатия — квадрат 60×60 в самом углу карточки; сердце в нём — центром в 34 px от верха и правого края */
 .z-fav {
 	--z-fav-h: 34px;
@@ -401,7 +401,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
 	transition: transform var(--z-dur-panel) var(--z-ease-drawer);
 }
-/* треугольник в самой иконке уже смещён вправо (x 4–19 из 20) — доп. сдвиг не нужен */
+/* иконка play уже отцентрована внутри SVG, отступ не нужен */
 .z-video-pill__icon img { margin-left: 0; }
 @media (hover: hover) and (pointer: fine) {
 	.z-video-pill:hover { background: rgba(22, 24, 28, .58); }
@@ -673,10 +673,8 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 @media (prefers-reduced-motion: reduce) {
 	.z-video.is-returning { animation: none; }
 }
-/* снизу обычный отступ: дальше глава «03 Ремонт» на сером фоне со своим верхним отступом
-   (как плашка «Дизайн и вдохновение» перед серой «Подборкой») */
 
-/* ---------- Серые главы: 03 — метка и калькулятор (секция «Одинаковая задача…» — белая), 04 — «Управление» целиком ---------- */
+/* ---------- Глава на сером фоне ---------- */
 .z-chapter--gray {
 	padding-top: var(--z-section);
 	background: var(--z-bg-gray);
@@ -689,7 +687,7 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 }
 
 /* =========================================================================
-   v2 (2026-12-06): вынесено из главной для страницы Центра — хиро, шаги, путь визита, галерея
+   ОБЩИЕ СЕКЦИИ: хиро, шаги, путь визита, галерея
    ========================================================================= */
 
 /* ---------- Хиро: заголовок слева, текст и кнопки справа, ниже фото во всю ширину контейнера ----------
@@ -785,9 +783,9 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	font-size: 14px;
 	line-height: 16px;
 	font-weight: 500;
-	color: rgba(2, 18, 45, .72); /* text&icon/neutral/medium, плотнее — читается поверх фото */
+	color: rgba(2, 18, 45, .72); /* плотнее, чем --z-text-medium, чтобы читалось поверх фото */
 }
-/* иконка без встроенной прозрачности (у arrow-circle-down.svg opacity .6 — при наведении акцент выглядел бледным) */
+/* иконка без встроенной прозрачности — при наведении цвет акцента не бледнеет */
 .z-hero-card__icon {
 	position: absolute;
 	top: 18px;
@@ -1092,7 +1090,7 @@ a.z-steps__title {
 	.z-gallery__item.z-gallery__item--more { display: none; }
 }
 
-/* ---------- Заглушка фото (v3): место под фото, которое пришлёт клиент ---------- */
+/* ---------- Заглушка фото: место под будущее фото ---------- */
 
 .z-ph {
 	display: flex;
@@ -1112,7 +1110,7 @@ a.z-steps__title {
 	color: var(--z-text-medium);
 }
 
-/* ---------- Выбор ситуации (v3, «С чего начнём?» главной; js/z-choice.js, data-z-choice) ----------
+/* ---------- Выбор ситуации («С чего начнём?» главной; js/z-choice.js, data-z-choice) ----------
    Карточки-табы: открыта всегда одна. data-z-choice-animate — плавная смена высоты (FLIP) и каскад контента.
    Раскладка: шапка слева (4 колонки), карточки 2×2 справа; z-choice--wide — шапка сверху, карточки в ряд на всю ширину. */
 
@@ -1253,7 +1251,7 @@ a.z-steps__title {
 }
 
 /* =========================================================================
-   КАРТОЧКА-ССЫЛКА z-category: фото, заголовок, текст; кликабельна целиком (из «Мебель и материалы» главной, v13)
+   КАРТОЧКА-ССЫЛКА z-category: фото, заголовок, текст; кликабельна целиком
    Высоту фото задаёт страница: .z-category__media { height } (по умолчанию 400px)
    ========================================================================= */
 
@@ -1293,7 +1291,7 @@ a.z-steps__title {
 .z-category:active .z-category__media { scale: .99; }
 
 /* =========================================================================
-   ВИДЕО-ОБРАЩЕНИЕ z-speaker (на базе z-video): вертикальное видео 4:5, на нём только кнопка «Смотреть», имя и роль — под видео (z-story__caption) (из «О компании» главной, v13)
+   ВИДЕО-ОБРАЩЕНИЕ z-speaker (на базе z-video): вертикальное видео 4:5, на нём только кнопка «Смотреть», имя и роль — под видео (z-story__caption)
    и ФАКТ-ЦИФРА z-fact: крупное число и подпись рядом («25+»)
    ========================================================================= */
 
@@ -1378,7 +1376,7 @@ a.z-steps__title {
 }
 
 /* =========================================================================
-   ФОРМА ЗАПИСИ z-form: слева текст и фото (липнет), справа карточка с полями; демо, ничего не отправляет (из Центра, v13)
+   ФОРМА ЗАПИСИ z-form: слева текст и фото (липнет), справа карточка с полями; демо, ничего не отправляет
    Поведение — js/z-form.js
    ========================================================================= */
 
@@ -1392,7 +1390,7 @@ a.z-steps__title {
 	align-items: flex-start;
 	gap: 40px;
 }
-/* надзаголовок + заголовок (.z-heading) → следующий блок: 24, как у остальных заголовков секций */
+/* от заголовка (.z-heading) до следующего блока — 24 px */
 .z-form__intro > .z-heading + * { margin-top: -16px; }
 /* абзацы со своими заголовками: «Почему по записи?», «Подготовимся к нашей встрече» */
 .z-form__block {
@@ -1401,7 +1399,7 @@ a.z-steps__title {
 	align-items: flex-start;
 	gap: 12px;
 }
-.z-form__block > .z-btn { margin-top: 12px; } /* 12 + gap 12 = 24 от текста до кнопки на всех страницах */
+.z-form__block > .z-btn { margin-top: 12px; } /* 12 + gap 12 = 24 px от текста до кнопки */
 .z-form__card {
 	grid-column: 7 / span 6;
 	padding: 40px;
@@ -1415,7 +1413,7 @@ a.z-steps__title {
 }
 .z-form__fields[hidden] { display: none; }
 
-/* ошибка поля (демо-проверка в center.js) */
+/* ошибка поля (проверка в js/z-form.js) */
 .z-field__error {
 	display: none;
 	font-size: 12px;
@@ -1489,7 +1487,7 @@ a.z-steps__title {
 }
 
 
-/* избранное в форме (v34): зона со сплошной обводкой, по центру кнопка — «Выбрать идеи» (избранное пустое) или «Выбрать из избранного»;
+/* избранное в форме: зона со сплошной обводкой, по центру кнопка — «Выбрать идеи» (избранное пустое) или «Выбрать из избранного»;
    выбранные в панели z-pick идеи — мини-карточками, под ними «Изменить выбор». Состояния рисует js/z-form.js */
 .z-form-fav {
 	container-type: inline-size;
@@ -1652,7 +1650,7 @@ a.z-steps__title {
 	resize: vertical;
 }
 
-/* загрузка проекта: зона на всю ширину — клик или перетаскивание (center.js ставит .is-drag и имена файлов) */
+/* загрузка проекта: зона на всю ширину — клик или перетаскивание (js/z-form.js ставит .is-drag и имена файлов) */
 .z-upload {
 	display: flex;
 	flex-direction: column;
@@ -1842,12 +1840,12 @@ a.z-steps__title {
 }
 
 /* =========================================================================
-   ПАНЕЛЬ ВЫБОРА ИДЕЙ z-pick (v34, к форме z-form): <dialog> справа на всю высоту, на телефоне — на весь экран.
+   ПАНЕЛЬ ВЫБОРА ИДЕЙ z-pick (к форме z-form): <dialog> справа на всю высоту, на телефоне — на весь экран.
    Карточки избранного в две колонки, внизу закреплены пять мест под выбранные, подсказка и кнопка. Поведение — js/z-form.js
    ========================================================================= */
 
 /* страница под открытой панелью не прокручивается. Полосу прокрутки не резервируем через scrollbar-gutter:
-   fixed-панель и затемнение до этой полосы не доходят — справа оставалась пустая щель. Вместо неё
+   fixed-панель и затемнение до этой полосы не доходят, справа остаётся пустая щель. Вместо этого
    z-form.js отдаёт ширину полосы в --z-sbw, и сдвиг вёрстки гасит отступ справа */
 html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 
@@ -1929,7 +1927,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	padding: 24px 32px 32px;
 	list-style: none;
 	overflow-y: auto;
-	scrollbar-width: thin; /* обычная полоса Windows (~17px) лишняя у правого края */
+	scrollbar-width: thin; /* тонкая полоса: обычная (~17px в Windows) слишком широкая */
 	overscroll-behavior: contain;
 }
 
@@ -2409,10 +2407,10 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 /* =========================================================================
-   v20 — блоки, вынесенные для страницы «Ремонт»
+   ОБЩИЕ БЛОКИ СТРАНИЦ: рассказ с видео, роли, аукцион, таблица, услуги, команда
    ========================================================================= */
 
-/* ---------- Пункты с заголовком и пояснением (z-points): «Ремонт» contract, Студия show (v42) ----------
+/* ---------- Пункты с заголовком и пояснением (z-points): «Ремонт» contract, Студия show ----------
    Список без маркеров: в пункте строка 16/500 и пояснение под ней; между пунктами по 12 px сверху и снизу. */
 .z-points {
 	align-self: stretch;
@@ -2562,7 +2560,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (hover: none), (pointer: coarse) {
 	.z-auction__roller { display: none; }
 }
-/* карточка ЦПР поверх фото — светлое стекло, как «мысли» в хиро главной */
+/* карточка ЦПР (цифровой паспорт ремонта) поверх фото — светлое стекло */
 .z-auction__passport {
 	--z-a: var(--z-text-strong);
 	position: absolute;
@@ -2874,7 +2872,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	font-weight: 600;
 }
 
-/* ---------- адаптив блоков v20 ---------- */
+/* ---------- адаптив общих блоков страниц ---------- */
 @media (max-width: 1023px) {
 	/* между видео и текстом воздуха вдвое больше обычного */
 	.z-story .z-grid { row-gap: calc(var(--z-stack) * 2); }
@@ -2994,7 +2992,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 /* =========================================================================
-   КАРТОЧКА ИНТЕРЬЕРА z-concept (v23, из главной): фото с «Избранным», палитра, название, подпись [, цена]
+   КАРТОЧКА ИНТЕРЬЕРА z-concept: фото с «Избранным», палитра, название, подпись [, цена]
    ========================================================================= */
 
 .z-concept {
@@ -3009,7 +3007,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 	overflow: hidden;
 	background: var(--z-media-bg);
-	will-change: transform;    /* постоянный слой: после «вздоха» и нажатия фото с сердцем не перерисовываются — без рывка в последнем кадре */
+	will-change: transform;    /* постоянный слой: после «вздоха» и нажатия фото с сердцем не перерисовываются — анимация заканчивается без рывка */
 	/* слой делает фото отдельным уровнем: поднимаем его над ссылкой карточки (её ::after, z-index 1), но клики по фото
 	   пропускаем к ссылке — ловит только кнопка «Избранное» */
 	z-index: 2;
@@ -3111,7 +3109,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-concept:not(:has(.z-fav:active)):active .z-concept__media { scale: .99; }
 
 /* =========================================================================
-   КАТАЛОГ ИНТЕРЬЕРОВ (v23): широкий контейнер, ряд-превью, сетка, разделы-кнопки,
+   КАТАЛОГ ИНТЕРЬЕРОВ: широкий контейнер, ряд-превью, сетка, разделы-кнопки,
    фильтры с выпадающими списками, две плашки внизу. Страницы: «Интерьеры» и три раздела.
    ========================================================================= */
 
@@ -3288,7 +3286,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	padding: 0 14px;
 	border-radius: 999px; corner-shape: round;
 	background: var(--z-surface-neutral);
-	font-size: 14px;   /* как чипы калькулятора бюджета главной */
+	font-size: 14px;
 	line-height: 16px;
 	font-weight: 400;
 	white-space: nowrap;
@@ -3498,7 +3496,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-range__field input::-webkit-outer-spin-button,
 .z-range__field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-/* полоса — как ползунок площади главной (z-slider): серая подложка, сплошная оранжевая заливка между ручками,
+/* полоса — как у ползунка площади z-slider: серая подложка, сплошная оранжевая заливка между ручками,
    ручки — белые планки 8×22 в 4 px от краёв заливки; зона захвата ручки — 32 px */
 .z-range__track {
 	position: relative;
@@ -3750,7 +3748,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	width: 66cqw;
 
 	aspect-ratio: 1530 / 1073;
-	/* точка зрения справа, как у книжки ЦПР на «Ремонте»: приоткрытый край уходит влево */
+	/* точка зрения справа: приоткрытый край уходит влево */
 	perspective: 240cqw;
 	perspective-origin: 250% 50%;
 	--z-art-r: calc(10px * var(--z-rk, 1));
@@ -3813,7 +3811,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	background: var(--z-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 70% no-repeat;
 }
 
-/* обложка — по эскизу клиента: логотип, заголовок, оранжевые диагонали, план квартиры */
+/* обложка: логотип, заголовок, оранжевые диагонали, план квартиры */
 .z-pass__cover {
 	overflow: hidden;
 	padding: 6cqw;
@@ -3875,7 +3873,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-pass__title {
 	position: relative;
 	margin-top: auto;
-	margin-bottom: 2.2cqw; /* ~10 px выше прежнего */
+	margin-bottom: 2.2cqw;
 	font-size: 5.6cqw;
 	line-height: .98;
 	letter-spacing: -.03em;
@@ -3975,13 +3973,13 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	width: 1.8cqw;
 	height: 1.8cqw;
 	margin: 0 .8cqw -.3cqw 0;
-	background: var(--z-success); /* как в ЛК главной */
+	background: var(--z-success);
 	-webkit-mask: url(icons/check-16.svg) center / contain no-repeat;
 	mask: url(icons/check-16.svg) center / contain no-repeat;
 }
 .z-lk__accept { background: var(--z-surface-secondary); color: var(--z-text-invert); }
 
-/* обложка только слегка приоткрывается — как книжка ЦПР на «Ремонте» */
+/* обложка только слегка приоткрывается */
 .is-live > .z-project-art .z-pass__cover { transform: rotateY(-7deg); box-shadow: 0 .8cqw 2.8cqw rgba(5, 30, 80, .22); }
 .is-live > .z-project-art .z-pass__cover::after { opacity: .03; }
 .is-live > .z-project-art .z-pass__sheet--1 { background: var(--z-surface-island); }
@@ -3996,7 +3994,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 /* =========================================================================
-   ЗОНЫ НАЖАТИЯ НА СЕНСОРНЫХ ЭКРАНАХ (v36): не меньше 44 px, вид не меняется.
+   ЗОНЫ НАЖАТИЯ НА СЕНСОРНЫХ ЭКРАНАХ: не меньше 44 px, вид не меняется.
    Мелкие кнопки получают невидимое поле вокруг (псевдоэлемент или поле с отрицательным отступом);
    у лент с прокруткой вбок (они обрезают по вертикали) — запас 4 px сверху и снизу.
    ========================================================================= */
@@ -4023,7 +4021,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-filters__reset::before { content: ''; position: absolute; inset: -4px; }
 	.z-filter--sort .z-filter__btn::before { inset: -6px 0; }   /* 32 → 44 */
 	/* крестики панелей: 40 → 44 */
-	.z-filter__close { width: 44px; height: 44px; margin: -2px; }   /* иконка-маска по центру — вид тот же */
+	.z-filter__close { width: 44px; height: 44px; margin: -2px; }   /* иконка-маска по центру — вид не меняется */
 	.z-pick__close { position: relative; }
 	.z-pick__close::after { content: ''; position: absolute; inset: -2px; }
 	/* крестик мини-карточки идеи в форме: 32 → 44 */
@@ -4031,7 +4029,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-form-fav__remove::after { content: ''; position: absolute; inset: -6px; }
 }
 
-/* Ховер-увеличение фото и иконок — не для тех, кто просит меньше движения (v38) */
+/* Ховер-увеличение фото и иконок — не для тех, кто просит меньше движения */
 @media (prefers-reduced-motion: reduce) {
 	.z-video-pill:hover .z-video-pill__icon,
 	.z-gallery__item:hover img,

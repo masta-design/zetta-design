@@ -3,7 +3,7 @@
 	'use strict';
 	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-	/* Видео с заставкой (v2): пока не нажали play — беззвучная петля; по клику — полное видео со звуком и управлением.
+	/* Видео с заставкой: пока не нажали play — беззвучная петля; по клику — полное видео со звуком и управлением.
 	   Возврат к петле: когда видео досмотрели до конца или оно стоит на паузе 10 с без действий пользователя. */
 	document.querySelectorAll('[data-z-video]').forEach(function (btn) {
 		var teaser = btn.querySelector('video');

@@ -94,7 +94,7 @@ window.Z_REVEAL = {
 		paint();
 	});
 
-	/* Макет личного кабинета (v2): вкладки «Ход проекта / Документы / Заказы» */
+	/* Макет личного кабинета: вкладки «Ход проекта / Документы / Заказы» */
 	document.querySelectorAll('[data-home-lk]').forEach(function (lk) {
 		var tabs = Array.prototype.slice.call(lk.querySelectorAll('[role="tab"]'));
 		var box = lk.querySelector('.home-lk__panels');
@@ -160,7 +160,7 @@ window.Z_REVEAL = {
 			name: product.querySelector('[data-field="name"]')
 		};
 		var spots = Array.prototype.slice.call(scene.querySelectorAll('.home-hotspot'));
-		// v2: товары в списке под фото — кнопки с тем же data-key, что у точек
+		// товары в списке под фото — кнопки с тем же data-key, что у точек
 		var items = Array.prototype.slice.call(section.querySelectorAll('.home-picks__list .home-mini[data-key]'));
 		var animate = scene.hasAttribute('data-home-picks-animate') && !reduceMotion && !!Element.prototype.animate;
 		var animTargets = [product.querySelector('.home-picks__product-img'), fields.price, fields.name].filter(Boolean);
@@ -176,7 +176,7 @@ window.Z_REVEAL = {
 				setTimeout(function () { scene.classList.remove('is-hinting'); }, 3000);
 			}, { threshold: .5 });
 			hio.observe(scene);
-			scene.addEventListener('click', function () { scene.classList.remove('is-hinting'); }); // уже нашли — не мешаем
+			scene.addEventListener('click', function () { scene.classList.remove('is-hinting'); }); // пользователь уже нажал на точку — подсказка не нужна
 		}
 
 		function fill(spot) {
@@ -244,7 +244,7 @@ window.Z_REVEAL = {
 		}
 
 		spots.forEach(function (spot, i) {
-			if (!spot.dataset.key) spot.dataset.key = 'spot-' + i; // v1: без ключей — работают только точки
+			if (!spot.dataset.key) spot.dataset.key = 'spot-' + i; // точка без data-key: даём ключ, чтобы она работала и без пары в списке
 			spot.addEventListener('click', function () { select(spot.dataset.key, 'spot'); });
 		});
 		items.forEach(function (it) {

@@ -4,7 +4,7 @@
 	var EASE = 'cubic-bezier(.32, .72, 0, 1)';
 	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-	/* FAQ (v2): плавное раскрытие, каждый вопрос открывается и закрывается сам по себе.
+	/* FAQ: плавное раскрытие, каждый вопрос открывается и закрывается сам по себе.
 	   Анимируется высота всей карточки (от высоты вопроса до полной) — без скачка в конце. */
 	document.querySelectorAll('[data-z-faq]').forEach(function (list) {
 		var items = Array.prototype.slice.call(list.querySelectorAll('details'));

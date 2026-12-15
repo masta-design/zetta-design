@@ -6,7 +6,7 @@
 <title>ZETTA HOME — главная, версия 2 (в работе)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
+<!-- На сайте Inter подключён в весах 400;500;700 — для новых страниц нужен ещё 600 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- preview-only -->
 <!-- эмулирует базу шаблона fresh-house (.container, шрифт, сброс); на сайт не переносится -->
@@ -48,7 +48,7 @@
 			</div>
 
 			<div class="z-hero__media home-hero__media" data-home-parallax>
-				<!-- фото хиро: десктоп и планшет — hero-new-desktop (2800×1182, ≈21:9), телефон (до 767px) — hero-new-mobile (1:1) -->
+				<!-- фото хиро: десктоп и планшет — hero-new-desktop (2800×1182), телефон (до 767px) — hero-new-mobile (1:1) -->
 				<picture>
 					<source media="(max-width: 767px)" srcset="images/hero-new-mobile.jpg?v=2" width="1000" height="1000">
 					<img class="z-hero__img home-hero__img" src="images/hero-new-desktop.jpg?v=2" alt="Девушка с планшетом на диване в светлой гостиной с кухней" width="2800" height="1182" fetchpriority="high">
@@ -419,9 +419,9 @@
 				</div>
 				<p class="z-split-head__text z-text-md z-muted">Выбирайте отдельную категорию или&nbsp;собирайте весь интерьер в&nbsp;одной логике.</p>
 			</div>
-			<!-- v2: обёртка — на десктопе display:contents, на мобильном карусель -->
+			<!-- обёртка — на десктопе display:contents, на мобильном карусель -->
 			<div class="home-furnish__list">
-			<!-- фото кухни — временное (интерьер «Шалфей и терракота»), заменить на furnish-kitchen.jpg -->
+			<!-- фото кухни временное — заменить -->
 			<a href="#" class="z-category home-furnish__item home-furnish__item--kitchen" data-demo>
 				<span class="z-category__media"><img src="images/idea-sage.jpg" alt="" width="960" height="716" loading="lazy"></span>
 				<span class="z-category__title z-h3">Кухни</span>
@@ -451,7 +451,7 @@
 		</div>
 	</section>
 
-	<!-- плашка после разделов — отдельной секцией, как «Нужны изменения под вашу планировку?» -->
+	<!-- плашка после разделов — отдельной секцией -->
 	<section data-section="furnish-plaque" class="z-section z-section--pt0 home-furnish-plaque">
 		<div class="container">
 			<div class="z-plaque">
@@ -484,7 +484,7 @@
 				</div>
 			</div>
 
-			<!-- v2: галерея — единая мозаика (на мобильном лента со снапом). Клик по фото — лайтбокс Fancybox (shared/js/z-gallery.js) -->
+			<!-- галерея — единая мозаика (на мобильном лента со снапом). Клик по фото — лайтбокс Fancybox (shared/js/z-gallery.js) -->
 			<div class="z-gallery" data-z-gallery="images/center-main.jpg | Шоурум Центра интерьерных решений: диваны и журнальные столики; images/center-1.jpg | Зона кухни и столовой в Центре; images/center-2.jpg | Стенд с образцами отделочных материалов; images/center-3.jpg | Образцы стеновых панелей; images/center-4.jpg | Стенд с образцами напольных покрытий; images/center-5.jpg | Обеденная группа и витрины в Центре; images/center-6.jpg | Кухня с островом в Центре; images/center-7.jpg | Гостиная и столовая зона в Центре; images/center-8.jpg | Зона гостиной с подвесной тумбой в Центре; images/center-9.jpg | Угловая кухня со стеклянными фасадами в Центре" data-total="10">
 				<div class="z-gallery__track">
 					<button type="button" class="z-gallery__item z-gallery__item--main" aria-label="Открыть фото 1 из 10" data-z-gallery-index="0"><img src="images/center-main.jpg" alt="Шоурум Центра интерьерных решений: диваны и журнальные столики" width="1280" height="960" loading="lazy"></button>
@@ -505,7 +505,7 @@
 				<span class="z-gallery__counter" aria-hidden="true"><span data-z-gallery-current>1</span> / 10</span>
 			</div>
 
-			<!-- v2: путь визита — До визита → В Центре → После визита -->
+			<!-- путь визита — До визита → В Центре → После визита -->
 			<div class="z-journey__step z-journey__step--1">
 				<p class="z-eyebrow z-journey__stage">До&nbsp;визита</p>
 				<h3 class="z-h3">Соберите подборку сами</h3>
@@ -530,7 +530,7 @@
 		</div>
 	</section>
 
-	<!-- запись в Центр: сквозная плашка с адресом (карта — на отдельной странице Центра) -->
+	<!-- запись в Центр: плашка с адресом -->
 	<section data-section="visit" class="z-section z-section--pt0 home-visit-plaque" id="home-visit">
 		<div class="container">
 			<div class="z-plaque">
@@ -564,7 +564,7 @@
 			</div>
 		</div>
 
-	<!-- ===================== БЮДЖЕТ (калькулятор, только верстка) ===================== -->
+	<!-- ===================== БЮДЖЕТ (калькулятор: суммы статичные, расчёт — на бэкенде) ===================== -->
 	<section data-section="budget" class="z-section z-section--pt0 home-budget" id="home-budget">
 		<div class="container z-grid">
 			<div class="z-split-head">
@@ -575,7 +575,7 @@
 				<p class="z-split-head__text z-text-md z-muted">Укажите площадь и&nbsp;количество комнат. Сравните три ценовых сегмента и&nbsp;состав расходов.</p>
 			</div>
 
-			<!-- калькулятор: два белых острова — параметры (ползунок, чипы) и результат; макет Figma 3295:226 -->
+			<!-- калькулятор: два белых острова — параметры (ползунок, чипы) и результат -->
 			<form class="home-calc home-calc--chips home-calc--ink z-chips" onsubmit="return false">
 				<div class="home-calc__params">
 					<!-- площадь: подпись и значение (можно ввести вручную) над широким ползунком; связаны в home.js -->
@@ -650,7 +650,7 @@
 			</div>
 
 			<!-- фото до/после покраски (2800×1200): курсор работает как валик — под ним проявляется покрашенная стена (shared/js/z-paint.js, data-z-paint).
-			     На телефоне стена прокрашивается сама, когда блок появляется на экране. Поверх — блок ЦПР -->
+			     На телефоне стена прокрашивается сама, когда блок появляется на экране. Поверх — карточка-ссылка на цифровой паспорт ремонта (ЦПР) -->
 			<div class="z-auction__media" data-z-paint data-after="../shared/media/paint-after.jpg">
 				<img class="z-auction__img" src="../shared/media/paint-before.jpg" alt="Маляр красит стену в шалфейный цвет в светлой квартире на этапе чистовой отделки" width="2800" height="1200" loading="lazy">
 				<canvas class="z-auction__paint" aria-hidden="true"></canvas>
@@ -662,7 +662,7 @@
 				</a>
 			</div>
 
-			<!-- пример аукциона: заголовок H3, подпись и карточки компаний -->
+			<!-- пример аукциона: заголовок, подпись и карточки компаний -->
 			<div class="z-auction__offers">
 				<div class="z-auction__offers-head">
 					<h3 class="z-h3">Пример механики аукциона в&nbsp;личном кабинете</h3>
@@ -743,7 +743,7 @@
 	<!-- ===================== РЕМОНТ И ИСПОЛНИТЕЛИ ===================== -->
 	<section data-section="repair" class="z-section home-repair home-repair--v2" id="home-repair">
 		<div class="container z-grid">
-			<!-- v2: шапка без фото — заголовок слева, текст справа -->
+			<!-- шапка: заголовок слева, текст справа -->
 			<div class="z-split-head">
 				<div class="z-heading">
 					<p class="z-eyebrow">Ремонт и&nbsp;исполнители</p>
@@ -752,7 +752,7 @@
 				<p class="z-split-head__text z-text-md z-muted">Подбираем технологию ремонта по&nbsp;вашему брифу и&nbsp;выбранным материалам. На&nbsp;основе планировки или&nbsp;замера готовим цифровой паспорт ремонта&nbsp;— единое задание, по&nbsp;которому подрядчики рассчитывают стоимость и&nbsp;выполняют работы.</p>
 			</div>
 
-			<!-- v2: сравнение — колонка «С ZETTA HOME» единой белой панелью -->
+			<!-- сравнение — колонка «С ZETTA HOME» единой белой панелью -->
 			<div class="z-vs" role="table" aria-label="Обычно или с ZETTA HOME">
 				<div class="z-vs__row z-vs__row--head" role="row">
 					<span class="z-vs__label" role="columnheader"><span class="z-visually-hidden">Критерий</span></span>
@@ -825,7 +825,7 @@
 					</div>
 				</div>
 				<figure class="z-showcase__media">
-					<!-- Демо интерфейса ЛК: вкладки переключаются (home.js, data-home-lk), кнопки внутри — иллюстрация -->
+					<!-- Пример личного кабинета: вкладки переключаются (home.js, data-home-lk), кнопки внутри не работают -->
 					<div class="home-lk home-window" data-demo data-home-lk>
 						<div class="home-lk__head">
 							<span class="z-h3">Моя квартира</span>
@@ -848,7 +848,7 @@
 								<div class="home-lk__message">
 									<p class="home-lk__title">Подготовка стен завершена</p>
 									<p class="z-text-sm z-muted">Подрядчик загрузил фотографии этапа. Посмотрите результат перед&nbsp;приёмкой.</p>
-									<!-- TODO: заменить на реальные фото этапа -->
+									<!-- фото-заглушки: заменить реальными фото этапа -->
 									<div class="home-lk__photos">
 										<span class="home-lk__photo"><img src="images/repair-workers.webp" alt="" width="960" height="640" loading="lazy" style="object-position: 20% 40%"></span>
 										<span class="home-lk__photo"><img src="images/repair-workers.webp" alt="" width="960" height="640" loading="lazy" style="object-position: 55% 60%"></span>
@@ -889,10 +889,10 @@
 	<!-- ===================== О КОМПАНИИ ===================== -->
 	<section data-section="about" class="z-section home-about home-about--v2">
 		<div class="container z-grid">
-			<!-- v2: «лицо + рассказ» — видео руководителя слева (1–5), весь текст одной колонкой справа (7–12) -->
+			<!-- видео руководителя слева (колонки 1–5), текст справа (7–12) -->
 			<div class="z-story__media home-about2__media">
 				<button type="button" class="z-video z-speaker" aria-label="Смотреть видео: обращение руководителя ZETTA HOME" data-z-video="video/about-address.mp4">
-					<!-- заставка: то же видео (9,6 с) без звука, по кругу, под полупрозрачным чёрным; по клику — со звуком, в конце — обратно к заставке (home.js) -->
+					<!-- заставка: то же видео (9,6 с) без звука, по кругу, под полупрозрачным чёрным; по клику — со звуком, в конце — обратно к заставке (shared/js/z-video.js) -->
 					<video class="z-video__img z-speaker__img" src="video/about-address-loop.mp4" poster="video/about-address-poster.jpg" width="720" height="1280" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
 					<span class="z-speaker__overlay">
 						<span class="z-video-pill z-speaker__pill"><span class="z-video-pill__icon"><img src="icons/play-20.svg" alt="" width="20" height="20" loading="lazy"></span>Смотреть обращение</span>
@@ -948,7 +948,6 @@
 				</div>
 			</div>
 			<div class="z-faq__list z-faq__list--v2" data-z-faq>
-				<!-- TODO: тексты ответов -->
 				<details class="z-faq__item" open><summary>Обязательно заказывать весь проект?</summary><div class="z-faq__answer">Можно начать с&nbsp;отдельной задачи: дизайна, ремонта, кухни, мебели или&nbsp;материалов. Если&nbsp;позже понадобится продолжение, уже принятые решения станут основой следующего этапа.</div></details>
 				<details class="z-faq__item"><summary>Можно прийти со&nbsp;своим дизайн-проектом?</summary><div class="z-faq__answer">Да. Подберём мебель и&nbsp;отделочные материалы под&nbsp;ваш дизайн-проект и&nbsp;подготовим исходные данные для&nbsp;реализации.</div></details>
 				<details class="z-faq__item"><summary>Интерьер из&nbsp;каталога&nbsp;— готовый дизайн-проект?</summary><div class="z-faq__answer">Это&nbsp;визуальное направление. Для&nbsp;реализации потребуется адаптация к&nbsp;планировке и&nbsp;техническим данным квартиры. Состав и&nbsp;стоимость такой работы обсуждаются отдельно.</div></details>
@@ -979,7 +978,7 @@
 			</div>
 
 			<!-- форма — демо: проверка полей, маска телефона, файлы и экран «Заявка отправлена» только показывают состояния (shared/js/z-form.js);
-			     рабочую отправку настроят программисты -->
+			     отправку на сервер нужно подключить на сайте -->
 			<div class="z-form__card" data-z-form-card>
 				<form class="z-form__fields" action="#" novalidate data-z-form>
 					<div class="z-form__head z-field--wide">

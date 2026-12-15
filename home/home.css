@@ -221,7 +221,7 @@
 .home-furnish__item--4 { grid-column: 7 / span 6; grid-row: 3; }
 
 /* =========================================================================
-   БЮДЖЕТ — калькулятор (только верстка)
+   БЮДЖЕТ — калькулятор (без расчёта: суммы в разметке статичные)
    ========================================================================= */
 
 .home-calc {
@@ -337,7 +337,7 @@
 	padding-bottom: 16px;
 }
 .home-lk__head .z-h3 { flex: 1 1 0; min-width: 0; }
-.home-lk__badge { flex: none; } /* вид — .z-chip */
+.home-lk__badge { flex: none; } /* внешний вид — .z-chip */
 .home-lk__tabs {
 	display: flex;
 	border-bottom: 1px solid var(--z-border-weak);
@@ -462,7 +462,7 @@
 
 }
 
-/* ---------- Хиро: постановка появления при загрузке (CSS, один раз за загрузку; темп ×0.7) ----------
+/* ---------- Хиро: появление при загрузке (CSS, один раз за загрузку) ----------
    fill-mode: backwards — до старта элемент скрыт, после окончания стили снимаются (без filter/transform).
    Заголовок, текст и фото — в shared (.z-hero--intro), здесь — «мысли» и CTA. */
 
@@ -559,7 +559,7 @@
 	.home-hero__bottom { flex-direction: column; align-items: stretch; }
 }
 
-/* пульс текущего этапа в демо ЛК (.home-lk__pulse) */
+/* пульс текущего этапа в примере личного кабинета (.home-lk__pulse) */
 @keyframes home-pin-pulse {
 	0%   { transform: scale(.4); opacity: 1; }
 	100% { transform: scale(1.4); opacity: 0; }
@@ -601,13 +601,12 @@
 }
 .home-picks__list .home-mini:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 
-/* Таблица «Обычно / ZETTA HOME» — shared z-vs; раскладка ЛК «текст + демо» — shared z-showcase (v20) */
 
-/* больше воздуха в списке преимуществ под заголовком */
+/* список преимуществ под заголовком */
 .home-manage--v2 .home-features { gap: 28px; }
 .home-manage--v2 .home-features li { gap: 6px; }
 
-/* иконки пунктов (Figma: Calendar / FolderOpen / CloudCheck) — маской, цвет из CSS */
+/* иконки пунктов — маской, цвет из CSS */
 .home-features .home-features__item {
 	display: grid;
 	grid-template-columns: 24px minmax(0, 1fr);
@@ -661,7 +660,7 @@
 	flex-wrap: wrap;
 	gap: 6px;
 }
-.home-lk__check { flex: none; color: var(--z-success); } /* text&icon/success */
+.home-lk__check { flex: none; color: var(--z-success); }
 .home-lk__pulse {
 	position: relative;
 	flex: none;
@@ -730,12 +729,11 @@
 	background: var(--z-bg-gray);
 }
 .home-lk__thumb img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-.home-lk__status { flex: none; } /* вид — .z-chip */
+.home-lk__status { flex: none; } /* внешний вид — .z-chip */
 
 /* ---------- О компании: «лицо + рассказ» ---------- */
 
-/* больше воздуха на стыке с тёмной секцией ЛК: снизу у «Ремонта», сверху у «О компании» */
-.home-repair--v2 { padding-bottom: var(--z-section); } /* дальше серая глава «04 Управление» со своим верхним отступом */
+.home-repair--v2 { padding-bottom: var(--z-section); } /* следующая глава на сером фоне, у неё свой верхний отступ */
 
 .home-about2__media { grid-column: 1 / span 5; }
 
@@ -748,8 +746,7 @@
 /* ---------- Категории: заголовок + призыв в первом ряду, «Кухни» и «Мебель» 50/50, ниже три карточки ---------- */
 
 .home-furnish--v2 .z-grid { row-gap: 48px; }
-/* отступ до плашки — обычный отступ секции, как у «Дизайн и вдохновение» перед своей плашкой */
-/* шапка как в других секциях: заголовок слева, текст справа (home-split-head); свой нижний отступ не нужен — его даёт row-gap */
+/* шапка: заголовок слева, текст справа (z-split-head); свой нижний отступ не нужен — его даёт row-gap */
 .home-furnish__intro {
 	grid-column: 1 / -1;
 	grid-row: 1;
@@ -806,7 +803,7 @@
 	.home-furnish--v2 .home-furnish__list .home-furnish__item--1 .z-category__media { height: 240px; }
 }
 
-/* ---------- «Как это работает»: вместо круглой play — стеклянная пилюля «Как работает система» по центру превью ---------- */
+/* ---------- «Как это работает»: стеклянная пилюля «Как работает система» по центру превью ---------- */
 .home-how__pill {
 	position: absolute;
 	z-index: 1;
@@ -855,18 +852,18 @@
 @media (max-width: 1023px) {
 	.home-how .home-how__heading,
 	.home-how__lead { grid-column: 1 / -1; }
-	.home-how .home-how__lead { margin-top: -24px; } /* 48 − 24: от заголовка 24 */
+	.home-how .home-how__lead { margin-top: -24px; } /* row-gap сетки 48 − 24 = 24 px до заголовка */
 	.home-how .home-how__video { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 767px) {
 	.home-how .home-how__video { aspect-ratio: 4 / 3; }
-	.home-how .home-how__lead { margin-top: -8px; } /* 32 − 8 */
+	.home-how .home-how__lead { margin-top: -8px; } /* row-gap сетки 32 − 8 = 24 px */
 }
 
-/* ---------- «Как это работает»: видео-заставка и полное видео по клику (home.js, data-z-video) ---------- */
+/* ---------- «Как это работает»: видео-заставка и полное видео по клику (shared/js/z-video.js, data-z-video) ---------- */
 .home-how__video video.z-video__img { display: block; }
 
-/* ---------- «Дизайн и вдохновение»: кнопка «Смотреть все идеи интерьера» — под карточками, серая (как «Похожие товары») ---------- */
+/* ---------- «Дизайн и вдохновение»: кнопка «Смотреть все идеи интерьера» — под карточками ---------- */
 .home-concepts__more {
 	grid-column: 1 / -1;
 	display: flex;
@@ -891,18 +888,17 @@
 	.home .home-concepts__title { margin-top: 16px; font-size: 24px; line-height: 32px; letter-spacing: -0.025em; }
 }
 
-/* ---------- «Мебель и материалы»: плашка «Хотите собрать всё…» — отдельной секцией, как другие плашки ----------
-   Следующая секция (Центр) тоже белая и без верхнего отступа, поэтому снизу двойной отступ —
-   визуально столько же, сколько у плашки «Дизайн и вдохновение» до серой «Подборки» (её отступ + отступ следующей секции). */
+/* ---------- «Мебель и материалы»: плашка «Хотите собрать всё…» — отдельная секция ----------
+   Следующая секция (Центр) тоже белая и без верхнего отступа, поэтому снизу двойной отступ. */
 .home-furnish-plaque { padding-bottom: calc(var(--z-section) * 2); }
 
-/* ---------- Центр: плашка «Почему по записи?» с адресом вместо карты (карта — на странице Центра) ---------- */
+/* ---------- Центр: плашка «Почему по записи?» с адресом ---------- */
 .home-visit-plaque__copy { display: flex; flex-direction: column; gap: 8px; }
 .z-chapter--gray .home-repair { background: var(--z-surface-island); }
 /* калькулятор на сером фоне — два белых острова: параметры слева, результат справа */
 .z-chapter--gray .home-calc {
 	min-height: 0;
-	column-gap: 8px; /* как между карточками «С чего начнём?» */
+	column-gap: 8px;
 	border: 0;
 	background: transparent;
 	overflow: visible;
@@ -920,7 +916,7 @@
 .home-calc__disclaimer {
 	font-size: 12px;
 	line-height: 16px;
-	color: var(--z-text-medium); /* как подпись «За основу взята…» слева */
+	color: var(--z-text-medium);
 }
 
 /* параметры: все группы — на всю ширину, сверху площадь */
@@ -930,9 +926,9 @@
 .home-calc--chips .home-calc__rooms,
 .home-calc--chips .home-calc__scope { grid-column: 1 / -1; }
 
-/* чипы вместо радиокнопок — shared (.z-chips): здесь только раскладка рядов */
+/* варианты выбора — .z-chips из shared, здесь только раскладка рядов */
 .home-calc--chips .home-options { flex-direction: row; flex-wrap: wrap; gap: 6px; }
-.home-calc--chips .home-options .home-options__label { flex: 0 0 100%; margin-bottom: 8px; } /* legend не флекс-элемент — отступ до чипов задаёт только margin */
+.home-calc--chips .home-options .home-options__label { flex: 0 0 100%; margin-bottom: 8px; } /* на legend не действует gap — отступ до чипов задан через margin */
 
 /* ---------- Калькулятор: широкий ползунок площади ----------
    Подпись и значение — над полосой. Нативный range лежит прозрачным слоем на всей полосе:
@@ -940,17 +936,16 @@
 [data-home-area] { --fill: 21.1%; } /* значение по умолчанию до запуска скрипта */
 .z-slider-wrap__head .home-options__label { margin-bottom: 0; }
 
-/* ---------- Как выбирается подрядчик: аукцион — shared z-auction, покраска — shared/js/z-paint.js (v20) ---------- */
-/* глава 03 на сером фоне — секция белая, как «Ремонт и исполнители» */
+/* ---------- Как выбирается подрядчик: аукцион — z-auction из shared, покраска стены — shared/js/z-paint.js ---------- */
+/* глава на сером фоне, эта секция — на белом */
 .z-chapter--gray .home-contractor { background: var(--z-surface-island); }
 
-/* аукцион → «Ремонт и исполнители» (обе белые): как «Управление» → «О компании» — отступ секции + полуторный */
+/* отступ между двумя белыми секциями — полуторный */
 #home-repair { padding-top: calc(var(--z-section) * 1.5); }
 
 /* «Как выбирается подрядчик»: без нижнего отступа секции */
 .home-contractor { padding-bottom: 0; }
 
-/* ---------- Нажатие на карточки-ссылки (v10): медиа чуть сжимается, нажатие на «Избранное» карточку не трогает ---------- */
 
 @media (max-width: 575px) {
 	/* Координаты точек остаются относительно фотографии. */
@@ -966,10 +961,10 @@
 	}
 }
 
-/* якорь кнопок записи: форма не уезжает под шапку сайта */
+/* якорь кнопок записи: отступ под липкую шапку сайта */
 #home-form { scroll-margin-top: var(--z-sticky-top); }
 
-/* планшет: промежуток между видео и текстом вдвое шире; карточка интерьера не на всю ширину; мобильные пункты «Как это работает» компактнее */
+/* планшет: промежуток между видео и текстом вдвое шире; карточка интерьера не на всю ширину */
 @media (min-width: 768px) and (max-width: 1023px) {
 	.home-about2__content { padding-left: var(--z-gap); }
 	.home-ideas__main { grid-column: 1 / span 7; }

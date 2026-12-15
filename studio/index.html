@@ -6,7 +6,7 @@
 <title>ZETTA HOME — Дизайн-студия (в работе)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
+<!-- На сайте Inter подключён в весах 400;500;700 — для новых страниц нужен ещё 600 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- preview-only -->
 <!-- эмулирует базу шаблона fresh-house (.container, шрифт, сброс); на сайт не переносится -->
@@ -31,7 +31,7 @@
 
 <main class="z-page std">
 
-	<!-- ===================== ХИРО: как на главной; на фото — подпись к образу ===================== -->
+	<!-- ===================== ХИРО: заголовок, текст и кнопки, ниже фото с подписью ===================== -->
 	<section data-section="hero" class="z-hero z-hero--intro std-hero">
 		<div class="container">
 			<div class="z-hero__head z-grid">
@@ -49,7 +49,7 @@
 			</div>
 
 			<div class="z-hero__media z-hero__media--caption">
-				<!-- фото 1800×1227 (рендер кухни, Bosko Korda); на десктопе режется до ≈2.4:1, на телефоне до 1:1 — кадр задаёт object-position в studio.css -->
+				<!-- фото 1800×1227; на десктопе режется до ≈2.4:1, на телефоне до 1:1 — кадр задаёт object-position в studio.css -->
 				<img class="z-hero__img std-hero__img" src="images/hero.jpg" alt="Кухня-гостиная: фасады из шпона ореха, чёрный камень и мраморный обеденный стол" width="1800" height="1227" fetchpriority="high">
 				<div class="z-hero__caption">
 					<p class="z-hero__caption-title z-h3">Планировка. Ваш стиль. Конкретные решения.</p>
@@ -83,7 +83,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ОТПРАВНАЯ ТОЧКА: карточки-табы «С чего начнём?» главной (shared z-choice), 3 в ряд ===================== -->
+	<!-- ===================== ОТПРАВНАЯ ТОЧКА: карточки-табы (z-choice), 3 в ряд ===================== -->
 	<section data-section="start" class="z-section z-section--pt0 z-choice z-choice--wide std-start">
 		<div class="container z-grid">
 			<div class="z-split-head z-split-head--end">
@@ -192,10 +192,10 @@
 		</div>
 	</section>
 
-	<!-- ===================== ТРИ УРОВНЯ: расчёт по площади + три тарифа; состав по макету Figma 3350:2971 ===================== -->
+	<!-- ===================== ТРИ УРОВНЯ: расчёт по площади и три тарифа ===================== -->
 	<section data-section="plans" class="z-section std-plans std-plans--calc" id="std-plans">
 		<div class="container z-grid">
-			<!-- шапка по Figma 3353:3990: слева заголовок и подзаголовок, справа расчёт; оба блока прижаты к низу -->
+			<!-- шапка: слева заголовок и подзаголовок, справа расчёт; оба блока прижаты к низу -->
 			<div class="z-split-head std-plans__head">
 				<div class="std-plans__intro">
 					<div class="z-heading">
@@ -205,7 +205,7 @@
 					<p class="z-text-md z-muted">Можно начать с&nbsp;дизайн-решения и&nbsp;продолжить до&nbsp;рабочих чертежей и&nbsp;3D. Пакеты не&nbsp;суммируются. При&nbsp;неизменном задании переход на&nbsp;старший пакет&nbsp;— с&nbsp;доплатой разницы.</p>
 				</div>
 
-				<!-- расчёт: как калькулятор главной (секция budget): площадь (подпись, поле, ползунок), под ней чипы отправной точки;
+				<!-- расчёт: площадь (подпись, поле, ползунок), под ней чипы отправной точки;
 				     меняют стоимость всех тарифов (studio.js) -->
 				<form class="std-calc z-chips" data-std-calc onsubmit="return false">
 					<div class="std-calc__area z-slider-wrap" data-std-area-row>
@@ -275,7 +275,7 @@
 				<p class="z-text-sm z-muted">Замер, специальные инженерные проекты и&nbsp;согласование перепланировки оплачиваются отдельно. Точный состав и&nbsp;объём результата фиксируем в&nbsp;договоре.</p>
 			</div>
 
-			<!-- зачёт стоимости услуг: как акция — крупная цифра без подложки -->
+			<!-- зачёт стоимости услуг: крупная цифра и текст -->
 			<div class="z-credit std-credit">
 				<p class="z-credit__value" aria-hidden="true">50<span>%</span></p>
 				<div class="z-credit__text">
@@ -293,7 +293,7 @@
 				<h2 class="z-h2">Состав, сроки и&nbsp;правки согласуем заранее</h2>
 				<p class="z-text-md z-muted">До&nbsp;2&nbsp;вариантов планировки при&nbsp;адаптации или&nbsp;до&nbsp;3&nbsp;при&nbsp;дизайне с&nbsp;нуля; до&nbsp;2&nbsp;правок на&nbsp;этап. Инженерные проекты и&nbsp;согласование перепланировки&nbsp;— отдельно. Ошибки исполнителя исправляются за&nbsp;его счёт.</p>
 				<p class="z-text-md z-muted">Работа дизайнера оплачивается отдельно. Автоматический подбор товаров, стандартные замены и&nbsp;предварительный расчёт по&nbsp;референсу или&nbsp;вашему проекту остаются бесплатными.</p>
-				<!-- скачивает файл прайса; ссылку на файл поставят программисты -->
+				<!-- скачивает файл прайса; href — заглушка, поставить ссылку на файл -->
 				<a href="#" class="z-btn z-btn--secondary" download data-demo><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Скачать прайс и&nbsp;состав услуг</a>
 			</div>
 			<div class="z-terms__extra">
@@ -309,7 +309,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== КАК БУДЕМ РАБОТАТЬ: шаги, как «Как это работает» на главной ===================== -->
+	<!-- ===================== КАК БУДЕМ РАБОТАТЬ: шаги ===================== -->
 	<section data-section="steps" class="z-section std-steps">
 		<div class="container z-grid">
 			<div class="z-split-head z-split-head--end">
@@ -386,8 +386,8 @@
 		</div>
 	</section>
 
-	<!-- ===================== FAQ: как на главной (shared z-faq) ===================== -->
-	<section data-section="faq" class="z-section z-section--pt0 z-faq z-faq--v2"> <!-- белая: следующая форма серая -->
+	<!-- ===================== FAQ (z-faq) ===================== -->
+	<section data-section="faq" class="z-section z-section--pt0 z-faq z-faq--v2"> <!-- фон белый: следующая секция с формой — серая -->
 		<div class="container z-grid">
 			<div class="z-faq__intro">
 				<div class="z-faq__text">
@@ -407,7 +407,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ФИНАЛ: форма записи, как на странице «О ZETTA HOME» (z-form); заголовок и текст — прежнего финала ===================== -->
+	<!-- ===================== ФОРМА ЗАПИСИ (z-form) ===================== -->
 	<section data-section="final" class="z-section z-section--gray z-form" id="std-final">
 		<div class="container z-grid">
 			<div class="z-form__intro">
@@ -423,7 +423,7 @@
 			</div>
 
 			<!-- форма — демо: проверка полей, маска телефона, файлы и экран «Заявка отправлена» только показывают состояния (shared/js/z-form.js);
-			     рабочую отправку настроят программисты -->
+			     отправку на сервер нужно подключить на сайте -->
 			<div class="z-form__card" data-z-form-card>
 				<form class="z-form__fields" action="#" novalidate data-z-form>
 					<div class="z-form__head z-field--wide">

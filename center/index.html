@@ -6,7 +6,7 @@
 <title>ZETTA HOME — Центр интерьерных решений (в работе)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
+<!-- На сайте Inter подключён в весах 400;500;700 — для новых страниц нужен ещё 600 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <!-- preview-only -->
 <!-- эмулирует базу шаблона fresh-house (.container, шрифт, сброс); на сайт не переносится -->
@@ -33,7 +33,7 @@
 
 <main class="z-page ctr">
 
-	<!-- ===================== ХИРО: как на главной; на фото — карточка «После визита» ===================== -->
+	<!-- ===================== ХИРО: заголовок, текст и кнопки, ниже видео с подписью «После визита» ===================== -->
 	<section data-section="hero" class="z-hero z-hero--intro ctr-hero">
 		<div class="container">
 			<div class="z-hero__head z-grid">
@@ -62,7 +62,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ПОДБОРКА: как «Как это работает» на главной, без видео, 3 колонки ===================== -->
+	<!-- ===================== ПОДБОРКА: шаги в 3 колонки ===================== -->
 	<section data-section="picks" class="z-section ctr-picks">
 		<div class="container z-grid">
 			<div class="z-split-head">
@@ -121,7 +121,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ГАЛЕРЕЯ: мозаика из 5 фото, как на главной ===================== -->
+	<!-- ===================== ГАЛЕРЕЯ: мозаика из 5 фото ===================== -->
 	<section data-section="gallery" class="z-section ctr-gallery">
 		<div class="container z-grid">
 			<div class="z-split-head z-split-head--end">
@@ -131,7 +131,7 @@
 				</div>
 				<p class="z-split-head__text z-text-md z-muted">Мебель, кухни, системы хранения и&nbsp;образцы отделки&nbsp;— в&nbsp;одном месте, чтобы&nbsp;сравнить вживую.</p>
 			</div>
-			<!-- фото — те же, что в галерее главной; клик по фото — лайтбокс Fancybox (shared/js/z-gallery.js) -->
+			<!-- клик по фото — лайтбокс Fancybox (shared/js/z-gallery.js) -->
 			<div class="z-gallery" data-z-gallery="images/center-main.jpg | Шоурум Центра интерьерных решений: диваны и журнальные столики; images/center-1.jpg | Зона кухни и столовой в Центре; images/center-2.jpg | Стенд с образцами отделочных материалов; images/center-3.jpg | Образцы стеновых панелей; images/center-4.jpg | Стенд с образцами напольных покрытий; images/center-5.jpg | Обеденная группа и витрины в Центре; images/center-6.jpg | Кухня с островом в Центре; images/center-7.jpg | Гостиная и столовая зона в Центре; images/center-8.jpg | Зона гостиной с подвесной тумбой в Центре; images/center-9.jpg | Угловая кухня со стеклянными фасадами в Центре" data-total="10">
 				<div class="z-gallery__track">
 					<button type="button" class="z-gallery__item z-gallery__item--main" aria-label="Открыть фото 1 из 10" data-z-gallery-index="0"><img src="images/center-main.jpg" alt="Шоурум Центра интерьерных решений: диваны и журнальные столики" width="1280" height="960" loading="lazy"></button>
@@ -154,7 +154,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== КАК ПРОЙДЁТ ВИЗИТ: три колонки из секции «Центр» главной ===================== -->
+	<!-- ===================== КАК ПРОЙДЁТ ВИЗИТ: три колонки ===================== -->
 	<section data-section="visit" class="z-section ctr-visit" id="ctr-visit">
 		<div class="container z-grid">
 			<div class="z-split-head">
@@ -256,7 +256,7 @@
 	<!-- ===================== С ЧЕГО НАЧАТЬ + ПРИХОДИТЕ ВЖИВУЮ: слева стена фото, справа помощник и маршрут ===================== -->
 	<section data-section="start" class="z-section ctr-start">
 		<div class="container z-grid">
-			<!-- стена фото Центра: 7 вертикальных снимков в 3 колонки (2 + 3 + 2) вразброс; фото временные, из галереи и главной -->
+			<!-- стена фото Центра: 7 вертикальных снимков в 3 колонки (2 + 3 + 2) вразброс; фото временные -->
 			<div class="ctr-wall" aria-label="Фото Центра интерьерных решений" role="group">
 				<div class="ctr-wall__col">
 					<img src="images/wall-01.jpg?v=2" alt="Обеденная зона в экспозиции Центра" width="448" height="597" loading="lazy">
@@ -308,7 +308,7 @@
 		</div>
 	</section>
 
-	<!-- ===================== ПЕРЕД ВИЗИТОМ: частые вопросы в 3 колонки, как «Как пройдёт ваш визит» ===================== -->
+	<!-- ===================== ПЕРЕД ВИЗИТОМ: частые вопросы в 3 колонки ===================== -->
 	<section data-section="before" class="z-section z-section--pt0 ctr-before">
 		<div class="container z-grid">
 			<div class="z-split-head">
@@ -345,8 +345,8 @@
 				<img class="z-form__img" src="images/center-photo.jpg" alt="Вход в Центр интерьерных решений ZETTA HOME" width="1280" height="960" loading="lazy">
 			</div>
 
-			<!-- форма — демо: проверка полей, маска телефона, файлы и экран «Заявка отправлена» только показывают состояния (center.js);
-			     рабочую отправку настроят программисты -->
+			<!-- форма — демо: проверка полей, маска телефона, файлы и экран «Заявка отправлена» только показывают состояния (shared/js/z-form.js);
+			     отправку на сервер нужно подключить на сайте -->
 			<div class="z-form__card" data-z-form-card>
 				<form class="z-form__fields" action="#" novalidate data-z-form>
 					<div class="z-form__head z-field--wide">
@@ -373,7 +373,7 @@
 						<p class="z-text-sm z-muted">Выберите до&nbsp;пяти интерьеров из&nbsp;избранного или&nbsp;приложите свой проект. Готовые сметы и&nbsp;ваши изменения обсудим на&nbsp;встрече.</p>
 					</div>
 
-					<!-- переключатель: что приложить к записи — избранное (по умолчанию) или свой дизайн-проект (center.js) -->
+					<!-- переключатель: что приложить к записи — избранное (по умолчанию) или свой дизайн-проект (shared/js/z-form.js) -->
 					<div class="z-seg z-field--wide" role="radiogroup" aria-label="Что приложить к записи" data-z-form-seg>
 						<label class="z-seg__item"><input type="radio" name="attach" value="fav" checked><span>Избранное</span></label>
 						<label class="z-seg__item"><input type="radio" name="attach" value="project"><span>Дизайн-проект</span></label>
@@ -394,7 +394,7 @@
 						</div>
 					</div>
 
-					<!-- загрузка: клик или перетаскивание файлов на зону (center.js) -->
+					<!-- загрузка: клик или перетаскивание файлов на зону (shared/js/z-form.js) -->
 					<div class="z-upload z-field--wide" data-z-form-panel="project" hidden>
 						<label class="z-upload__zone" data-z-form-drop>
 							<input type="file" name="project" multiple accept=".pdf,.jpg,.jpeg,.png,.zip,.rar,.7z">

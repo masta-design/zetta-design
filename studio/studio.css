@@ -1,6 +1,6 @@
 /* ZETTA HOME — Дизайн-студия: стили страницы.
    Подключать после shared/tokens.css, base.css, components.css.
-   Классы страницы — с префиксом std-, общие — z- (shared/README.md). Токены — только var(--z-*).
+   Классы страницы — с префиксом std-, общие — z- (папка shared). Токены — только var(--z-*).
    Скругления — calc(Rpx * var(--z-rk, 1)); круги и пилюли — corner-shape: round.
    Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
 
@@ -51,11 +51,11 @@
 .std-result .z-grid { row-gap: 40px; }
 
 /* стол сверху: размеры в % ширины стола — пропорции листов сохраняются на любой ширине.
-   Листы проекта самые крупные, фото Боско вдвое меньше, мебель вдвое меньше фото.
+   Листы проекта самые крупные, фото вдвое меньше, мебель вдвое меньше фото.
    Стол — 70% ширины контейнера, по центру; раскладка нарочно неровная.
    Сдвиг предмета: --dx/--dy (толчок курсором, свойство translate — мягкое, 0.9 с); --lift/--s (подъём группы)
    и --mx (уход в колоде на телефоне) — в transform, отзываются быстрее (--z-dur-panel).
-   Раскладка при появлении (0.9–1.2 с, задержки) — как интро, вне правила 0,3 с; токенов для неё нет */
+   Раскладка при появлении (0.9–1.2 с, задержки) — отдельная крупная анимация, её длительности заданы числами, без токенов */
 .std-desk {
 	grid-column: 1 / -1;
 	position: relative;
@@ -180,13 +180,13 @@
 	align-items: flex-start;
 	gap: 8px;
 }
-.std-result__num { margin-bottom: 12px; } /* крупный серый номер, как в «Как будем работать» (z-steps__num) */
+.std-result__num { margin-bottom: 12px; } /* крупный серый номер */
 
 /* =========================================================================
    ТРИ УРОВНЯ: тарифы, центральный выделен
    ========================================================================= */
 
-.std-plans .z-grid { align-items: stretch; column-gap: 8px; } /* тарифы через 8 px, как карточки «Когда нужен дизайнер» */
+.std-plans .z-grid { align-items: stretch; column-gap: 8px; } /* между тарифами 8 px */
 /* карточка тарифа: раскладка и поля — .std-tier ниже */
 .std-plan {
 	position: relative;
@@ -243,14 +243,14 @@
 	align-items: flex-start;
 	gap: 24px;
 }
-/* текст — по центру правой половины (колонки 7–12): ширина прежняя, 5 колонок, по полколонки с каждой стороны */
+/* текст — по центру правой половины (колонки 7–12): 5 колонок, по полколонки с каждой стороны */
 @media (min-width: 1024px) {
 	.std-show__content {
 		grid-column: 7 / -1;
 		padding-inline: calc((100% + var(--z-gap)) / 12);
 	}
 }
-/* команда — shared z-points (v42); под списком кнопки — отступ 8 px, как раньше */
+/* команда — z-points из shared; под списком кнопки — отступ 8 px */
 .std-show .z-points { margin-bottom: 8px; }
 
 /* =========================================================================
@@ -346,16 +346,16 @@
 
 
 /* =========================================================================
-   ТРИ УРОВНЯ: расчёт по площади + три тарифа (бывшая копия studio-2, утверждена 2026-12-09).
-   Идут после основных стилей и уточняют часть из них (std-plan, std-plan--main). Финальная форма — общий z-form.
+   ТРИ УРОВНЯ: расчёт по площади и три тарифа.
+   Идут после основных стилей и уточняют часть из них (std-plan, std-plan--main).
    ========================================================================= */
 
-/* шапка (Figma 3353:3990): слева заголовок и подзаголовок (5 колонок), справа расчёт (колонки 7–12), низ по одной линии;
+/* шапка: слева заголовок и подзаголовок (5 колонок), справа расчёт (колонки 7–12), низ по одной линии;
    до тарифов 72 (на телефоне 40) */
 .std-plans--calc .z-split-head { padding-bottom: 72px; }
 .std-plans__intro { grid-column: 1 / span 5; align-self: end; display: flex; flex-direction: column; gap: 24px; }
 
-/* ---------- расчёт: один в один калькулятор главной (home.css, секция budget, home-calc--chips home-calc--ink) ----------
+/* ---------- расчёт: тот же вид, что у калькулятора главной (home.css, .home-calc) ----------
    сначала площадь, через 24 px — отправная точка */
 .std-calc {
 	grid-column: 7 / span 6;
@@ -374,14 +374,13 @@
 	padding: 0;
 	border: 0;
 }
-/* подпись — как home-options__label */
 .std-calc__label {
 	display: block;
 	font-size: 16px;
 	line-height: 20px;
 	color: var(--z-text-medium);
 }
-.std-calc__start .std-calc__label { float: left; width: 100%; margin-bottom: 2px; padding: 0; } /* legend не флекс-элемент; 2 + 6 (gap ряда) = 8 до чипов — подписи слева и справа на одной линии */
+.std-calc__start .std-calc__label { float: left; width: 100%; margin-bottom: 2px; padding: 0; } /* на legend не действует gap контейнера; 2 + 6 (gap ряда) = 8 px до чипов — подписи слева и справа на одной линии */
 
 /* площадь: подпись и значение над широким ползунком; заливка и ручка — по --fill (studio.js, расчёт) */
 [data-std-area-row] { --fill: 17.9%; } /* значение по умолчанию до запуска скрипта */
@@ -394,7 +393,7 @@
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	grid-template-rows: repeat(6, auto);
-	column-gap: 8px; /* как прежние тарифы */
+	column-gap: 8px;
 }
 .std-tier {
 	--std-pad: 40px;
@@ -417,22 +416,22 @@
 .z-page .std-tier__list > li { padding: 8px 0 8px 28px; }
 .std-tier__list > li::before { top: 12px; }
 .std-tier__list > li > span { display: block; margin-top: 2px; }
-/* «Всё из …» — серым целиком: галочка слабая, текст как пояснения (--z-text-weak не проходит по контрасту) */
+/* «Всё из …» — серым целиком: галочка слабая, текст как пояснения (у --z-text-weak не хватает контраста) */
 .z-page .std-tier__list > li.std-tier__all { color: var(--z-text-medium); }
 .std-tier__list > li.std-tier__all::before { background: var(--z-text-weak); }
 
 /* главный тариф — тёмный (стили std-plan--main выше) */
-.z-page .std-plan--main .std-tier__list > li.std-tier__all { color: rgba(242, 243, 245, .6); } /* как z-muted на тёмном */
+.z-page .std-plan--main .std-tier__list > li.std-tier__all { color: rgba(242, 243, 245, .6); } /* аналог z-muted для тёмного фона */
 .std-plan--main .std-tier__list > li.std-tier__all::before { background: rgba(242, 243, 245, .4); }
 .std-plan--main.is-min .std-tier__min { color: #fff; }
 
 /* ---------- подпись под тарифами ---------- */
 .std-plans__notes { grid-column: 4 / span 6; margin-top: 24px; text-align: center; } /* одна подпись по центру страницы */
 
-/* ---------- зачёт стоимости «50%» — shared z-credit (v20); здесь только отступ от подписи под тарифами ---------- */
+/* ---------- зачёт стоимости «50%» — z-credit из shared; здесь только отступ от подписи под тарифами ---------- */
 .std-credit { margin-top: 96px; }
 
-/* условия и дополнительные услуги — shared z-terms, z-prices (v20) */
+/* условия и дополнительные услуги — z-terms и z-prices из shared */
 
 /* ---------- адаптив тарифов и условий ---------- */
 
