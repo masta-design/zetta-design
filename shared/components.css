@@ -4062,7 +4062,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-header *, .z-header *::before, .z-header *::after { box-sizing: border-box; }
 :where(.z-header, .z-header *, .z-header *::before, .z-header *::after) { corner-shape: var(--z-corner); }
 /* сброс правил шаблона для списков, абзацев и ссылок */
-.z-header :where(ul, li, p) { margin: 0; padding: 0; list-style: none; }
+.z-header :where(ul, li, p) { margin: 0; padding: 0; list-style: none; position: static; }   /* у li шаблона position: relative — подразделы каталога встали бы от него */
 .z-header a:not(.btn),
 .z-header a:not(.btn):hover { color: var(--z-a, inherit); text-decoration: none; }
 .z-header :where(button) { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
@@ -4083,9 +4083,10 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	background: var(--z-scrim);
 	opacity: 0;
 	visibility: hidden;
+	pointer-events: none;   /* пока гаснет, нажатиям на страницу не мешает */
 	transition: opacity var(--z-dur-panel) var(--z-ease-drawer), visibility 0s var(--z-dur-panel);
 }
-.z-header.is-panel .z-header__scrim { opacity: 1; visibility: visible; transition-delay: 0s; }
+.z-header.is-panel .z-header__scrim { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 
 /* ---------- верхняя строка ---------- */
 .z-header__top {
@@ -4199,7 +4200,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (hover: hover) { .z-header__link:hover { --z-a: var(--z-accent-text); } }
 
 /* иконки */
-.z-header__icons { display: flex; gap: 4px; margin-left: auto; }
+.z-header__icons { display: flex; gap: 8px; margin-left: auto; }   /* 8 px: счётчик «99+» не задевает соседнюю иконку */
 .z-header__icon {
 	position: relative;
 	display: flex;
@@ -4241,10 +4242,11 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	padding-top: 8px;   /* мостик: курсор доходит до меню, не покидая иконку */
 	opacity: 0;
 	visibility: hidden;
+	pointer-events: none;
 	translate: 0 -4px;
 	transition: opacity var(--z-dur-ui) var(--z-ease-out), translate var(--z-dur-ui) var(--z-ease-out), visibility 0s var(--z-dur-ui);
 }
-.is-open > .z-header__menu { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+.is-open > .z-header__menu { opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0; transition-delay: 0s; }
 .z-header__menu ul {
 	padding: 8px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
@@ -4276,12 +4278,13 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	background: var(--z-surface-island);
 	opacity: 0;
 	visibility: hidden;
+	pointer-events: none;   /* закрываясь, не ловит курсор и не открывается снова */
 	translate: 0 -8px;
 	transition: opacity var(--z-dur-ui) var(--z-ease-out), translate var(--z-dur-panel) var(--z-ease-drawer), visibility 0s var(--z-dur-panel);
 }
-.is-open > .z-header__panel { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+.is-open > .z-header__panel { opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0; transition-delay: 0s; }
 /* переход между двумя списками: прежний остаётся пустой подложкой, пока высота перетекает к новому */
-.is-leaving > .z-header__panel { opacity: 1; visibility: visible; translate: 0 0; z-index: -2; pointer-events: none; }
+.is-leaving > .z-header__panel { opacity: 1; visibility: visible; translate: 0 0; z-index: -2; }
 .is-leaving .z-header__panel-in { visibility: hidden; }
 .z-header.is-swap .z-header__panel,
 .z-header.is-instant .z-header__panel,
@@ -4394,8 +4397,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	grid-column: span 3;
 	max-height: 440px;   /* десять разделов по 44 px, дальше — прокрутка */
 	margin-left: -12px;
-	overflow-y: auto;
-	overscroll-behavior: contain;
+	overflow-y: auto;   /* без overscroll-behavior: на низком экране дальше прокручивается сама панель */
 	scrollbar-width: thin;
 }
 .z-header__cat-link {
@@ -4513,6 +4515,7 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	min-height: 0;
 	padding: 8px 0 24px;
 	overflow-y: auto;
+	scrollbar-gutter: stable;
 	overscroll-behavior: contain;
 }
 .z-header__rows > li { border-bottom: 1px solid var(--z-border-weak); }
@@ -4555,7 +4558,7 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-header__drawer .z-header__recent-title { padding: 12px 0 4px 16px; }
 .z-header__foot {
 	flex: none;
-	padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+	padding: 12px var(--z-sbw, 0px) max(12px, env(safe-area-inset-bottom)) 0;   /* справа — место полосы прокрутки, как у строки шапки */
 	border-top: 1px solid var(--z-border-weak);
 	background: var(--z-surface-island);
 }
@@ -4591,15 +4594,14 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__contacts { display: flex; align-items: center; gap: 16px; margin-left: auto; }
 	.z-header__contacts .z-btn { padding-left: 20px; padding-right: 20px; }
 	.z-header__icons { margin-left: 12px; }
-	.z-header__burger { display: flex; margin-left: 4px; margin-right: -12px; }   /* линии — по краю контейнера */
+	.z-header__burger { display: flex; margin-left: 8px; margin-right: -12px; }   /* линии — по краю контейнера */
 	.z-header__drawer { display: flex; }
 }
 
 /* телефон: логотип и три иконки, запись и звонок — внизу меню */
 @media (max-width: 767px) {
 	.z-header__contacts { display: none; }
-	.z-header__icons { gap: 0; margin-left: auto; }
-	.z-header__burger { margin-left: 0; }
+	.z-header__icons { margin-left: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

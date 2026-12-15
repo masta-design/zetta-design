@@ -11,7 +11,8 @@
 	if (!header) return;
 
 	var root = document.documentElement;
-	var wide = window.matchMedia('(min-width: 1280px)');
+	/* тот же порог, что в стилях: при масштабе Windows ширина бывает дробной, между 1279 и 1280 */
+	var narrow = window.matchMedia('(max-width: 1279px)');
 	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 	var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
 	var EASE = 'cubic-bezier(.32, .72, 0, 1)'; /* --z-ease-drawer */
@@ -248,7 +249,7 @@
 			if (inside) it.btn.focus({ preventScroll: true });
 		}
 	});
-	wide.addEventListener('change', function () { hide(true); closeMenu(); });
+	narrow.addEventListener('change', function () { hide(true); closeMenu(); });
 	/* возврат кнопкой «Назад» из памяти браузера: страница не должна открыться с меню */
 	window.addEventListener('pageshow', function (e) { if (e.persisted) { hide(true); closeMenu(); } });
 
