@@ -254,7 +254,13 @@
 	});
 	var form = seg.closest('form');
 	if (form) form.addEventListener('reset', function () { setTimeout(function () { show(false); }); });
+	/* переход с другой страницы: ?attach=project — пункт выбран сразу. К форме ведёт якорь в адресе (#ctr-form),
+	   без якоря прокручиваем сами */
+	var attach = new URLSearchParams(location.search).get('attach');
+	var asked = attach && Array.prototype.filter.call(seg.querySelectorAll('input'), function (i) { return i.value === attach; })[0];
+	if (asked) asked.checked = true;
 	show(false);
+	if (asked && !location.hash) (seg.closest('section') || seg).scrollIntoView();
 })();
 
 /* Избранное в форме (демо): идеи из избранного посетителя (window.zFav из js/z-fav.js) прикрепляются к заявке.
