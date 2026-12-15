@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **45** (2026-12-14, новая оранжевая палитра бренда; `--z-accent-text` для мелкого акцентного текста).
+Версия: **46** (2026-12-15, шапка сайта `z-header`; предвыбор в форме записи из адреса `?attach=project`).
 Номер версии поднимаем при каждом изменении, которое затрагивает страницы: запись — в `CHANGELOG.md` (новые сверху),
 строку «Версия» выше — обновить. Номера `?v=` у файлов в макете не ставим: их добавит Битрикс при вёрстке. Разметка компонентов — `COMPONENTS.md`.
 
@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.css">
 <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.js" defer></script>
 <script src="../shared/js/z-gallery.js" defer></script>
+<script src="../shared/js/z-header.js" defer></script>  <!-- шапка сайта: на всех страницах, после z-fav.js и z-form.js -->
 <script src="../shared/js/z-reveal.js" defer></script>  <!-- появление при прокрутке, последним -->
 ```
 
@@ -72,6 +73,7 @@
 
 | Класс | Что это | JS |
 | --- | --- | --- |
+| `z-header` | шапка сайта: две строки и выпадающие списки от 1280 px, одна строка и меню на весь экран до 1279 px; разметка одна на все страницы — `header.html`, макет состояний — страница `header` | `z-header.js` |
 | `z-project-art` | паспорт ремонта и личный кабинет в «О компании» и «Ремонте» | |
 | `z-btns`, `z-btn` | кнопки: `--accent / --secondary / --neutral`, `--lg / --sm`, `--block` | |
 | `z-seg` | переключатель-сегменты, 2–4 пункта (главная, Центр) | |

@@ -1,0 +1,26 @@
+/* Шапка и меню — страница-демонстрация: переключатель состояний и место для прокрутки. Сама шапка — shared/components.css. */
+
+.hdr-head { margin-bottom: 32px; }
+
+.hdr-states {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+	gap: 24px var(--z-gap);
+}
+.hdr-state { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.hdr-state__label { font-size: 14px; line-height: 20px; color: var(--z-text-medium); }
+
+.hdr-cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 32px var(--z-gap);
+}
+
+/* высота — чтобы страница прокручивалась и метка успевала прилипнуть */
+.hdr-sticky { min-height: 1200px; }
+.hdr-sticky > p { max-width: 640px; margin-top: 8px; }
+
+@media (max-width: 767px) {
+	.hdr-head { margin-bottom: 24px; }
+	.hdr-cards { grid-template-columns: minmax(0, 1fr); }
+}

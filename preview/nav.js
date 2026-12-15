@@ -11,7 +11,8 @@
 		{ slug: 'design', title: 'Интерьеры' },
 		{ slug: 'ideas', title: 'Идеи интерьеров' },
 		{ slug: 'estimates', title: 'Интерьеры со сметой' },
-		{ slug: 'flats', title: 'Квартиры со сметой' }
+		{ slug: 'flats', title: 'Квартиры со сметой' },
+		{ slug: 'header', title: 'Шапка и меню' }
 	];
 
 	var path = location.pathname;
@@ -31,6 +32,7 @@
 		'.pv-nav__link{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;color:#16181c!important;text-decoration:none}' +
 		'.pv-nav__link:hover{background:rgba(5,30,80,.06)}' +
 		'.pv-nav__link[aria-current]{color:#e93f2b!important}' +
+		'.z-header-lock .pv-nav{display:none}' + /* не закрывать кнопки внизу мобильного меню */
 		'@media (max-width:767px){.pv-nav{right:12px;bottom:12px}}';
 
 	var style = document.createElement('style');

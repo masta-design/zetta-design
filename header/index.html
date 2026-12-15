@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шапка и&nbsp;меню&nbsp;— ZETTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- На сайте Inter подключён в весах 400;500;700 — для новых страниц нужен ещё 600 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- preview-only -->
+<!-- эмулирует базу шаблона fresh-house (.container, шрифт, сброс); на сайт не переносится -->
+<link rel="stylesheet" href="../preview/preview.css">
+<!-- /preview-only -->
+<!-- общий слой ZETTA, затем стили страницы -->
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="header.css">
+</head>
+<body>
+<!-- preview-only -->
+<!-- шапка сайта: разметка одна на все страницы — shared/header.html -->
+<script src="../preview/header.js"></script>
+<!-- /preview-only -->
+
+<!-- Страница показывает только шапку: сама шапка — shared/header.html, ниже — переключатель её состояний. На сайт не переносится. -->
+<main class="z-page hdr">
+
+	<section data-section="states" class="z-section">
+		<div class="container">
+			<div class="z-heading hdr-head">
+				<h1 class="z-h2">Шапка и&nbsp;меню</h1>
+				<p class="z-text-md z-muted">Выберите состояние, затем наведите курсор на&nbsp;меню. Уже 1280&nbsp;px вместо него кнопка мобильного меню.</p>
+			</div>
+			<form class="hdr-states" data-demo data-hdr-states>
+				<div class="hdr-state">
+					<p class="hdr-state__label" id="hdr-auth">Посетитель</p>
+					<div class="z-seg" role="radiogroup" aria-labelledby="hdr-auth">
+						<label class="z-seg__item"><input type="radio" name="auth" value="guest" checked><span>Гость</span></label>
+						<label class="z-seg__item"><input type="radio" name="auth" value="user"><span>Вошёл</span></label>
+					</div>
+				</div>
+				<div class="hdr-state">
+					<p class="hdr-state__label" id="hdr-count">Избранное и&nbsp;корзина</p>
+					<div class="z-seg" role="radiogroup" aria-labelledby="hdr-count">
+						<label class="z-seg__item"><input type="radio" name="count" value="live" checked><span>Как&nbsp;есть</span></label>
+						<label class="z-seg__item"><input type="radio" name="count" value="0"><span>Пусто</span></label>
+						<label class="z-seg__item"><input type="radio" name="count" value="3"><span>3</span></label>
+						<label class="z-seg__item"><input type="radio" name="count" value="128"><span>128</span></label>
+					</div>
+				</div>
+				<div class="hdr-state">
+					<p class="hdr-state__label" id="hdr-recent">Недавно смотрели</p>
+					<div class="z-seg" role="radiogroup" aria-labelledby="hdr-recent">
+						<label class="z-seg__item"><input type="radio" name="recent" value="0" checked><span>Нет</span></label>
+						<label class="z-seg__item"><input type="radio" name="recent" value="2"><span>Два</span></label>
+						<label class="z-seg__item"><input type="radio" name="recent" value="4"><span>Четыре</span></label>
+					</div>
+				</div>
+				<div class="hdr-state">
+					<p class="hdr-state__label" id="hdr-cats">Разделов в&nbsp;каталоге</p>
+					<div class="z-seg" role="radiogroup" aria-labelledby="hdr-cats">
+						<label class="z-seg__item"><input type="radio" name="cats" value="4" checked><span>4</span></label>
+						<label class="z-seg__item"><input type="radio" name="cats" value="6"><span>6</span></label>
+						<label class="z-seg__item"><input type="radio" name="cats" value="10"><span>10</span></label>
+						<label class="z-seg__item"><input type="radio" name="cats" value="14"><span>14</span></label>
+					</div>
+				</div>
+			</form>
+		</div>
+	</section>
+
+	<section data-section="hearts" class="z-section z-section--pt0">
+		<div class="container">
+			<div class="z-heading hdr-head">
+				<h2 class="z-h3">Счётчик избранного</h2>
+				<p class="z-text-md z-muted">Нажмите на&nbsp;сердце: число в&nbsp;шапке изменится сразу.</p>
+			</div>
+			<div class="hdr-cards">
+				<article data-z-fav-card class="z-concept" data-room="Гостиная" data-style="Минимализм" data-palette="sand">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="../ideas/images/lv-stone.webp" alt="Гостиная «Свет камня»" width="550" height="412" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f1ece4"></li><li style="--c:#e0d4c3"></li><li style="--c:#c8b49a"></li><li style="--c:#a08868"></li><li style="--c:#6e5a45"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Песочный минимализм</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Свет камня</a></h3>
+							<p class="z-text-sm z-muted">Гостиная, Минимализм</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-room="Кухня" data-style="Скандинавский" data-palette="graphite">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="../ideas/images/kt-forest.webp" alt="Кухня «Лесной дом»" width="550" height="309" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#e1dbce"></li><li style="--c:#aaa79f"></li><li style="--c:#70716f"></li><li style="--c:#383c3d"></li><li style="--c:#252727"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Графитовый ритм</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Лесной&nbsp;дом</a></h3>
+							<p class="z-text-sm z-muted">Кухня, Скандинавский</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-room="Спальня" data-style="Неоклассика" data-palette="emerald">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="../ideas/images/bd-emerald.webp" alt="Спальня «Изумрудный акцент»" width="550" height="410" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#efe9df"></li><li style="--c:#b9c4b2"></li><li style="--c:#3f6b57"></li><li style="--c:#1f4136"></li><li style="--c:#b08d57"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Изумрудная классика</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="#" data-demo>Изумрудный акцент</a></h3>
+							<p class="z-text-sm z-muted">Спальня, Неоклассика</p>
+						</div>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- метка главы липнет под шапкой: выпадающий список должен её закрывать -->
+	<div class="z-chapter z-chapter--gray z-chapter--spaced" data-section="sticky">
+		<div class="z-chapter__sticky"><div class="container"><div class="z-chapter__bar">
+			<span class="z-chapter__num">01</span><span class="z-chapter__name">Липкая метка</span>
+		</div></div></div>
+		<div class="container hdr-sticky">
+			<h2 class="z-h3">Шапка при&nbsp;прокрутке</h2>
+			<p class="z-text-md z-muted">Верхняя строка уезжает, основная остаётся. Метка главы встаёт под&nbsp;шапкой, а&nbsp;открытый список её закрывает.</p>
+		</div>
+	</div>
+
+</main>
+
+<script src="../shared/js/z-fav.js" defer></script>
+<script src="../shared/js/z-header.js" defer></script>
+<!-- переключатель состояний — после z-header.js -->
+<script src="header.js" defer></script>
+<!-- preview-only -->
+<!-- временная навигация по страницам макета -->
+<script src="../preview/nav.js" defer></script>
+<!-- /preview-only -->
+</body>
+</html>

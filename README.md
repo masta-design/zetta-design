@@ -1,7 +1,7 @@
 # ZETTA — дизайн страниц zettahome.ru
 
-Макеты новых страниц сайта в коде: по ним согласуется дизайн. Хэдер и футер на сайте шаблонные,
-здесь только контент страниц.
+Макеты новых страниц сайта в коде: по ним согласуется дизайн. Шапка — наша (`shared/header.html`, состояния —
+страница `header/`), футер на сайте шаблонный.
 
 **Pages:** https://masta-design.github.io/zetta-design/ (оглавление: рабочие версии и этапы согласования)
 
@@ -10,7 +10,7 @@
 ```
 shared/          общий слой: tokens.css, base.css, components.css, js/ (z-*.js), icons/
 <страница>/      index.html, <страница>.css, <страница>.js, images/, video/, icons/
-preview/         только для просмотра: стили сайта после правок (docs/site-styles.md), заглушки шапки и подвала, nav.js
+preview/         только для просмотра: стили сайта после правок (docs/site-styles.md), вставка шапки header.js, заглушка подвала, nav.js
 .github/         сборка сайта Pages: build_pages.py и pages.yml
 ```
 
