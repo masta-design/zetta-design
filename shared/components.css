@@ -4050,8 +4050,10 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 
 .z-header {
 	position: sticky;
-	top: -40px;   /* верхняя строка уезжает, основная (81 px) остаётся — под неё --z-sticky-top */
+	top: -40px;   /* верхняя строка уезжает, основная остаётся — под неё --z-sticky-top */
 	z-index: 100;
+	--z-header-bar: 80px;    /* высота основной строки; от неё же — --z-sticky-top в tokens.css */
+	--z-header-side: 32px;   /* боковое поле .container шаблона */
 	font-family: 'Inter', Arial, sans-serif;
 	font-size: 14px;
 	line-height: 20px;
@@ -4118,10 +4120,6 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	height: 40px;
 	background: var(--z-surface-island);
 }
-/* тонкие линии под обеими строками — по содержимому, без боковых полей контейнера: сверху от первой ссылки
-   до конца телефона, снизу от логотипа до кнопки */
-.z-header__top-in,
-.z-header__bar-in { background: linear-gradient(var(--z-border-weak), var(--z-border-weak)) left bottom / 100% 1px no-repeat content-box; }
 .z-header__top-in {
 	display: flex;
 	align-items: center;
@@ -4152,8 +4150,20 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-header__bar {
 	position: relative;
 	z-index: 1;
-	height: 81px;
+	height: var(--z-header-bar);
 	background: var(--z-surface-island);
+}
+/* полупрозрачная линия снаружи строки: ложится поверх страницы. Ширина — от логотипа до кнопки, как у .container */
+.z-header__bar::after {
+	--z-header-line: max(var(--z-header-side), calc(50% - 1280px + var(--z-header-side)));
+	content: '';
+	position: absolute;
+	top: 100%;
+	left: var(--z-header-line);
+	right: var(--z-header-line);
+	height: 1px;
+	background: var(--z-border-weak);
+	pointer-events: none;
 }
 .z-header__bar-in {
 	display: flex;
@@ -4228,7 +4238,6 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-header__nav .z-header__item--rest { position: relative; }
 .z-header__rest::after { margin-left: 4px; }
 .z-header__item--rest > .z-header__menu {
-	top: calc(50% + 22px);   /* на том же уровне, что меню кабинета */
 	right: auto;
 	left: calc(var(--z-header-pad) - 20px);   /* текст списка — под словом «Ещё» */
 }
@@ -4268,13 +4277,14 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-header__bar .z-header__book { flex: none; margin-left: 12px; }
 
-/* меню кабинета */
+/* меню кабинета: до низа строки от иконки ещё 18 px */
 .z-header__account--user { position: relative; }
+.z-header .z-header__account--user > .z-header__menu { padding-top: 26px; }
 .z-header__menu {
 	position: absolute;
 	top: 100%;
 	right: 0;
-	padding-top: 8px;   /* мостик: курсор доходит до меню, не покидая иконку */
+	padding-top: 8px;   /* просвет под шапкой; мостик: курсор доходит до меню, не покидая пункт */
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
@@ -4521,29 +4531,23 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 
 .z-header__contacts, .z-header__burger, .z-header__drawer { display: none; }
 
-.z-header__burger-lines,
-.z-header__burger-lines::before,
-.z-header__burger-lines::after {
-	position: absolute;
-	width: 20px;
-	height: 2px;
-	border-radius: 1px;
-	background: currentColor;
+/* две линии складываются в крестик; толщина — как у контуров соседних иконок */
+.z-header__burger path {
+	stroke: currentColor;
+	stroke-width: 1.6875;
+	stroke-linecap: round;
+	transform-origin: 9px 9px;
+	transition: transform var(--z-dur-ui) var(--z-ease-drawer);
 }
-.z-header__burger-lines::before,
-.z-header__burger-lines::after { content: ''; left: 0; transition: transform var(--z-dur-ui) var(--z-ease-drawer); }
-.z-header__burger-lines::before { transform: translateY(-6px); }
-.z-header__burger-lines::after { transform: translateY(6px); }
-.z-header.is-menu .z-header__burger-lines { background: transparent; }
-.z-header.is-menu .z-header__burger-lines::before,
-.z-header.is-menu .z-header__burger-lines::after { background: var(--z-text-strong); }
-.z-header.is-menu .z-header__burger-lines::before { transform: rotate(45deg); }
-.z-header.is-menu .z-header__burger-lines::after { transform: rotate(-45deg); }
+.z-header__burger path:first-child { transform: translateY(-3.5px); }
+.z-header__burger path:last-child { transform: translateY(3.5px); }
+.z-header.is-menu .z-header__burger path:first-child { transform: rotate(45deg); }
+.z-header.is-menu .z-header__burger path:last-child { transform: rotate(-45deg); }
 
 .z-header__drawer {
 	position: fixed;
 	z-index: 0;
-	inset: 81px 0 0;
+	inset: var(--z-header-bar) 0 0;
 	flex-direction: column;
 	background: var(--z-surface-island);
 	opacity: 0;
@@ -4701,12 +4705,15 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__contacts { display: flex; align-items: center; gap: 16px; margin-left: auto; }
 	.z-header__contacts .z-btn { padding-left: 20px; padding-right: 20px; }
 	.z-header__icons { gap: 8px; margin-left: 12px; }
-	.z-header__burger { display: flex; margin-left: 8px; margin-right: -12px; }   /* линии — по краю контейнера */
+	.z-header__burger { display: flex; margin-left: 8px; margin-right: -13px; }   /* линии — по краю контейнера */
 	.z-header__drawer { display: flex; }
 }
 
+@media (max-width: 1023px) { .z-header { --z-header-side: 20px; } }
+
 /* телефон: логотип и три иконки, запись и звонок — внизу меню */
 @media (max-width: 767px) {
+	.z-header { --z-header-bar: 64px; --z-header-side: 16px; }
 	.z-header__logo-img { width: 150px; }
 	.z-header__contacts { display: none; }
 	.z-header__icons { margin-left: auto; }
@@ -4728,7 +4735,7 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (prefers-reduced-motion: reduce) {
 	.z-header__panel, .z-header__menu { translate: none; }
 	.z-header__fold, .z-header__row--fold::after, .z-header__more::after, .z-header__rest::after,
-	.z-header__burger-lines::before, .z-header__burger-lines::after { transition: none; }
+	.z-header__burger path { transition: none; }
 	.z-header__card:hover .z-header__card-media img { scale: none; }
 	.z-header :is(.z-header__all, .z-header__arrow, .z-header__call):hover::after { translate: none; }
 	.z-header__call:active { scale: none; }
