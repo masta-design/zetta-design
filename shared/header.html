@@ -1,0 +1,328 @@
+<!-- ZETTA — шапка сайта (z-header): верхняя строка, меню, выпадающие списки, мобильное меню.
+     Стили — components.css, поведение — js/z-header.js. Меню и разделы каталога на сайте выводит Битрикс: раздел каталога
+     на компьютере — li[data-z-cat], в мобильном меню — li[data-z-cat-mobile]; число разделов любое, подразделов — до 12.
+     Текущий раздел отмечает сервер: aria-current="page" — открыта сама страница, aria-current="true" — её подраздел.
+     Шапка — прямой потомок body (или обёртки во всю высоту страницы), иначе она не будет липкой. -->
+<header class="z-header" data-z-header>
+	<div class="z-header__scrim"></div>
+
+	<!-- верхняя строка: от 1280 px, уезжает при прокрутке -->
+	<div class="z-header__top">
+		<div class="container z-header__top-in">
+			<nav aria-label="Студия, блог, контакты">
+				<ul class="z-header__top-list">
+					<li><a class="z-header__top-link" href="../studio/">Дизайн-студия</a></li>
+					<li><a class="z-header__top-link" href="/articles/">Блог</a></li>
+					<li><a class="z-header__top-link" href="/contacts/">Контакты</a></li>
+				</ul>
+			</nav>
+			<a class="z-header__phone js-phone" href="tel:+74992291915">+7&nbsp;(499)&nbsp;229-19-15</a>
+		</div>
+	</div>
+
+	<!-- основная строка: липкая, 80 px и рамка 1 px -->
+	<div class="z-header__bar">
+		<div class="container z-header__bar-in">
+			<!-- на самой главной вместо ссылки — span с теми же классом и атрибутом -->
+			<a class="z-header__logo" href="../home/" aria-label="ZETTA HOME, на главную" data-z-header-logo>
+			<svg class="z-header__logo-img" width="168" height="28" viewBox="0 0 250 42.1" fill="none" aria-hidden="true">
+				<rect class="z-header__logo-plate" x="120.275" width="129.725" height="42.1"/>
+				<rect class="z-header__logo-wave" x="120.275" width="129.725" height="42.1" data-z-logo-wave/>
+				<g fill="#fff"><path d="M166.625 14.1417C168.792 14.1417 170.472 14.7634 171.661 16.0066C172.852 17.2499 173.447 19.0033 173.447 21.2667V24.0083C173.447 26.2823 172.852 28.0463 171.661 29.3002C170.472 30.5434 168.792 31.1651 166.625 31.1651C164.457 31.1651 162.778 30.5382 161.588 29.2843C160.397 28.0197 159.803 26.2451 159.803 23.9604V21.2667C159.803 19.0033 160.397 17.2499 161.588 16.0066C162.778 14.7634 164.457 14.1417 166.625 14.1417ZM166.609 16.2776C165.175 16.2777 164.064 16.7133 163.278 17.5846C162.491 18.456 162.098 19.6834 162.098 21.2667V24.0083C162.098 25.6022 162.491 26.8402 163.278 27.7222C164.064 28.5935 165.175 29.0292 166.609 29.0292C168.054 29.0292 169.17 28.5935 169.956 27.7222C170.753 26.8402 171.152 25.6022 171.152 24.0083V21.2667C171.152 19.6834 170.753 18.456 169.956 17.5846C169.17 16.7134 168.054 16.2776 166.609 16.2776Z" fill-rule="evenodd" clip-rule="evenodd"/><path d="M232.101 14.1417C234.183 14.1417 235.793 14.8059 236.931 16.1341C238.078 17.4625 238.652 19.338 238.652 21.7608V23.6576H227.271V23.817C227.271 25.4746 227.717 26.7605 228.61 27.6743C229.502 28.5775 230.762 29.0291 232.388 29.0292C233.153 29.0292 233.908 28.8698 234.652 28.5511C235.406 28.2323 236.075 27.7806 236.659 27.1962L238.222 28.6945C237.414 29.4807 236.5 30.0919 235.48 30.5275C234.46 30.9525 233.429 31.1651 232.388 31.1651C230.082 31.1651 228.296 30.5222 227.032 29.2364C225.768 27.94 225.135 26.1122 225.135 23.7532V21.8883C225.135 19.4231 225.742 17.5156 226.953 16.1661C228.174 14.8166 229.891 14.1418 232.101 14.1417ZM232.101 16.2776C230.56 16.2777 229.37 16.7506 228.531 17.6962C227.712 18.6186 227.293 19.9152 227.273 21.5855H236.516V21.4261C236.516 19.7896 236.128 18.5251 235.353 17.6325C234.587 16.7293 233.504 16.2776 232.101 16.2776Z" fill-rule="evenodd" clip-rule="evenodd"/><path d="M134.548 16.661C135.112 15.8167 135.803 15.2054 136.62 14.8271C137.62 14.3703 138.714 14.1417 139.905 14.1417C141.7 14.1418 143.087 14.7315 144.064 15.911C145.053 17.0799 145.547 18.7377 145.547 20.8841V30.926H143.252V20.9001C143.252 19.4337 142.863 18.2966 142.088 17.489C141.323 16.6815 140.239 16.2777 138.836 16.2776C137.476 16.2776 136.419 16.639 135.664 17.3615C134.92 18.0734 134.548 19.0883 134.548 20.4059V30.926H132.253V7.74996H134.548V16.661Z"/><path d="M205.173 14.1417C206.99 14.1418 208.393 14.7315 209.382 15.911C210.38 17.0799 210.88 18.7376 210.88 20.8841V30.926H208.584V20.9001C208.584 19.4337 208.234 18.2966 207.532 17.489C206.831 16.6814 205.842 16.2777 204.567 16.2776C203.281 16.2776 202.283 16.6708 201.571 17.4571C200.869 18.2435 200.519 19.3486 200.519 20.7726L200.516 20.7675C200.517 20.8063 200.519 20.8451 200.519 20.8841V30.926H198.223V20.9001C198.223 19.4337 197.873 18.2966 197.172 17.489C196.481 16.6814 195.492 16.2777 194.207 16.2776C192.921 16.2776 191.922 16.6443 191.21 17.3774C190.509 18.1001 190.159 19.1254 190.159 20.4538V30.926H187.863V14.3808H190.159V16.6602C190.677 15.8212 191.31 15.2156 192.055 14.843C192.98 14.3755 193.999 14.1417 195.115 14.1417C196.837 14.1418 198.165 14.7315 199.1 15.911C199.459 16.3536 199.747 16.8668 199.971 17.4496C200.447 16.5425 201.039 15.812 201.746 15.2574C202.681 14.5137 203.824 14.1417 205.173 14.1417Z"/></g>
+				<g fill="#16181c"><path d="M13.3855 4.17354L4.20306 37.887H9.22733V29.4435H13.4026V38.8503H13.3983V42.0938H0.0235481V37.887L9.19829 4.17354H4.18258V12.6247H0.00733525V1.78814e-07H13.3855V4.17354Z"/><path d="M33.55 0.00853327C35.7929 0.0710735 37.5937 1.91393 37.6144 4.18207V23.6862H29.2341V37.8955H33.4306V37.8827H33.4348V29.452H37.6101V37.9407C37.5812 40.2046 35.7767 42.0353 33.5381 42.0937H29.1393C26.9379 42.0395 25.1541 40.2717 25.0631 38.0619H25.0596V4.21877C25.0599 1.90495 26.9136 0.029379 29.2059 0.00853327H33.55ZM29.2383 4.21877V19.3581H33.4391V4.21877H33.4348L33.4511 4.1778H29.2554L29.2383 4.21877Z" fill-rule="evenodd" clip-rule="evenodd"/><path d="M60.262 4.17354H56.0902V42.0938H51.9107V4.17354H47.7278V0.0162131H60.262V4.17354Z"/><path d="M81.5931 4.1778H77.4221V42.0938H73.2469V4.1778H69.0589V0.0162131H81.5931V4.1778Z"/><path d="M100.417 1.78814e-07C102.622 0.0500326 104.497 1.94755 104.592 4.15732L104.601 42.0938H96.213C93.9743 42.031 92.0672 40.1549 92.0458 37.887V20.7508H92.0578C92.1944 18.6078 93.9288 16.8981 96.0721 16.8187H100.43L100.417 4.1778H96.2216V12.6247H92.0415V4.17354C92.1205 1.94709 94.0078 0.0583713 96.2216 1.78814e-07H100.417ZM96.2259 37.887H100.43V21.0341H96.2259V37.887Z" fill-rule="evenodd" clip-rule="evenodd"/></g>
+			</svg>
+			</a>
+
+			<nav class="z-header__nav" aria-label="Главное меню">
+				<ul class="z-header__list">
+					<li class="z-header__item" data-z-header-item>
+						<a class="z-header__link" href="../design/">Интерьеры</a>
+						<button type="button" class="z-header__more" aria-expanded="false" aria-controls="z-header-interiors" aria-label="Подменю «Интерьеры»"></button>
+						<div class="z-header__panel" id="z-header-interiors">
+							<div class="container z-header__panel-in">
+								<a class="z-header__all" href="../design/">Все интерьеры</a>
+								<div class="z-grid z-header__interiors">
+									<a class="z-header__card" href="../ideas/">
+										<span class="z-header__card-media"><img src="../design/images/lv-stone.webp" alt="" width="550" height="412" loading="lazy"></span>
+										<span class="z-header__card-title">Идеи интерьеров</span>
+										<span class="z-header__card-text">Найдите свой образ</span>
+									</a>
+									<a class="z-header__card" href="../estimates/">
+										<span class="z-header__card-media"><img src="../design/images/kt-museum.webp" alt="" width="550" height="309" loading="lazy"></span>
+										<span class="z-header__card-title">Интерьеры со&nbsp;сметой</span>
+										<span class="z-header__card-text">С&nbsp;мебелью, материалами и&nbsp;работами</span>
+									</a>
+									<a class="z-header__card" href="../flats/">
+										<span class="z-header__card-media"><img src="../design/images/fl-2.webp" alt="" width="550" height="410" loading="lazy"></span>
+										<span class="z-header__card-title">Квартиры со&nbsp;сметой</span>
+										<span class="z-header__card-text">Решения для&nbsp;всей квартиры</span>
+									</a>
+									<div class="z-header__calls">
+										<div class="z-header__call">
+											<p class="z-header__call-title">Есть свой дизайн-проект?</p>
+											<a class="z-header__arrow" href="../center/?attach=project#ctr-form" data-z-header-project>Загрузить дизайн-проект</a>
+										</div>
+										<div class="z-header__call">
+											<p class="z-header__call-title">Нужны решения под&nbsp;вашу планировку?</p>
+											<a class="z-header__arrow" href="../studio/">Перейти в&nbsp;дизайн-студию</a>
+										</div>
+									</div>
+								</div>
+								<!-- недавно просмотренные: число — сколько показать; пустой блок скрыт -->
+								<div class="z-header__recent" data-z-recent="4" hidden>
+									<p class="z-header__recent-title">Вы недавно смотрели</p>
+									<ul class="z-grid z-header__recent-list" data-z-recent-list></ul>
+								</div>
+							</div>
+						</div>
+					</li>
+					<li class="z-header__item" data-z-header-item>
+						<a class="z-header__link" href="/catalog/">Каталог товаров</a>
+						<button type="button" class="z-header__more" aria-expanded="false" aria-controls="z-header-catalog" aria-label="Подменю «Каталог товаров»"></button>
+						<div class="z-header__panel" id="z-header-catalog">
+							<div class="container z-header__panel-in">
+								<a class="z-header__all" href="/catalog/">Весь каталог</a>
+								<div class="z-header__catalog" data-z-catalog>
+									<ul class="z-header__cats" data-z-cats>
+										<li class="z-header__cat has-subs" data-z-cat>
+											<a class="z-header__cat-link" href="/catalog/mebel_i_dekor/">Мебель и&nbsp;декор</a>
+											<div class="z-header__subs">
+												<ul class="z-header__subs-list">
+													<li><a class="z-header__sub" href="/catalog/mebel_i_dekor/aksessuary/">Аксессуары</a></li>
+													<li><a class="z-header__sub" href="/catalog/mebel_i_dekor/detskie_shkafy_stellazhi_i_polki/">Детские шкафы, стеллажи и&nbsp;полки</a></li>
+													<li><a class="z-header__sub" href="/catalog/mebel_i_dekor/divany/">Диваны</a></li>
+													<li><a class="z-header__sub" href="/catalog/mebel_i_dekor/stellazhi_i_polki/">Стеллажи и&nbsp;полки</a></li>
+													<li><a class="z-header__sub" href="/catalog/mebel_i_dekor/shkafy_vitriny_bufety/">Шкафы, витрины, буфеты</a></li>
+													<li><a class="z-header__sub" href="/catalog/mebel_i_dekor/garnitury/">Гарнитуры</a></li>
+													<li><a class="z-header__sub" href="/catalog/mebel_i_dekor/zerkala/">Зеркала</a></li>
+													<li><a class="z-header__sub" href="/catalog/mebel_i_dekor/konsoli_tualetnye_stoliki/">Консоли, туалетные столики</a></li>
+													<li><a class="z-header__sub" href="/catalog/mebel_i_dekor/kresla_i_pufy/">Кресла и&nbsp;пуфы</a></li>
+													<li><a class="z-header__sub" href="/catalog/mebel_i_dekor/krovati/">Кровати</a></li>
+													<li><a class="z-header__sub" href="/catalog/mebel_i_dekor/matrasy/">Матрасы</a></li>
+													<li><a class="z-header__sub" href="/catalog/mebel_i_dekor/stoly/">Столы</a></li>
+												</ul>
+												<a class="z-header__arrow" href="/catalog/mebel_i_dekor/">Смотреть весь раздел</a>
+											</div>
+										</li>
+										<li class="z-header__cat has-subs" data-z-cat>
+											<a class="z-header__cat-link" href="/catalog/finishnaya_otdelka/">Финишная отделка</a>
+											<div class="z-header__subs">
+												<ul class="z-header__subs-list">
+													<li><a class="z-header__sub" href="/catalog/finishnaya_otdelka/radiatory_konvektory/">Радиаторы, конвекторы</a></li>
+													<li><a class="z-header__sub" href="/catalog/finishnaya_otdelka/spc_laminat_i_lvt/">SPC ламинат и&nbsp;LVT</a></li>
+													<li><a class="z-header__sub" href="/catalog/finishnaya_otdelka/derevyannye_napolnye_pokrytiya/">Деревянные напольные покрытия</a></li>
+													<li><a class="z-header__sub" href="/catalog/finishnaya_otdelka/interernye_kraski_dlya_sten_i_potolkov/">Интерьерные краски для&nbsp;стен и&nbsp;потолков</a></li>
+													<li><a class="z-header__sub" href="/catalog/finishnaya_otdelka/keramicheskaya_plitka_i_keramogranit/">Керамическая плитка и&nbsp;керамогранит</a></li>
+													<li><a class="z-header__sub" href="/catalog/finishnaya_otdelka/osvetitelnye_pribory_i_trekovye_sistemy/">Осветительные приборы и&nbsp;трековые системы</a></li>
+													<li><a class="z-header__sub" href="/catalog/finishnaya_otdelka/paneli_nastennye/">Панели настенные</a></li>
+													<li><a class="z-header__sub" href="/catalog/finishnaya_otdelka/rozetki_vyklyuchateli_shinoprovody_silovye_ramki/">Розетки, выключатели, шинопроводы силовые, рамки</a></li>
+													<li><a class="z-header__sub" href="/catalog/finishnaya_otdelka/konditsionirovanie_i_ventilyatsiya/">Кондиционирование и&nbsp;вентиляция</a></li>
+													<li><a class="z-header__sub" href="/catalog/finishnaya_otdelka/kraski_dlya_izdeliy_i_konstruktsiy/">Краски для&nbsp;изделий и&nbsp;конструкций</a></li>
+												</ul>
+												<a class="z-header__arrow" href="/catalog/finishnaya_otdelka/">Смотреть весь раздел</a>
+											</div>
+										</li>
+										<li class="z-header__cat has-subs" data-z-cat>
+											<a class="z-header__cat-link" href="/catalog/santekhnika/">Сантехника</a>
+											<div class="z-header__subs">
+												<ul class="z-header__subs-list">
+													<li><a class="z-header__sub" href="/catalog/santekhnika/installyatsii_i_zakladnye_sistemy/">Инсталляции и&nbsp;закладные системы</a></li>
+													<li><a class="z-header__sub" href="/catalog/santekhnika/dushevye_sistemy/">Душевые системы</a></li>
+													<li><a class="z-header__sub" href="/catalog/santekhnika/rakoviny_i_moyki/">Раковины и&nbsp;мойки</a></li>
+													<li><a class="z-header__sub" href="/catalog/santekhnika/smesiteli/">Смесители</a></li>
+													<li><a class="z-header__sub" href="/catalog/santekhnika/unitazy_bide/">Унитазы, биде</a></li>
+												</ul>
+												<a class="z-header__arrow" href="/catalog/santekhnika/">Смотреть весь раздел</a>
+											</div>
+										</li>
+										<li class="z-header__cat has-subs" data-z-cat>
+											<a class="z-header__cat-link" href="/catalog/chernovaya_otdelka/">Черновая отделка</a>
+											<div class="z-header__subs">
+												<ul class="z-header__subs-list">
+													<li><a class="z-header__sub" href="/catalog/chernovaya_otdelka/elektrooborudovanie/">Электрооборудование</a></li>
+												</ul>
+												<a class="z-header__arrow" href="/catalog/chernovaya_otdelka/">Смотреть весь раздел</a>
+											</div>
+										</li>
+									</ul>
+									<div class="z-header__order">
+										<p class="z-header__order-title">На&nbsp;заказ</p>
+										<ul class="z-header__order-list">
+											<li><a class="z-header__order-link" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>Кухни на&nbsp;заказ<span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></a></li>
+											<li><a class="z-header__order-link" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>Корпусная мебель на&nbsp;заказ<span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></a></li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</li>
+					<li class="z-header__item"><a class="z-header__link" href="../center/">Центр интерьерных решений</a></li>
+					<li class="z-header__item"><a class="z-header__link" href="../repair/">Ремонт</a></li>
+					<li class="z-header__item"><a class="z-header__link" href="../about/">О&nbsp;ZETTA HOME</a></li>
+				</ul>
+			</nav>
+
+			<!-- телефон и запись на планшете: 768–1279 px -->
+			<div class="z-header__contacts">
+				<a class="z-header__phone js-phone" href="tel:+74992291915">+7&nbsp;(499)&nbsp;229-19-15</a>
+				<a class="z-btn z-btn--accent" href="../center/#ctr-form" data-z-header-book>Записаться в&nbsp;Центр</a>
+			</div>
+
+			<!-- счётчики: число ставит zHeader.setCount(имя, число); ноль — счётчика нет -->
+			<div class="z-header__icons">
+				<a class="z-header__icon" href="/favorites/" aria-label="Избранное" data-z-header-counter="favorite">
+					<svg width="24" height="24" viewBox="-2 -2 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.82031 18.0757L8.72266 17.9859L1.87891 11.6304C0.679687 10.5172 0 8.95465 0 7.31794V7.18903C0 4.43903 1.95312 2.07965 4.65625 1.56403C6.19531 1.26715 7.76953 1.62262 9.02344 2.50544C9.375 2.75544 9.70312 3.0445 10 3.37653C10.1641 3.18903 10.3398 3.01715 10.5273 2.857C10.6719 2.732 10.8203 2.61481 10.9766 2.50544C12.2305 1.62262 13.8047 1.26715 15.3438 1.56012C18.0469 2.07575 20 4.43903 20 7.18903V7.31794C20 8.95465 19.3203 10.5172 18.1211 11.6304L11.2773 17.9859L11.1797 18.0757C10.8594 18.3726 10.4375 18.5406 10 18.5406C9.5625 18.5406 9.14062 18.3765 8.82031 18.0757Z"/></svg>
+					<span class="z-header__count" data-counter="favorite" aria-hidden="true" hidden><span data-counter-text="favorite">0</span></span>
+				</a>
+				<a class="z-header__icon" href="/cart/" aria-label="Корзина" data-z-header-counter="cart">
+					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h2.2a1 1 0 0 1 1 .8L7.6 15a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7.5H6.3"/><circle cx="9.5" cy="19.6" r="1.2"/><circle cx="16.8" cy="19.6" r="1.2"/></svg>
+					<span class="z-header__count" data-counter="cart" aria-hidden="true" hidden><span data-counter-text="cart">0</span></span>
+				</a>
+				<!-- кабинет: сервер выводит один из двух вариантов — для гостя или для вошедшего -->
+				<button type="button" class="z-header__icon z-header__account" aria-label="Войти в&nbsp;личный кабинет" aria-haspopup="dialog" data-z-login data-z-account="guest">
+					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20.5c.5-3.9 3.5-6 7.5-6s7 2.1 7.5 6z"/></svg>
+				</button>
+				<div class="z-header__account z-header__account--user" data-z-header-item data-z-account="user" hidden>
+					<button type="button" class="z-header__icon" aria-expanded="false" aria-controls="z-header-account" aria-label="Личный кабинет">
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20.5c.5-3.9 3.5-6 7.5-6s7 2.1 7.5 6z"/></svg>
+					</button>
+					<div class="z-header__menu" id="z-header-account">
+						<ul>
+							<li><a class="z-header__menu-link" href="/lk/project/">Проекты</a></li>
+							<li><a class="z-header__menu-link" href="/lk/contract/">Договоры</a></li>
+							<li><a class="z-header__menu-link" href="/lk/history/">История взаимодействия</a></li>
+							<li><a class="z-header__menu-link" href="#" data-z-logout>Выйти</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<a class="z-btn z-btn--accent z-header__book" href="../center/#ctr-form" data-z-header-book>Записаться в&nbsp;Центр</a>
+			<button type="button" class="z-header__icon z-header__burger" aria-expanded="false" aria-controls="z-header-drawer" aria-label="Открыть меню" data-z-header-burger>
+				<span class="z-header__burger-lines" aria-hidden="true"></span>
+			</button>
+		</div>
+	</div>
+
+	<!-- мобильное меню: до 1279 px -->
+	<div class="z-header__drawer" id="z-header-drawer" data-z-header-drawer>
+		<div class="z-header__drawer-scroll">
+			<nav class="container" aria-label="Меню">
+				<ul class="z-header__rows">
+					<li>
+						<button type="button" class="z-header__row z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-interiors" data-z-header-fold>Интерьеры</button>
+						<div class="z-header__fold" id="z-header-m-interiors"><div>
+							<ul class="z-header__subrows">
+								<li><a class="z-header__subrow" href="../design/">Все интерьеры</a></li>
+								<li><a class="z-header__subrow" href="../ideas/"><img class="z-header__thumb" src="../design/images/lv-stone.webp" alt="" width="550" height="412" loading="lazy">Идеи интерьеров</a></li>
+								<li><a class="z-header__subrow" href="../estimates/"><img class="z-header__thumb" src="../design/images/kt-museum.webp" alt="" width="550" height="309" loading="lazy">Интерьеры со&nbsp;сметой</a></li>
+								<li><a class="z-header__subrow" href="../flats/"><img class="z-header__thumb" src="../design/images/fl-2.webp" alt="" width="550" height="410" loading="lazy">Квартиры со&nbsp;сметой</a></li>
+							</ul>
+							<div class="z-header__recent" data-z-recent="3" hidden>
+								<p class="z-header__recent-title">Вы недавно смотрели</p>
+								<ul class="z-header__subrows" data-z-recent-list></ul>
+							</div>
+							<ul class="z-header__subrows z-header__subrows--calls">
+								<li><a class="z-header__subrow z-header__arrow" href="../center/?attach=project#ctr-form" data-z-header-project>Загрузить дизайн-проект</a></li>
+								<li><a class="z-header__subrow z-header__arrow" href="../studio/">Перейти в&nbsp;дизайн-студию</a></li>
+							</ul>
+						</div></div>
+					</li>
+					<li>
+						<button type="button" class="z-header__row z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-catalog" data-z-header-fold>Каталог товаров</button>
+						<div class="z-header__fold" id="z-header-m-catalog"><div>
+							<ul class="z-header__subrows" data-z-cats-mobile>
+								<li><a class="z-header__subrow" href="/catalog/">Весь каталог</a></li>
+								<li data-z-cat-mobile>
+									<button type="button" class="z-header__subrow z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-mebel-i-dekor" data-z-header-fold>Мебель и&nbsp;декор</button>
+									<div class="z-header__fold" id="z-header-m-mebel-i-dekor"><div>
+										<ul class="z-header__subrows">
+											<li><a class="z-header__subrow" href="/catalog/mebel_i_dekor/">Смотреть весь раздел</a></li>
+											<li><a class="z-header__subrow" href="/catalog/mebel_i_dekor/aksessuary/">Аксессуары</a></li>
+											<li><a class="z-header__subrow" href="/catalog/mebel_i_dekor/detskie_shkafy_stellazhi_i_polki/">Детские шкафы, стеллажи и&nbsp;полки</a></li>
+											<li><a class="z-header__subrow" href="/catalog/mebel_i_dekor/divany/">Диваны</a></li>
+											<li><a class="z-header__subrow" href="/catalog/mebel_i_dekor/stellazhi_i_polki/">Стеллажи и&nbsp;полки</a></li>
+											<li><a class="z-header__subrow" href="/catalog/mebel_i_dekor/shkafy_vitriny_bufety/">Шкафы, витрины, буфеты</a></li>
+											<li><a class="z-header__subrow" href="/catalog/mebel_i_dekor/garnitury/">Гарнитуры</a></li>
+											<li><a class="z-header__subrow" href="/catalog/mebel_i_dekor/zerkala/">Зеркала</a></li>
+											<li><a class="z-header__subrow" href="/catalog/mebel_i_dekor/konsoli_tualetnye_stoliki/">Консоли, туалетные столики</a></li>
+											<li><a class="z-header__subrow" href="/catalog/mebel_i_dekor/kresla_i_pufy/">Кресла и&nbsp;пуфы</a></li>
+											<li><a class="z-header__subrow" href="/catalog/mebel_i_dekor/krovati/">Кровати</a></li>
+											<li><a class="z-header__subrow" href="/catalog/mebel_i_dekor/matrasy/">Матрасы</a></li>
+											<li><a class="z-header__subrow" href="/catalog/mebel_i_dekor/stoly/">Столы</a></li>
+										</ul>
+									</div></div>
+								</li>
+								<li data-z-cat-mobile>
+									<button type="button" class="z-header__subrow z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-finishnaya-otdelka" data-z-header-fold>Финишная отделка</button>
+									<div class="z-header__fold" id="z-header-m-finishnaya-otdelka"><div>
+										<ul class="z-header__subrows">
+											<li><a class="z-header__subrow" href="/catalog/finishnaya_otdelka/">Смотреть весь раздел</a></li>
+											<li><a class="z-header__subrow" href="/catalog/finishnaya_otdelka/radiatory_konvektory/">Радиаторы, конвекторы</a></li>
+											<li><a class="z-header__subrow" href="/catalog/finishnaya_otdelka/spc_laminat_i_lvt/">SPC ламинат и&nbsp;LVT</a></li>
+											<li><a class="z-header__subrow" href="/catalog/finishnaya_otdelka/derevyannye_napolnye_pokrytiya/">Деревянные напольные покрытия</a></li>
+											<li><a class="z-header__subrow" href="/catalog/finishnaya_otdelka/interernye_kraski_dlya_sten_i_potolkov/">Интерьерные краски для&nbsp;стен и&nbsp;потолков</a></li>
+											<li><a class="z-header__subrow" href="/catalog/finishnaya_otdelka/keramicheskaya_plitka_i_keramogranit/">Керамическая плитка и&nbsp;керамогранит</a></li>
+											<li><a class="z-header__subrow" href="/catalog/finishnaya_otdelka/osvetitelnye_pribory_i_trekovye_sistemy/">Осветительные приборы и&nbsp;трековые системы</a></li>
+											<li><a class="z-header__subrow" href="/catalog/finishnaya_otdelka/paneli_nastennye/">Панели настенные</a></li>
+											<li><a class="z-header__subrow" href="/catalog/finishnaya_otdelka/rozetki_vyklyuchateli_shinoprovody_silovye_ramki/">Розетки, выключатели, шинопроводы силовые, рамки</a></li>
+											<li><a class="z-header__subrow" href="/catalog/finishnaya_otdelka/konditsionirovanie_i_ventilyatsiya/">Кондиционирование и&nbsp;вентиляция</a></li>
+											<li><a class="z-header__subrow" href="/catalog/finishnaya_otdelka/kraski_dlya_izdeliy_i_konstruktsiy/">Краски для&nbsp;изделий и&nbsp;конструкций</a></li>
+										</ul>
+									</div></div>
+								</li>
+								<li data-z-cat-mobile>
+									<button type="button" class="z-header__subrow z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-santekhnika" data-z-header-fold>Сантехника</button>
+									<div class="z-header__fold" id="z-header-m-santekhnika"><div>
+										<ul class="z-header__subrows">
+											<li><a class="z-header__subrow" href="/catalog/santekhnika/">Смотреть весь раздел</a></li>
+											<li><a class="z-header__subrow" href="/catalog/santekhnika/installyatsii_i_zakladnye_sistemy/">Инсталляции и&nbsp;закладные системы</a></li>
+											<li><a class="z-header__subrow" href="/catalog/santekhnika/dushevye_sistemy/">Душевые системы</a></li>
+											<li><a class="z-header__subrow" href="/catalog/santekhnika/rakoviny_i_moyki/">Раковины и&nbsp;мойки</a></li>
+											<li><a class="z-header__subrow" href="/catalog/santekhnika/smesiteli/">Смесители</a></li>
+											<li><a class="z-header__subrow" href="/catalog/santekhnika/unitazy_bide/">Унитазы, биде</a></li>
+										</ul>
+									</div></div>
+								</li>
+								<li data-z-cat-mobile>
+									<button type="button" class="z-header__subrow z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-chernovaya-otdelka" data-z-header-fold>Черновая отделка</button>
+									<div class="z-header__fold" id="z-header-m-chernovaya-otdelka"><div>
+										<ul class="z-header__subrows">
+											<li><a class="z-header__subrow" href="/catalog/chernovaya_otdelka/">Смотреть весь раздел</a></li>
+											<li><a class="z-header__subrow" href="/catalog/chernovaya_otdelka/elektrooborudovanie/">Электрооборудование</a></li>
+										</ul>
+									</div></div>
+								</li>
+								<li><a class="z-header__subrow z-header__subrow--out" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>Кухни на&nbsp;заказ<span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></a></li>
+								<li><a class="z-header__subrow z-header__subrow--out" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>Корпусная мебель на&nbsp;заказ<span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></a></li>
+							</ul>
+						</div></div>
+					</li>
+					<li><a class="z-header__row" href="../center/">Центр интерьерных решений</a></li>
+					<li><a class="z-header__row" href="../studio/">Дизайн-студия</a></li>
+					<li><a class="z-header__row" href="../repair/">Ремонт</a></li>
+					<li><a class="z-header__row" href="../about/">О&nbsp;ZETTA HOME</a></li>
+					<li><a class="z-header__row" href="/articles/">Блог</a></li>
+					<li><a class="z-header__row" href="/contacts/">Контакты</a></li>
+					<li data-z-account="guest"><button type="button" class="z-header__row" aria-haspopup="dialog" data-z-login><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20.5c.5-3.9 3.5-6 7.5-6s7 2.1 7.5 6z"/></svg>Войти в&nbsp;личный кабинет</button></li>
+					<li data-z-account="user" hidden>
+						<button type="button" class="z-header__row z-header__row--fold" aria-expanded="false" aria-controls="z-header-m-account" data-z-header-fold><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20.5c.5-3.9 3.5-6 7.5-6s7 2.1 7.5 6z"/></svg>Личный кабинет</button>
+						<div class="z-header__fold" id="z-header-m-account"><div>
+							<ul class="z-header__subrows">
+								<li><a class="z-header__subrow" href="/lk/project/">Проекты</a></li>
+								<li><a class="z-header__subrow" href="/lk/contract/">Договоры</a></li>
+								<li><a class="z-header__subrow" href="/lk/history/">История взаимодействия</a></li>
+								<li><a class="z-header__subrow" href="#" data-z-logout>Выйти</a></li>
+							</ul>
+						</div></div>
+					</li>
+				</ul>
+			</nav>
+		</div>
+		<div class="z-header__foot">
+			<div class="container z-header__foot-in">
+				<a class="z-btn z-btn--accent z-btn--lg" href="../center/#ctr-form" data-z-header-book>Записаться в&nbsp;Центр</a>
+				<a class="z-header__call-btn" href="tel:+74992291915" aria-label="Позвонить: +7 (499) 229-19-15"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 3.7 5.3 4.5a1.8 1.8 0 0 0-1.3 1.8C4.2 13.8 10.2 19.8 17.7 20a1.8 1.8 0 0 0 1.8-1.3l.8-2.9a1.6 1.6 0 0 0-.9-1.9l-3-1.3a1.6 1.6 0 0 0-1.9.5l-1.2 1.5a12.5 12.5 0 0 1-5.9-5.9l1.5-1.2a1.6 1.6 0 0 0 .5-1.9l-1.3-3a1.6 1.6 0 0 0-1.9-.9z"/></svg></a>
+			</div>
+		</div>
+	</div>
+</header>
