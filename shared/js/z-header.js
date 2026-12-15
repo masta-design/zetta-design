@@ -11,8 +11,8 @@
 	if (!header) return;
 
 	var root = document.documentElement;
-	/* тот же порог, что в стилях: при масштабе Windows ширина бывает дробной, между 1279 и 1280 */
-	var narrow = window.matchMedia('(max-width: 1279px)');
+	/* тот же порог, что в стилях: при масштабе Windows ширина бывает дробной, между 1079 и 1080 */
+	var narrow = window.matchMedia('(max-width: 1079px)');
 	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 	var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
 	var EASE = 'cubic-bezier(.32, .72, 0, 1)'; /* --z-ease-drawer */
@@ -252,6 +252,11 @@
 	narrow.addEventListener('change', function () { hide(true); closeMenu(); });
 	/* возврат кнопкой «Назад» из памяти браузера: страница не должна открыться с меню */
 	window.addEventListener('pageshow', function (e) { if (e.persisted) { hide(true); closeMenu(); } });
+
+	/* ---------- Тень под строкой, когда страница прокручена ---------- */
+	function stuck() { header.classList.toggle('is-stuck', window.scrollY > 0); }
+	window.addEventListener('scroll', stuck, { passive: true });
+	stuck();
 
 	/* ---------- Логотип: тёмная заливка входит и уходит слева направо ----------
 	   Начатое движение доходит до конца, иначе при быстром проходе курсора заливка перескочила бы. */

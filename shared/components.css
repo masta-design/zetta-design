@@ -4041,14 +4041,16 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 
 /* =========================================================================
    ШАПКА САЙТА z-header (разметка — header.html, поведение — js/z-header.js)
-   От 1280 px — две строки и выпадающие списки, до 1279 px — одна строка и меню на весь экран.
-   Порог 1279 — только у шапки: уже пункты меню не помещаются в строку. Шапка зависит от окна, поэтому здесь @media.
+   От 1080 px — две строки и выпадающие списки, до 1079 px — одна строка и меню на весь экран.
+   Чем уже окно, тем плотнее строка: до 1439 — меньше логотип и зазоры, до 1279 — меню 14 px, до 1179 — ещё плотнее.
+   Порог 1079 — только у шапки: уже пункты не помещаются. Он же — в js/z-header.js. Шапка зависит от окна, поэтому здесь @media.
+   Разделительных линий нет: строки и группы различают фон, отступы и заголовки.
    Слои: метка главы z-chapter — 20, шапка — 100, панели форм и фильтров — от 1000.
    ========================================================================= */
 
 .z-header {
 	position: sticky;
-	top: -40px;   /* верхняя строка уезжает, основная остаётся: 80 px и рамка 1 px — под неё --z-sticky-top */
+	top: -40px;   /* верхняя строка уезжает, основная (81 px) остаётся — под неё --z-sticky-top */
 	z-index: 100;
 	font-family: 'Inter', Arial, sans-serif;
 	font-size: 14px;
@@ -4075,6 +4077,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-header .z-btn:focus-visible { border-radius: calc(8px * var(--z-rk, 1)); }
 
+/* во всю ширину окна, как каталог интерьеров (z-wide) */
+.z-header .container { max-width: 2560px; }
+
 /* затемнение страницы под выпадающим списком */
 .z-header__scrim {
 	position: fixed;
@@ -4093,8 +4098,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	position: relative;
 	z-index: 2;
 	height: 40px;
-	border-bottom: 1px solid var(--z-border-weak);
-	background: var(--z-surface-island);
+	background: var(--z-bg-gray);
 }
 .z-header__top-in {
 	display: flex;
@@ -4106,7 +4110,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-header__top-link {
 	--z-a: var(--z-text-medium);
 	display: block;
-	padding: 9px 0;
+	padding: 10px 0;
 	white-space: nowrap;
 	transition: color var(--z-dur-ui) var(--z-ease-out);
 }
@@ -4127,9 +4131,11 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	position: relative;
 	z-index: 1;
 	height: 81px;
-	border-bottom: 1px solid var(--z-border-weak);
 	background: var(--z-surface-island);
+	transition: box-shadow var(--z-dur-ui) var(--z-ease-out);
 }
+/* страница прокручена: строку от содержимого отделяет тень */
+.z-header.is-stuck .z-header__bar { box-shadow: var(--z-shadow-card); }
 .z-header__bar-in {
 	display: flex;
 	align-items: center;
@@ -4138,7 +4144,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 
 /* логотип: тёмная заливка проходит по плашке слева направо и так же уходит (js/z-header.js) */
 .z-header__logo { display: block; flex: none; padding: 8px 0; }
-.z-header__logo-img { width: 168px; height: auto; }
+.z-header__logo-img { width: 220px; height: auto; }
 .z-header__logo-plate { fill: var(--z-accent); }
 .z-header__logo-wave {
 	fill: var(--z-surface-secondary);
@@ -4148,36 +4154,41 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-header__logo.is-dark .z-header__logo-plate { fill: var(--z-surface-secondary); }
 
 /* меню */
-.z-header__nav { flex: none; height: 100%; margin-left: 26px; }
+.z-header__nav { flex: none; height: 100%; margin-left: 20px; }
 .z-header__list { display: flex; height: 100%; }
 .z-header__nav .z-header__item {
 	position: static;   /* список раскрывается от строки шапки, а не от пункта */
 	display: flex;
 	align-items: center;
 	height: 100%;
-	padding: 0 14px;
+	padding: 0 var(--z-header-pad);
+	--z-header-pad: 16px;
+	--z-header-more: 0px;   /* место стрелки: входит в плашку текущего раздела */
 }
+.z-header__nav .z-header__item[data-z-header-item] { --z-header-more: 20px; }
 .z-header__link {
 	position: relative;
 	display: flex;
 	align-items: center;
 	height: 100%;
+	font-size: 16px;
+	line-height: 24px;
 	font-weight: 500;
 	white-space: nowrap;
 	transition: color var(--z-dur-ui) var(--z-ease-out);
 }
-/* черта текущего раздела: поверх нижней рамки строки */
-.z-header__link::after {
+/* текущий раздел — на серой плашке вместе со стрелкой */
+.z-header__link[aria-current]::before {
 	content: '';
 	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: -1px;
-	height: 2px;
-	background: var(--z-accent);
-	display: none;
+	z-index: -1;
+	top: calc(50% - 20px);
+	left: calc(-1 * var(--z-header-pad));
+	right: calc(-1 * (var(--z-header-pad) + var(--z-header-more)));
+	height: 40px;
+	border-radius: calc(8px * var(--z-rk, 1));
+	background: var(--z-surface-neutral);
 }
-.z-header__link[aria-current]::after { display: block; }
 .z-header__more {
 	flex: none;
 	width: 24px;
@@ -4215,7 +4226,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (hover: hover) { .z-header__icon:hover { --z-a: var(--z-accent-text); color: var(--z-accent-text); } }
 .z-header__count {
 	position: absolute;
-	top: 3px;
+	top: 4px;
 	left: 24px;
 	min-width: 18px;
 	height: 18px;
@@ -4251,7 +4262,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	padding: 8px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 	background: var(--z-surface-island);
-	box-shadow: 0 0 0 1px var(--z-border-weak), var(--z-shadow-float);
+	box-shadow: var(--z-shadow-float);
 }
 .z-header__menu-link {
 	display: block;
@@ -4325,10 +4336,11 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 /* «Интерьеры»: три карточки и призывы */
-.z-header__card { grid-column: span 3; display: block; }
+.z-header__card { grid-column: span 3; display: block; max-width: 550px; }   /* шире исходника фото не растягиваем */
 .z-header__card-media {
 	display: block;
 	aspect-ratio: 4 / 3;
+	max-height: 320px;   /* на широком мониторе список не занимает весь экран */
 	margin-bottom: 12px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 	background: var(--z-media-bg);
@@ -4355,15 +4367,22 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (hover: hover) and (pointer: fine) { .z-header__card:hover .z-header__card-media img { scale: 1.03; } }
 .z-header .z-header__card:focus-visible { outline-offset: 4px; border-radius: calc(var(--z-radius) * var(--z-rk, 1)); }
 
-.z-header__calls { grid-column: span 3; display: flex; flex-direction: column; gap: 24px; }
-.z-header__call { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.z-header__call + .z-header__call { align-self: stretch; padding-top: 24px; border-top: 1px solid var(--z-border-weak); }
+.z-header__calls { grid-column: span 3; display: flex; flex-direction: column; gap: 12px; }
+.z-header__call {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 20px;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-bg-gray);
+}
 .z-header__call-title { font-size: 16px; line-height: 24px; font-weight: 500; }
 .z-header__call .z-header__arrow { padding: 4px 0; }
 
 /* недавно просмотренные (список строит js/z-header.js) */
-.z-header__panel .z-header__recent { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--z-border-weak); }
-.z-header__recent-title { color: var(--z-text-medium); }
+.z-header__panel .z-header__recent { margin-top: 40px; }
+.z-header__recent-title { font-size: 16px; line-height: 24px; font-weight: 500; }
 .z-header__panel .z-header__recent-list { margin-top: 16px; }
 .z-header__panel .z-header__recent-list > li { grid-column: span 3; min-width: 0; }
 .z-header__recent-link {
@@ -4518,8 +4537,6 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	scrollbar-gutter: stable;
 	overscroll-behavior: contain;
 }
-.z-header__rows > li { border-bottom: 1px solid var(--z-border-weak); }
-.z-header__rows > li:last-child { border-bottom: 0; }
 .z-header__row,
 .z-header__subrow {
 	display: flex;
@@ -4559,8 +4576,7 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-header__foot {
 	flex: none;
 	padding: 12px var(--z-sbw, 0px) max(12px, env(safe-area-inset-bottom)) 0;   /* справа — место полосы прокрутки, как у строки шапки */
-	border-top: 1px solid var(--z-border-weak);
-	background: var(--z-surface-island);
+	background: var(--z-bg-gray);
 }
 .z-header__foot-in { display: flex; gap: 8px; }
 .z-header__foot-in .z-btn { flex: 1 1 auto; }
@@ -4578,34 +4594,54 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-header__call-btn:active { scale: .97; }
 @media (hover: hover) { .z-header__call-btn:hover { background: var(--z-surface-neutral-hover); } }
 
+/* строка сжимается ступенями, чтобы меню оставалось до 1080 px */
 @media (max-width: 1439px) {
-	.z-header__logo-img { width: 140px; }
-	.z-header__nav { margin-left: 15px; }
-	.z-header__nav .z-header__item { padding: 0 9px; }
+	.z-header__logo-img { width: 190px; }
+	.z-header__nav { margin-left: 8px; }
+	.z-header__nav .z-header__item { --z-header-pad: 10px; }
 	.z-header__bar .z-header__book { padding-left: 16px; padding-right: 16px; }
 	.z-header__order { padding: 20px; }
 }
-
-/* до 1279 px: одна строка и меню на весь экран */
 @media (max-width: 1279px) {
+	.z-header__logo-img { width: 180px; }
+	.z-header__nav { margin-left: 4px; }
+	.z-header__link { font-size: 14px; line-height: 20px; }
+	.z-header__panel { --z-gap: 20px; }
+	.z-header__call { padding: 16px 12px; }
+	/* «На заказ» — 4 колонки вместо 3, подразделам остаётся 5 */
+	.z-header__order { grid-column: 9 / span 4; }
+	.z-header__subs { width: calc((100% + var(--z-gap)) * 5 / 12 - var(--z-gap)); }
+}
+@media (max-width: 1179px) {
+	.z-header__logo-img { width: 140px; }
+	.z-header__nav .z-header__item { --z-header-pad: 6px; }
+	.z-header__icons { gap: 4px; }
+	.z-header__bar .z-header__book { margin-left: 8px; padding-left: 12px; padding-right: 12px; }
+}
+
+/* до 1079 px: одна строка и меню на весь экран */
+@media (max-width: 1079px) {
 	.z-header { top: 0; }
 	.z-header__top, .z-header__nav, .z-header__scrim,
 	.z-header__bar .z-header__account, .z-header__bar .z-header__book { display: none; }
+	.z-header__logo-img { width: 180px; }
 	.z-header__contacts { display: flex; align-items: center; gap: 16px; margin-left: auto; }
 	.z-header__contacts .z-btn { padding-left: 20px; padding-right: 20px; }
-	.z-header__icons { margin-left: 12px; }
+	.z-header__icons { gap: 8px; margin-left: 12px; }
 	.z-header__burger { display: flex; margin-left: 8px; margin-right: -12px; }   /* линии — по краю контейнера */
 	.z-header__drawer { display: flex; }
 }
 
 /* телефон: логотип и три иконки, запись и звонок — внизу меню */
 @media (max-width: 767px) {
+	.z-header__logo-img { width: 150px; }
 	.z-header__contacts { display: none; }
 	.z-header__icons { margin-left: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.z-header__panel, .z-header__menu { translate: none; }
+	.z-header__bar { transition: none; }
 	.z-header__fold, .z-header__row--fold::after, .z-header__more::after,
 	.z-header__burger-lines::before, .z-header__burger-lines::after { transition: none; }
 	.z-header__card:hover .z-header__card-media img { scale: none; }
