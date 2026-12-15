@@ -25,6 +25,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python .github/build_pages.py _site
+      # черновик: ветка wip — по адресу /wip/<стр>/, в оглавлении его нет. После пуша wip: gh workflow run pages.yml --ref main
+      - name: Черновик из ветки wip
+        run: |
+          git worktree add --detach ../wip origin/wip
+          python ../wip/.github/build_pages.py _site
+          mv ../wip/_site _site/wip
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
