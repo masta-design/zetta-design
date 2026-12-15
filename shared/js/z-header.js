@@ -1,4 +1,4 @@
-/* ZETTA — шапка сайта [data-z-header]: выпадающие списки, меню кабинета, мобильное меню, счётчики, недавно просмотренные.
+/* ZETTA — шапка сайта [data-z-header]: выпадающие списки, «Ещё», меню кабинета, мобильное меню, счётчики, недавно просмотренные.
    Разметка — shared/header.html, стили — раздел «Шапка сайта» в components.css. Подключать после z-fav.js и z-form.js.
    Для сайта:
    - window.zHeader.setCount('favorite' | 'cart', число) — счётчик у иконки; ноль прячет его;
@@ -34,7 +34,7 @@
 			el: el,
 			link: el.querySelector('.z-header__link'),
 			btn: el.querySelector('[aria-expanded]'),
-			panel: el.querySelector('.z-header__panel') /* у кабинета нет: там небольшое меню */
+			panel: el.querySelector('.z-header__panel') /* у кабинета и «Ещё» нет: там небольшое меню */
 		};
 	});
 	var current = null, openTimer, closeTimer, swaps = [];
@@ -133,6 +133,50 @@
 	document.addEventListener('pointerdown', function (e) {
 		if (current && !current.el.contains(e.target)) hide();
 	});
+
+	/* ---------- «Ещё»: пункты, которым не хватило места, уходят туда с конца меню ----------
+	   Пункты с выпадающим списком остаются в строке всегда. Ширину даёт само меню (оно тянется между логотипом
+	   и иконками), поэтому порогов по окну нет: новый пункт или длинная подпись раскладку не сломают. */
+	(function () {
+		var nav = header.querySelector('.z-header__nav');
+		var rest = nav && nav.querySelector('[data-z-header-rest]');
+		if (!rest) return;
+		var list = rest.parentElement;
+		var menu = rest.querySelector('.z-header__menu ul');
+		var btn = rest.querySelector('button');
+		var movable = Array.prototype.filter.call(list.children, function (li) {
+			return !li.hasAttribute('data-z-header-item');
+		}).map(function (li) {
+			var copy = document.createElement('li');
+			var a = li.querySelector('.z-header__link').cloneNode(true);
+			a.className = 'z-header__menu-link';
+			copy.appendChild(a);
+			menu.appendChild(copy);
+			return { li: li, copy: copy, now: a.hasAttribute('aria-current') };
+		});
+		function put(m, away) {
+			m.li.hidden = away;
+			m.copy.hidden = !away;
+		}
+		function fit() {
+			if (narrow.matches) return;
+			movable.forEach(function (m) { put(m, false); });
+			rest.hidden = true;
+			btn.classList.remove('is-current');
+			for (var i = movable.length - 1; i >= 0 && list.offsetWidth > nav.clientWidth; i--) {
+				put(movable[i], true);
+				rest.hidden = false;
+				if (movable[i].now) btn.classList.add('is-current');
+			}
+			if (rest.hidden && current && current.el === rest) hide(true);
+			nav.classList.add('is-fit');
+		}
+		fit();
+		if (window.ResizeObserver) new ResizeObserver(fit).observe(nav);
+		else window.addEventListener('resize', fit);
+		/* после загрузки шрифта подписи меняют ширину */
+		if (document.fonts) document.fonts.ready.then(fit);
+	})();
 
 	/* ---------- Каталог: разделы слева, подразделы выбранного справа ---------- */
 	function activate(cat) {
@@ -234,6 +278,7 @@
 	$$(drawer, '[aria-current]').forEach(function (a) {
 		for (var f = a.closest('.z-header__fold'); f; f = f.parentElement.closest('.z-header__fold')) {
 			f.previousElementSibling.setAttribute('aria-expanded', 'true');
+			f.previousElementSibling.classList.add('is-current');
 		}
 	});
 

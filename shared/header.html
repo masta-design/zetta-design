@@ -59,14 +59,18 @@
 										<span class="z-header__card-text">Решения для&nbsp;всей квартиры</span>
 									</a>
 									<div class="z-header__calls">
-										<div class="z-header__call">
-											<p class="z-header__call-title">Есть свой дизайн-проект?</p>
-											<a class="z-header__arrow" href="../center/?attach=project#ctr-form" data-z-header-project>Загрузить дизайн-проект</a>
-										</div>
-										<div class="z-header__call">
-											<p class="z-header__call-title">Нужны решения под&nbsp;вашу планировку?</p>
-											<a class="z-header__arrow" href="../studio/">Перейти в&nbsp;дизайн-студию</a>
-										</div>
+										<a class="z-header__call" href="../center/?attach=project#ctr-form" data-z-header-project>
+											<span>
+												<span class="z-header__call-title">Загрузить дизайн-проект</span>
+												<span class="z-header__call-text">Если&nbsp;он у&nbsp;вас уже&nbsp;есть</span>
+											</span>
+										</a>
+										<a class="z-header__call" href="../studio/">
+											<span>
+												<span class="z-header__call-title">Перейти в&nbsp;дизайн-студию</span>
+												<span class="z-header__call-text">Решения под&nbsp;вашу планировку</span>
+											</span>
+										</a>
 									</div>
 								</div>
 								<!-- недавно просмотренные: число — сколько показать; пустой блок скрыт -->
@@ -146,12 +150,13 @@
 											</div>
 										</li>
 									</ul>
-									<div class="z-header__order">
-										<p class="z-header__order-title">На&nbsp;заказ</p>
-										<ul class="z-header__order-list">
-											<li><a class="z-header__order-link" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>Кухни на&nbsp;заказ<span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></a></li>
-											<li><a class="z-header__order-link" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>Корпусная мебель на&nbsp;заказ<span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></a></li>
-										</ul>
+									<div class="z-header__calls">
+										<a class="z-header__call z-header__call--out" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>
+											<span class="z-header__call-title">Кухни на&nbsp;заказ<span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></span>
+										</a>
+										<a class="z-header__call z-header__call--out" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>
+											<span class="z-header__call-title">Корпусная мебель на&nbsp;заказ<span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></span>
+										</a>
 									</div>
 								</div>
 							</div>
@@ -159,6 +164,11 @@
 					</li>
 					<li class="z-header__item"><a class="z-header__link" href="../center/">Центр интерьерных решений</a></li>
 					<li class="z-header__item"><a class="z-header__link" href="../repair/">Ремонт</a></li>
+					<!-- пункты, которым не хватило места: список заполняет js/z-header.js, с конца меню; всё помещается — пункт скрыт -->
+					<li class="z-header__item z-header__item--rest" data-z-header-item data-z-header-rest hidden>
+						<button type="button" class="z-header__rest" aria-expanded="false" aria-controls="z-header-rest">Ещё</button>
+						<div class="z-header__menu" id="z-header-rest"><ul></ul></div>
+					</li>
 				</ul>
 			</nav>
 
