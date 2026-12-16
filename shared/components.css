@@ -4276,7 +4276,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	background: var(--z-accent);
 	box-shadow: 0 0 0 2px var(--z-surface-island);
 	color: var(--z-accent-invert);
-	font-size: 12px;
+	font-size: 10px;
 	line-height: 18px;
 	font-weight: 600;
 	text-align: center;
@@ -4579,19 +4579,12 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	scrollbar-gutter: stable;
 	overscroll-behavior: contain;
 }
-/* пункты — серые плашки через 8 px, как вопросы z-faq. На планшете справа вторая колонка: компания и кабинет */
+/* пункты — на белом, текст по краю контейнера; серые только призывы. На планшете справа вторая колонка: компания */
 .z-header__cols {
-	--z-header-in: 24px;   /* боковой отступ текста в плашке */
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 280px;
-	gap: 8px;
+	grid-template-columns: minmax(0, 1fr) 200px;
+	gap: 0 40px;
 	align-items: start;
-}
-.z-header__rows { display: flex; flex-direction: column; gap: 8px; }
-.z-header__plate {
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: var(--z-bg-gray);
-	overflow: hidden;
 }
 .z-header__row,
 .z-header__subrow {
@@ -4601,7 +4594,7 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	width: 100%;
 	transition: color var(--z-dur-ui) var(--z-ease-out);
 }
-.z-header__row { min-height: 64px; padding: 16px 16px 16px var(--z-header-in); font-size: 18px; line-height: 26px; font-weight: 500; }
+.z-header__row { min-height: 56px; padding: 12px 0; font-size: 18px; line-height: 26px; font-weight: 500; }
 .z-header__subrow { min-height: 48px; padding: 12px 0; font-size: 16px; line-height: 24px; }
 .z-header__drawer :is(.z-header__row, .z-header__subrow):focus-visible { outline-offset: -2px; border-radius: calc(var(--z-radius) * var(--z-rk, 1)); }
 .z-header .z-header__drawer :is(.z-header__row, .z-header__subrow):is([aria-current], .is-current)::before { margin-right: -5px; }   /* с gap 12 до текста 8 px */
@@ -4612,7 +4605,7 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 /* «Все интерьеры», «Весь каталог» — крупнее остальных ссылок */
 .z-header__drawer .z-header__all { display: flex; min-height: 48px; margin: 0; font-size: 20px; line-height: 28px; }
 
-/* раздел в плашке: «+» поворачивается в «×»; у разделов каталога — стрелка */
+/* раскрываемый пункт: «+» поворачивается в «×»; у разделов каталога — стрелка */
 .z-header__row--fold::after {
 	content: '';
 	flex: none;
@@ -4651,27 +4644,23 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-header__fold > div { min-width: 0; min-height: 0; overflow: hidden; }
 .z-header__row--fold[aria-expanded="true"] + .z-header__fold { grid-template-rows: 1fr; visibility: inherit; transition-delay: 0s; }
-.z-header__body { padding: 0 var(--z-header-in) 24px; }
+.z-header__body { padding-bottom: 24px; }
 
 /* «Интерьеры» открыты всегда: на планшете три карточки, как на компьютере; на телефоне — строки с миниатюрой */
 .z-header__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .z-header__drawer .z-header__cards + .z-header__all { margin-top: 8px; }
 .z-header__drawer .z-header__calls { flex-flow: row wrap; gap: 8px; margin-top: 12px; }
-.z-header__drawer .z-header__call { flex: 1 1 240px; min-width: 0;   /* тесно — плашки друг под другом */ padding: 16px; border-radius: calc(8px * var(--z-rk, 1)); background: var(--z-surface-island); }
+.z-header__drawer .z-header__call { flex: 1 1 240px; min-width: 0;   /* тесно — плашки друг под другом */ padding: 16px; border-radius: calc(8px * var(--z-rk, 1)); }
 
-/* «Каталог товаров»: разделы — белые плашки внутри серой, текст по линии заголовка */
-.z-header__body--catalog { padding: 0 8px 8px; --z-header-cat: calc(var(--z-header-in) - 8px); }
-.z-header__body--catalog > .z-header__all { padding: 0 var(--z-header-cat); }
-.z-header__cats-m { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
-.z-header__cat-m { border-radius: calc(8px * var(--z-rk, 1)); background: var(--z-surface-island); overflow: hidden; }
-.z-header__cat-m > .z-header__subrow { padding: 8px 16px 8px 8px; font-weight: 500; }
-.z-header__cat-m .z-header__subrows { columns: 2 160px; column-gap: 24px; padding: 0 var(--z-header-cat) 12px; }
+/* «Каталог товаров»: картинка и название; подразделы — по линии названия */
+.z-header__cat-m > .z-header__subrow { padding: 6px 0; font-weight: 500; }
+.z-header__cat-m > .z-header__row--fold::after { margin-right: 6px; }   /* стрелка — под серединой «+» */
+.z-header__cat-m .z-header__subrows { columns: 2 160px; column-gap: 24px; padding: 0 0 12px 60px; }
 .z-header__cat-m .z-header__subrows > li { break-inside: avoid; }
 .z-header__cat-m .z-header__subrows .z-header__subrow { min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
-.z-header__body--catalog .z-header__calls { margin-top: 4px; gap: 4px; }
 
-/* компания: ссылки одной плашкой */
-.z-header__side { padding: 8px var(--z-header-in); }
+/* компания: первая ссылка — на строке «Интерьеры» */
+.z-header__side { padding: 4px 0; }
 
 /* низ меню — только на телефоне: на планшете запись и телефон есть в самой шапке */
 .z-header__foot {
@@ -4737,15 +4726,13 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__contacts { display: none; }
 	.z-header__icons { margin-left: auto; }
 	.z-header__foot { display: block; }
-	.z-header__cols { --z-header-in: 20px; grid-template-columns: minmax(0, 1fr); }
+	.z-header__cols { grid-template-columns: minmax(0, 1fr); }
 	.z-header__body { padding-bottom: 20px; }
-	.z-header__body--catalog { padding-bottom: 8px; }
 	.z-header__cards { grid-template-columns: minmax(0, 1fr); gap: 0; }
 	.z-header__drawer .z-header__cards + .z-header__all { margin-top: 0; }
 	.z-header__cards .z-header__card { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
 	.z-header__cards .z-header__card-media { flex: none; width: 64px; height: 48px; margin: 0; border-radius: calc(8px * var(--z-rk, 1)); aspect-ratio: auto; }
 	.z-header__cards .z-header__card-text { display: none; }
-	.z-header__body--catalog .z-header__calls { margin-top: 4px; }
 	.z-header__side { display: flex; flex-wrap: wrap; column-gap: 24px; }
 	.z-header__side .z-header__subrow { white-space: nowrap; }
 }
