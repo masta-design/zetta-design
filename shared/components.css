@@ -4057,6 +4057,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	--z-header-bar: var(--z-header-rest);   /* высота сейчас: при прокрутке 64 px, от неё же — --z-sticky-top в tokens.css */
 	height: calc(var(--z-header-top) + var(--z-header-rest));   /* место в странице не меняется: сжатие строки её не сдвигает */
 	pointer-events: none;    /* под сжатой строкой остаётся пустая полоса 16 px: нажатия проходят на страницу */
+	--z-header-gap: 8px;     /* зазор между карточками в списках и мобильном меню */
 	--z-header-side: 32px;   /* боковое поле .container шаблона */
 	font-family: 'Inter', Arial, sans-serif;
 	font-size: 14px;
@@ -4111,7 +4112,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-header__top-in {
 	display: flex;
-	align-items: center;
+	align-items: flex-end;   /* текст — у нижнего края строки, ближе к меню */
 	justify-content: space-between;
 	height: 100%;
 }
@@ -4120,10 +4121,11 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	--z-a: var(--z-text-medium);
 	display: flex;
 	align-items: center;
-	padding: 10px 0;
+	padding: 20px 0 0;
 	white-space: nowrap;
 	transition: color var(--z-dur-ui) var(--z-ease-out);
 }
+.z-header__top .z-header__phone { padding-top: 20px; }
 .z-header__phone {
 	font-weight: 500;
 	white-space: nowrap;
@@ -4152,7 +4154,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	left: var(--z-header-line);
 	right: var(--z-header-line);
 	height: 1px;
-	background: var(--z-border-weak);
+	background: var(--z-surface-neutral);
 	pointer-events: none;
 }
 .z-header__bar-in {
@@ -4193,13 +4195,13 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	height: 100%;
 	font-size: 16px;
 	line-height: 24px;
-	font-weight: 500;
 	white-space: nowrap;
 	transition: color var(--z-dur-ui) var(--z-ease-out);
 }
+/* стрелка 10 px, просвет до слова 4 px; справа кнопка на 4 px заходит в поле пункта */
 .z-header__more {
 	flex: none;
-	width: 24px;
+	width: 18px;
 	height: 44px;
 	margin-right: -4px;
 }
@@ -4208,15 +4210,15 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	content: '';
 	display: block;
 	flex: none;
-	width: 16px;
-	height: 16px;
-	margin: 0 auto;
-	background: currentColor;
-	-webkit-mask: url(icons/chevron-down-line-16.svg) center / contain no-repeat;
-	mask: url(icons/chevron-down-line-16.svg) center / contain no-repeat;
-	transition: rotate var(--z-dur-ui) var(--z-ease-out);
+	width: 10px;
+	height: 8px;
+	margin-left: 4px;
+	background: var(--z-text-medium);
+	-webkit-mask: url(icons/chevron-down-10.svg) center / contain no-repeat;
+	mask: url(icons/chevron-down-10.svg) center / contain no-repeat;
+	transition: rotate var(--z-dur-ui) var(--z-ease-out), background-color var(--z-dur-ui) var(--z-ease-out);
 }
-.z-header__item.is-open :is(.z-header__more, .z-header__rest)::after { rotate: 180deg; }
+.z-header__item.is-open > :is(.z-header__more, .z-header__rest)::after { rotate: 180deg; background: var(--z-accent-text); }
 .z-header__item.is-open > .z-header__link { --z-a: var(--z-accent-text); }
 .z-header__item.is-open > .z-header__rest { color: var(--z-accent-text); }
 @media (hover: hover) {
@@ -4226,7 +4228,6 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 
 /* «Ещё»: пункты, которым не хватило места */
 .z-header__nav .z-header__item--rest { position: relative; }
-.z-header__rest::after { margin-left: 4px; }
 .z-header__item--rest > .z-header__menu {
 	right: auto;
 	left: calc(var(--z-header-pad) - 20px);   /* текст списка — под словом «Ещё» */
@@ -4247,6 +4248,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-header__icon:active { scale: .94; }
 @media (hover: hover) { .z-header__icon:hover { --z-a: var(--z-accent-text); color: var(--z-accent-text); } }
+/* ничего не добавлено — контурная иконка; есть избранное или товары (is-on ставит js/z-header.js) — залитая */
+.z-header__icon.is-on > .z-header__icon-off,
+.z-header__icon:not(.is-on) > .z-header__icon-on { display: none; }
 .z-header__count {
 	position: absolute;
 	top: 4px;
@@ -4257,7 +4261,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	border-radius: 999px; corner-shape: round;
 	background: var(--z-accent);
 	box-shadow: 0 0 0 2px var(--z-surface-island);
-	color: var(--z-accent-invert);
+	color: var(--z-accent-weak);
 	font-size: 10px;
 	line-height: 18px;
 	font-weight: 600;
@@ -4267,21 +4271,8 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-header__bar .z-header__book { flex: none; margin-left: 12px; }
 
-/* вошедший: рядом с иконкой слово «Кабинет» и стрелка, под ними меню */
-.z-header__user { justify-content: flex-start; gap: 8px; width: auto; padding: 0 4px 0 13px; font-weight: 500; white-space: nowrap; }
-.z-header__user::after {
-	content: '';
-	flex: none;
-	width: 16px;
-	height: 16px;
-	margin-left: -4px;
-	background: currentColor;
-	-webkit-mask: url(icons/chevron-down-line-16.svg) center / contain no-repeat;
-	mask: url(icons/chevron-down-line-16.svg) center / contain no-repeat;
-	transition: rotate var(--z-dur-ui) var(--z-ease-out);
-}
-.is-open > .z-header__user { color: var(--z-accent-text); }
-.is-open > .z-header__user::after { rotate: 180deg; }
+/* вошедший: залитая иконка, под ней меню */
+.is-open > .z-header__icon { color: var(--z-accent-text); }
 /* меню кабинета: от иконки 44 px до низа строки и ещё 8 px */
 .z-header__account--user { position: relative; }
 .z-header .z-header__account--user > .z-header__menu { padding-top: calc((var(--z-header-bar) - 44px) / 2 + 8px); }
@@ -4301,7 +4292,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	padding: 8px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 	background: var(--z-surface-island);
-	box-shadow: 0 0 0 1px var(--z-border-weak), var(--z-shadow-float);   /* контур без размытия отделяет меню от страницы */
+	box-shadow: 0 0 0 .6px rgba(5, 34, 91, .1), var(--z-shadow-float);   /* тонкий контур без размытия отделяет меню от страницы */
 }
 .z-header__menu-link {
 	display: block;
@@ -4341,31 +4332,29 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-header.is-instant .z-header__menu,
 .z-header.is-instant .z-header__scrim { transition: none; }
 
-.z-header__panel-in { padding-top: 32px; padding-bottom: 40px; }
-/* каталог: нижнее поле — внутри прокручиваемых колонок, поэтому длинный список уходит под край панели, а не обрывается над ним */
-.z-header__panel-in--flush { padding-bottom: 0; }
-/* содержимое — четыре колонки не шире 320 px у левого края: на широком экране колонки не разъезжаются */
+.z-header__panel-in { padding-top: 16px; padding-bottom: 40px; }
+/* содержимое — не шире 1600 px у левого края: на широком экране карточки не разрастаются */
 .z-header__interiors,
-.z-header__catalog { max-width: calc(320px * 4 + var(--z-gap) * 3); }
+.z-header__catalog { display: grid; column-gap: var(--z-header-gap); max-width: 1600px; }
 
-/* «Все интерьеры», «Весь каталог» — заголовок списка со стрелкой, крупнее остальных ссылок */
+/* «Все интерьеры», «Весь каталог» — первая строка списка со стрелкой */
 .z-header__all {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	margin-bottom: 24px;
-	font-size: 24px;
-	line-height: 32px;
+	gap: 4px;
+	margin-bottom: 16px;
+	padding: 4px 0;
+	font-size: 16px;
+	line-height: 24px;
 	font-weight: 500;
-	letter-spacing: -.01em;
 	white-space: nowrap;
 	transition: color var(--z-dur-ui) var(--z-ease-out);
 }
 .z-header__all::after {
 	content: '';
 	flex: none;
-	width: 20px;
-	height: 20px;
+	width: 16px;
+	height: 16px;
 	background: currentColor;
 	-webkit-mask: url(icons/arrow-right-16.svg) center / contain no-repeat;
 	mask: url(icons/arrow-right-16.svg) center / contain no-repeat;
@@ -4376,25 +4365,39 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__all:hover::after { translate: 2px 0; }
 }
 
-
-/* «Интерьеры»: три карточки и призывы */
+/* «Интерьеры»: три карточки, под ними два призыва по тем же колонкам */
+.z-header__interiors { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 48px; margin-bottom: 24px; }
+/* «Каталог товаров»: в строке до четырёх карточек; уже 280 px карточка не бывает — тогда в строке их три.
+   0.1px — запас на дробное округление: без него четвёртая карточка иногда не помещалась бы */
+.z-header__catalog {
+	grid-template-columns: repeat(auto-fill, minmax(max(280px, (100% - var(--z-header-gap) * 3) / 4 - .1px), 1fr));
+	row-gap: 32px;
+}
 .z-header__card { display: block; }
-.z-header__interiors > .z-header__card { grid-column: span 3; }
 .z-header__card-media {
+	position: relative;
 	display: block;
-	aspect-ratio: 4 / 3;
+	aspect-ratio: 16 / 9;
 	margin-bottom: 12px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 	background: var(--z-media-bg);
 	overflow: hidden;
 	transition: scale var(--z-dur-press) var(--z-ease-out);
 }
-.z-header__card-media img {
+.z-header__card-media > img:first-child {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 	transition: scale var(--z-dur-panel) var(--z-ease-out);
 }
+/* значок в углу: список — смета, план — квартира; затемнение от угла отделяет его от светлого фото */
+.z-header__card-media--badge::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle var(--z-header-shade, 200px) at 0 100%, #000, transparent);
+}
+.z-header__card-badge { position: absolute; z-index: 1; left: 12px; bottom: 12px; }
 .z-header__card-title {
 	display: block;
 	font-size: 16px;
@@ -4402,124 +4405,37 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	font-weight: 500;
 	transition: color var(--z-dur-ui) var(--z-ease-out);
 }
+/* ссылка на другой сайт: угловая стрелка не отрывается от последнего слова */
+.z-header__out { white-space: nowrap; }
+.z-header__out::after {
+	content: '';
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	margin-left: 4px;
+	vertical-align: -3px;
+	background: currentColor;
+	-webkit-mask: url(icons/arrow-out-16.svg) center / contain no-repeat;
+	mask: url(icons/arrow-out-16.svg) center / contain no-repeat;
+}
 .z-header__card-text { display: block; margin-top: 4px; color: var(--z-text-medium); }
 .z-header__card:active .z-header__card-media { scale: .99; }
 @media (hover: hover) { .z-header__card:hover .z-header__card-title { color: var(--z-accent-text); } }
-@media (hover: hover) and (pointer: fine) { .z-header__card:hover .z-header__card-media img { scale: 1.03; } }
+@media (hover: hover) and (pointer: fine) { .z-header__card:hover .z-header__card-media > img:first-child { scale: 1.03; } }
 .z-header .z-header__card:focus-visible { outline-offset: 4px; border-radius: calc(var(--z-radius) * var(--z-rk, 1)); }
 
-.z-header__calls { grid-column: span 3; display: flex; flex-direction: column; gap: 12px; }
-/* плашка-призыв: ссылка целиком, стрелка справа на строке заголовка; --out — другой сайт, стрелка наружу */
-.z-header__call {
-	display: flex;
-	align-items: flex-start;
-	justify-content: space-between;
-	gap: 12px;
-	padding: 20px;
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: var(--z-bg-gray);
-	transition: background-color var(--z-dur-ui) var(--z-ease-out), color var(--z-dur-ui) var(--z-ease-out), scale var(--z-dur-press) var(--z-ease-out);
+/* призывы — ссылки целиком, по колонкам карточек; в мобильном меню — в самом низу */
+.z-header__calls {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: var(--z-header-gap);
+	align-items: start;
 }
-.z-header__call::after {
-	content: '';
-	flex: none;
-	width: 16px;
-	height: 16px;
-	margin-top: 4px;
-	background: currentColor;
-	-webkit-mask: url(icons/arrow-right-16.svg) center / contain no-repeat;
-	mask: url(icons/arrow-right-16.svg) center / contain no-repeat;
-	transition: translate var(--z-dur-ui) var(--z-ease-out);
-}
-.z-header__call--out::after {
-	-webkit-mask-image: url(icons/arrow-out-16.svg);
-	mask-image: url(icons/arrow-out-16.svg);
-}
+.z-header__call { display: block; padding-right: 24px; transition: color var(--z-dur-ui) var(--z-ease-out); }
 .z-header__call-title { display: block; font-size: 16px; line-height: 24px; font-weight: 500; }
 .z-header__call-text { display: block; margin-top: 4px; color: var(--z-text-medium); }
-.z-header__call:active { scale: .99; }
-.z-header .z-header__call:focus-visible { border-radius: calc(var(--z-radius) * var(--z-rk, 1)); }
-@media (hover: hover) { .z-header__call:hover { --z-a: var(--z-accent-text); background: var(--z-surface-neutral); } }
-@media (hover: hover) and (pointer: fine) {
-	.z-header__call:hover::after { translate: 2px 0; }
-	.z-header__call--out:hover::after { translate: 2px -2px; }
-}
-
-/* картинка раздела каталога */
-.z-header__thumb {
-	flex: none;
-	width: 48px;
-	height: 48px;
-	border-radius: calc(8px * var(--z-rk, 1));
-	object-fit: cover;
-	background: var(--z-media-bg);
-}
-
-/* «Каталог товаров»: слева разделы, справа подразделы выбранного, за ними — плашки «на заказ».
-   Подразделы лежат внутри своего раздела (так же идёт обход с клавиатуры), место им даёт .z-header__catalog:
-   колонки — 3, 6 и 3 из 12; --z-header-subs — высота самого длинного раздела, её считает скрипт.
-   Панель растёт по содержимому до 70% высоты окна (но не меньше 600 px, если окно позволяет), дальше колонки
-   прокручиваются каждая сама. 89 px — всё, что над колонками: поле 32, «Весь каталог» 32 и 24, запас на округление. */
-.z-header__catalog {
-	--z-header-fit: calc(min(var(--z-header-vh) - 121px, max(var(--z-header-vh) * .7, 600px)) - 89px);
-	position: relative;
-	display: grid;
-	grid-template-columns: repeat(12, minmax(0, 1fr));
-	column-gap: var(--z-gap);
-	align-items: start;
-	min-height: min(var(--z-header-subs, 360px), var(--z-header-fit));
-}
-.z-header__cats {
-	grid-column: span 3;
-	max-height: var(--z-header-fit);
-	margin-left: -6px;   /* картинка — по левому краю контейнера, плашка выбранного раздела выступает */
-	padding-bottom: 40px;
-	overflow-y: auto;
-	scrollbar-width: thin;
-}
-.z-header__cat-link {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	min-height: 60px;
-	padding: 6px 12px 6px 6px;
-	border-radius: calc(12px * var(--z-rk, 1));
-	font-size: 16px;
-	line-height: 24px;
-	font-weight: 500;   /* фон меняется сразу, без перехода: подразделы рядом тоже меняются сразу */
-}
-.z-header .z-header__cat-link:focus-visible { outline-offset: -2px; border-radius: calc(12px * var(--z-rk, 1)); }
-/* стрелка — только у раздела с подразделами */
-.z-header__cat.has-subs > .z-header__cat-link::after {
-	content: '';
-	flex: none;
-	margin-left: auto;
-	width: 16px;
-	height: 16px;
-	background: currentColor;
-	-webkit-mask: url(icons/chevron-down-line-16.svg) center / contain no-repeat;
-	mask: url(icons/chevron-down-line-16.svg) center / contain no-repeat;
-	rotate: -90deg;
-}
-.z-header__cat.is-active > .z-header__cat-link { background: var(--z-surface-neutral); }
-.z-header__subs {
-	position: absolute;
-	top: 0;
-	left: calc((100% + var(--z-gap)) / 4);
-	width: calc((100% + var(--z-gap)) / 2 - var(--z-gap));
-	max-height: var(--z-header-fit);
-	padding: 8px 0 40px;   /* сверху 8 px: первая ссылка на строке первого раздела */
-	overflow-y: auto;
-	scrollbar-width: thin;
-	visibility: hidden;
-}
-.z-header__cat.is-active > .z-header__subs { visibility: inherit; }   /* не visible: иначе видны и в закрытом списке */
-.z-header__subs-list { columns: 2; column-gap: var(--z-gap); }
-.z-header__subs-list > li { break-inside: avoid; }
-.z-header__sub { display: block; padding: 10px 0; font-size: 16px; line-height: 24px; transition: color var(--z-dur-ui) var(--z-ease-out); }
-.z-header .z-header__sub:focus-visible { outline-offset: -2px; }
-.z-header__catalog .z-header__calls { grid-column: 10 / span 3; margin-bottom: 40px; }
-@media (hover: hover) { .z-header__sub:hover { --z-a: var(--z-accent-text); } }
+@media (hover: hover) { .z-header__call:hover { --z-a: var(--z-accent-text); } }
 
 /* ---------- мобильное меню ---------- */
 html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
@@ -4529,7 +4445,7 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 /* две линии складываются в крестик; толщина — как у контуров соседних иконок */
 .z-header__burger path {
 	stroke: currentColor;
-	stroke-width: 1.6875;
+	stroke-width: 1.6;
 	stroke-linecap: round;
 	transform-origin: 9px 9px;
 	transition: transform var(--z-dur-ui) var(--z-ease-drawer);
@@ -4550,95 +4466,77 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	transition: opacity var(--z-dur-ui) var(--z-ease-out), visibility 0s var(--z-dur-ui);
 }
 .z-header.is-menu .z-header__drawer { opacity: 1; visibility: visible; transition-delay: 0s; }
-.z-header__drawer-scroll {
-	flex: 1 1 auto;
-	min-height: 0;
-	padding: 16px 0 24px;
+/* экраны меню лежат друг на друге: каталог выезжает справа, пункты уходят влево (is-catalog ставит js/z-header.js) */
+.z-header__screens { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.z-header__screen {
+	position: absolute;
+	inset: 0;
+	padding: 4px 0 24px;   /* с полем строки — 20 px до текста, как в списках на компьютере */
+	background: var(--z-surface-island);
 	overflow-y: auto;
 	scrollbar-gutter: stable;
 	overscroll-behavior: contain;
+	transition: translate var(--z-dur-panel) var(--z-ease-drawer), visibility 0s;
 }
-/* пункты — на белом, текст по краю контейнера; серые только призывы. На планшете справа вторая колонка: компания */
-.z-header__cols {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 200px;
-	gap: 0 40px;
-	align-items: start;
-}
-.z-header__row,
-.z-header__subrow {
+.z-header__screen--catalog,
+.z-header.is-catalog .z-header__screen { visibility: hidden; transition-delay: 0s, var(--z-dur-panel); }
+.z-header__screen--catalog { translate: 100% 0; }
+.z-header.is-catalog .z-header__screen { translate: -25% 0; }
+.z-header.is-catalog .z-header__screen--catalog { translate: 0 0; visibility: inherit; transition-delay: 0s; }
+.z-header.is-instant .z-header__screen { transition: none; }
+
+/* пункты верхнего уровня: все одного вида, текст по краю контейнера */
+.z-header__row {
 	display: flex;
 	align-items: center;
 	gap: 12px;
 	width: 100%;
+	min-height: 56px;
+	padding: 12px 0;
+	font-size: 18px;
+	line-height: 26px;
+	font-weight: 500;
+	white-space: nowrap;
 	transition: color var(--z-dur-ui) var(--z-ease-out);
 }
-.z-header__row { min-height: 56px; padding: 12px 0; font-size: 18px; line-height: 26px; font-weight: 500; }
-.z-header__subrow { min-height: 48px; padding: 12px 0; font-size: 16px; line-height: 24px; }
-.z-header__drawer :is(.z-header__row, .z-header__subrow):focus-visible { outline-offset: -2px; border-radius: calc(var(--z-radius) * var(--z-rk, 1)); }
+.z-header__drawer .z-header__row:focus-visible { outline-offset: -2px; border-radius: calc(var(--z-radius) * var(--z-rk, 1)); }
 @media (hover: hover) {
-	.z-header__drawer a:is(.z-header__row, .z-header__subrow):hover { --z-a: var(--z-accent-text); }
-	.z-header__drawer button:is(.z-header__row, .z-header__subrow):hover { color: var(--z-accent-text); }
+	.z-header__drawer a.z-header__row:hover { --z-a: var(--z-accent-text); }
+	.z-header__drawer button.z-header__row:hover { color: var(--z-accent-text); }
 }
-/* «Все интерьеры», «Весь каталог» — крупнее остальных ссылок */
-.z-header__drawer .z-header__all { display: flex; min-height: 48px; margin: 0; font-size: 20px; line-height: 28px; }
+/* «Все интерьеры» — пункт верхнего уровня со стрелкой; «Весь каталог» остаётся размером с название раздела каталога */
+.z-header__all.z-header__row { gap: 8px; margin: 0; }
 
-/* раскрываемый пункт: «+» поворачивается в «×»; у разделов каталога — стрелка */
-.z-header__row--fold::after {
+/* «Каталог товаров» открывает свой экран — стрелка вправо; «Назад» — стрелка влево, строка не уезжает при прокрутке */
+.z-header__row--next { gap: 4px; }
+.z-header__row--next::after,
+.z-header__back::before {
 	content: '';
 	flex: none;
-	width: 20px;
-	height: 20px;
-	margin-left: auto;
-	background: currentColor;
-	-webkit-mask: url(icons/chevron-down-line-16.svg) center / contain no-repeat;
-	mask: url(icons/chevron-down-line-16.svg) center / contain no-repeat;
-	transition: rotate var(--z-dur-panel) var(--z-ease-drawer);
+	width: 10px;
+	height: 8px;
+	background: var(--z-text-medium);
+	-webkit-mask: url(icons/chevron-down-10.svg) center / contain no-repeat;
+	mask: url(icons/chevron-down-10.svg) center / contain no-repeat;
+	rotate: -90deg;
 }
-.z-header__row--fold[aria-expanded="true"]::after { rotate: 180deg; }
-.z-header__row.z-header__row--fold::after {
-	width: 32px;
-	height: 32px;
-	border-radius: 50%; corner-shape: round;
-	background:
-		linear-gradient(var(--z-text-strong), var(--z-text-strong)) center / 12px 2px no-repeat,
-		linear-gradient(var(--z-text-strong), var(--z-text-strong)) center / 2px 12px no-repeat,
-		var(--z-surface-neutral);
-	-webkit-mask: none;
-	mask: none;
+.z-header__back::before { margin-left: -3px; rotate: 90deg; }   /* повёрнутая стрелка уже своего места — встаёт по краю текста */
+.z-header .z-header__back {
+	position: sticky;
+	z-index: 2;   /* выше значков на карточках */
+	top: -4px;    /* верхнее поле экрана */
+	gap: 4px;
+	background: var(--z-surface-island);
+	color: var(--z-text-medium);
 }
-.z-header__row.z-header__row--fold[aria-expanded="true"]::after {
-	rotate: 45deg;
-	background:
-		linear-gradient(#fff, #fff) center / 12px 2px no-repeat,
-		linear-gradient(#fff, #fff) center / 2px 12px no-repeat,
-		var(--z-accent);
-}
-.z-header__fold {
-	display: grid;
-	grid-template-rows: 0fr;
-	visibility: hidden;
-	transition: grid-template-rows var(--z-dur-panel) var(--z-ease-drawer), visibility 0s var(--z-dur-panel);
-}
-.z-header__fold > div { min-width: 0; min-height: 0; overflow: hidden; }
-.z-header__row--fold[aria-expanded="true"] + .z-header__fold { grid-template-rows: 1fr; visibility: inherit; transition-delay: 0s; }
-.z-header__body { padding-bottom: 24px; }
+.z-header__back + .z-header__all { margin-bottom: 12px; }
 
-/* «Интерьеры» открыты всегда: на планшете три карточки, как на компьютере; на телефоне — строки с миниатюрой */
-.z-header__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.z-header__drawer .z-header__cards + .z-header__all { margin-top: 8px; }
-.z-header__drawer .z-header__calls { flex-flow: row wrap; gap: 8px; margin-top: 12px; }
-.z-header__drawer .z-header__call { flex: 1 1 240px; min-width: 0;   /* тесно — плашки друг под другом */ padding: 16px; border-radius: calc(8px * var(--z-rk, 1)); }
-
-/* «Каталог товаров»: картинка и название; подразделы — по линии названия */
-.z-header__cat-m > .z-header__subrow { padding: 6px 0; font-weight: 500; }
-.z-header__cat-m > .z-header__row--fold::after { margin-right: 6px; }   /* стрелка — под серединой «+» */
-.z-header__cat-m .z-header__subrows { columns: 2 160px; column-gap: 24px; padding: 0 0 12px 60px; }
-.z-header__cat-m .z-header__subrows > li { break-inside: avoid; }
-.z-header__cat-m .z-header__subrows .z-header__subrow { min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
-
-/* компания: первая ссылка — на строке «Интерьеры» */
-.z-header__side { padding: 4px 0; }
+/* карточки «Интерьеров» (открыты всегда) и каталога: по три в ряд, на телефоне — по две */
+.z-header__cards { --z-header-shade: 120px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--z-header-gap); }
+/* призывы — в самом низу, под всеми пунктами */
+.z-header__drawer .z-header__calls { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; margin-top: 24px; }   /* по трём колонкам текст вышел бы узким */
+/* первая колонка — разделы, вторая — компания; длинное название расширяет свою колонку, а не переносится */
+.z-header__links { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); column-gap: var(--z-header-gap); }
 
 /* низ меню — только на телефоне: на планшете запись и телефон есть в самой шапке */
 .z-header__foot {
@@ -4671,11 +4569,6 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__nav { margin-left: 8px; }
 	.z-header__nav .z-header__item { --z-header-pad: 10px; }
 }
-@media (max-width: 1279px) {
-	.z-header__panel { --z-gap: 20px; }
-	.z-header__call { padding: 16px; }
-}
-/* у вошедшего рядом «Кабинет»: меньше логотип, чтобы кнопка и два пункта со списками остались целыми */
 @media (max-width: 1279px) { .z-header__logo-img { width: 180px; } }
 
 /* до 1079 px: одна строка и меню на весь экран */
@@ -4686,10 +4579,6 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__logo-img { width: 180px; }
 	.z-header__contacts { display: flex; align-items: center; gap: 16px; margin-left: auto; }
 	.z-header__icons { gap: 4px; margin-left: 12px; }   /* меньше нельзя: «99+» заденет соседнюю иконку */
-	/* вошедший: только иконка, слово «Кабинет» остаётся для чтения с экрана */
-	.z-header__user { justify-content: center; width: 44px; padding: 0; }
-	.z-header__user::after { display: none; }
-	.z-header__user-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 	.z-header__burger { display: flex; margin-left: 4px; margin-right: -13px; }   /* линии — по краю контейнера */
 	.z-header__drawer { display: flex; }
 }
@@ -4704,15 +4593,26 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__contacts { display: none; }
 	.z-header__icons { margin-left: auto; }
 	.z-header__foot { display: block; }
-	.z-header__cols { grid-template-columns: minmax(0, 1fr); }
-	.z-header__body { padding-bottom: 20px; }
-	.z-header__cards { grid-template-columns: minmax(0, 1fr); gap: 0; }
-	.z-header__drawer .z-header__cards + .z-header__all { margin-top: 0; }
-	.z-header__cards .z-header__card { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
-	.z-header__cards .z-header__card-media { flex: none; width: 64px; height: 48px; margin: 0; border-radius: calc(8px * var(--z-rk, 1)); aspect-ratio: auto; }
-	.z-header__cards .z-header__card-text { display: none; }
-	.z-header__side { display: flex; flex-wrap: wrap; column-gap: 24px; }
-	.z-header__side .z-header__subrow { white-space: nowrap; }
+	.z-header__row { font-size: 16px; line-height: 24px; }
+}
+
+/* каталог — по две карточки в ряд, фото 4:3 — крупнее, чем 16:9; «Интерьеры» — строками: фото слева, текст справа */
+@media (max-width: 575px) {
+	.z-header__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+	.z-header__cards .z-header__card-media { aspect-ratio: 4 / 3; }
+	.z-header__cards--rows { --z-header-shade: 80px; grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+	.z-header__cards--rows .z-header__card { display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 16px; align-content: center; }
+	.z-header__cards--rows .z-header__card-media { grid-row: 1 / 3; margin: 0; }
+	.z-header__cards--rows .z-header__card-title { align-self: end; }
+	.z-header__cards--rows .z-header__card-badge { left: 8px; bottom: 8px; width: 24px; height: 24px; }
+	.z-header__drawer .z-header__calls { grid-template-columns: minmax(0, 1fr); }
+	.z-header__links { column-gap: 16px; }
+}
+
+/* небольшой телефон: весь текст меню 14 px */
+@media (max-width: 420px) {
+	.z-header__row { min-height: 48px; }
+	.z-header__drawer :is(.z-header__row, .z-header__all, .z-header__card-title, .z-header__call-title) { font-size: 14px; line-height: 20px; }
 }
 
 /* узкий телефон: четыре иконки по 44 px остаются целыми, уступает логотип */
@@ -4721,9 +4621,8 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (prefers-reduced-motion: reduce) {
 	.z-header__bar { transition: none; }
 	.z-header__panel, .z-header__menu { translate: none; }
-	.z-header__fold, .z-header__row--fold::after, .z-header__more::after, .z-header__rest::after, .z-header__user::after,
+	.z-header__screen, .z-header__more::after, .z-header__rest::after,
 	.z-header__burger path { transition: none; }
-	.z-header__card:hover .z-header__card-media img { scale: none; }
-	.z-header :is(.z-header__all, .z-header__call):hover::after { translate: none; }
-	.z-header__call:active { scale: none; }
+	.z-header__card:hover .z-header__card-media > img:first-child { scale: none; }
+	.z-header .z-header__all:hover::after { translate: none; }
 }

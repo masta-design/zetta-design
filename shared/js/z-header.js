@@ -1,7 +1,7 @@
 /* ZETTA — шапка сайта [data-z-header]: выпадающие списки, «Ещё», меню кабинета, мобильное меню, счётчики.
    Разметка — shared/header.html, стили — раздел «Шапка сайта» в components.css. Подключать после z-fav.js и z-form.js.
    Для сайта:
-   - window.zHeader.setCount('favorite' | 'cart', число) — счётчик у иконки; ноль прячет его;
+   - window.zHeader.setCount('favorite' | 'cart', число) — счётчик у иконки; ноль прячет его, иконка становится контурной;
    - событие z-header-login на шапке — нажали «Войти»: открыть окно входа. */
 (function () {
 	'use strict';
@@ -80,10 +80,7 @@
 		current = it;
 		mark(it, true);
 		header.classList.toggle('is-panel', !!it.panel);
-		if (it.panel) {
-			it.panel.scrollTop = 0;
-			prepareCatalog(it.panel);
-		}
+		if (it.panel) it.panel.scrollTop = 0;
 		if (flow) swap(prev, it);
 	}
 	function hide(instant) {
@@ -181,62 +178,6 @@
 		if (document.fonts) document.fonts.ready.then(fit);
 	})();
 
-	/* ---------- Каталог: разделы слева, подразделы выбранного справа ---------- */
-	function activate(cat) {
-		if (!cat || cat.classList.contains('is-active')) return;
-		$$(cat.closest('[data-z-cats]'), '[data-z-cat]').forEach(function (c) { c.classList.toggle('is-active', c === cat); });
-	}
-	/* при открытии — текущий или первый раздел; высота — по самому длинному, чтобы панель не прыгала */
-	function prepareCatalog(panel) {
-		var box = panel.querySelector('[data-z-catalog]');
-		if (!box) return;
-		var now = box.querySelector('[data-z-cats] [aria-current]');
-		activate(now ? now.closest('[data-z-cat]') : box.querySelector('[data-z-cat]'));
-		var max = $$(box, '.z-header__subs').reduce(function (h, s) { return Math.max(h, s.offsetHeight); }, 0);
-		box.style.setProperty('--z-header-subs', max + 'px');
-		/* список разделов — с начала, но текущий раздел должен быть виден */
-		var cats = box.querySelector('[data-z-cats]');
-		var on = now && now.closest('[data-z-cat]');
-		cats.scrollTop = on ? on.offsetTop + on.offsetHeight + 40 - cats.offsetTop - cats.clientHeight : 0;
-	}
-	$$(header, '[data-z-cats]').forEach(function (list) {
-		/* раздел меняется сразу под курсором. Исключение — курсор идёт вправо, к подразделам: соседние разделы,
-		   которые он задевает по пути, не перехватывают выбор, пока он не остановится */
-		var timer, x = null, y = null;
-		list.addEventListener('pointermove', function (e) {
-			if (e.pointerType !== 'mouse') return;
-			var toSubs = x !== null && e.clientX - x > Math.abs(e.clientY - y);
-			x = e.clientX;
-			y = e.clientY;
-			clearTimeout(timer);
-			var cat = e.target.closest('[data-z-cat]');
-			if (toSubs) timer = setTimeout(function () { activate(cat); }, 80);
-			else activate(cat);
-		});
-		list.addEventListener('pointerleave', function () { clearTimeout(timer); x = y = null; });
-		list.addEventListener('focusin', function (e) {
-			/* касание тоже даёт фокус, но выбор раздела касанием — в обработчике нажатия */
-			if (!pointer) activate(e.target.closest('[data-z-cat]'));
-		});
-		list.addEventListener('click', function (e) {
-			var link = e.target.closest('.z-header__cat-link');
-			if (!link || byKeyboard(e) || pointer === 'mouse') return;
-			var cat = link.closest('[data-z-cat]');
-			if (cat.classList.contains('is-active')) return;
-			e.preventDefault();
-			activate(cat);
-		});
-		/* стрелки вверх и вниз — по разделам, минуя подразделы */
-		list.addEventListener('keydown', function (e) {
-			if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-			if (!e.target.matches('.z-header__cat-link')) return;
-			var links = $$(list, '.z-header__cat-link');
-			var next = links[links.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1)];
-			e.preventDefault();
-			if (next) next.focus();
-		});
-	});
-
 	/* ---------- Мобильное меню ---------- */
 	var burger = header.querySelector('[data-z-header-burger]');
 	var drawer = header.querySelector('[data-z-header-drawer]');
@@ -254,6 +195,7 @@
 	}
 	function openMenu() {
 		hide(true);
+		showCatalog(false, true); /* меню всегда открывается с главного экрана */
 		/* место полосы прокрутки займёт отступ справа: страница не сдвинется */
 		root.style.setProperty('--z-sbw', (window.innerWidth - root.clientWidth) + 'px');
 		root.classList.add('z-header-lock');
@@ -277,8 +219,6 @@
 		if (header.classList.contains('is-menu')) closeMenu(); else openMenu();
 	});
 	header.addEventListener('click', function (e) {
-		var fold = e.target.closest('[data-z-header-fold]');
-		if (fold) return fold.setAttribute('aria-expanded', String(fold.getAttribute('aria-expanded') !== 'true'));
 		if (e.target.closest('[data-z-login]')) {
 			closeMenu();
 			header.dispatchEvent(new CustomEvent('z-header-login', { bubbles: true }));
@@ -286,16 +226,30 @@
 		}
 		if (e.target.closest('a')) closeMenu();
 	});
-	/* аккордеоны, внутри которых открытая страница, раскрыты сразу */
-	$$(drawer, '[aria-current]').forEach(function (a) {
-		for (var f = a.closest('.z-header__fold'); f; f = f.parentElement.closest('.z-header__fold')) {
-			f.previousElementSibling.setAttribute('aria-expanded', 'true');
-		}
+	/* каталог — отдельный экран меню; фокус переходит вместе с экраном */
+	var opener = header.querySelector('[data-z-header-catalog]');
+	var back = header.querySelector('[data-z-header-back]');
+	function showCatalog(on, instant) {
+		header.classList.toggle('is-instant', !!instant);
+		header.classList.toggle('is-catalog', on);
+		opener.setAttribute('aria-expanded', String(on));
+		if (on) back.closest('.z-header__screen').scrollTop = 0;
+	}
+	opener.addEventListener('click', function (e) {
+		showCatalog(true, byKeyboard(e));
+		back.focus({ preventScroll: true });
+	});
+	back.addEventListener('click', function (e) {
+		showCatalog(false, byKeyboard(e));
+		opener.focus({ preventScroll: true });
 	});
 
 	document.addEventListener('keydown', function (e) {
 		if (e.key !== 'Escape') return;
-		if (header.classList.contains('is-menu')) {
+		if (header.classList.contains('is-menu') && header.classList.contains('is-catalog')) {
+			showCatalog(false, true);
+			opener.focus({ preventScroll: true });
+		} else if (header.classList.contains('is-menu')) {
 			closeMenu();
 			burger.focus({ preventScroll: true });
 		} else if (current) {
@@ -360,6 +314,7 @@
 		$$(header, '[data-z-header-counter="' + name + '"]').forEach(function (link) {
 			if (!link.dataset.label) link.dataset.label = link.getAttribute('aria-label');
 			link.setAttribute('aria-label', link.dataset.label + (n ? ', ' + n + ' ' + plural(n, WORDS[name]) : ''));
+			link.classList.toggle('is-on', n > 0); /* залитая иконка вместо контурной */
 			link.querySelector('[data-counter]').hidden = !n;
 			link.querySelector('[data-counter-text]').textContent = n > 99 ? '99+' : n;
 		});

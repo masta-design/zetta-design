@@ -9,8 +9,6 @@
 
 	function all(sel) { return Array.prototype.slice.call(header.querySelectorAll(sel)); }
 
-	var LONG = 'Подраздел с длинным названием, которое переносится на вторую строку';
-
 	var apply = {
 		auth: function (v) {
 			all('[data-z-account]').forEach(function (el) { el.hidden = el.dataset.zAccount !== v; });
@@ -22,86 +20,35 @@
 		},
 		cats: function (v) {
 			all('[data-hdr-extra]').forEach(function (el) { el.remove(); });
-			var desk = header.querySelector('[data-z-cats]');
-			var phone = all('[data-z-cat-mobile]').pop();
-			for (var i = 5; i <= +v; i++) {
-				var subs = [0, 12, 3][i % 3]; /* без подразделов, с полным списком, с тремя */
-				desk.appendChild(deskCat(i, subs));
-				var li = phoneCat(i, subs);
-				phone.after(li);
-				phone = li;
-			}
+			/* новые разделы — после настоящих, перед карточками «на заказ» */
+			['[data-z-cat]', '[data-z-cat-mobile]'].forEach(function (sel) {
+				var last = all(sel).pop();
+				for (var i = 5; i <= +v; i++) {
+					var el = extra(last, i);
+					last.after(el);
+					last = el;
+				}
+			});
 		}
 	};
 
-	function subNames(n) {
-		var out = [];
-		for (var i = 1; i <= n; i++) out.push(i === 2 ? LONG : 'Подраздел ' + i);
-		return out;
-	}
-	function mark(li) {
-		li.setAttribute('data-hdr-extra', '');
-		li.setAttribute('data-demo', '');
-		return li;
-	}
-	/* название и картинка; у каждого четвёртого картинки нет — так выглядит раздел, которому её не загрузили */
-	function name(el, i) {
-		var img = el.querySelector('.z-header__thumb');
-		el.querySelector('span').textContent = 'Раздел ' + i;
-		if (i % 4 === 0) {
-			var empty = document.createElement('span');
-			empty.className = 'z-header__thumb';
-			el.appendChild(empty);
-			img.remove();
-		} else img.src = '../shared/media/' + ['cat-furniture', 'cat-finishing', 'cat-plumbing'][i % 4 - 1] + '.webp';
-	}
-	/* разделы строим из разметки первого настоящего раздела */
-	function deskCat(i, n) {
-		var li = header.querySelector('[data-z-cat]').cloneNode(true);
-		li.classList.remove('is-active');
-		li.classList.toggle('has-subs', n > 0);
-		var link = li.querySelector('.z-header__cat-link');
-		name(link, i);
-		var list = li.querySelector('.z-header__subs-list');
-		var row = list.firstElementChild;
-		list.textContent = '';
-		list.appendChild(row); /* «Смотреть весь раздел» */
-		subNames(n).forEach(function (t) {
-			var r = row.cloneNode(true);
-			r.firstElementChild.textContent = t;
-			list.appendChild(r);
-		});
-		li.querySelectorAll('a').forEach(function (a) { a.setAttribute('href', '#'); });
-		return mark(li);
-	}
-	function phoneCat(i, n) {
-		var li = header.querySelector('[data-z-cat-mobile]').cloneNode(true);
-		var rows = li.querySelector('.z-header__subrows');
-		var row = rows.firstElementChild;
-		if (!n) {
-			/* раздел без подразделов — обычная ссылка */
-			var a = row.firstElementChild.cloneNode(true);
-			a.textContent = '';
-			Array.prototype.slice.call(li.querySelector('[data-z-header-fold]').childNodes).forEach(function (c) { a.appendChild(c); });
-			name(a, i);
-			li.textContent = '';
-			li.appendChild(a);
-		} else {
-			var btn = li.querySelector('[data-z-header-fold]');
-			name(btn, i);
-			btn.setAttribute('aria-expanded', 'false');
-			btn.setAttribute('aria-controls', 'z-header-m-demo-' + i);
-			li.querySelector('.z-header__fold').id = 'z-header-m-demo-' + i;
-			rows.textContent = '';
-			rows.appendChild(row);
-			subNames(n).forEach(function (t) {
-				var r = row.cloneNode(true);
-				r.firstElementChild.textContent = t;
-				rows.appendChild(r);
-			});
+	/* раздел — копия настоящего; у шестого название в две строки, у каждого четвёртого картинки нет —
+	   так выглядит раздел, которому её не загрузили */
+	function extra(from, i) {
+		var el = from.cloneNode(true);
+		var media = el.querySelector('.z-header__card-media');
+		el.querySelector('.z-header__card-title').textContent = i === 6 ? 'Раздел с длинным названием, которое переносится на вторую строку' : 'Раздел ' + i;
+		media.textContent = '';
+		if (i % 4) {
+			var img = document.createElement('img');
+			img.alt = '';
+			img.src = '../shared/media/' + ['cat-furniture', 'cat-finishing', 'cat-plumbing'][i % 4 - 1] + '.webp';
+			media.appendChild(img);
 		}
-		li.querySelectorAll('a').forEach(function (el) { el.setAttribute('href', '#'); });
-		return mark(li);
+		(el.matches('a') ? el : el.querySelector('a')).setAttribute('href', '#');
+		el.setAttribute('data-hdr-extra', '');
+		el.setAttribute('data-demo', '');
+		return el;
 	}
 
 	var params = new URLSearchParams(location.search);
