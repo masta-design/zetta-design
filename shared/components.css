@@ -4052,7 +4052,11 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	position: sticky;
 	top: -40px;   /* верхняя строка уезжает, основная остаётся — под неё --z-sticky-top */
 	z-index: 100;
-	--z-header-bar: 80px;    /* высота основной строки; от неё же — --z-sticky-top в tokens.css */
+	--z-header-top: 40px;    /* высота верхней строки */
+	--z-header-rest: 80px;   /* высота основной строки вверху страницы */
+	--z-header-bar: var(--z-header-rest);   /* высота сейчас: при прокрутке 64 px, от неё же — --z-sticky-top в tokens.css */
+	height: calc(var(--z-header-top) + var(--z-header-rest));   /* место в странице не меняется: сжатие строки её не сдвигает */
+	pointer-events: none;    /* под сжатой строкой остаётся пустая полоса 16 px: нажатия проходят на страницу */
 	--z-header-side: 32px;   /* боковое поле .container шаблона */
 	font-family: 'Inter', Arial, sans-serif;
 	font-size: 14px;
@@ -4063,6 +4067,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
+.z-header__top, .z-header__bar, .z-header__drawer { pointer-events: auto; }
+/* страница прокручена (класс ставит js/z-header.js): поля над и под кнопкой — 8 px вместо 16 */
+.z-header.is-compact { --z-header-bar: 64px; }
 .z-header *, .z-header *::before, .z-header *::after { box-sizing: border-box; }
 :where(.z-header, .z-header *, .z-header *::before, .z-header *::after) { corner-shape: var(--z-corner); }
 /* сброс правил шаблона для списков, абзацев и ссылок */
@@ -4152,6 +4159,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	z-index: 1;
 	height: var(--z-header-bar);
 	background: var(--z-surface-island);
+	transition: height var(--z-dur-ui) var(--z-ease-out);
 }
 /* полупрозрачная линия снаружи строки: ложится поверх страницы. Ширина — от логотипа до кнопки, как у .container */
 .z-header__bar::after {
@@ -4292,10 +4300,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .is-open > .z-header__user { color: var(--z-accent-text); }
 .is-open > .z-header__user::after { rotate: 180deg; }
-.z-header__menu-note { padding: 12px 12px 8px; color: var(--z-text-medium); white-space: nowrap; }
-/* меню кабинета: до низа строки от иконки ещё 18 px */
+/* меню кабинета: от иконки 44 px до низа строки и ещё 8 px */
 .z-header__account--user { position: relative; }
-.z-header .z-header__account--user > .z-header__menu { padding-top: 26px; }
+.z-header .z-header__account--user > .z-header__menu { padding-top: calc((var(--z-header-bar) - 44px) / 2 + 8px); }
 .z-header__menu {
 	position: absolute;
 	top: 100%;
@@ -4312,7 +4319,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	padding: 8px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
 	background: var(--z-surface-island);
-	box-shadow: var(--z-shadow-float);
+	box-shadow: 0 0 0 1px var(--z-border-weak), var(--z-shadow-float);   /* контур без размытия отделяет меню от страницы */
 }
 .z-header__menu-link {
 	display: block;
@@ -4604,8 +4611,7 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 /* «Все интерьеры», «Весь каталог» — крупнее остальных ссылок */
 .z-header__drawer .z-header__all { display: flex; min-height: 48px; margin: 0; font-size: 20px; line-height: 28px; }
-/* вошедший: «Вы вошли» под названием, ссылки кабинета открыты сразу */
-.z-header__user-note { display: block; color: var(--z-text-medium); font-size: 14px; line-height: 20px; font-weight: 400; }
+/* вошедший: ссылки кабинета открыты сразу */
 .z-header .z-header__body--user { padding-bottom: 8px; }
 
 /* раздел в плашке: «+» поворачивается в «×»; у разделов каталога — стрелка */
@@ -4705,11 +4711,11 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__call { padding: 16px; }
 }
 /* у вошедшего рядом «Кабинет»: меньше логотип, чтобы кнопка и два пункта со списками остались целыми */
-@media (max-width: 1179px) { .z-header__logo-img { width: 180px; } }
+@media (max-width: 1279px) { .z-header__logo-img { width: 180px; } }
 
 /* до 1079 px: одна строка и меню на весь экран */
 @media (max-width: 1079px) {
-	.z-header { top: 0; }
+	.z-header { top: 0; --z-header-top: 0px; }
 	.z-header__top, .z-header__nav, .z-header__scrim,
 	.z-header__bar .z-header__account, .z-header__bar .z-header__book { display: none; }
 	.z-header__logo-img { width: 180px; }
@@ -4723,7 +4729,7 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 
 /* телефон: логотип и три иконки, запись и звонок — внизу меню */
 @media (max-width: 767px) {
-	.z-header { --z-header-bar: 64px; --z-header-side: 16px; }
+	.z-header { --z-header-rest: 64px; --z-header-side: 16px; }
 	.z-header__logo-img { width: 150px; }
 	.z-header__contacts { display: none; }
 	.z-header__icons { margin-left: auto; }
@@ -4742,6 +4748,7 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.z-header__bar { transition: none; }
 	.z-header__panel, .z-header__menu { translate: none; }
 	.z-header__fold, .z-header__row--fold::after, .z-header__more::after, .z-header__rest::after, .z-header__user::after,
 	.z-header__burger path { transition: none; }

@@ -26,6 +26,12 @@
 	/* detail = 0 — нажатие с клавиатуры или из программы чтения с экрана */
 	function byKeyboard(e) { return e.detail === 0 || !pointer; }
 
+	/* ---------- Компактная строка: верхняя строка (40 px) уехала — основная становится ниже ----------
+	   Высота самой шапки в странице прежняя, поэтому содержимое не сдвигается. */
+	function compact() { header.classList.toggle('is-compact', window.scrollY > 40); }
+	window.addEventListener('scroll', compact, { passive: true });
+	compact();
+
 	/* ---------- Выпадающие списки и меню кабинета: открыт всегда один ---------- */
 	var OPEN_DELAY = 120, CLOSE_DELAY = 250;
 	var items = $$(header, '[data-z-header-item]').map(function (el) {

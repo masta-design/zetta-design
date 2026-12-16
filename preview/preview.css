@@ -72,7 +72,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* Заглушка шапки сайта (только превью; на сайте — шаблонная #header):
-   липкая, 80 px + рамка 1 px на всех ширинах, как в header.css шаблона — под неё --z-sticky-top: 97px */
+   липкая, 80 px + рамка 1 px на всех ширинах, как в header.css шаблона — старая заглушка; --z-sticky-top считается от z-header */
 .preview-header-stub {
 	position: sticky;
 	top: 0;
