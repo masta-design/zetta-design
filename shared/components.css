@@ -4044,8 +4044,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
    От 1080 px — две строки и выпадающие списки, до 1079 px — одна строка и меню на весь экран.
    Когда пункты меню не помещаются, последние уходят в список «Ещё» (js/z-header.js), размеры при этом не уменьшаются.
    Порог 1079 — только у шапки, он же — в js/z-header.js. Шапка зависит от окна, поэтому здесь @media.
-   Открытую страницу отмечает точка цвета бренда слева от ссылки, в главном меню — короткая чёрточка под словом.
-   Цвет и толщина текста не меняются.
+   Открытую страницу и раздел внешне не отмечаем: aria-current — только для программ чтения с экрана.
    Слои: метка главы z-chapter — 20, шапка — 100, панели форм и фильтров — от 1000.
    ========================================================================= */
 
@@ -4089,25 +4088,6 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 
 /* во всю ширину окна, как каталог интерьеров (z-wide) */
 .z-header .container { max-width: 2560px; }
-
-/* точка у открытой страницы и её раздела: везде круг 8 px, чуть меньше заглавной буквы.
-   Круг вырезан clip-path из квадрата 10 px: сам квадрат браузер округляет до пикселей экрана, и обычный кружок
-   на дробной позиции или масштабе выходит овальным. От круга до текста 6 px.
-   У карточки точка стоит у названия; is-current ставит скрипт: «Ещё» и аккордеоны, внутри которых открытая страница.
-   В главном меню вместо точки чёрточка — z-header__dash ниже */
-.z-header [aria-current]:not(.z-header__card, .z-header__link)::before,
-.z-header__card[aria-current] .z-header__card-title::before,
-.z-header .is-current:not(.z-header__rest)::before {
-	content: '';
-	display: inline-block;
-	flex: none;
-	width: 10px;
-	height: 10px;
-	margin: 0 5px 0 -1px;
-	background: var(--z-accent);
-	clip-path: circle(4px);
-	vertical-align: 1px;   /* середина заглавной буквы */
-}
 
 /* затемнение страницы под выпадающим списком */
 .z-header__scrim {
@@ -4237,40 +4217,12 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	transition: rotate var(--z-dur-ui) var(--z-ease-out);
 }
 .z-header__item.is-open :is(.z-header__more, .z-header__rest)::after { rotate: 180deg; }
-
-/* чёрточка 16×2 под словом, 2 px ниже строки текста. Под открытым разделом она стоит сама (::before), а подвижную
-   z-header__dash добавляет js/z-header.js: та едет к пункту под курсором, с открытым списком или с фокусом.
-   Пока подвижная в стороне (is-away), под открытым разделом остаётся серая. Текст при наведении цвет не меняет */
-.z-header__link,
-.z-header__rest { position: relative; }
-.z-header__link[aria-current]::before,
-.z-header__rest.is-current::before,
-.z-header__dash {
-	content: '';
-	position: absolute;
-	top: calc(50% + 14px);
-	width: 16px;
-	height: 2px;
-	border-radius: 999px; corner-shape: round;
-	background: var(--z-accent);
-	pointer-events: none;
+.z-header__item.is-open > .z-header__link { --z-a: var(--z-accent-text); }
+.z-header__item.is-open > .z-header__rest { color: var(--z-accent-text); }
+@media (hover: hover) {
+	.z-header__link:hover { --z-a: var(--z-accent-text); }
+	.z-header__rest:hover { color: var(--z-accent-text); }
 }
-.z-header__link[aria-current]::before { left: calc(50% - 8px); }
-.z-header__rest.is-current::before { left: calc(50% - 18px); }   /* середина слова: справа от него 20 px стрелки */
-.z-header__nav.has-dash :is(.z-header__link, .z-header__rest)::before {
-	background: var(--z-border-default);
-	opacity: 0;
-	transition: opacity var(--z-dur-ui) var(--z-ease-out);
-}
-.z-header__nav.is-away :is(.z-header__link, .z-header__rest)::before { opacity: 1; }
-.z-header__dash {
-	left: 0;   /* от края строки шапки; место задаёт translate */
-	opacity: 0;
-	transition: translate var(--z-dur-ui) var(--z-ease-out), opacity var(--z-dur-ui) var(--z-ease-out);
-}
-.z-header__dash.is-on { opacity: 1; }
-.z-header__dash.is-jump { transition-property: opacity; }   /* сразу на место: появление, смена ширины */
-@media (prefers-reduced-motion: reduce) { .z-header__dash { transition-property: opacity; } }
 
 /* «Ещё»: пункты, которым не хватило места */
 .z-header__nav .z-header__item--rest { position: relative; }
@@ -4424,7 +4376,6 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__all:hover::after { translate: 2px 0; }
 }
 
-.z-header .z-header__all[aria-current]::before { margin-right: 1px; }   /* ещё 8 px даёт gap */
 
 /* «Интерьеры»: три карточки и призывы */
 .z-header__card { display: block; }
@@ -4494,10 +4445,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__call--out:hover::after { translate: 2px -2px; }
 }
 
-/* картинка раздела каталога; order — чтобы точка открытой страницы стояла у названия, а не перед картинкой */
+/* картинка раздела каталога */
 .z-header__thumb {
 	flex: none;
-	order: -1;
 	width: 48px;
 	height: 48px;
 	border-radius: calc(8px * var(--z-rk, 1));
@@ -4552,7 +4502,6 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	rotate: -90deg;
 }
 .z-header__cat.is-active > .z-header__cat-link { background: var(--z-surface-neutral); }
-.z-header .z-header__cat-link[aria-current]::before { margin-right: -5px; }   /* с gap 12 до текста 8 px */
 .z-header__subs {
 	position: absolute;
 	top: 0;
@@ -4627,7 +4576,6 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-header__row { min-height: 56px; padding: 12px 0; font-size: 18px; line-height: 26px; font-weight: 500; }
 .z-header__subrow { min-height: 48px; padding: 12px 0; font-size: 16px; line-height: 24px; }
 .z-header__drawer :is(.z-header__row, .z-header__subrow):focus-visible { outline-offset: -2px; border-radius: calc(var(--z-radius) * var(--z-rk, 1)); }
-.z-header .z-header__drawer :is(.z-header__row, .z-header__subrow):is([aria-current], .is-current)::before { margin-right: -5px; }   /* с gap 12 до текста 8 px */
 @media (hover: hover) {
 	.z-header__drawer a:is(.z-header__row, .z-header__subrow):hover { --z-a: var(--z-accent-text); }
 	.z-header__drawer button:is(.z-header__row, .z-header__subrow):hover { color: var(--z-accent-text); }
