@@ -14,8 +14,12 @@
 	var narrow = window.matchMedia('(max-width: 1079px)');
 	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 	var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
-	var EASE = 'cubic-bezier(.32, .72, 0, 1)'; /* --z-ease-drawer */
-	var PANEL = 300;                           /* --z-dur-panel */
+	/* значения токенов из tokens.css */
+	var EASE = 'cubic-bezier(.32, .72, 0, 1)';     /* --z-ease-drawer */
+	var EASE_OUT = 'cubic-bezier(.23, 1, .32, 1)'; /* --z-ease-out */
+	var PANEL = 300;                               /* --z-dur-panel */
+	var UI = 200;                                  /* --z-dur-ui */
+	var FAST = 140;                                /* --z-dur-press */
 
 	function $$(el, sel) { return Array.prototype.slice.call(el.querySelectorAll(sel)); }
 
@@ -33,7 +37,10 @@
 	compact();
 
 	/* ---------- Выпадающие списки и меню кабинета: открыт всегда один ---------- */
-	var OPEN_DELAY = 120, CLOSE_DELAY = 250;
+	var OPEN_DELAY = 60;   /* курсор проходит мимо — список не вспыхивает */
+	var DOWN_DELAY = 120;  /* список открыт, курсор идёт вниз к его ссылкам через соседний пункт — не переключать сразу */
+	var CLOSE_DELAY = 200;
+	var SHIFT = 40;        /* сдвиг содержимого при смене списков, px */
 	var items = $$(header, '[data-z-header-item]').map(function (el) {
 		return {
 			el: el,
@@ -42,26 +49,43 @@
 			panel: el.querySelector('.z-header__panel') /* у кабинета и «Ещё» нет: там небольшое меню */
 		};
 	});
+	var sheet = header.querySelector('.z-header__sheet');
 	var current = null, openTimer, closeTimer, swaps = [];
 
 	function stopSwap() {
 		swaps.forEach(function (a) { a.cancel(); });
 		swaps = [];
+		header.classList.remove('is-flow');
 		items.forEach(function (it) { it.el.classList.remove('is-leaving'); });
 	}
-	/* переход между списками: высота перетекает от прежней к новой, содержимое нового проявляется */
+	/* Смена списков: фон один и меняет высоту, прежнее содержимое гаснет и уходит в сторону, новое приходит навстречу —
+	   справа, если пункт правее, иначе слева. Прервали на полпути — всё продолжается с того места, где было. */
 	function swap(prev, next) {
-		var from = prev.panel.offsetHeight, to = next.panel.offsetHeight;
-		function clip(el, a, b) {
-			var an = el.animate([{ clipPath: 'inset(0 0 ' + a + 'px 0)' }, { clipPath: 'inset(0 0 ' + b + 'px 0)' }],
-				{ duration: PANEL, easing: EASE });
+		var side = items.indexOf(next) > items.indexOf(prev) ? 1 : -1;
+		var oldIn = prev.panel.firstElementChild, newIn = next.panel.firstElementChild;
+		function now(el) { var c = getComputedStyle(el); return { opacity: c.opacity, translate: c.translate }; }
+		var from = header.classList.contains('is-flow') ? sheet.getBoundingClientRect().height : prev.panel.offsetHeight;
+		var to = next.panel.offsetHeight;
+		var oldFrom = now(oldIn);
+		var newFrom = next.el.classList.contains('is-leaving') ? now(newIn) : { opacity: 0, translate: side * SHIFT + 'px' };
+		stopSwap();
+		prev.el.classList.add('is-leaving');
+		header.classList.add('is-flow');
+		function run(el, a, b, ms) {
+			var an = el.animate([a, b], { duration: ms, easing: EASE_OUT, fill: 'forwards' });
 			swaps.push(an);
 			return an;
 		}
-		prev.el.classList.add('is-leaving');
-		clip(prev.panel, 0, Math.max(0, from - to)).onfinish = function () { prev.el.classList.remove('is-leaving'); };
-		clip(next.panel, Math.max(0, to - from), 0);
-		swaps.push(next.panel.firstElementChild.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' }));
+		/* содержимое обрезано по нижнему краю фона */
+		function clip(panel) {
+			var h = panel.offsetHeight;
+			run(panel, { clipPath: 'inset(0 0 ' + (h - from) + 'px 0)' }, { clipPath: 'inset(0 0 ' + (h - to) + 'px 0)' }, UI);
+		}
+		clip(prev.panel);
+		clip(next.panel);
+		run(oldIn, oldFrom, { opacity: 0, translate: -side * SHIFT + 'px' }, FAST);
+		run(newIn, newFrom, { opacity: 1, translate: '0px' }, UI);
+		run(sheet, { height: from + 'px' }, { height: to + 'px' }, UI).onfinish = stopSwap;
 	}
 	function mark(it, on) {
 		it.el.classList.toggle('is-open', on);
@@ -73,7 +97,7 @@
 		if (current === it) return;
 		var prev = current;
 		var flow = prev && prev.panel && it.panel && !instant && !reduce.matches && !!Element.prototype.animate;
-		stopSwap();
+		if (!flow) stopSwap();
 		header.classList.toggle('is-instant', !!instant);
 		header.classList.toggle('is-swap', !!(prev && prev.panel && it.panel));
 		if (prev) mark(prev, false);
@@ -94,28 +118,33 @@
 		current = null;
 	}
 
+	/* где курсор был перед входом в пункт: по этому видно, идёт он вдоль меню или вниз, к ссылкам */
+	var last = null;
+	header.addEventListener('pointermove', function (e) { last = { x: e.clientX, y: e.clientY }; }, { passive: true });
+
 	items.forEach(function (it) {
 		it.el.addEventListener('pointerenter', function (e) {
 			if (e.pointerType !== 'mouse') return;
 			clearTimeout(closeTimer);
 			clearTimeout(openTimer);
-			openTimer = setTimeout(function () { show(it); }, OPEN_DELAY);
+			var down = last && e.clientY - last.y > Math.abs(e.clientX - last.x) * .2;
+			openTimer = setTimeout(function () { show(it); }, !current ? OPEN_DELAY : down ? DOWN_DELAY : 0);
 		});
 		it.el.addEventListener('pointerleave', function (e) {
 			if (e.pointerType !== 'mouse') return;
 			clearTimeout(openTimer);
 			clearTimeout(closeTimer);
-			if (current !== it) return;
+			if (!current) return;   /* открыт может быть и соседний список, если этот пункт курсор только задел */
 			closeTimer = setTimeout(function () {
 				/* внутри работают с клавиатуры — курсор, уехавший в сторону, список не закрывает */
 				var a = document.activeElement;
-				if (a && it.el.contains(a) && a.matches(':focus-visible')) return;
+				if (a && current && current.el.contains(a) && a.matches(':focus-visible')) return;
 				hide();
 			}, CLOSE_DELAY);
 		});
 		it.btn.addEventListener('click', function (e) {
 			var key = byKeyboard(e);
-			closeMenu(); /* кабинет в мобильной шапке: список открывается вместо меню, а не поверх него */
+			closeMenu(key); /* кабинет в мобильной шапке: список открывается вместо меню, а не поверх него */
 			if (!key && pointer === 'mouse') show(it); /* мышью список уже открыт наведением — нажатие его не закрывает */
 			else if (current === it) hide(key);
 			else show(it, key);
@@ -134,7 +163,9 @@
 		});
 	});
 	document.addEventListener('pointerdown', function (e) {
-		if (current && !current.el.contains(e.target)) hide();
+		if (!current || current.el.contains(e.target)) return;
+		if (e.target.closest('[data-z-header-item]')) return;   /* касание соседнего пункта — смена списков, а не закрытие */
+		hide();
 	});
 
 	/* ---------- «Ещё»: пункты, которым не хватило места, уходят туда с конца меню ----------
@@ -193,9 +224,11 @@
 			});
 		}
 	}
-	function openMenu() {
+	function openMenu(instant) {
 		hide(true);
 		showCatalog(false, true); /* меню всегда открывается с главного экрана */
+		void drawer.offsetWidth;  /* экран встал на место без движения, дальше анимируется только само меню */
+		header.classList.toggle('is-instant', !!instant);
 		/* место полосы прокрутки займёт отступ справа: страница не сдвинется */
 		root.style.setProperty('--z-sbw', (window.innerWidth - root.clientWidth) + 'px');
 		root.classList.add('z-header-lock');
@@ -204,8 +237,9 @@
 		burger.setAttribute('aria-label', 'Закрыть меню');
 		silence();
 	}
-	function closeMenu() {
+	function closeMenu(instant) {
 		if (!header.classList.contains('is-menu')) return;
+		header.classList.toggle('is-instant', !!instant);
 		header.classList.remove('is-menu');
 		root.classList.remove('z-header-lock');
 		burger.setAttribute('aria-expanded', 'false');
@@ -215,16 +249,16 @@
 		/* фокус внутри спрятанного меню потерялся бы */
 		if (drawer.contains(document.activeElement)) burger.focus({ preventScroll: true });
 	}
-	burger.addEventListener('click', function () {
-		if (header.classList.contains('is-menu')) closeMenu(); else openMenu();
+	burger.addEventListener('click', function (e) {
+		if (header.classList.contains('is-menu')) closeMenu(byKeyboard(e)); else openMenu(byKeyboard(e));
 	});
 	header.addEventListener('click', function (e) {
 		if (e.target.closest('[data-z-login]')) {
-			closeMenu();
+			closeMenu(byKeyboard(e));
 			header.dispatchEvent(new CustomEvent('z-header-login', { bubbles: true }));
 			return;
 		}
-		if (e.target.closest('a')) closeMenu();
+		if (e.target.closest('a')) closeMenu(byKeyboard(e));
 	});
 	/* каталог — отдельный экран меню; фокус переходит вместе с экраном */
 	var opener = header.querySelector('[data-z-header-catalog]');
@@ -250,7 +284,7 @@
 			showCatalog(false, true);
 			opener.focus({ preventScroll: true });
 		} else if (header.classList.contains('is-menu')) {
-			closeMenu();
+			closeMenu(true);
 			burger.focus({ preventScroll: true });
 		} else if (current) {
 			var it = current;
@@ -259,9 +293,9 @@
 			if (inside) it.btn.focus({ preventScroll: true });
 		}
 	});
-	narrow.addEventListener('change', function () { hide(true); closeMenu(); });
+	narrow.addEventListener('change', function () { hide(true); closeMenu(true); });
 	/* возврат кнопкой «Назад» из памяти браузера: страница не должна открыться с меню */
-	window.addEventListener('pageshow', function (e) { if (e.persisted) { hide(true); closeMenu(); } });
+	window.addEventListener('pageshow', function (e) { if (e.persisted) { hide(true); closeMenu(true); } });
 
 	/* ---------- Логотип: тёмная заливка входит и уходит слева направо ----------
 	   Начатое движение доходит до конца, иначе при быстром проходе курсора заливка перескочила бы. */

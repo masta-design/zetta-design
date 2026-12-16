@@ -4099,7 +4099,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;   /* пока гаснет, нажатиям на страницу не мешает */
-	transition: opacity var(--z-dur-panel) var(--z-ease-drawer), visibility 0s var(--z-dur-panel);
+	transition: opacity var(--z-dur-ui) var(--z-ease-out), visibility 0s var(--z-dur-ui);
 }
 .z-header.is-panel .z-header__scrim { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 
@@ -4285,9 +4285,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	visibility: hidden;
 	pointer-events: none;
 	translate: 0 -4px;
-	transition: opacity var(--z-dur-ui) var(--z-ease-out), translate var(--z-dur-ui) var(--z-ease-out), visibility 0s var(--z-dur-ui);
+	transition: opacity var(--z-dur-press) var(--z-ease-out), translate var(--z-dur-press) var(--z-ease-out), visibility 0s var(--z-dur-press);
 }
-.is-open > .z-header__menu { opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0; transition-delay: 0s; }
+.is-open > .z-header__menu { opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0; transition-duration: var(--z-dur-ui), var(--z-dur-ui), 0s; transition-delay: 0s; }
 .z-header__menu ul {
 	padding: 8px;
 	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
@@ -4312,25 +4312,38 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	left: 0;
 	right: 0;
 	--z-header-vh: 100vh;
-	max-height: calc(var(--z-header-vh) - 121px);
-	overflow-y: auto;
+	max-height: min(var(--z-header-vh) * .8, var(--z-header-vh) - 121px);   /* не выше 80% окна и не ниже его края; не поместилось — прокрутка внутри */
+	overflow: hidden auto;   /* вбок не прокручивать: при смене списков содержимое сдвигается */
 	overscroll-behavior: contain;
 	background: var(--z-surface-island);
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;   /* закрываясь, не ловит курсор и не открывается снова */
 	translate: 0 -8px;
-	transition: opacity var(--z-dur-ui) var(--z-ease-out), translate var(--z-dur-panel) var(--z-ease-drawer), visibility 0s var(--z-dur-panel);
+	/* закрывается быстрее, чем открывается */
+	transition: opacity var(--z-dur-press) var(--z-ease-out), translate var(--z-dur-press) var(--z-ease-out), visibility 0s var(--z-dur-press);
 }
 @supports (height: 100dvh) { .z-header__panel { --z-header-vh: 100dvh; } }
-.is-open > .z-header__panel { opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0; transition-delay: 0s; }
-/* переход между двумя списками: прежний остаётся пустой подложкой, пока высота перетекает к новому */
-.is-leaving > .z-header__panel { opacity: 1; visibility: visible; translate: 0 0; z-index: -2; }
-.is-leaving .z-header__panel-in { visibility: hidden; }
-.z-header.is-swap .z-header__panel,
-.z-header.is-instant .z-header__panel,
-.z-header.is-instant .z-header__menu,
-.z-header.is-instant .z-header__scrim { transition: none; }
+.is-open > .z-header__panel { opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0; transition-duration: var(--z-dur-ui), var(--z-dur-ui), 0s; transition-delay: 0s; }
+/* смена списков (движение — js/z-header.js): видны оба, фон под ними общий — z-header__sheet */
+.is-leaving > .z-header__panel { opacity: 1; visibility: visible; translate: 0 0; }
+.z-header__sheet {
+	display: none;
+	position: absolute;
+	z-index: -2;
+	top: 100%;
+	left: 0;
+	right: 0;
+	background: var(--z-surface-island);
+}
+.z-header.is-flow .z-header__sheet { display: block; }
+.z-header.is-flow .z-header__panel { background: none; }
+/* фото чуть крупнее и встают в размер, пока список открывается; закрытый список возвращает их, уже погаснув */
+.z-header__item:not(.is-open) .z-header__card-media > img:first-child { scale: 1.05; transition: scale 0s var(--z-dur-press); }
+.z-header.is-swap .z-header__panel { transition: none; }
+/* с клавиатуры — без движения */
+.z-header.is-instant :is(.z-header__panel, .z-header__menu, .z-header__scrim, .z-header__drawer, .z-header__screen, .z-header__burger path, .z-header__card-media > img),
+.z-header.is-instant :is(.z-header__more, .z-header__rest)::after { transition: none; }
 
 .z-header__panel-in { padding-top: 16px; padding-bottom: 40px; }
 /* содержимое — не шире 1600 px у левого края: на широком экране карточки не разрастаются */
@@ -4463,9 +4476,20 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	background: var(--z-surface-island);
 	opacity: 0;
 	visibility: hidden;
-	transition: opacity var(--z-dur-ui) var(--z-ease-out), visibility 0s var(--z-dur-ui);
+	transition: opacity var(--z-dur-press) var(--z-ease-out), visibility 0s var(--z-dur-press);
 }
-.z-header.is-menu .z-header__drawer { opacity: 1; visibility: visible; transition-delay: 0s; }
+.z-header.is-menu .z-header__drawer { opacity: 1; visibility: visible; transition-duration: var(--z-dur-ui), 0s; transition-delay: 0s; }
+/* группы пунктов поднимаются на место друг за другом; закрытое меню возвращает их, уже погаснув */
+.z-header__screen:first-child > .container > * { opacity: 0; translate: 0 12px; transition: opacity 0s var(--z-dur-press), translate 0s var(--z-dur-press); }
+.z-header.is-menu .z-header__screen:first-child > .container > * {
+	opacity: 1;
+	translate: 0 0;
+	transition: opacity var(--z-dur-ui) var(--z-ease-out) var(--z-header-wait, 0s), translate var(--z-dur-ui) var(--z-ease-out) var(--z-header-wait, 0s), color var(--z-dur-ui) var(--z-ease-out);
+}
+.z-header.is-instant .z-header__screen:first-child > .container > * { transition: none; }
+.z-header__screen > .container > :nth-child(2) { --z-header-wait: 30ms; }
+.z-header__screen > .container > :nth-child(3) { --z-header-wait: 60ms; }
+.z-header__screen > .container > :nth-child(4) { --z-header-wait: 90ms; }
 /* экраны меню лежат друг на друге: каталог выезжает справа, пункты уходят влево (is-catalog ставит js/z-header.js) */
 .z-header__screens { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
 .z-header__screen {
@@ -4476,14 +4500,11 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	overflow-y: auto;
 	scrollbar-gutter: stable;
 	overscroll-behavior: contain;
-	transition: translate var(--z-dur-panel) var(--z-ease-drawer), visibility 0s;
+	transition: translate var(--z-dur-ui) var(--z-ease-drawer), visibility 0s;   /* «Назад» — быстрее, чем вперёд */
 }
-.z-header__screen--catalog,
-.z-header.is-catalog .z-header__screen { visibility: hidden; transition-delay: 0s, var(--z-dur-panel); }
-.z-header__screen--catalog { translate: 100% 0; }
-.z-header.is-catalog .z-header__screen { translate: -25% 0; }
+.z-header__screen--catalog { translate: 100% 0; visibility: hidden; transition-delay: 0s, var(--z-dur-ui); }
+.z-header.is-catalog .z-header__screen { translate: -25% 0; visibility: hidden; transition-duration: var(--z-dur-panel), 0s; transition-delay: 0s, var(--z-dur-panel); }
 .z-header.is-catalog .z-header__screen--catalog { translate: 0 0; visibility: inherit; transition-delay: 0s; }
-.z-header.is-instant .z-header__screen { transition: none; }
 
 /* пункты верхнего уровня: все одного вида, текст по краю контейнера */
 .z-header__row {
@@ -4628,7 +4649,9 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 
 @media (prefers-reduced-motion: reduce) {
 	.z-header__bar { transition: none; }
-	.z-header__panel, .z-header__menu { translate: none; }
+	.z-header__panel, .z-header__menu, .z-header__screen:first-child > .container > * { translate: none; }
+	.z-header__item:not(.is-open) .z-header__card-media > img:first-child { scale: none; }
+	.z-header.is-menu .z-header__screen:first-child > .container > *,
 	.z-header__screen, .z-header__more::after, .z-header__rest::after,
 	.z-header__burger path { transition: none; }
 	.z-header__card:hover .z-header__card-media > img:first-child { scale: none; }

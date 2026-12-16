@@ -1,5 +1,5 @@
 /* Шапка и меню — переключатель состояний (демо). Состояние записано в адресе, поэтому на него можно дать ссылку:
-   ?auth=guest|user & count=live|0|3|128 & cats=4|6|10|14.
+   ?auth=guest|user & count=0|3|128 & cats=4|10.
    Добавленные разделы каталога — выдуманные, нужны только для проверки раскладки. */
 (function () {
 	'use strict';
@@ -14,9 +14,8 @@
 			all('[data-z-account]').forEach(function (el) { el.hidden = el.dataset.zAccount !== v; });
 		},
 		count: function (v) {
-			var live = v === 'live';
-			window.zHeader.setCount('favorite', live ? window.zFav.list().length : v);
-			window.zHeader.setCount('cart', live ? 0 : v);
+			window.zHeader.setCount('favorite', v);
+			window.zHeader.setCount('cart', v);
 		},
 		cats: function (v) {
 			all('[data-hdr-extra]').forEach(function (el) { el.remove(); });
@@ -64,6 +63,8 @@
 		history.replaceState(null, '', '?' + params + location.hash);
 	});
 	form.addEventListener('submit', function (e) { e.preventDefault(); });
-	/* нажали на сердце — счётчик снова показывает настоящее избранное макета */
-	document.addEventListener('z-fav-change', function () { form.elements.count.value = 'live'; });
+	/* нажали на сердце — в шапке настоящее избранное макета, ни один вариант переключателя ему не соответствует */
+	document.addEventListener('z-fav-change', function () {
+		Array.prototype.forEach.call(form.elements.count, function (i) { i.checked = false; });
+	});
 })();
