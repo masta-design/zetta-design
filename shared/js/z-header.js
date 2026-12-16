@@ -41,7 +41,7 @@
 	var OPEN_DELAY = 60;   /* курсор проходит мимо — список не вспыхивает */
 	var DOWN_DELAY = 120;  /* список открыт, курсор идёт вниз к его ссылкам через соседний пункт — не переключать сразу */
 	var CLOSE_DELAY = 200;
-	var SHIFT = 40;        /* сдвиг содержимого при смене списков, px */
+	var SHIFT = 8;         /* сдвиг содержимого при смене списков, px */
 	var items = $$(header, '[data-z-header-item]').map(function (el) {
 		return {
 			el: el,
@@ -51,7 +51,18 @@
 		};
 	});
 	var sheet = header.querySelector('.z-header__sheet');
-	var current = null, openTimer, closeTimer, swaps = [];
+	var scrim = header.querySelector('.z-header__scrim');
+	var bar = header.querySelector('.z-header__bar');
+	var current = null, openTimer, closeTimer, cutTimer, swaps = [];
+
+	/* Пока список проявляется или гаснет, затемнения под ним нет: страница ровно сменяется списком, без мигания.
+	   Граница — на 6 px выше низа списка: на столько он сдвинут, пока закрыт. Без списка — вырез снят: открытый список и так всё закрывает, а при прокрутке он двигается вместе с шапкой. */
+	function cut(panel) {
+		clearTimeout(cutTimer);
+		var h = panel ? panel.offsetHeight - 6 : 0;
+		scrim.style.clipPath = panel ? 'inset(' + (bar.getBoundingClientRect().bottom + h) + 'px 0 0 0)' : '';
+		bar.style.setProperty('--z-header-veil', h + 'px'); /* там же — размытие страницы */
+	}
 
 	function stopSwap() {
 		swaps.forEach(function (a) { a.cancel(); });
@@ -73,7 +84,7 @@
 		prev.el.classList.add('is-leaving');
 		header.classList.add('is-flow');
 		function run(el, a, b, ms) {
-			var an = el.animate([a, b], { duration: ms, easing: EASE_OUT, fill: 'forwards' });
+			var an = el.animate([a, b], { duration: ms, easing: 'ease', fill: 'forwards' });
 			swaps.push(an);
 			return an;
 		}
@@ -101,6 +112,10 @@
 		if (!flow) stopSwap();
 		header.classList.toggle('is-instant', !!instant);
 		header.classList.toggle('is-swap', !!(prev && prev.panel && it.panel));
+		if (it.panel && !(prev && prev.panel)) {
+			cut(it.panel);
+			cutTimer = setTimeout(cut, UI);
+		} else cut(it.panel ? null : prev && prev.panel);
 		if (prev) mark(prev, false);
 		current = it;
 		mark(it, true);
@@ -114,10 +129,22 @@
 		if (!current) return;
 		stopSwap();
 		header.classList.toggle('is-instant', !!instant);
+		cut(current.panel);
 		header.classList.remove('is-swap', 'is-panel');
 		mark(current, false);
 		current = null;
 	}
+
+	/* фото списков загружаем заранее, когда страница уже загрузилась: иначе при первом открытии вместо них мелькают
+	   пустые плашки. На узком экране списков нет — там фото по-прежнему загружаются при открытии меню */
+	function preload() {
+		if (narrow.matches) return;
+		items.forEach(function (it) {
+			if (it.panel) $$(it.panel, 'img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+		});
+	}
+	if (document.readyState === 'complete') preload(); else window.addEventListener('load', preload);
+	narrow.addEventListener('change', preload);
 
 	/* где курсор был перед входом в пункт: по этому видно, идёт он вдоль меню или вниз, к ссылкам */
 	var last = null;

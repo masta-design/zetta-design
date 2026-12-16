@@ -4105,6 +4105,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	height: calc(var(--z-header-top) + var(--z-header-rest));   /* место в странице не меняется: сжатие строки её не сдвигает */
 	pointer-events: none;    /* под сжатой строкой остаётся пустая полоса 16 px: нажатия проходят на страницу */
 	--z-header-gap: 8px;     /* зазор между карточками в списках и мобильном меню */
+	--z-header-blur: 6px;    /* размытие страницы под открытым списком */
 	--z-header-side: 32px;   /* боковое поле .container шаблона */
 	font-family: 'Inter', Arial, sans-serif;
 	font-size: 14px;
@@ -4137,18 +4138,21 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 /* во всю ширину окна, без предела */
 .z-header .container { max-width: none; }
 
-/* затемнение страницы под выпадающим списком */
+/* затемнение и размытие страницы вокруг выпадающего списка: появляется и гаснет вместе с ним. Под самим списком на это время вырезано
+   (js/z-header.js), иначе страница сквозь полупрозрачный список сначала темнела бы, потом светлела */
 .z-header__scrim {
 	position: fixed;
 	z-index: -1;
 	inset: 0;
 	background: var(--z-scrim);
+	-webkit-backdrop-filter: blur(var(--z-header-blur));
+	backdrop-filter: blur(var(--z-header-blur));
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;   /* пока гаснет, нажатиям на страницу не мешает */
-	transition: opacity var(--z-dur-ui) var(--z-ease-out), visibility 0s var(--z-dur-ui);
+	transition: opacity var(--z-dur-press) ease, visibility 0s var(--z-dur-press);
 }
-.z-header.is-panel .z-header__scrim { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.z-header.is-panel .z-header__scrim { opacity: 1; visibility: visible; pointer-events: auto; transition-duration: var(--z-dur-ui), 0s; transition-delay: 0s; }
 
 /* ---------- верхняя строка ---------- */
 .z-header__top {
@@ -4202,7 +4206,27 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	height: 1px;
 	background: var(--z-surface-neutral);
 	pointer-events: none;
+	transition: opacity var(--z-dur-press) var(--z-ease-out);
 }
+/* открыт список на всю ширину — шапка и список одна поверхность, линии между ними нет */
+.z-header.is-panel .z-header__bar::after { opacity: 0; }
+/* размытие страницы под списком, пока он проявляется или гаснет: иначе тексты страницы и списка читались бы друг
+   сквозь друга. Высоту ставит js/z-header.js, у открытого списка она 0 */
+.z-header__bar::before {
+	content: '';
+	position: absolute;
+	z-index: -2;
+	top: 100%;
+	left: 0;
+	right: 0;
+	height: var(--z-header-veil, 0px);
+	-webkit-backdrop-filter: blur(var(--z-header-blur));
+	backdrop-filter: blur(var(--z-header-blur));
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity var(--z-dur-press) ease;
+}
+.z-header.is-panel .z-header__bar::before { opacity: 1; }
 .z-header__bar-in {
 	display: flex;
 	align-items: center;
@@ -4362,12 +4386,13 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	overflow: hidden auto;   /* вбок не прокручивать: при смене списков содержимое сдвигается */
 	overscroll-behavior: contain;
 	background: var(--z-surface-island);
+	/* проявляется целиком и опускается на 6 px. Кривая — ровная ease, а не --z-ease-out: на большой белой поверхности
+	   та почти всю непрозрачность набирает за первые кадры, и вместо проявления видна вспышка */
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;   /* закрываясь, не ловит курсор и не открывается снова */
-	translate: 0 -8px;
-	/* закрывается быстрее, чем открывается */
-	transition: opacity var(--z-dur-press) var(--z-ease-out), translate var(--z-dur-press) var(--z-ease-out), visibility 0s var(--z-dur-press);
+	translate: 0 -6px;
+	transition: opacity var(--z-dur-press) ease, translate var(--z-dur-press) ease, visibility 0s var(--z-dur-press);
 }
 @supports (height: 100dvh) { .z-header__panel { --z-header-vh: 100dvh; } }
 .is-open > .z-header__panel { opacity: 1; visibility: visible; pointer-events: auto; translate: 0 0; transition-duration: var(--z-dur-ui), var(--z-dur-ui), 0s; transition-delay: 0s; }
@@ -4384,12 +4409,11 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-header.is-flow .z-header__sheet { display: block; }
 .z-header.is-flow .z-header__panel { background: none; }
-/* фото чуть крупнее и встают в размер, пока список открывается; закрытый список возвращает их, уже погаснув */
-.z-header__item:not(.is-open) .z-header__card-media > img:first-child { scale: 1.05; transition: scale 0s var(--z-dur-press); }
 .z-header.is-swap .z-header__panel { transition: none; }
 /* с клавиатуры — без движения */
 .z-header.is-instant :is(.z-header__panel, .z-header__menu, .z-header__scrim, .z-header__drawer, .z-header__screen, .z-header__burger path, .z-header__card-media > img),
-.z-header.is-instant :is(.z-header__more, .z-header__rest)::after { transition: none; }
+.z-header.is-instant :is(.z-header__more, .z-header__rest)::after,
+.z-header.is-instant .z-header__bar::before { transition: none; }
 
 /* содержимое вместе с первой строкой — по центру, не шире 1600 px без боковых полей: на широком экране карточки не разрастаются */
 .z-header .container.z-header__panel-in {
@@ -4701,7 +4725,6 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (prefers-reduced-motion: reduce) {
 	.z-header__bar { transition: none; }
 	.z-header__panel, .z-header__menu, .z-header__screen:first-child > .container > * { translate: none; }
-	.z-header__item:not(.is-open) .z-header__card-media > img:first-child { scale: none; }
 	.z-header.is-menu .z-header__screen:first-child > .container > *,
 	.z-header__screen, .z-header__more::after, .z-header__rest::after,
 	.z-header__burger path { transition: none; }
