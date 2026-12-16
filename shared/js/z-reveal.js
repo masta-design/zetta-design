@@ -31,7 +31,7 @@
 	// дальше пятого блока задержка не растёт
 	var STAGGER = [0, 90, 160, 210, 250];
 
-	var root = document.querySelector('.z-page');
+	var root = document.querySelector('.z-page:not(dialog)');
 	if (!root || !SELECTORS.length) return unpend();
 
 	// Элементы внутри горизонтальной карусели (мобильная лента категорий) анимируем целиком — лентой

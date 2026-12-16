@@ -1,15 +1,19 @@
 /* ZETTA — шапка сайта в макете (только для просмотра; в вёрстку не переносится).
-   Вставляет shared/header.html на место этого скрипта: разметка шапки одна на все страницы. Подключать первым в body,
+   Вставляет shared/header.html и боковую форму записи shared/form-drawer.html на место этого скрипта: разметка одна на все страницы. Подключать первым в body,
    без defer: файл читается сразу, поэтому страница не сдвигается. Заодно делает то, что на сайте делает сервер:
    отмечает текущий раздел, убирает ссылку с логотипа на главной. */
 (function () {
 	'use strict';
 	var me = document.currentScript;
-	var req = new XMLHttpRequest();
-	req.open('GET', new URL('../shared/header.html', me.src).href, false);
-	req.send();
-	if (req.status !== 200) return;
-	me.insertAdjacentHTML('beforebegin', req.responseText);
+	function insert(file) {
+		var req = new XMLHttpRequest();
+		req.open('GET', new URL('../shared/' + file, me.src).href, false);
+		req.send();
+		if (req.status === 200) me.insertAdjacentHTML('beforebegin', req.responseText);
+		return req.status === 200;
+	}
+	if (!insert('header.html')) return;
+	insert('form-drawer.html');
 
 	var header = document.querySelector('[data-z-header]');
 	function all(sel) { return Array.prototype.slice.call(header.querySelectorAll(sel)); }

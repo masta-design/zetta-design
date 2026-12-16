@@ -1,5 +1,6 @@
 /* ZETTA — шапка сайта [data-z-header]: выпадающие списки, «Ещё», меню кабинета, мобильное меню, счётчики.
    Разметка — shared/header.html, стили — раздел «Шапка сайта» в components.css. Подключать после z-fav.js и z-form.js.
+   «Записаться в Центр» и «Есть свой дизайн-проект?» открывают боковую форму (data-z-form-open, js/z-form.js).
    Для сайта:
    - window.zHeader.setCount('favorite' | 'cart', число) — счётчик у иконки; ноль прячет его, иконка становится контурной;
    - событие z-header-login на шапке — нажали «Войти»: открыть окно входа. */
@@ -159,7 +160,11 @@
 			if (current === it && e.relatedTarget && !it.el.contains(e.relatedTarget)) hide(true);
 		});
 		(it.panel || it.el).addEventListener('click', function (e) {
-			if (e.target.closest('a') && !e.defaultPrevented) hide();
+			var link = e.target.closest('a');
+			if (!link || e.defaultPrevented) return;
+			/* ссылка откроет боковую форму: после её закрытия фокус вернётся на пункт меню, а не в спрятанный список */
+			if (link.matches('[data-z-form-open]')) it.btn.focus({ preventScroll: true });
+			hide();
 		});
 	});
 	document.addEventListener('pointerdown', function (e) {
@@ -320,21 +325,6 @@
 		}
 		logo.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && mouse.matches) { want = true; step(); } });
 		logo.addEventListener('pointerleave', function () { want = false; step(); });
-	})();
-
-	/* ---------- Запись и загрузка проекта ----------
-	   Форма записи есть на открытой странице — ведём к ней, иначе ссылка остаётся на форму страницы Центра.
-	   «Загрузить дизайн-проект» всегда ведёт в Центр; если он и открыт — к форме без перезагрузки. */
-	(function () {
-		var form = document.querySelector('[data-z-form]');
-		var section = form && form.closest('[id]:not(form)');
-		if (!section) return;
-		$$(header, '[data-z-header-book]').forEach(function (a) { a.setAttribute('href', '#' + section.id); });
-		$$(header, '[data-z-header-project]').forEach(function (a) {
-			if (a.pathname !== location.pathname) return;
-			a.setAttribute('href', '#' + section.id);
-			a.setAttribute('data-z-form-pick', 'project'); /* выбор делает z-form.js */
-		});
 	})();
 
 	/* ---------- Счётчики ---------- */

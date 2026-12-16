@@ -1,0 +1,106 @@
+<!-- ZETTA — боковая форма записи: выезжает справа поверх любой страницы. Одна на страницу, прямой потомок body.
+     Стили — components.css (z-drawer), поведение — js/z-form.js; перед ним нужен js/z-fav.js.
+     Открывают ссылки и кнопки с data-z-form-open: без значения — обычная запись, "project" — сразу выбран «Дизайн-проект».
+     Демо: отправку на сервер нужно подключить на сайте. -->
+<dialog class="z-page z-drawer" aria-labelledby="z-form-drawer-title" data-z-form-drawer>
+	<div class="z-drawer__head">
+		<div class="z-drawer__titles" data-z-drawer-titles>
+			<h2 class="z-h3" id="z-form-drawer-title">Оставьте контакты</h2>
+			<p class="z-text-sm z-muted">Менеджер позвонит и&nbsp;подтвердит время</p>
+		</div>
+		<button type="button" class="z-drawer__close" aria-label="Закрыть" data-z-drawer-close></button>
+	</div>
+
+	<form class="z-drawer__form" action="#" novalidate data-z-form>
+		<div class="z-drawer__body z-form__fields">
+			<label class="z-field">
+				<span class="z-field__label">Имя<span class="z-req" aria-hidden="true">*</span></span>
+				<input class="z-input" type="text" name="name" autocomplete="name" required>
+				<span class="z-field__error">Как&nbsp;к&nbsp;вам обращаться?</span>
+			</label>
+			<label class="z-field">
+				<span class="z-field__label">Телефон<span class="z-req" aria-hidden="true">*</span></span>
+				<input class="z-input" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required data-z-form-phone>
+				<span class="z-field__error">Укажите телефон полностью</span>
+			</label>
+			<label class="z-field z-field--wide">
+				<span class="z-field__label">Пожелания <span class="z-muted">(необязательно)</span></span>
+				<textarea class="z-input z-input--area" name="comment" rows="3" placeholder="Помещения, пожелания, ориентир по бюджету — если уже определились"></textarea>
+			</label>
+
+			<div class="z-form__head z-form__head--gap z-field--wide">
+				<h3 class="z-h3">Подготовимся к&nbsp;вашей встрече</h3>
+				<p class="z-text-sm z-muted">Выберите до&nbsp;пяти интерьеров из&nbsp;избранного или&nbsp;приложите свой проект. Готовые сметы и&nbsp;ваши изменения обсудим на&nbsp;встрече.</p>
+			</div>
+
+			<!-- переключатель: что приложить к записи — избранное (по умолчанию) или свой дизайн-проект (js/z-form.js) -->
+			<div class="z-seg z-field--wide" role="radiogroup" aria-label="Что приложить к записи" data-z-form-seg>
+				<label class="z-seg__item"><input type="radio" name="attach" value="fav" checked><span>Избранное</span></label>
+				<label class="z-seg__item"><input type="radio" name="attach" value="project"><span>Дизайн-проект</span></label>
+			</div>
+
+			<!-- избранное (демо, js/z-form.js): избранное пустое — ссылка в каталог «Выбрать идеи»; есть — кнопка
+			     «Выбрать из избранного» открывает панель z-pick; выбранные 1–5 идей — мини-карточками и «Изменить выбор» -->
+			<div class="z-form-fav z-field--wide" data-z-form-panel="fav" data-z-pick-field>
+				<a href="../ideas/" class="z-btn z-btn--neutral" data-z-pick-empty>Выбрать идеи</a>
+				<button type="button" class="z-btn z-btn--neutral" data-z-pick-open data-z-pick-start hidden><span class="z-form-fav__icon" aria-hidden="true"></span>Выбрать из&nbsp;избранного</button>
+				<p class="z-form-fav__note z-text-sm z-muted" data-z-pick-note>Можно записаться без&nbsp;избранного или&nbsp;дизайн-проекта.</p>
+				<div class="z-form-fav__chosen" data-z-pick-chosen hidden>
+					<ul class="z-form-fav__list" aria-label="Идеи к&nbsp;заявке" data-z-pick-list></ul>
+					<div class="z-form-fav__bar">
+						<button type="button" class="z-btn z-btn--neutral z-btn--sm" data-z-pick-open>Изменить выбор</button>
+						<span class="z-text-sm z-muted" data-z-pick-count></span>
+					</div>
+				</div>
+			</div>
+
+			<!-- загрузка: клик или перетаскивание файлов на зону (js/z-form.js) -->
+			<div class="z-upload z-field--wide" data-z-form-panel="project" hidden>
+				<label class="z-upload__zone" data-z-form-drop>
+					<input type="file" name="project" multiple accept=".pdf,.jpg,.jpeg,.png,.zip,.rar,.7z">
+					<span class="z-upload__icon" aria-hidden="true"></span>
+					<span class="z-upload__title" data-z-form-drop-title>Добавить дизайн-проект</span>
+					<span class="z-upload__sub">Нажмите или&nbsp;перетащите файлы сюда</span>
+				</label>
+				<ul class="z-files" data-z-form-files hidden></ul>
+				<p class="z-upload__hint">PDF, JPG, PNG или&nbsp;архив ZIP, RAR, 7z до&nbsp;50&nbsp;МБ&nbsp;— если&nbsp;файлов много, соберите их&nbsp;в&nbsp;один архив.</p>
+			</div>
+
+			<label class="z-check z-field--wide">
+				<input type="checkbox" name="agree" required>
+				<span class="z-check__mark" aria-hidden="true"></span>
+				<span>Соглашаюсь с&nbsp;<a href="/privacy-policy/consent/" class="z-link">обработкой персональных данных</a></span>
+			</label>
+		</div>
+		<div class="z-drawer__foot">
+			<button type="submit" class="z-btn z-btn--accent z-btn--block">Записаться в&nbsp;Интерьерный центр</button>
+		</div>
+	</form>
+
+	<!-- экран после отправки (демо) -->
+	<div class="z-drawer__body z-form-done" data-z-form-done hidden tabindex="-1">
+		<span class="z-form-done__icon" aria-hidden="true"></span>
+		<h2 class="z-h3" id="z-form-drawer-done">Заявка отправлена</h2>
+		<p class="z-text-md z-muted">Менеджер позвонит и&nbsp;подтвердит время визита.</p>
+		<button type="button" class="z-btn z-btn--neutral" data-z-drawer-close>Закрыть</button>
+	</div>
+
+	<!-- выбор идей из избранного: открывается поверх формы, карточки рисует js/z-form.js -->
+	<dialog class="z-pick" aria-labelledby="z-form-drawer-pick-title" data-z-pick>
+		<div class="z-pick__head">
+			<div class="z-pick__titles">
+				<h2 class="z-h3" id="z-form-drawer-pick-title">Выберите идеи для&nbsp;встречи</h2>
+				<p class="z-text-sm z-muted" data-z-pick-total></p>
+			</div>
+			<button type="button" class="z-pick__close" aria-label="Закрыть без изменений" data-z-pick-close></button>
+		</div>
+		<ul class="z-pick__list" aria-label="Избранное" data-z-pick-cards></ul>
+		<div class="z-pick__foot">
+			<div class="z-pick__summary">
+				<ol class="z-pick__slots" aria-label="Выбранные идеи" data-z-pick-slots></ol>
+				<p class="z-pick__hint" aria-live="polite" data-z-pick-hint><span class="z-pick__status" data-z-pick-status></span><span class="z-pick__note" data-z-pick-note></span></p>
+			</div>
+			<button type="button" class="z-btn z-btn--accent z-pick__done" data-z-pick-done>Продолжить без&nbsp;идей</button>
+		</div>
+	</dialog>
+</dialog>

@@ -1842,6 +1842,7 @@ a.z-steps__title {
 /* =========================================================================
    ПАНЕЛЬ ВЫБОРА ИДЕЙ z-pick (к форме z-form): <dialog> справа на всю высоту, на телефоне — на весь экран.
    Карточки избранного в две колонки, внизу закреплены пять мест под выбранные, подсказка и кнопка. Поведение — js/z-form.js
+   Каркас (окно, затемнение, шапка, крестик, низ) — общий с боковой формой z-drawer, её отличия — в конце раздела.
    ========================================================================= */
 
 /* страница под открытой панелью не прокручивается. Полосу прокрутки не резервируем через scrollbar-gutter:
@@ -1849,7 +1850,8 @@ a.z-steps__title {
    z-form.js отдаёт ширину полосы в --z-sbw, и сдвиг вёрстки гасит отступ справа */
 html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 
-.z-pick {
+.z-pick,
+.z-drawer {
 	position: fixed;
 	inset: 0 0 0 auto;
 	width: 864px;
@@ -1865,16 +1867,21 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	translate: 100% 0;
 	transition: translate var(--z-dur-panel) var(--z-ease-drawer);
 }
-.z-pick[open] { display: flex; flex-direction: column; }
-.z-pick.is-open { translate: 0 0; }
-.z-pick::backdrop {
+.z-pick[open],
+.z-drawer[open] { display: flex; flex-direction: column; }
+.z-pick.is-open,
+.z-drawer.is-open { translate: 0 0; }
+.z-pick::backdrop,
+.z-drawer::backdrop {
 	background: var(--z-scrim);
 	opacity: 0;
 	transition: opacity var(--z-dur-panel) var(--z-ease-drawer);
 }
-.z-pick.is-open::backdrop { opacity: 1; }
+.z-pick.is-open::backdrop,
+.z-drawer.is-open::backdrop { opacity: 1; }
 
-.z-pick__head {
+.z-pick__head,
+.z-drawer__head {
 	flex: none;
 	display: flex;
 	align-items: flex-start;
@@ -1883,12 +1890,14 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	padding: 20px 32px 16px;
 	border-bottom: 1px solid var(--z-border-weak);
 }
-.z-pick__titles {
+.z-pick__titles,
+.z-drawer__titles {
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
 }
-.z-pick__close {
+.z-pick__close,
+.z-drawer__close {
 	flex: none;
 	display: grid;
 	place-items: center;
@@ -1903,7 +1912,8 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	cursor: pointer;
 	transition: background-color var(--z-dur-ui) var(--z-ease-out), scale var(--z-dur-press) var(--z-ease-out);
 }
-.z-pick__close::before {
+.z-pick__close::before,
+.z-drawer__close::before {
 	content: '';
 	width: 16px;
 	height: 16px;
@@ -1911,9 +1921,11 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	-webkit-mask: url(icons/close.svg) center / contain no-repeat;
 	mask: url(icons/close.svg) center / contain no-repeat;
 }
-@media (hover: hover) { .z-pick__close:hover { background: var(--z-surface-neutral-hover); } }
-.z-pick__close:active { scale: .94; }
-.z-pick__close:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+@media (hover: hover) { .z-pick__close:hover, .z-drawer__close:hover { background: var(--z-surface-neutral-hover); } }
+.z-pick__close:active,
+.z-drawer__close:active { scale: .94; }
+.z-pick__close:focus-visible,
+.z-drawer__close:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 
 /* список избранного прокручивается между шапкой и закреплённым низом */
 .z-pick__list {
@@ -2038,7 +2050,8 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-pick__empty-text { margin: 0; font-size: 16px; line-height: 24px; color: var(--z-text-medium); }
 
 /* закреплённый низ: пять мест, подсказка и кнопка — в одну строку; на телефоне кнопка уходит вниз на всю ширину */
-.z-pick__foot {
+.z-pick__foot,
+.z-drawer__foot {
 	flex: none;
 	display: flex;
 	align-items: center;
@@ -2159,7 +2172,8 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 @media (max-width: 767px) {
 	.z-pick { width: 100%; }
-	.z-pick__head { padding: 16px 16px 12px; }
+	.z-pick__head,
+	.z-drawer__head { padding: 16px 16px 12px; }
 	.z-pick__list { gap: 20px 12px; padding: 16px 16px 24px; }
 	.z-pick__foot { gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
 	.z-pick__summary { flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -2169,8 +2183,39 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-pick-card__sub { font-size: 12px; line-height: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.z-pick, .z-pick::backdrop { transition: none; }
+	.z-pick, .z-pick::backdrop,
+	.z-drawer, .z-drawer::backdrop { transition: none; }
 	.z-pick__slot.is-new .z-pick__slot-btn, .z-pick__hint.is-alert .z-pick__note { animation: none; }
+}
+
+/* боковая форма записи z-drawer (разметка — form-drawer.html): поля прокручиваются между шапкой и закреплённой кнопкой */
+.z-drawer { width: 600px; }
+.z-drawer__titles > p { text-wrap: balance; } /* на телефоне последнее слово не остаётся одно в строке */
+.z-drawer__titles[hidden] { display: none; }
+.z-drawer__head:has(> .z-drawer__titles[hidden]) { border-color: transparent; }
+.z-drawer__close { margin-left: auto; } /* на экране «Заявка отправлена» заголовка нет, крестик остаётся справа */
+.z-drawer__form {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+.z-drawer__form[hidden] { display: none; }
+.z-drawer__body {
+	position: relative; /* скрытые поля (согласие, файл) прокручиваются вместе с подписями */
+	flex: 1 1 auto;
+	min-height: 0;
+	align-content: start;
+	padding: 24px 32px 32px;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	overscroll-behavior: contain;
+}
+.z-drawer__foot > .z-btn { flex: 1 1 auto; }
+@media (max-width: 767px) {
+	.z-drawer { width: 100%; }
+	.z-drawer__body { padding: 20px 16px 24px; }
+	.z-drawer__foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 1023px) {
@@ -4022,8 +4067,10 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-filter--sort .z-filter__btn::before { inset: -6px 0; }   /* 32 → 44 */
 	/* крестики панелей: 40 → 44 */
 	.z-filter__close { width: 44px; height: 44px; margin: -2px; }   /* иконка-маска по центру — вид не меняется */
-	.z-pick__close { position: relative; }
-	.z-pick__close::after { content: ''; position: absolute; inset: -2px; }
+	.z-pick__close,
+	.z-drawer__close { position: relative; }
+	.z-pick__close::after,
+	.z-drawer__close::after { content: ''; position: absolute; inset: -2px; }
 	/* крестик мини-карточки идеи в форме: 32 → 44 */
 	.z-form-fav__remove { position: relative; }
 	.z-form-fav__remove::after { content: ''; position: absolute; inset: -6px; }
@@ -4087,8 +4134,8 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-header .z-btn:focus-visible { border-radius: calc(8px * var(--z-rk, 1)); }
 
-/* во всю ширину окна, как каталог интерьеров (z-wide) */
-.z-header .container { max-width: 2560px; }
+/* во всю ширину окна, без предела */
+.z-header .container { max-width: none; }
 
 /* затемнение страницы под выпадающим списком */
 .z-header__scrim {
@@ -4147,12 +4194,11 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 /* полупрозрачная линия снаружи строки: ложится поверх страницы. Ширина — от логотипа до кнопки, как у .container */
 .z-header__bar::after {
-	--z-header-line: max(var(--z-header-side), calc(50% - 1280px + var(--z-header-side)));
 	content: '';
 	position: absolute;
 	top: 100%;
-	left: var(--z-header-line);
-	right: var(--z-header-line);
+	left: var(--z-header-side);
+	right: var(--z-header-side);
 	height: 1px;
 	background: var(--z-surface-neutral);
 	pointer-events: none;
@@ -4175,9 +4221,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-header__logo.is-dark .z-header__logo-plate { fill: var(--z-surface-secondary); }
 
 /* меню: занимает всё место между логотипом и иконками, по нему скрипт решает, сколько пунктов помещается */
-.z-header__nav { flex: 1 1 0; min-width: 0; height: 100%; margin: 0 12px 0 20px; }
+.z-header__nav { flex: 1 1 0; min-width: 0; height: 100%; margin: 0 10px 0 20px; }   /* справа меньше на 10 px — поле внутри кнопки «Избранное»: просветы до логотипа и до сердца равны */
 .z-header__nav:not(.is-fit) { overflow: hidden; }   /* до первого расчёта лишнее не наезжает на иконки */
-.z-header__list { display: flex; width: max-content; height: 100%; }
+.z-header__list { display: flex; width: max-content; height: 100%; margin-inline: auto; }   /* пункты по центру между логотипом и «Избранным» */
 .z-header__nav .z-header__item {
 	position: static;   /* список раскрывается от строки шапки, а не от пункта */
 	display: flex;
@@ -4345,10 +4391,15 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-header.is-instant :is(.z-header__panel, .z-header__menu, .z-header__scrim, .z-header__drawer, .z-header__screen, .z-header__burger path, .z-header__card-media > img),
 .z-header.is-instant :is(.z-header__more, .z-header__rest)::after { transition: none; }
 
-.z-header__panel-in { padding-top: 16px; padding-bottom: 40px; }
-/* содержимое — не шире 1600 px у левого края: на широком экране карточки не разрастаются */
+/* содержимое вместе с первой строкой — по центру, не шире 1600 px без боковых полей: на широком экране карточки не разрастаются */
+.z-header .container.z-header__panel-in {
+	max-width: calc(1600px + var(--z-header-side) * 2);
+	margin-inline: auto;
+	padding-top: 16px;
+	padding-bottom: 64px;
+}
 .z-header__interiors,
-.z-header__catalog { display: grid; column-gap: var(--z-header-gap); max-width: 1600px; }
+.z-header__catalog { display: grid; column-gap: var(--z-header-gap); }
 
 /* «Все интерьеры», «Весь каталог» — первая строка списка со стрелкой */
 .z-header__all {
@@ -4379,7 +4430,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 /* «Интерьеры»: три карточки, под ними два призыва по тем же колонкам */
-.z-header__interiors { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 48px; margin-bottom: 24px; }
+.z-header__interiors { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 48px; }
 /* «Каталог товаров»: в строке до четырёх карточек; уже 280 px карточка не бывает — тогда в строке их три.
    0.1px — запас на дробное округление: без него четвёртая карточка иногда не помещалась бы */
 .z-header__catalog {
@@ -4588,7 +4639,7 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
    Кнопку записи не ужимаем ни на какой ширине: отступы те же, текст в одну строку */
 @media (max-width: 1599px) {
 	.z-header__logo-img { width: 190px; }
-	.z-header__nav { margin-left: 8px; }
+	.z-header__nav { margin: 0 4px 0 14px; }
 	.z-header__nav .z-header__item { --z-header-pad: 10px; }
 }
 @media (max-width: 1279px) { .z-header__logo-img { width: 180px; } }
