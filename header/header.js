@@ -1,6 +1,6 @@
 /* Шапка и меню — переключатель состояний (демо). Состояние записано в адресе, поэтому на него можно дать ссылку:
-   ?auth=guest|user & count=live|0|3|128 & recent=0|2|4 & cats=4|6|10|14.
-   Добавленные разделы каталога и недавние интерьеры — выдуманные, нужны только для проверки раскладки. */
+   ?auth=guest|user & count=live|0|3|128 & cats=4|6|10|14.
+   Добавленные разделы каталога — выдуманные, нужны только для проверки раскладки. */
 (function () {
 	'use strict';
 	var header = document.querySelector('[data-z-header]');
@@ -9,12 +9,6 @@
 
 	function all(sel) { return Array.prototype.slice.call(header.querySelectorAll(sel)); }
 
-	var RECENT = [
-		{ title: 'Свет камня', file: 'lv-stone' },
-		{ title: 'Лесной дом', file: 'kt-forest' },
-		{ title: 'Изумрудный акцент', file: 'bd-emerald' },
-		{ title: 'Домашняя библиотека', file: 'of-library' }
-	];
 	var LONG = 'Подраздел с длинным названием, которое переносится на вторую строку';
 
 	var apply = {
@@ -25,12 +19,6 @@
 			var live = v === 'live';
 			window.zHeader.setCount('favorite', live ? window.zFav.list().length : v);
 			window.zHeader.setCount('cart', live ? 0 : v);
-		},
-		recent: function (v) {
-			window.zRecent.clear();
-			RECENT.slice(0, +v).reverse().forEach(function (r) {
-				window.zRecent.add({ title: r.title, href: '#', img: new URL('../ideas/images/' + r.file + '.webp', location.href).href });
-			});
 		},
 		cats: function (v) {
 			all('[data-hdr-extra]').forEach(function (el) { el.remove(); });
@@ -56,22 +44,33 @@
 		li.setAttribute('data-demo', '');
 		return li;
 	}
+	/* название и картинка; у каждого четвёртого картинки нет — так выглядит раздел, которому её не загрузили */
+	function name(el, i) {
+		var img = el.querySelector('.z-header__thumb');
+		el.querySelector('span').textContent = 'Раздел ' + i;
+		if (i % 4 === 0) {
+			var empty = document.createElement('span');
+			empty.className = 'z-header__thumb';
+			el.appendChild(empty);
+			img.remove();
+		} else img.src = '../shared/media/' + ['cat-furniture', 'cat-finishing', 'cat-plumbing'][i % 4 - 1] + '.webp';
+	}
 	/* разделы строим из разметки первого настоящего раздела */
 	function deskCat(i, n) {
 		var li = header.querySelector('[data-z-cat]').cloneNode(true);
 		li.classList.remove('is-active');
 		li.classList.toggle('has-subs', n > 0);
 		var link = li.querySelector('.z-header__cat-link');
-		link.textContent = 'Раздел ' + i;
+		name(link, i);
 		var list = li.querySelector('.z-header__subs-list');
 		var row = list.firstElementChild;
 		list.textContent = '';
+		list.appendChild(row); /* «Смотреть весь раздел» */
 		subNames(n).forEach(function (t) {
 			var r = row.cloneNode(true);
 			r.firstElementChild.textContent = t;
 			list.appendChild(r);
 		});
-		if (!n) list.remove();
 		li.querySelectorAll('a').forEach(function (a) { a.setAttribute('href', '#'); });
 		return mark(li);
 	}
@@ -82,12 +81,14 @@
 		if (!n) {
 			/* раздел без подразделов — обычная ссылка */
 			var a = row.firstElementChild.cloneNode(true);
-			a.textContent = 'Раздел ' + i;
+			a.textContent = '';
+			Array.prototype.slice.call(li.querySelector('[data-z-header-fold]').childNodes).forEach(function (c) { a.appendChild(c); });
+			name(a, i);
 			li.textContent = '';
 			li.appendChild(a);
 		} else {
 			var btn = li.querySelector('[data-z-header-fold]');
-			btn.textContent = 'Раздел ' + i;
+			name(btn, i);
 			btn.setAttribute('aria-expanded', 'false');
 			btn.setAttribute('aria-controls', 'z-header-m-demo-' + i);
 			li.querySelector('.z-header__fold').id = 'z-header-m-demo-' + i;
@@ -106,8 +107,6 @@
 	var params = new URLSearchParams(location.search);
 	Object.keys(apply).forEach(function (name) {
 		var want = params.get(name);
-		/* недавние хранит браузер: без указания в адресе показываем то, что уже есть */
-		if (name === 'recent' && !want) want = String(window.zRecent.list().length);
 		var input = Array.prototype.filter.call(form.elements[name], function (i) { return i.value === want; })[0];
 		if (input) input.checked = true;
 		apply[name](form.elements[name].value);

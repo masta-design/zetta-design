@@ -20,7 +20,7 @@
 
 	/* текущая страница и раздел «Интерьеры» для его подразделов; ссылки-призывы не отмечаем */
 	all('a[href="../' + slug + '/"]').forEach(function (a) {
-		if (!a.matches('.z-header__logo, .z-header__arrow, .z-header__call')) a.setAttribute('aria-current', 'page');
+		if (!a.matches('.z-header__logo, .z-header__call')) a.setAttribute('aria-current', 'page');
 	});
 	if (['ideas', 'estimates', 'flats'].indexOf(slug) !== -1) {
 		header.querySelector('.z-header__link[href="../design/"]').setAttribute('aria-current', 'true');

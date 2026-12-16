@@ -1,8 +1,7 @@
-/* ZETTA — шапка сайта [data-z-header]: выпадающие списки, «Ещё», меню кабинета, мобильное меню, счётчики, недавно просмотренные.
+/* ZETTA — шапка сайта [data-z-header]: выпадающие списки, «Ещё», меню кабинета, мобильное меню, счётчики.
    Разметка — shared/header.html, стили — раздел «Шапка сайта» в components.css. Подключать после z-fav.js и z-form.js.
    Для сайта:
    - window.zHeader.setCount('favorite' | 'cart', число) — счётчик у иконки; ноль прячет его;
-   - window.zRecent.add({ title, href, img }) — вызвать на странице интерьера: запись попадёт в «Вы недавно смотрели»;
    - событие z-header-login на шапке — нажали «Войти»: открыть окно входа. */
 (function () {
 	'use strict';
@@ -191,6 +190,10 @@
 		activate(now ? now.closest('[data-z-cat]') : box.querySelector('[data-z-cat]'));
 		var max = $$(box, '.z-header__subs').reduce(function (h, s) { return Math.max(h, s.offsetHeight); }, 0);
 		box.style.setProperty('--z-header-subs', max + 'px');
+		/* список разделов — с начала, но текущий раздел должен быть виден */
+		var cats = box.querySelector('[data-z-cats]');
+		var on = now && now.closest('[data-z-cat]');
+		cats.scrollTop = on ? on.offsetTop + on.offsetHeight + 40 - cats.offsetTop - cats.clientHeight : 0;
 	}
 	$$(header, '[data-z-cats]').forEach(function (list) {
 		/* раздел меняется сразу под курсором. Исключение — курсор идёт вправо, к подразделам: соседние разделы,
@@ -365,51 +368,6 @@
 	function syncFav() { if (window.zFav) setCount('favorite', window.zFav.list().length); }
 	document.addEventListener('z-fav-change', syncFav);
 	syncFav();
-
-	/* ---------- Недавно просмотренные интерьеры: список в браузере посетителя ---------- */
-	var KEY = 'zetta-recent', KEEP = 4;
-	function readRecent() {
-		try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
-	}
-	function writeRecent(list) {
-		try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, KEEP))); } catch (e) { /* приватный режим: ряда не будет */ }
-		renderRecent();
-	}
-	function renderRecent() {
-		var list = readRecent();
-		$$(header, '[data-z-recent]').forEach(function (box) {
-			var ul = box.querySelector('[data-z-recent-list]');
-			var inDrawer = drawer.contains(box);
-			ul.textContent = '';
-			list.slice(0, +box.dataset.zRecent).forEach(function (r) {
-				var li = document.createElement('li');
-				var a = document.createElement('a');
-				var img = document.createElement('img');
-				a.className = inDrawer ? 'z-header__subrow' : 'z-header__recent-link';
-				a.href = r.href;
-				img.className = 'z-header__thumb';
-				img.src = r.img;
-				img.alt = '';
-				img.width = 64;
-				img.height = 48;
-				a.appendChild(img);
-				a.appendChild(document.createTextNode(r.title));
-				li.appendChild(a);
-				ul.appendChild(li);
-			});
-			box.hidden = !list.length;
-		});
-	}
-	/* запись: { title, href, img } — название, адреса страницы и фото (полные: страницы в разных папках) */
-	window.zRecent = {
-		list: readRecent,
-		add: function (item) {
-			writeRecent([item].concat(readRecent().filter(function (r) { return r.title !== item.title || r.href !== item.href; })));
-		},
-		clear: function () { writeRecent([]); }
-	};
-	window.addEventListener('storage', function (e) { if (e.key === KEY) renderRecent(); });
-	renderRecent();
 
 	window.zHeader = { setCount: setCount };
 })();
