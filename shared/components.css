@@ -4611,8 +4611,6 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 /* «Все интерьеры», «Весь каталог» — крупнее остальных ссылок */
 .z-header__drawer .z-header__all { display: flex; min-height: 48px; margin: 0; font-size: 20px; line-height: 28px; }
-/* вошедший: ссылки кабинета открыты сразу */
-.z-header .z-header__body--user { padding-bottom: 8px; }
 
 /* раздел в плашке: «+» поворачивается в «×»; у разделов каталога — стрелка */
 .z-header__row--fold::after {
@@ -4717,15 +4715,20 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (max-width: 1079px) {
 	.z-header { top: 0; --z-header-top: 0px; }
 	.z-header__top, .z-header__nav, .z-header__scrim,
-	.z-header__bar .z-header__account, .z-header__bar .z-header__book { display: none; }
+	.z-header__bar .z-header__book { display: none; }
 	.z-header__logo-img { width: 180px; }
 	.z-header__contacts { display: flex; align-items: center; gap: 16px; margin-left: auto; }
-	.z-header__icons { gap: 8px; margin-left: 12px; }
-	.z-header__burger { display: flex; margin-left: 8px; margin-right: -13px; }   /* линии — по краю контейнера */
+	.z-header__icons { gap: 4px; margin-left: 12px; }   /* меньше нельзя: «99+» заденет соседнюю иконку */
+	/* вошедший: только иконка, слово «Кабинет» остаётся для чтения с экрана */
+	.z-header__user { justify-content: center; width: 44px; padding: 0; }
+	.z-header__user::after { display: none; }
+	.z-header__user-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.z-header__burger { display: flex; margin-left: 4px; margin-right: -13px; }   /* линии — по краю контейнера */
 	.z-header__drawer { display: flex; }
 }
 
 @media (max-width: 1023px) { .z-header { --z-header-side: 20px; } }
+@media (max-width: 899px) { .z-header__logo-img { width: 160px; } }
 
 /* телефон: логотип и три иконки, запись и звонок — внизу меню */
 @media (max-width: 767px) {
@@ -4746,6 +4749,9 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__side { display: flex; flex-wrap: wrap; column-gap: 24px; }
 	.z-header__side .z-header__subrow { white-space: nowrap; }
 }
+
+/* узкий телефон: четыре иконки по 44 px остаются целыми, уступает логотип */
+@media (max-width: 389px) { .z-header__logo-img { width: 140px; } }
 
 @media (prefers-reduced-motion: reduce) {
 	.z-header__bar { transition: none; }

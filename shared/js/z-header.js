@@ -118,6 +118,7 @@
 		});
 		it.btn.addEventListener('click', function (e) {
 			var key = byKeyboard(e);
+			closeMenu(); /* кабинет в мобильной шапке: список открывается вместо меню, а не поверх него */
 			if (!key && pointer === 'mouse') show(it); /* мышью список уже открыт наведением — нажатие его не закрывает */
 			else if (current === it) hide(key);
 			else show(it, key);
