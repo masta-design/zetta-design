@@ -4277,9 +4277,8 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-header__bar .z-header__book { flex: none; margin-left: 12px; }
 
-/* вошедший: рядом с иконкой имя и стрелка, под ними меню */
-.z-header__user { justify-content: flex-start; gap: 8px; width: auto; padding: 0 4px 0 13px; font-weight: 500; }
-.z-header__user-name { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* вошедший: рядом с иконкой слово «Кабинет» и стрелка, под ними меню */
+.z-header__user { justify-content: flex-start; gap: 8px; width: auto; padding: 0 4px 0 13px; font-weight: 500; white-space: nowrap; }
 .z-header__user::after {
 	content: '';
 	flex: none;
@@ -4605,10 +4604,8 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 /* «Все интерьеры», «Весь каталог» — крупнее остальных ссылок */
 .z-header__drawer .z-header__all { display: flex; min-height: 48px; margin: 0; font-size: 20px; line-height: 28px; }
-/* вошедший: имя, под ним пояснение, ссылки кабинета открыты сразу */
-.z-header__user-m { min-width: 0; }
-.z-header__user-m > span { display: block; max-width: none; }
-.z-header__user-note { color: var(--z-text-medium); font-size: 14px; line-height: 20px; font-weight: 400; }
+/* вошедший: «Вы вошли» под названием, ссылки кабинета открыты сразу */
+.z-header__user-note { display: block; color: var(--z-text-medium); font-size: 14px; line-height: 20px; font-weight: 400; }
 .z-header .z-header__body--user { padding-bottom: 8px; }
 
 /* раздел в плашке: «+» поворачивается в «×»; у разделов каталога — стрелка */
@@ -4696,17 +4693,19 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-header__call-btn:active { scale: .97; }
 @media (hover: hover) { .z-header__call-btn:hover { background: var(--z-surface-neutral-hover); } }
 
-/* от 1080 до 1599 px — чуть плотнее; дальше не сжимаем: лишние пункты уходят в «Ещё» */
+/* от 1080 до 1599 px — чуть плотнее логотип и меню; дальше не сжимаем: лишние пункты уходят в «Ещё».
+   Кнопку записи не ужимаем ни на какой ширине: отступы те же, текст в одну строку */
 @media (max-width: 1599px) {
 	.z-header__logo-img { width: 190px; }
 	.z-header__nav { margin-left: 8px; }
 	.z-header__nav .z-header__item { --z-header-pad: 10px; }
-	.z-header__bar .z-header__book { padding-left: 16px; padding-right: 16px; }
 }
 @media (max-width: 1279px) {
 	.z-header__panel { --z-gap: 20px; }
 	.z-header__call { padding: 16px; }
 }
+/* у вошедшего рядом «Кабинет»: меньше логотип, чтобы кнопка и два пункта со списками остались целыми */
+@media (max-width: 1179px) { .z-header__logo-img { width: 180px; } }
 
 /* до 1079 px: одна строка и меню на весь экран */
 @media (max-width: 1079px) {
@@ -4715,7 +4714,6 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__bar .z-header__account, .z-header__bar .z-header__book { display: none; }
 	.z-header__logo-img { width: 180px; }
 	.z-header__contacts { display: flex; align-items: center; gap: 16px; margin-left: auto; }
-	.z-header__contacts .z-btn { padding-left: 20px; padding-right: 20px; }
 	.z-header__icons { gap: 8px; margin-left: 12px; }
 	.z-header__burger { display: flex; margin-left: 8px; margin-right: -13px; }   /* линии — по краю контейнера */
 	.z-header__drawer { display: flex; }
