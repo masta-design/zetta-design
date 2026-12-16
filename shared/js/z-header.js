@@ -1,4 +1,4 @@
-/* ZETTA — шапка сайта [data-z-header]: выпадающие списки, «Ещё», меню кабинета, мобильное меню, счётчики.
+/* ZETTA — шапка сайта [data-z-header]: выпадающие списки, чёрточка под пунктом меню, «Ещё», меню кабинета, мобильное меню, счётчики.
    Разметка — shared/header.html, стили — раздел «Шапка сайта» в components.css. Подключать после z-fav.js и z-form.js.
    Для сайта:
    - window.zHeader.setCount('favorite' | 'cart', число) — счётчик у иконки; ноль прячет его;
@@ -66,6 +66,7 @@
 	function mark(it, on) {
 		it.el.classList.toggle('is-open', on);
 		it.btn.setAttribute('aria-expanded', String(on));
+		moveDash();
 	}
 	function show(it, instant) {
 		clearTimeout(openTimer);
@@ -140,12 +141,60 @@
 		if (current && !current.el.contains(e.target)) hide();
 	});
 
+	/* ---------- Чёрточка под пунктом главного меню ----------
+	   В покое — под открытым разделом. Едет к пункту под курсором, с открытым списком или с фокусом клавиатуры
+	   (по старшинству), потом возвращается. Открытого раздела в меню нет — проявляется на месте и гаснет. */
+	var nav = header.querySelector('.z-header__nav');
+	var dash = document.createElement('span');
+	var over = null, focused = null, dashFrame = 0, dashX = null;
+	dash.className = 'z-header__dash';
+	dash.setAttribute('aria-hidden', 'true');
+	nav.appendChild(dash);
+	nav.classList.add('has-dash');
+
+	function placeDash(instant) {
+		cancelAnimationFrame(dashFrame);
+		dashFrame = 0;
+		if (narrow.matches) return;
+		var open = current && nav.contains(current.el) ? current.el : null;
+		var now = nav.querySelector('.z-header__item:not([hidden]) > :is(.z-header__link[aria-current], .z-header__rest.is-current)');
+		var home = now && now.parentElement;
+		var li = [over, open, focused, home].find(function (el) { return el && !el.hidden; });
+		nav.classList.toggle('is-away', !!home && li !== home);
+		if (!li) return dash.classList.remove('is-on');
+		/* середина самого слова, без стрелки */
+		var word = document.createRange();
+		word.selectNodeContents(li.querySelector('.z-header__link, .z-header__rest'));
+		var r = word.getBoundingClientRect();
+		var x = Math.round(r.left + r.width / 2 - 8 - dash.offsetParent.getBoundingClientRect().left);
+		if (x !== dashX) {
+			dash.classList.toggle('is-jump', !!instant || !dash.classList.contains('is-on'));
+			dash.style.translate = x + 'px 0';
+			dashX = x;
+		}
+		dash.classList.add('is-on');
+	}
+	/* курсор переходит между пунктами: «ушёл» и «пришёл» складываются в одно движение */
+	function moveDash() {
+		if (!dashFrame) dashFrame = requestAnimationFrame(function () { placeDash(); });
+	}
+	$$(nav, '.z-header__list > li').forEach(function (li) {
+		li.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { over = li; moveDash(); } });
+		li.addEventListener('pointerleave', function () { if (over === li) { over = null; moveDash(); } });
+		li.addEventListener('focusin', function (e) {
+			if (!e.target.matches(':focus-visible')) return;
+			focused = li;
+			over = null; /* курсор мог остаться над меню, а работают с клавиатуры */
+			moveDash();
+		});
+		li.addEventListener('focusout', function () { if (focused === li) { focused = null; moveDash(); } });
+	});
+
 	/* ---------- «Ещё»: пункты, которым не хватило места, уходят туда с конца меню ----------
 	   Пункты с выпадающим списком остаются в строке всегда. Ширину даёт само меню (оно тянется между логотипом
 	   и иконками), поэтому порогов по окну нет: новый пункт или длинная подпись раскладку не сломают. */
 	(function () {
-		var nav = header.querySelector('.z-header__nav');
-		var rest = nav && nav.querySelector('[data-z-header-rest]');
+		var rest = nav.querySelector('[data-z-header-rest]');
 		if (!rest) return;
 		var list = rest.parentElement;
 		var menu = rest.querySelector('.z-header__menu ul');
@@ -176,6 +225,7 @@
 			}
 			if (rest.hidden && current && current.el === rest) hide(true);
 			nav.classList.add('is-fit');
+			placeDash(true);
 		}
 		fit();
 		if (window.ResizeObserver) new ResizeObserver(fit).observe(nav);
@@ -311,7 +361,7 @@
 	});
 	narrow.addEventListener('change', function () { hide(true); closeMenu(); });
 	/* возврат кнопкой «Назад» из памяти браузера: страница не должна открыться с меню */
-	window.addEventListener('pageshow', function (e) { if (e.persisted) { hide(true); closeMenu(); } });
+	window.addEventListener('pageshow', function (e) { if (e.persisted) { over = focused = null; hide(true); closeMenu(); moveDash(); } });
 
 	/* ---------- Логотип: тёмная заливка входит и уходит слева направо ----------
 	   Начатое движение доходит до конца, иначе при быстром проходе курсора заливка перескочила бы. */

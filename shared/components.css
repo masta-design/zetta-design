@@ -4044,7 +4044,8 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
    От 1080 px — две строки и выпадающие списки, до 1079 px — одна строка и меню на весь экран.
    Когда пункты меню не помещаются, последние уходят в список «Ещё» (js/z-header.js), размеры при этом не уменьшаются.
    Порог 1079 — только у шапки, он же — в js/z-header.js. Шапка зависит от окна, поэтому здесь @media.
-   Открытую страницу отмечает точка цвета бренда слева от ссылки, цвет и толщина текста не меняются.
+   Открытую страницу отмечает точка цвета бренда слева от ссылки, в главном меню — короткая чёрточка под словом.
+   Цвет и толщина текста не меняются.
    Слои: метка главы z-chapter — 20, шапка — 100, панели форм и фильтров — от 1000.
    ========================================================================= */
 
@@ -4092,10 +4093,11 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 /* точка у открытой страницы и её раздела: везде круг 8 px, чуть меньше заглавной буквы.
    Круг вырезан clip-path из квадрата 10 px: сам квадрат браузер округляет до пикселей экрана, и обычный кружок
    на дробной позиции или масштабе выходит овальным. От круга до текста 6 px.
-   У карточки точка стоит у названия; is-current ставит скрипт: «Ещё» и аккордеоны, внутри которых открытая страница */
-.z-header [aria-current]:not(.z-header__card)::before,
+   У карточки точка стоит у названия; is-current ставит скрипт: «Ещё» и аккордеоны, внутри которых открытая страница.
+   В главном меню вместо точки чёрточка — z-header__dash ниже */
+.z-header [aria-current]:not(.z-header__card, .z-header__link)::before,
 .z-header__card[aria-current] .z-header__card-title::before,
-.z-header .is-current::before {
+.z-header .is-current:not(.z-header__rest)::before {
 	content: '';
 	display: inline-block;
 	flex: none;
@@ -4235,12 +4237,40 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	transition: rotate var(--z-dur-ui) var(--z-ease-out);
 }
 .z-header__item.is-open :is(.z-header__more, .z-header__rest)::after { rotate: 180deg; }
-.z-header__item.is-open > .z-header__link { --z-a: var(--z-accent-text); }
-.z-header__item.is-open > .z-header__rest { color: var(--z-accent-text); }
-@media (hover: hover) {
-	.z-header__link:hover { --z-a: var(--z-accent-text); }
-	.z-header__rest:hover { color: var(--z-accent-text); }
+
+/* чёрточка 16×2 под словом, 2 px ниже строки текста. Под открытым разделом она стоит сама (::before), а подвижную
+   z-header__dash добавляет js/z-header.js: та едет к пункту под курсором, с открытым списком или с фокусом.
+   Пока подвижная в стороне (is-away), под открытым разделом остаётся серая. Текст при наведении цвет не меняет */
+.z-header__link,
+.z-header__rest { position: relative; }
+.z-header__link[aria-current]::before,
+.z-header__rest.is-current::before,
+.z-header__dash {
+	content: '';
+	position: absolute;
+	top: calc(50% + 14px);
+	width: 16px;
+	height: 2px;
+	border-radius: 999px; corner-shape: round;
+	background: var(--z-accent);
+	pointer-events: none;
 }
+.z-header__link[aria-current]::before { left: calc(50% - 8px); }
+.z-header__rest.is-current::before { left: calc(50% - 18px); }   /* середина слова: справа от него 20 px стрелки */
+.z-header__nav.has-dash :is(.z-header__link, .z-header__rest)::before {
+	background: var(--z-border-default);
+	opacity: 0;
+	transition: opacity var(--z-dur-ui) var(--z-ease-out);
+}
+.z-header__nav.is-away :is(.z-header__link, .z-header__rest)::before { opacity: 1; }
+.z-header__dash {
+	left: 0;   /* от края строки шапки; место задаёт translate */
+	opacity: 0;
+	transition: translate var(--z-dur-ui) var(--z-ease-out), opacity var(--z-dur-ui) var(--z-ease-out);
+}
+.z-header__dash.is-on { opacity: 1; }
+.z-header__dash.is-jump { transition-property: opacity; }   /* сразу на место: появление, смена ширины */
+@media (prefers-reduced-motion: reduce) { .z-header__dash { transition-property: opacity; } }
 
 /* «Ещё»: пункты, которым не хватило места */
 .z-header__nav .z-header__item--rest { position: relative; }
