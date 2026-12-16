@@ -84,6 +84,9 @@
 (keyframes `z-fav-sigh` — «вздох» фото в обоих случаях, `z-fav-glare` — волна только при `is-saved`). Центр волны — 34 px от угла.
 Демо-хранилище (v34): `window.zFav.list() / has(id) / set(item, on)`, запись `{ id, title, sub, img }` из карточки `z-concept`
 (id — название и подпись), localStorage `zetta-fav-demo`; при изменении — событие `z-fav-change` на `document`. На сайте — система избранного сайта.
+Полёт в шапку (v74): при добавлении копия фото (`.z-fav-fly`, в `body`) летит по дуге к видимой иконке `[data-z-header-counter="favorite"]`; у цели — событие `z-fav-land`,
+`z-header.js` увеличивает число и ставит иконке `is-caught` (сердце и число подпрыгивают). `zFav.pending()` — сколько ещё летит. Сняли во время полёта — полёт отменяется.
+При снятии полёта нет; при `prefers-reduced-motion` или без шапки число меняется сразу. На сайте: если сервер не сохранил, вернуть сердце и число; плашку шаблона `#favorite_action` отключить.
 
 **Точечная сетка** (без скрипта; `js/z-dots.js` удалён в v43): секция `data-z-dots`, внутри `<div class="z-dots" aria-hidden="true"></div>`;
 центр подсветки — `--gx`, `--gy`, цвет — `--z-dots-color`, яркость — `--z-dots-opacity`.

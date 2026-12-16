@@ -656,6 +656,21 @@ input:focus-visible + .z-radio__mark { outline: 2px solid var(--z-accent); outli
 	35%  { transform: scale(.975); }
 	100% { transform: scale(1); }
 }
+/* миниатюра летит от карточки к сердцу в шапке: создаёт и двигает js/z-fav.js, размер — как у фото карточки, дальше только transform */
+.z-fav-fly {
+	position: fixed;
+	z-index: 101;              /* над шапкой (100): миниатюра влетает в сердце, а не под строку */
+	top: 0;
+	left: 0;
+	max-width: none;
+	margin: 0;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1)); corner-shape: var(--z-corner);
+	object-fit: cover;
+	box-shadow: var(--z-shadow-raise);
+	pointer-events: none;
+	opacity: 0;
+	will-change: transform, opacity;
+}
 /* волна расходится одним движением (мягкий ease-out на весь путь) и равномерно гаснет до самого конца —
    без «полки» яркости в середине, на которой она казалась замершей */
 @keyframes z-fav-glare {
@@ -4338,6 +4353,17 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	text-align: center;
 	font-variant-numeric: tabular-nums;
 	pointer-events: none;
+}
+/* миниатюра долетела (is-caught ставит js/z-header.js): сердце и число подпрыгивают */
+.z-header__icon.is-caught > svg { animation: z-header-catch .4s var(--z-ease-out); }
+.z-header__icon.is-caught > .z-header__count { animation: z-header-catch .4s var(--z-ease-out) 40ms; }
+@keyframes z-header-catch {
+	0%   { scale: 1; }
+	35%  { scale: 1.25; }
+	100% { scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.z-header__icon.is-caught > :is(svg, .z-header__count) { animation: none; }
 }
 .z-header__bar .z-header__book { flex: none; margin-left: 12px; }
 

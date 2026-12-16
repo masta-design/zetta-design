@@ -6,6 +6,8 @@
 
 	var KEY = 'zetta-fav-demo';
 
+	var flights = [];
+
 	function read() {
 		try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
 	}
@@ -16,6 +18,8 @@
 	/* запись: { id, title, sub, img } — название, подпись «Комната, Стиль», адрес фото (полный: страницы в разных папках) */
 	window.zFav = {
 		list: read,
+		/* сколько миниатюр ещё летит в шапку: счётчик их пока не считает */
+		pending: function () { return flights.filter(function (f) { return f.counts; }).length; },
 		has: function (id) { return read().some(function (x) { return x.id === id; }); },
 		set: function (item, on) {
 			var list = read().filter(function (x) { return x.id !== item.id; });
@@ -47,6 +51,74 @@
 		btn.setAttribute('aria-label', on ? 'Убрать' + t + ' из избранного' : 'Добавить' + t + ' в избранное');
 	}
 
+	/* Полёт миниатюры к «Избранному» в шапке. Число в шапке растёт, когда миниатюра долетела: событие z-fav-land (js/z-header.js).
+	   Шапки или фото нет либо в системе отключены анимации — полёта нет, число меняется сразу. */
+	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+	var STEPS = 16;   /* точек на дуге */
+	function fly(card, counts) {
+		var img = card && card.querySelector('.z-concept__img');
+		var link = Array.prototype.filter.call(document.querySelectorAll('[data-z-header-counter="favorite"]'), function (el) {
+			return el.getClientRects().length;
+		})[0];
+		if (!img || !img.naturalWidth || !link || reduce.matches || !img.animate) return null;
+
+		var from = img.parentNode.getBoundingClientRect(); // рамка фото: само фото при наведении чуть увеличено
+		var to = link.getBoundingClientRect();
+		if (!from.width || to.bottom < 0) return null;
+		var css = getComputedStyle(document.documentElement);
+		var dur = css.getPropertyValue('--z-dur-fly').trim();
+		var time = parseFloat(dur) * (/[\d.]s$/.test(dur) ? 1000 : 1) || 650; // сжатие CSS может записать 650ms как .65s
+
+		var ghost = document.createElement('img');
+		ghost.className = 'z-fav-fly';
+		ghost.alt = '';
+		ghost.setAttribute('aria-hidden', 'true');
+		ghost.src = img.currentSrc || img.src;
+		ghost.style.width = from.width + 'px';
+		ghost.style.height = from.height + 'px';
+		ghost.style.objectPosition = getComputedStyle(img).objectPosition;
+
+		/* дуга между центрами фото и иконки: сначала больше вверх, потом вбок */
+		var x0 = from.left, y0 = from.top;
+		var x1 = to.left + to.width / 2 - from.width / 2, y1 = to.top + to.height / 2 - from.height / 2;
+		var cx = x0 + (x1 - x0) * .25, cy = y0 + (y1 - y0) * .75;
+		var last = 20 / from.width; // у цели — размером с иконку
+		var frames = [];
+		for (var i = 0; i <= STEPS; i++) {
+			var t = i / STEPS, u = 1 - t;
+			var x = u * u * x0 + 2 * u * t * cx + t * t * x1;
+			var y = u * u * y0 + 2 * u * t * cy + t * t * y1;
+			var s = last + (.86 - last) * u * u; // уменьшается в основном в начале пути
+			frames.push({
+				transform: 'translate(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')',
+				opacity: Math.min(1, t / .15, u / .08)
+			});
+		}
+		document.body.appendChild(ghost);
+		var anim = ghost.animate(frames, { duration: time, easing: css.getPropertyValue('--z-ease-fly').trim() || 'ease-in-out', fill: 'both' });
+
+		var flight = { counts: counts };
+		function drop() {
+			var i = flights.indexOf(flight);
+			if (i < 0) return false;
+			flights.splice(i, 1);
+			return true;
+		}
+		/* отклик шапки — чуть раньше конца: последние миллисекунды миниатюра уже гаснет в иконке */
+		var timer = setTimeout(function () {
+			if (drop()) document.dispatchEvent(new CustomEvent('z-fav-land'));
+		}, time * .85);
+		anim.onfinish = function () { ghost.remove(); };
+		flight.cancel = function () {
+			if (!drop()) return;
+			clearTimeout(timer);
+			anim.cancel();
+			ghost.remove();
+		};
+		flights.push(flight);
+		return flight;
+	}
+
 	/* Избранное: переключение и отклик карточки (добавление — «вздох» фото и волна, снятие — только «вздох»); сердце размер не меняет */
 	document.querySelectorAll('[data-z-fav]').forEach(function (btn) {
 		var fill = document.createElement('span');
@@ -55,6 +127,7 @@
 		var card = btn.closest('[data-z-fav-card]');
 		var item = itemOf(card);
 
+		var flight = null;
 		function mark(on) { label(btn, item, on); }
 		if (item) mark(zFav.has(item.id));
 
@@ -73,6 +146,8 @@
 			e.stopPropagation(); // карточка целиком — ссылка
 			var on = btn.getAttribute('aria-pressed') !== 'true';
 			mark(on);
+			if (flight) flight.cancel(); // сняли, пока миниатюра летит
+			flight = on && item ? fly(card, !zFav.has(item.id)) : null; // до записи: счётчик в шапке ждёт прилёта
 			if (item) zFav.set(item, on);
 			if (card) {
 				card.classList.remove(on ? 'is-unsaved' : 'is-saved');

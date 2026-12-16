@@ -373,9 +373,17 @@
 	$$(header, '[data-z-header-counter]').forEach(function (link) {
 		setCount(link.dataset.zHeaderCounter, link.querySelector('[data-counter-text]').textContent);
 	});
-	/* избранное макета (window.zFav): счётчик меняется сразу после нажатия на сердце */
-	function syncFav() { if (window.zFav) setCount('favorite', window.zFav.list().length); }
+	/* избранное макета (window.zFav): при добавлении счётчик растёт, когда миниатюра долетела (z-fav-land), при снятии — сразу */
+	function syncFav() { if (window.zFav) setCount('favorite', window.zFav.list().length - window.zFav.pending()); }
 	document.addEventListener('z-fav-change', syncFav);
+	document.addEventListener('z-fav-land', function () {
+		syncFav();
+		$$(header, '[data-z-header-counter="favorite"]').forEach(function (link) {
+			link.classList.remove('is-caught');
+			void link.offsetWidth; // перезапуск, когда миниатюры прилетают подряд
+			link.classList.add('is-caught');
+		});
+	});
 	syncFav();
 
 	window.zHeader = { setCount: setCount };
