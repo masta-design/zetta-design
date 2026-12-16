@@ -4211,15 +4211,16 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	background: var(--z-surface-island);
 	transition: height var(--z-dur-ui) var(--z-ease-out);
 }
-/* полупрозрачная линия снаружи строки: ложится поверх страницы. Ширина — от логотипа до кнопки, как у .container */
+/* полупрозрачная линия снаружи строки: ложится поверх страницы. Ширина — от логотипа до кнопки, как у .container.
+   Рамка, а не фон высотой 1px: пока строка сжимается, её низ стоит на дробных пикселях, и на экранах с масштабом 125–150% фон
+   рисовался то в один, то в два пикселя — линия мерцала. Толщину рамки браузер держит постоянной */
 .z-header__bar::after {
 	content: '';
 	position: absolute;
 	top: 100%;
 	left: var(--z-header-side);
 	right: var(--z-header-side);
-	height: 1px;
-	background: var(--z-surface-neutral);
+	border-top: 1px solid var(--z-surface-neutral);
 	pointer-events: none;
 	transition: opacity var(--z-dur-press) var(--z-ease-out);
 }
@@ -4655,11 +4656,11 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 
 /* карточки «Интерьеров» (открыты всегда) и каталога: по три в ряд, на телефоне — по две */
 .z-header__cards { --z-header-shade: 120px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--z-header-gap); }
-/* призывы — в самом низу, под всеми пунктами */
-.z-header__drawer .z-header__calls { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; margin-top: 32px; }   /* по трём колонкам текст вышел бы узким */
+/* призывы — в самом низу, под всеми пунктами. Между группами (карточки, ссылки, призывы) — линия цвета линии шапки,
+   от неё до содержимого около 24 px в обе стороны: у строк ссылок часть отступа — своё поле */
+.z-header__drawer .z-header__calls { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--z-surface-neutral); }   /* по трём колонкам текст вышел бы узким */
 /* первая колонка — разделы, вторая — компания; длинное название расширяет свою колонку, а не переносится */
-/* 32 px и поле строки — около 48 px между группами: карточки, ссылки, призывы */
-.z-header__links { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); column-gap: var(--z-header-gap); }
+.z-header__links { margin-top: 24px; padding-top: 8px; border-top: 1px solid var(--z-surface-neutral); display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); column-gap: var(--z-header-gap); }
 
 /* низ меню — только на телефоне: на планшете запись и телефон есть в самой шапке */
 .z-header__foot {
@@ -4719,24 +4720,39 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__row { font-size: 16px; line-height: 24px; }
 }
 
-/* каталог — по две карточки в ряд, фото 4:3 — крупнее, чем 16:9; «Интерьеры» — строками: фото слева, текст справа */
+/* «Интерьеры» на телефоне строками: фото 4:3 слева, текст справа */
 @media (max-width: 575px) {
-	.z-header__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
-	.z-header__cards .z-header__card-media { aspect-ratio: 4 / 3; }
-	.z-header__cards--rows { --z-header-shade: 80px; grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+	.z-header__cards--rows { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
 	.z-header__cards--rows .z-header__card { display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 16px; align-content: center; }
-	.z-header__cards--rows .z-header__card-media { grid-row: 1 / 3; margin: 0; }
+	.z-header__cards--rows .z-header__card-media { grid-row: 1 / 3; margin: 0; aspect-ratio: 4 / 3; }
 	.z-header__cards--rows .z-header__card-title { align-self: end; }
+}
+
+/* каталог — по две карточки в ряд, фото 4:3 — крупнее, чем 16:9 */
+@media (max-width: 575px) {
+	.z-header__cards:not(.z-header__cards--rows) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+	.z-header__cards .z-header__card-media { aspect-ratio: 4 / 3; }
+	.z-header__cards--rows { --z-header-shade: 80px; }
 	.z-header__cards--rows .z-header__card-badge { left: 8px; bottom: 8px; width: 24px; height: 24px; }
 	.z-header__drawer .z-header__calls { grid-template-columns: minmax(0, 1fr); }
 	.z-header__links { column-gap: 16px; }
 }
 
-/* планшет: ссылки в три колонки, по карточкам над ними; разделы занимают две, компания — третью */
+/* широкое меню, 768–1079 px: слева интерьеры друг под другом (фото сверху, текст снизу), справа ссылки в один столбец и под ними
+   призывы. Колонки равные, но карточки занимают 80% своей: иначе три крупных фото намного длиннее правой */
 @media (min-width: 768px) {
-	.z-header__links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-	.z-header__links > ul:first-child { grid-column: span 2; columns: 2; column-gap: var(--z-header-gap); }
-	.z-header__links li { break-inside: avoid; }
+	.z-header__screen { padding-top: 20px; }
+	.z-header .z-header__back { top: -20px; }   /* верхнее поле экрана */
+	.z-header__screen:first-child > .container {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: auto auto 1fr;   /* ссылки начинаются вровень со «Все интерьеры», призывы — сразу под ссылками */
+		column-gap: 48px;
+		align-items: start;
+	}
+	.z-header__cards--rows { grid-column: 1; grid-row: 2 / -1; grid-template-columns: minmax(0, 1fr); width: 80%; }
+	.z-header__links { display: block; grid-column: 2; grid-row: 1 / 3; margin-top: 0; padding-top: 0; border-top: 0; }
+	.z-header__drawer .z-header__calls { grid-column: 2; grid-row: 3; grid-template-columns: minmax(0, 1fr); }
 }
 
 /* небольшой телефон: весь текст меню 14 px */
