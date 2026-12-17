@@ -320,20 +320,18 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 **Галерея из колонок** `z-photos` (`js/z-photos.js`, до него — Fancybox; пример целиком — страница `estimates-item`):
 ```html
 <div class="z-photos" data-z-photos>
-  <div class="z-photos__grid" role="group" aria-label="Фото и планировка интерьера">
-    <a class="z-photos__item" href="полное.webp" style="--w:1200;--h:896" data-z-photos-thumb="мини-160.webp"><img src="…" alt="…" width="1200" height="896"></a>   <!-- главное -->
-    <a class="z-photos__item z-photos__item--plan" href="plan.webp" style="--w:980;--h:735" data-z-photos-plan …><img …><span class="z-photos__label" aria-hidden="true">Планировка</span></a>   <!-- второй -->
-    <a class="z-photos__item" …> …   <!-- остальные фото по порядку -->
+  <div class="z-photos__grid" role="group" aria-label="Фото интерьера">
+    <a class="z-photos__item" href="полное.webp" style="--w:1200;--h:896" data-z-photos-thumb="мини-160.webp"><img src="…" alt="…" width="1200" height="896"></a> …   <!-- первое — главное -->
+    <a class="z-photos__item" …><img …><span class="z-gallery__all z-photos__more"><svg …></svg>Ещё 3</span></a>   <!-- 4-й кадр, если фото больше 4; так же 7-й, если больше 7 -->
   </div>
-  <button type="button" class="z-btn z-btn--neutral z-photos__all" aria-haspopup="dialog" data-z-photos-all>Показать все 7 фото</button>
 </div>
 ```
 `--w` и `--h` — размеры файла, обязательны: по ним сетка держит пропорции. Кадр встаёт в самую короткую колонку, порядок на экране — как в разметке.
-Ширина места галереи: до 640 px — первое фото на всю ширину и под ним две колонки, видно 3 кадра; 640–1299 — две колонки, 6 кадров; от 1300 — три, 7 кадров.
-Кнопка видна, только когда есть скрытые кадры; число в ней — все фото без планировки. Одно фото — на всю ширину, не шире 980 px. Нет планировки — её кадр не выводить.
-Главное фото — горизонтальное: до 640 px оно стоит на всю ширину.
+Место галереи до 1299 px — две колонки, видно 4 кадра; от 1300 — три, 7 кадров. Экран до 1023 px — лента со всеми фото, плашек нет.
+N в плашке — все фото без 4 (в 7-м кадре — без 7). Одно фото — на всю ширину, не шире 980 px. Планировку сюда не ставить.
+Просмотр на весь экран: миниатюры справа, на вертикальном телефоне — снизу.
 
-**Смета** `z-estimate` (раскрытие — `js/z-faq.js`): `fieldset.z-seg[data-z-segment]` + `div.z-estimate__rows[data-z-faq]` + `p.z-estimate__total > span + b`.
+**Смета** `z-estimate` (раскрытие — `js/z-faq.js`): `fieldset.z-seg[data-z-segment]` + `div.z-estimate__rows[data-z-faq]` + `p.z-estimate__total > span.z-visually-hidden + b` + `p.z-estimate__note`.
 ```html
 <a class="z-estimate__row" href="#товары"><span class="z-estimate__name">Мебель и оснащение</span><span class="z-estimate__sum">371 390 ₽</span></a>   <!-- не раскрывается -->
 <details class="z-estimate__group">
@@ -345,14 +343,13 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 ```
 Единица — любая: м² пола, м² стен, точки, кг, л.
 
-**Товары проекта:** `div.z-products[id]` > `div.z-products__head` (`h3.z-h3` + `p.z-products__sum`) + `div.z-cards` > карточки (ширина и пропорции фото — как у карточек интерьеров, до 575 px — по две в ряд).
+**Товары проекта:** `div.z-products[id]` > `h3.z-h3.z-products__head` («Мебель и оснащение, » + `span.z-products__sum`) + `div.z-cards` > карточки (ширина и пропорции фото — как у карточек интерьеров, до 575 px — по две в ряд).
 ```html
 <article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
   <div class="z-concept__media"><img class="z-concept__img" …><button class="z-fav" aria-pressed="false" data-z-fav …></button></div>   <!-- нет фото: класс z-ph и span.z-ph__label -->
   <div class="z-product__text">
     <h4 class="z-concept__title z-product__title"><a href="…">Название</a></h4>
-    <p class="z-product__price"><b>14 500 ₽</b> <span>за шт.</span></p>
-    <p class="z-product__qty">В проекте 2 шт., 29 000 ₽</p>
+    <p class="z-product__price"><b>29 000 ₽</b> <span>2 шт. × 14 500 ₽</span></p>   <!-- сумма и расчёт; одна штука — «1 шт.» без цены -->
   </div>
 </article>
 ```

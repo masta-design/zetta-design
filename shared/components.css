@@ -3801,12 +3801,12 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
    сворачиваемый текст z-fold, кнопка «Сохранить в избранное» z-fav-btn
    ========================================================================= */
 
-/* ---------- Галерея из колонок с планировкой (js/z-photos.js) ----------
-   Фото целиком, в своих пропорциях: каждое следующее встаёт в самую короткую колонку, поэтому порядок на экране
+/* ---------- Галерея интерьера: колонки, до 1023 px — лента (js/z-photos.js) ----------
+   Колонки: фото целиком, в своих пропорциях; каждое следующее встаёт в самую короткую колонку, поэтому порядок на экране
    и с клавиатуры — как в разметке. Пропорции — из размеров файла: style="--w:980;--h:1470" у каждого кадра.
    Строка сетки — мелкая единица u, 1/100 ширины колонки; кадр занимает столько строк, сколько нужно по пропорции.
-   Число колонок — по ширине места галереи: до 640 px — первое фото на всю ширину и под ним две, от 640 — две, от 1300 — три.
-   Лишние кадры скрыты, все вместе открывает «Показать все N фото» (просмотр на весь экран) */
+   Две колонки и 4 кадра, от 1300 px места галереи — три и 7 кадров. На последнем видимом — плашка «Ещё N»: z-photos__more
+   в 4-м и 7-м кадре. Все фото — в просмотре на весь экран */
 .z-photos {
 	container: z-photos / inline-size;
 	display: flex;
@@ -3827,9 +3827,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	margin-bottom: calc(-1 * var(--z-photos-gap) * var(--z-photos-u)); /* зазор под последним рядом не нужен */
 }
 .z-photos__item {
-	--z-photos-span: 1;
-	grid-column: span var(--z-photos-span);
-	grid-row: span calc((100 * var(--z-photos-span) + var(--z-photos-gap) * (var(--z-photos-span) - 1)) * var(--h, 3) / var(--w, 4) + var(--z-photos-gap));
+	grid-row: span calc(100 * var(--h, 3) / var(--w, 4) + var(--z-photos-gap));
 	position: relative;
 	display: block;
 	margin-bottom: calc(var(--z-photos-gap) * var(--z-photos-u));
@@ -3853,47 +3851,62 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (prefers-reduced-motion: reduce) {
 	.z-photos__item:hover img { transform: none; }
 }
-/* планировка: белый фон чертежа сливается с серой подложкой, подпись — на кадре */
-.z-photos__item--plan img { object-fit: contain; mix-blend-mode: multiply; }
-.z-photos__label {
-	position: absolute;
-	left: 12px;
-	bottom: 12px;
-	padding: 6px 12px;
-	border-radius: 999px; corner-shape: round;
-	background: var(--z-surface-island);
-	box-shadow: var(--z-shadow-soft);
-	font-size: 14px;
-	line-height: 20px;
-	font-weight: 500;
-	white-space: nowrap;
-	color: var(--z-text-strong);
-}
-.z-photos__all { display: none; align-self: flex-start; flex: none; }
+/* вид плашки — z-gallery__all, как у галереи на главной; нажатие ловит сам кадр */
+.z-photos__more { display: none; }
 
 /* одно фото — на всю ширину места, но не шире исходника */
 .z-photos__grid:not(:has(> :nth-child(2))) { --z-photos-n: 1; --z-photos-w: min(100cqi, 980px); }
 
-@container z-photos (width < 640px) {
-	.z-photos__item:first-child:not(:last-child),
-	.z-photos__item:nth-child(2):last-child { --z-photos-span: 2; }
-	.z-photos__item:nth-child(n+4) { display: none; }
-	.z-photos__grid:has(> :nth-child(4)) + .z-photos__all { display: inline-flex; }
-}
-@container z-photos (width < 480px) {
-	.z-photos__grid { --z-photos-gap: 5; } /* 8 px при колонке 160 px */
-	.z-photos__label { left: 8px; bottom: 8px; padding: 4px 10px; font-size: 12px; line-height: 16px; }
-	.z-photos__all { align-self: stretch; }
-}
-@container z-photos (640px <= width < 1300px) {
-	.z-photos__item:nth-child(n+7) { display: none; }
-	.z-photos__grid:has(> :nth-child(7)) + .z-photos__all { display: inline-flex; }
+@container z-photos (width < 1300px) {
+	.z-photos__item:nth-child(n+5) { display: none; }
+	.z-photos__item:nth-child(4) .z-photos__more { display: inline-flex; }
 }
 @container z-photos (width >= 1300px) {
 	.z-photos__grid:has(> :nth-child(3)) { --z-photos-n: 3; }
 	.z-photos__item:nth-child(n+8) { display: none; }
-	.z-photos__grid:has(> :nth-child(8)) + .z-photos__all { display: inline-flex; }
+	.z-photos__item:nth-child(7) .z-photos__more { display: inline-flex; }
 }
+
+/* Планшет и телефон: страница в одну колонку — лента до краёв экрана со всеми фото, одна высота, пропорции свои.
+   Зависит от окна, как z-row */
+@media (max-width: 1023px) {
+	.z-photos__grid {
+		--z-photos-bleed: 20px;
+		display: flex;
+		gap: 8px;
+		max-width: none;
+		margin: 0 calc(-1 * var(--z-photos-bleed));
+		padding: 0 var(--z-photos-bleed);
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		scroll-padding-left: var(--z-photos-bleed);
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+	.z-photos__grid::-webkit-scrollbar { display: none; }
+	.z-photos__item:nth-child(n) {
+		display: block;
+		flex: none;
+		height: min(62vw, 440px); /* от главного фото справа виден край следующего */
+		aspect-ratio: var(--w, 4) / var(--h, 3);
+		margin: 0;
+		scroll-snap-align: start;
+	}
+	.z-photos__item:only-child { width: 100%; height: auto; }
+	.z-photos__item:focus-visible { outline-offset: -4px; } /* лента обрезает рамку снаружи */
+	.z-photos__item:nth-child(n) .z-photos__more { display: none; }
+}
+@media (max-width: 767px) {
+	.z-photos__grid { --z-photos-bleed: 16px; }
+}
+/* с мышью пальцем не прокрутить — показываем тонкую полосу прокрутки */
+@media (max-width: 1023px) and (hover: hover) and (pointer: fine) {
+	.z-photos__grid { padding-bottom: 12px; scrollbar-width: thin; }
+	.z-photos__grid::-webkit-scrollbar { display: block; height: 8px; }
+}
+
+/* просмотр на весь экран (Fancybox, класс ставит z-photos.js): миниатюры столбиком справа, а не слева, как в библиотеке */
+.fancybox__container.z-photos-box.has-vertical-thumbs { flex-direction: row; }
 
 /* ---------- Сворачиваемый текст (js/z-fold.js): четыре строки и «Развернуть» ---------- */
 .z-fold {
@@ -3939,8 +3952,8 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	width: 16px;
 	height: 16px;
 	background: currentColor;
-	-webkit-mask: url(icons/chevron-down-16.svg) center / contain no-repeat;
-	mask: url(icons/chevron-down-16.svg) center / contain no-repeat;
+	-webkit-mask: url(icons/chevron-down-10.svg) center / 10px 8px no-repeat;
+	mask: url(icons/chevron-down-10.svg) center / 10px 8px no-repeat;
 	transition: rotate var(--z-dur-ui) var(--z-ease-out);
 }
 .z-fold.is-open .z-fold__btn::after { rotate: 180deg; }
@@ -3975,13 +3988,15 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	width: 16px;
 	height: 16px;
 	background: var(--z-text-medium);
-	-webkit-mask: url(icons/chevron-down-16.svg) center / contain no-repeat;
-	mask: url(icons/chevron-down-16.svg) center / contain no-repeat;
+	-webkit-mask: url(icons/chevron-down-10.svg) center / 10px 8px no-repeat;
+	mask: url(icons/chevron-down-10.svg) center / 10px 8px no-repeat;
 	transition: rotate var(--z-dur-ui) var(--z-ease-out);
 }
 a.z-estimate__row::after {
 	-webkit-mask-image: url(icons/arrow-right-16.svg);
 	mask-image: url(icons/arrow-right-16.svg);
+	-webkit-mask-size: contain;
+	mask-size: contain;
 	rotate: 90deg;
 }
 .z-estimate__group[open]:not(.is-closing) > .z-estimate__row::after { rotate: 180deg; }
@@ -4017,13 +4032,9 @@ a.z-estimate__row::after {
 	font-variant-numeric: tabular-nums;
 	color: var(--z-text-medium);
 }
-.z-estimate__total {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 0 16px;
-}
+/* сумма и пояснение — по правому краю, под суммами строк */
+.z-estimate__total { text-align: right; }
+.z-estimate__note { text-align: right; text-wrap: balance; }
 .z-estimate__total b {
 	font-size: 32px;
 	line-height: 40px;
@@ -4051,21 +4062,13 @@ a.z-estimate__row::after {
 
 /* ---------- Товары и материалы проекта ----------
    Карточки — в сетке каталога z-cards: ширина и фото — как у карточек интерьеров; на телефоне — по две в ряд: товаров много.
-   Карточка z-product — на базе z-concept: фото с «Избранным», название-ссылка, цена за единицу, количество в проекте */
+   Карточка z-product — на базе z-concept: фото с «Избранным», название-ссылка,
+   в строку — сумма и расчёт «2 шт. × 14 500 ₽», в узкой карточке расчёт переходит под сумму */
 .z-products { scroll-margin-top: var(--z-sticky-top); }
 @media (max-width: 575px) { .z-products .z-cards { --z-cards-n: 2; gap: 24px 12px; } }
 .z-products + .z-products { margin-top: 56px; }
-.z-products__head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 0 16px;
-	margin-bottom: 24px;
-}
+.z-page .z-products__head { margin-bottom: 24px; } /* .z-page — иначе отступ снимет сброс h3 */
 .z-products__sum {
-	font-size: 20px;
-	line-height: 28px;
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
 	color: var(--z-text-medium);
@@ -4087,6 +4090,13 @@ a.z-estimate__row::after {
 	letter-spacing: normal;
 	overflow-wrap: anywhere; /* длинные артикулы */
 }
+.z-product__price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 8px;
+	font-variant-numeric: tabular-nums;
+}
 .z-product__price b {
 	font-size: 16px;
 	line-height: 24px;
@@ -4094,7 +4104,6 @@ a.z-estimate__row::after {
 	white-space: nowrap;
 }
 .z-product__price span { white-space: nowrap; color: var(--z-text-medium); }
-.z-product__qty { color: var(--z-text-medium); }
 
 /* ---------- Интерьер в боковой форме: закреплённая карточка вместо выбора из избранного (js/z-form.js) ---------- */
 .z-form__attach { display: contents; } /* обёртка блока выбора: поля остаются в сетке формы */

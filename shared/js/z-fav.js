@@ -56,17 +56,18 @@
 		return { id: (kind === 'product' ? 'product|' : '') + t + '|' + s, title: t, sub: s, img: src, kind: kind };
 	}
 
-	/* фото, которое летит в шапку: у карточки — её фото, на странице интерьера — первое фото галереи, которое сейчас на экране
-	   (планировку не берём); все за краем экрана — главное */
+	/* фото, которое летит в шапку: у карточки — её фото, на странице интерьера — первое фото галереи, которое сейчас на экране;
+	   все за краем экрана — главное */
 	function photoOf(card) {
 		if (!card) return null;
 		var own = card.querySelector('.z-concept__img');
 		if (own) return own;
-		var shots = card.querySelectorAll('.z-photos__item:not([data-z-photos-plan]) img');
+		var shots = card.querySelectorAll('.z-photos__item img');
 		return Array.prototype.filter.call(shots, function (img) {
 			var box = img.parentNode.getBoundingClientRect();
 			var middle = box.top + box.height / 2;
-			return box.width && middle > 0 && middle < window.innerHeight;
+			var center = box.left + box.width / 2; // в ленте фото уходят за край вбок
+			return box.width && middle > 0 && middle < window.innerHeight && center > 0 && center < window.innerWidth;
 		})[0] || shots[0];
 	}
 
