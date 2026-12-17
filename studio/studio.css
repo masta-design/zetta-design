@@ -355,7 +355,7 @@
 .std-plans--calc .z-split-head { padding-bottom: 72px; }
 .std-plans__intro { grid-column: 1 / span 5; align-self: end; display: flex; flex-direction: column; gap: 24px; }
 
-/* ---------- расчёт: тот же вид, что у калькулятора главной (home.css, .home-calc) ----------
+/* ---------- расчёт: тот же вид, что у калькулятора главной (shared, z-calc) ----------
    сначала площадь, через 24 px — отправная точка */
 .std-calc {
 	grid-column: 7 / span 6;

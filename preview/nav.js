@@ -14,6 +14,7 @@
 		{ slug: 'estimates', title: 'Интерьеры со сметой' },
 		{ slug: 'estimates-item', title: 'Интерьер со сметой' },
 		{ slug: 'flats', title: 'Квартиры со сметой' },
+		{ slug: 'flats-item', title: 'Квартира со сметой' },
 		{ slug: 'header', title: 'Шапка и меню' }
 	];
 

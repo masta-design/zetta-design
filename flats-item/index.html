@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru" class="z-intro-short">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Четырёхкомнатная квартира 98,2&nbsp;м²&nbsp;— ZETTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- На сайте Inter подключён в весах 400;500;700 — для макета нужен ещё 600 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- preview-only -->
+<!-- эмулирует базу шаблона fresh-house (.container, шрифт, сброс); на сайт не переносится -->
+<link rel="stylesheet" href="../preview/preview.css">
+<!-- /preview-only -->
+<!-- просмотр фото на весь экран -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.css">
+<!-- общий слой ZETTA, затем стили страницы -->
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="flats-item.css">
+<!-- до первой отрисовки прячем блоки ниже первого экрана, пока z-reveal.js не расставит появление; страховка — 3 с -->
+<script>(function(d){d.classList.add('z-reveal-pending');setTimeout(function(){d.classList.remove('z-reveal-pending');},3000);})(document.documentElement);</script>
+</head>
+<body>
+<!-- preview-only -->
+<!-- шапка сайта: shared/header.html, вставляет скрипт -->
+<script src="../preview/header.js"></script>
+<!-- /preview-only -->
+
+<main class="z-page z-page--spacious fli">
+
+	<!-- ===================== КВАРТИРА: слева галерея по комнатам, справа описание, планировка, кнопки =====================
+	     data-z-fav-* и data-area, data-price — для избранного и заявки на эту квартиру (z-fav.js, z-form.js).
+	     Название, подпись и фото — те же, что в карточке каталога: по ним избранное узнаёт квартиру -->
+	<section class="z-interior" data-section="hero">
+		<div class="container z-wide">
+			<nav aria-label="Хлебные крошки">
+				<ol class="z-crumbs">
+					<li><a href="../home/">Главная</a></li>
+					<li><a href="../design/">Интерьеры</a></li>
+					<li><a href="../flats/">Квартиры со&nbsp;сметой</a></li>
+				</ol>
+			</nav>
+			<div class="z-interior__grid" data-z-interior data-z-fav-card
+				data-z-fav-title="Четырёхкомнатная квартира 98,2 м²" data-z-fav-sub="Современная классика, бюджет «Комфортный»" data-z-fav-img="images/card-kitchen.webp"
+				data-area="98,2" data-price="5&nbsp;874&nbsp;300" data-z-form-title="Обсудим эту квартиру">
+
+				<div class="z-interior__media">
+					<!-- Чипы комнат видны всегда, даже когда у каждой комнаты одно фото. У комнаты нет фото — чип не выводить.
+					     value чипа — код комнаты, тот же, что data-z-room у её кадров -->
+					<div class="z-rooms is-all" data-z-rooms>
+						<div class="z-rooms__nav z-chips" role="radiogroup" aria-label="Фото по комнатам" data-z-rooms-nav>
+							<label class="z-radio"><input type="radio" name="room" value="" checked><span class="z-radio__mark"></span>Все</label>
+							<label class="z-radio"><input type="radio" name="room" value="kitchen"><span class="z-radio__mark"></span>Кухня-гостиная</label>
+							<label class="z-radio"><input type="radio" name="room" value="bedroom"><span class="z-radio__mark"></span>Спальня</label>
+							<label class="z-radio"><input type="radio" name="room" value="kids"><span class="z-radio__mark"></span>Детская</label>
+							<label class="z-radio"><input type="radio" name="room" value="cabinet"><span class="z-radio__mark"></span>Кабинет</label>
+							<label class="z-radio"><input type="radio" name="room" value="wardrobe"><span class="z-radio__mark"></span>Гардеробная</label>
+							<label class="z-radio"><input type="radio" name="room" value="hall"><span class="z-radio__mark"></span>Прихожая</label>
+							<label class="z-radio"><input type="radio" name="room" value="bath"><span class="z-radio__mark"></span>Ванная</label>
+						</div>
+						<!-- Порядок кадров в «Все»: по одному фото каждой комнаты (в порядке чипов), затем вторые, третьи и так далее. Его собирает z-rooms.js,
+						     поэтому фото можно выводить и подряд по комнатам; первое фото комнаты — главное.
+						     --w и --h — размеры файла, по ним сетка держит пропорции. Плашка «Ещё N» — в 6-м, 8-м и 9-м кадре, если за ним есть фото
+						     (фото пять–шесть — без плашек, четыре и меньше — тоже); какая видна — решает CSS. Для комнат плашки ставит z-rooms.js -->
+						<div class="z-photos" data-z-photos>
+							<div class="z-photos__grid" role="group" aria-label="Фото квартиры">
+								<a class="z-photos__item" href="images/kitchen-1.webp" style="--w:980;--h:1225" data-z-room="kitchen" data-z-photos-thumb="images/kitchen-1-s.webp"><img src="images/kitchen-1.webp" alt="Кухня-гостиная: остров с барными стульями, диван и картина" width="980" height="1225" fetchpriority="high"><span class="z-photos__room" aria-hidden="true">Кухня-гостиная</span></a>
+								<a class="z-photos__item" href="images/bedroom-1.webp" style="--w:980;--h:732" data-z-room="bedroom" data-z-photos-thumb="images/bedroom-1-s.webp"><img src="images/bedroom-1.webp" alt="Спальня: кровать с терракотовым изголовьем" width="980" height="732" loading="lazy"><span class="z-photos__room" aria-hidden="true">Спальня</span></a>
+								<a class="z-photos__item" href="images/kids-1.webp" style="--w:833;--h:1111" data-z-room="kids" data-z-photos-thumb="images/kids-1-s.webp"><img src="images/kids-1.webp" alt="Детская: две кровати и обои с цветами" width="833" height="1111" loading="lazy"><span class="z-photos__room" aria-hidden="true">Детская</span></a>
+								<a class="z-photos__item" href="images/cabinet-1.webp" style="--w:980;--h:1307" data-z-room="cabinet" data-z-photos-thumb="images/cabinet-1-s.webp"><img src="images/cabinet-1.webp" alt="Кабинет: стол и терракотовые кресла" width="980" height="1307" loading="lazy"><span class="z-photos__room" aria-hidden="true">Кабинет</span></a>
+								<a class="z-photos__item" href="images/wardrobe-1.webp" style="--w:960;--h:1707" data-z-room="wardrobe" data-z-photos-thumb="images/wardrobe-1-s.webp"><img src="images/wardrobe-1.webp" alt="Гардеробная: открытые секции с подсветкой и ящики" width="960" height="1707" loading="lazy"><span class="z-photos__room" aria-hidden="true">Гардеробная</span></a>
+								<a class="z-photos__item" href="images/hall-1.webp" style="--w:980;--h:1225" data-z-room="hall" data-z-photos-thumb="images/hall-1-s.webp"><img src="images/hall-1.webp" alt="Прихожая: консоль, зеркало и пуф" width="980" height="1225" loading="lazy"><span class="z-photos__room" aria-hidden="true">Прихожая</span><span class="z-gallery__all z-photos__more"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor"/></svg>Ещё&nbsp;30</span></a>
+								<a class="z-photos__item" href="images/bath-1.webp" style="--w:980;--h:1470" data-z-room="bath" data-z-photos-thumb="images/bath-1-s.webp"><img src="images/bath-1.webp" alt="Ванная: раковина, зеркало и тёмные смесители" width="980" height="1470" loading="lazy"><span class="z-photos__room" aria-hidden="true">Ванная</span></a>
+								<a class="z-photos__item" href="images/kitchen-2.webp" style="--w:980;--h:1225" data-z-room="kitchen" data-z-photos-thumb="images/kitchen-2-s.webp"><img src="images/kitchen-2.webp" alt="Кухня-гостиная: остров и кухонный фронт" width="980" height="1225" loading="lazy"><span class="z-photos__room" aria-hidden="true">Кухня-гостиная</span><span class="z-gallery__all z-photos__more"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor"/></svg>Ещё&nbsp;28</span></a>
+								<a class="z-photos__item" href="images/bedroom-2.webp" style="--w:980;--h:1470" data-z-room="bedroom" data-z-photos-thumb="images/bedroom-2-s.webp"><img src="images/bedroom-2.webp" alt="Спальня: кровать и окно" width="980" height="1470" loading="lazy"><span class="z-photos__room" aria-hidden="true">Спальня</span><span class="z-gallery__all z-photos__more"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor"/></svg>Ещё&nbsp;27</span></a>
+								<a class="z-photos__item" href="images/kids-2.webp" style="--w:980;--h:1307" data-z-room="kids" data-z-photos-thumb="images/kids-2-s.webp"><img src="images/kids-2.webp" alt="Детская: зеркало в терракотовой раме между кроватями" width="980" height="1307" loading="lazy"><span class="z-photos__room" aria-hidden="true">Детская</span></a>
+								<a class="z-photos__item" href="images/cabinet-2.webp" style="--w:980;--h:1307" data-z-room="cabinet" data-z-photos-thumb="images/cabinet-2-s.webp"><img src="images/cabinet-2.webp" alt="Кабинет: кресла у окна" width="980" height="1307" loading="lazy"><span class="z-photos__room" aria-hidden="true">Кабинет</span></a>
+								<a class="z-photos__item" href="images/hall-2.webp" style="--w:980;--h:1225" data-z-room="hall" data-z-photos-thumb="images/hall-2-s.webp"><img src="images/hall-2.webp" alt="Прихожая: входная дверь и консоль" width="980" height="1225" loading="lazy"><span class="z-photos__room" aria-hidden="true">Прихожая</span></a>
+								<a class="z-photos__item" href="images/bath-2.webp" style="--w:980;--h:1470" data-z-room="bath" data-z-photos-thumb="images/bath-2-s.webp"><img src="images/bath-2.webp" alt="Ванная: инсталляция и полотенцесушитель" width="980" height="1470" loading="lazy"><span class="z-photos__room" aria-hidden="true">Ванная</span></a>
+								<a class="z-photos__item" href="images/kitchen-3.webp" style="--w:980;--h:1225" data-z-room="kitchen" data-z-photos-thumb="images/kitchen-3-s.webp"><img src="images/kitchen-3.webp" alt="Кухня-гостиная: диван у стеновых панелей" width="980" height="1225" loading="lazy"><span class="z-photos__room" aria-hidden="true">Кухня-гостиная</span></a>
+								<a class="z-photos__item" href="images/bedroom-3.webp" style="--w:980;--h:1470" data-z-room="bedroom" data-z-photos-thumb="images/bedroom-3-s.webp"><img src="images/bedroom-3.webp" alt="Спальня: вид на дверь и кровать" width="980" height="1470" loading="lazy"><span class="z-photos__room" aria-hidden="true">Спальня</span></a>
+								<a class="z-photos__item" href="images/kids-3.webp" style="--w:980;--h:1307" data-z-room="kids" data-z-photos-thumb="images/kids-3-s.webp"><img src="images/kids-3.webp" alt="Детская: рабочее место у окна" width="980" height="1307" loading="lazy"><span class="z-photos__room" aria-hidden="true">Детская</span></a>
+								<a class="z-photos__item" href="images/cabinet-3.webp" style="--w:980;--h:1307" data-z-room="cabinet" data-z-photos-thumb="images/cabinet-3-s.webp"><img src="images/cabinet-3.webp" alt="Кабинет: стол и стеллаж" width="980" height="1307" loading="lazy"><span class="z-photos__room" aria-hidden="true">Кабинет</span></a>
+								<a class="z-photos__item" href="images/hall-3.webp" style="--w:980;--h:1225" data-z-room="hall" data-z-photos-thumb="images/hall-3-s.webp"><img src="images/hall-3.webp" alt="Прихожая: шкаф и открытые полки" width="980" height="1225" loading="lazy"><span class="z-photos__room" aria-hidden="true">Прихожая</span></a>
+								<a class="z-photos__item" href="images/bath-3.webp" style="--w:980;--h:1470" data-z-room="bath" data-z-photos-thumb="images/bath-3-s.webp"><img src="images/bath-3.webp" alt="Ванная: дверь под дерево и полотенцесушитель" width="980" height="1470" loading="lazy"><span class="z-photos__room" aria-hidden="true">Ванная</span></a>
+								<a class="z-photos__item" href="images/kitchen-4.webp" style="--w:980;--h:1225" data-z-room="kitchen" data-z-photos-thumb="images/kitchen-4-s.webp"><img src="images/kitchen-4.webp" alt="Кухня-гостиная: вид от острова на окно" width="980" height="1225" loading="lazy"><span class="z-photos__room" aria-hidden="true">Кухня-гостиная</span></a>
+								<a class="z-photos__item" href="images/bedroom-4.webp" style="--w:980;--h:1470" data-z-room="bedroom" data-z-photos-thumb="images/bedroom-4-s.webp"><img src="images/bedroom-4.webp" alt="Спальня: туалетный столик с круглым зеркалом" width="980" height="1470" loading="lazy"><span class="z-photos__room" aria-hidden="true">Спальня</span></a>
+								<a class="z-photos__item" href="images/kids-4.webp" style="--w:980;--h:1307" data-z-room="kids" data-z-photos-thumb="images/kids-4-s.webp"><img src="images/kids-4.webp" alt="Детская: шкаф и телевизор" width="980" height="1307" loading="lazy"><span class="z-photos__room" aria-hidden="true">Детская</span></a>
+								<a class="z-photos__item" href="images/cabinet-4.webp" style="--w:980;--h:1307" data-z-room="cabinet" data-z-photos-thumb="images/cabinet-4-s.webp"><img src="images/cabinet-4.webp" alt="Кабинет: рабочее место" width="980" height="1307" loading="lazy"><span class="z-photos__room" aria-hidden="true">Кабинет</span></a>
+								<a class="z-photos__item" href="images/bath-4.webp" style="--w:980;--h:1470" data-z-room="bath" data-z-photos-thumb="images/bath-4-s.webp"><img src="images/bath-4.webp" alt="Ванная: тумба с раковиной и подсветкой" width="980" height="1470" loading="lazy"><span class="z-photos__room" aria-hidden="true">Ванная</span></a>
+								<a class="z-photos__item" href="images/kitchen-5.webp" style="--w:980;--h:1225" data-z-room="kitchen" data-z-photos-thumb="images/kitchen-5-s.webp"><img src="images/kitchen-5.webp" alt="Кухня-гостиная: рабочая зона кухни" width="980" height="1225" loading="lazy"><span class="z-photos__room" aria-hidden="true">Кухня-гостиная</span></a>
+								<a class="z-photos__item" href="images/bedroom-5.webp" style="--w:980;--h:653" data-z-room="bedroom" data-z-photos-thumb="images/bedroom-5-s.webp"><img src="images/bedroom-5.webp" alt="Спальня: кровать напротив окна" width="980" height="653" loading="lazy"><span class="z-photos__room" aria-hidden="true">Спальня</span></a>
+								<a class="z-photos__item" href="images/kids-5.webp" style="--w:980;--h:1307" data-z-room="kids" data-z-photos-thumb="images/kids-5-s.webp"><img src="images/kids-5.webp" alt="Детская: кровать и стол у окна" width="980" height="1307" loading="lazy"><span class="z-photos__room" aria-hidden="true">Детская</span></a>
+								<a class="z-photos__item" href="images/cabinet-5.webp" style="--w:980;--h:1307" data-z-room="cabinet" data-z-photos-thumb="images/cabinet-5-s.webp"><img src="images/cabinet-5.webp" alt="Кабинет: стол и книжные полки" width="980" height="1307" loading="lazy"><span class="z-photos__room" aria-hidden="true">Кабинет</span></a>
+								<a class="z-photos__item" href="images/bath-5.webp" style="--w:980;--h:1470" data-z-room="bath" data-z-photos-thumb="images/bath-5-s.webp"><img src="images/bath-5.webp" alt="Ванная: душ за стеклом" width="980" height="1470" loading="lazy"><span class="z-photos__room" aria-hidden="true">Ванная</span></a>
+								<a class="z-photos__item" href="images/kitchen-6.webp" style="--w:980;--h:1225" data-z-room="kitchen" data-z-photos-thumb="images/kitchen-6-s.webp"><img src="images/kitchen-6.webp" alt="Кухня-гостиная: проход в прихожую за кухней" width="980" height="1225" loading="lazy"><span class="z-photos__room" aria-hidden="true">Кухня-гостиная</span></a>
+								<a class="z-photos__item" href="images/bedroom-6.webp" style="--w:980;--h:653" data-z-room="bedroom" data-z-photos-thumb="images/bedroom-6-s.webp"><img src="images/bedroom-6.webp" alt="Спальня: шкаф и туалетный столик" width="980" height="653" loading="lazy"><span class="z-photos__room" aria-hidden="true">Спальня</span></a>
+								<a class="z-photos__item" href="images/kids-6.webp" style="--w:833;--h:1111" data-z-room="kids" data-z-photos-thumb="images/kids-6-s.webp"><img src="images/kids-6.webp" alt="Детская: кровати и столики сверху" width="833" height="1111" loading="lazy"><span class="z-photos__room" aria-hidden="true">Детская</span></a>
+								<a class="z-photos__item" href="images/kitchen-7.webp" style="--w:980;--h:1225" data-z-room="kitchen" data-z-photos-thumb="images/kitchen-7-s.webp"><img src="images/kitchen-7.webp" alt="Кухня-гостиная: зона ТВ с биокамином и стеллажом" width="980" height="1225" loading="lazy"><span class="z-photos__room" aria-hidden="true">Кухня-гостиная</span></a>
+								<a class="z-photos__item" href="images/bedroom-7.webp" style="--w:980;--h:653" data-z-room="bedroom" data-z-photos-thumb="images/bedroom-7-s.webp"><img src="images/bedroom-7.webp" alt="Спальня: вид от окна на кровать и перегородку" width="980" height="653" loading="lazy"><span class="z-photos__room" aria-hidden="true">Спальня</span></a>
+								<a class="z-photos__item" href="images/kitchen-8.webp" style="--w:980;--h:1225" data-z-room="kitchen" data-z-photos-thumb="images/kitchen-8-s.webp"><img src="images/kitchen-8.webp" alt="Кухня-гостиная: картина над диваном" width="980" height="1225" loading="lazy"><span class="z-photos__room" aria-hidden="true">Кухня-гостиная</span></a>
+								<a class="z-photos__item" href="images/kitchen-9.webp" style="--w:980;--h:1225" data-z-room="kitchen" data-z-photos-thumb="images/kitchen-9-s.webp"><img src="images/kitchen-9.webp" alt="Кухня-гостиная: вид сверху на диван и остров" width="980" height="1225" loading="lazy"><span class="z-photos__room" aria-hidden="true">Кухня-гостиная</span></a>
+							</div>
+							<!-- лента до 1023 px: номер фото; 36 — число всех фото -->
+							<span class="z-gallery__counter" aria-hidden="true"><span data-z-photos-current>1</span> / <span data-z-photos-total>36</span></span>
+						</div>
+					</div>
+				</div>
+
+				<div class="z-interior__info">
+					<h1 class="z-interior__title">Четырёхкомнатная квартира 98,2&nbsp;м²</h1>
+
+					<dl class="z-specs">
+						<div><dt>Комнаты</dt><dd>4&nbsp;жилые, всего 7&nbsp;помещений</dd></div>
+						<div><dt>Площадь</dt><dd>98,2&nbsp;м²</dd></div>
+					</dl>
+
+					<!-- Планировка открывается на весь экран. Не загружена — ссылку не выводить -->
+					<a class="z-plan z-plan--wide" href="images/plan.webp" data-z-gallery="images/plan.webp | Планировка квартиры с размерами" data-z-gallery-zoom aria-haspopup="dialog"><span class="z-plan__media"><img src="images/plan.webp" alt="" width="890" height="790"></span>Планировка</a>
+
+					<!-- один абзац -->
+					<p class="z-interior__text z-text-md" data-demo>Квартира для&nbsp;семьи с&nbsp;двумя детьми: кухня-гостиная, спальня с&nbsp;гардеробной, общая детская и&nbsp;отдельный кабинет. Комнаты связывают тёмное дерево и&nbsp;терракота. Она повторяется в&nbsp;картине над&nbsp;диваном, изголовье кровати, креслах кабинета и&nbsp;текстиле детской. Кухню отделяет от&nbsp;гостиной остров с&nbsp;тремя барными стульями.</p>
+
+					<div class="z-interior__actions">
+						<a href="../center/#ctr-form" class="z-btn z-btn--accent" aria-haspopup="dialog" data-z-form-open data-z-form-interior>Обсудить эту квартиру</a>
+						<button type="button" class="z-btn z-btn--neutral z-fav-btn" aria-pressed="false" data-z-fav><span class="z-fav-btn__off">Сохранить в&nbsp;избранное</span><span class="z-fav-btn__on">В&nbsp;избранном</span></button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== СТОИМОСТЬ ВСЕЙ КВАРТИРЫ: сумма смет всех комнат =====================
+	     Открыт сегмент, который указан в карточке каталога. У каждой суммы на странице — три значения: data-base, data-optimal, data-comfort;
+	     при смене сегмента flats-item.js показывает нужное. Сумма карточек ниже всегда равна итогу, сумма строк — тоже -->
+	<section class="z-section z-section--pt0 fli-cost" data-section="cost">
+		<div class="container">
+			<div class="z-calc z-calc--outline">
+				<div class="z-calc__main fli-cost__intro">
+					<h2 class="z-h2">Стоимость всей квартиры</h2>
+					<p class="fli-cost__lead z-text-md z-muted">Сложили сметы всех комнат: мебель, материалы и&nbsp;ремонтные работы.</p>
+					<p class="fli-cost__note z-text-sm z-muted">Расчёт предварительный. Состав и&nbsp;стоимость уточним под&nbsp;вашу квартиру.</p>
+				</div>
+				<div class="z-calc__result">
+					<div class="z-calc__top">
+						<fieldset class="z-seg" data-z-segment>
+							<legend class="z-visually-hidden">Ценовой сегмент</legend>
+							<label class="z-seg__item"><input type="radio" name="segment-view" value="base"><span>Базовый</span></label>
+							<label class="z-seg__item"><input type="radio" name="segment-view" value="optimal"><span>Оптимальный</span></label>
+							<label class="z-seg__item"><input type="radio" name="segment-view" value="comfort" checked><span>Комфортный</span></label>
+						</fieldset>
+						<dl class="z-calc__rows" data-demo>
+							<div><dt>Мебель и&nbsp;оснащение</dt><dd><span data-fli-sum data-base="2&nbsp;114&nbsp;800" data-optimal="2&nbsp;535&nbsp;300" data-comfort="3&nbsp;201&nbsp;500">3&nbsp;201&nbsp;500</span>&nbsp;₽</dd></div>
+							<div><dt>Отделочные материалы</dt><dd><span data-fli-sum data-base="803&nbsp;600" data-optimal="975&nbsp;100" data-comfort="1&nbsp;233&nbsp;600">1&nbsp;233&nbsp;600</span>&nbsp;₽</dd></div>
+							<div><dt>Черновые материалы</dt><dd><span data-fli-sum data-base="253&nbsp;800" data-optimal="268&nbsp;200" data-comfort="264&nbsp;300">264&nbsp;300</span>&nbsp;₽</dd></div>
+							<div><dt>Ремонтные работы</dt><dd><span data-fli-sum data-base="1&nbsp;057&nbsp;300" data-optimal="1&nbsp;096&nbsp;900" data-comfort="1&nbsp;174&nbsp;900">1&nbsp;174&nbsp;900</span>&nbsp;₽</dd></div>
+						</dl>
+						<p class="z-calc__total" data-demo aria-live="polite" aria-atomic="true"><span class="z-visually-hidden">Вся квартира: </span><span data-fli-sum data-base="4&nbsp;229&nbsp;500" data-optimal="4&nbsp;875&nbsp;500" data-comfort="5&nbsp;874&nbsp;300">5&nbsp;874&nbsp;300</span>&nbsp;₽</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ИНТЕРЬЕРЫ ЭТОЙ КВАРТИРЫ: карточки всех комнат со сметой, порядок — как у чипов галереи ===================== -->
+	<section class="z-section z-section--pt0" data-section="rooms">
+		<div class="container z-wide">
+			<div class="z-row-head">
+				<h2 class="z-h2">Интерьеры этой квартиры</h2>
+			</div>
+			<div class="z-row z-row--all">
+				<article data-z-fav-card class="z-concept">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/card-kitchen.webp" alt="Кухня-гостиная «Тёплая графика дерева»" width="640" height="480" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#efe9e2"></li><li style="--c:#cbb9a6"></li><li style="--c:#8a6a52"></li><li style="--c:#4b4643"></li><li style="--c:#b5532f"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Тёплый шпон</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="../estimates-item/">Тёплая графика дерева</a></h3>
+							<p class="z-text-sm z-muted">Кухня-гостиная, Современный</p>
+							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="1&nbsp;727&nbsp;000" data-optimal="1&nbsp;990&nbsp;800" data-comfort="2&nbsp;398&nbsp;600">2&nbsp;398&nbsp;600</span>&nbsp;₽</b> — 39,73&nbsp;м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/card-bedroom.webp" alt="Спальня «Терракота, стекло и свет»" width="640" height="480" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f1ede7"></li><li style="--c:#d9cbb9"></li><li style="--c:#a98d73"></li><li style="--c:#b4482c"></li><li style="--c:#1f1d1c"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Терракота и&nbsp;графит</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="../estimates-item/">Терракота, стекло и&nbsp;свет</a></h3>
+							<p class="z-text-sm z-muted">Спальня, Современный</p>
+							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="584&nbsp;900" data-optimal="674&nbsp;300" data-comfort="812&nbsp;400">812&nbsp;400</span>&nbsp;₽</b> — 14,93&nbsp;м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/card-kids.webp" alt="Детская «Терракотовый сад для двоих»" width="640" height="480" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f6efe8"></li><li style="--c:#e6cfc2"></li><li style="--c:#d99a86"></li><li style="--c:#b4452d"></li><li style="--c:#c9b79f"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Цветочная терракота</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="../estimates-item/">Терракотовый сад для&nbsp;двоих</a></h3>
+							<p class="z-text-sm z-muted">Детская, Современный</p>
+							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="609&nbsp;300" data-optimal="702&nbsp;400" data-comfort="846&nbsp;300">846&nbsp;300</span>&nbsp;₽</b> — 16,16&nbsp;м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/card-cabinet.webp" alt="Кабинет «Графит и терракота»" width="640" height="480" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#eceae7"></li><li style="--c:#b9b4ae"></li><li style="--c:#6a625c"></li><li style="--c:#2b2827"></li><li style="--c:#b8462a"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Графитовый контраст</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="../estimates-item/">Графит и&nbsp;терракота</a></h3>
+							<p class="z-text-sm z-muted">Кабинет, Современный</p>
+							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="461&nbsp;400" data-optimal="531&nbsp;900" data-comfort="640&nbsp;900">640&nbsp;900</span>&nbsp;₽</b> — 12,16&nbsp;м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/card-wardrobe.webp" alt="Гардеробная «Тёплый порядок»" width="640" height="480" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#ece6df"></li><li style="--c:#cdbfb0"></li><li style="--c:#9c8571"></li><li style="--c:#5d4a3d"></li><li style="--c:#2e2622"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Дымчатый орех</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="../estimates-item/">Тёплый порядок</a></h3>
+							<p class="z-text-sm z-muted">Гардеробная, Контемпорари</p>
+							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="179&nbsp;100" data-optimal="206&nbsp;400" data-comfort="248&nbsp;700">248&nbsp;700</span>&nbsp;₽</b> — 3,04&nbsp;м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/card-hall.webp" alt="Прихожая «Тёплая геометрия»" width="640" height="480" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#ece4dd"></li><li style="--c:#d5c5ba"></li><li style="--c:#a98f80"></li><li style="--c:#6a4f43"></li><li style="--c:#33261f"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Молочный шоколад</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="../estimates-item/">Тёплая геометрия</a></h3>
+							<p class="z-text-sm z-muted">Прихожая, Современный</p>
+							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="266&nbsp;300" data-optimal="306&nbsp;900" data-comfort="369&nbsp;800">369&nbsp;800</span>&nbsp;₽</b> — 7,03&nbsp;м²</p>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/card-bath.webp" alt="Ванная «Травертин, дерево и свет»" width="640" height="480" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#e6dccb"></li><li style="--c:#cdbb9f"></li><li style="--c:#a98d68"></li><li style="--c:#77593b"></li><li style="--c:#2d2620"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Песчаный травертин</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="../estimates-item/">Травертин, дерево и&nbsp;свет</a></h3>
+							<p class="z-text-sm z-muted">Ванная, Современный</p>
+							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="401&nbsp;500" data-optimal="462&nbsp;800" data-comfort="557&nbsp;600">557&nbsp;600</span>&nbsp;₽</b> — 5,15&nbsp;м²</p>
+						</div>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ПОДБОРКА И СВОЙ ПРОЕКТ ===================== -->
+	<section class="z-section z-section--pt0" data-section="cta">
+		<div class="container z-wide">
+			<div class="z-grid z-duo z-duo--3">
+				<div class="z-duo__item">
+					<h2 class="z-h3">Подготовим подборку к&nbsp;встрече</h2>
+					<p class="z-text-md z-muted">Сохраняйте понравившиеся интерьеры в&nbsp;избранное. При&nbsp;записи выберите до&nbsp;пяти&nbsp;— подготовим подборки к&nbsp;визиту в&nbsp;Центр.</p>
+					<a href="../center/#ctr-form" class="z-btn z-btn--secondary" aria-haspopup="dialog" data-z-form-open>Записаться в&nbsp;Центр</a>
+				</div>
+				<div class="z-duo__item">
+					<h2 class="z-h3">Есть свой дизайн-проект?</h2>
+					<p class="z-text-md z-muted">Отправьте его нам через&nbsp;форму. До&nbsp;встречи изучим проект и&nbsp;подготовим предварительный расчёт мебели, материалов и&nbsp;работ.</p>
+					<a href="../center/?attach=project#ctr-form" class="z-btn z-btn--secondary" aria-haspopup="dialog" data-z-form-open="project">Отправить проект</a>
+				</div>
+				<div class="z-duo__item">
+					<h2 class="z-h3">Нужны решения под&nbsp;вашу планировку?</h2>
+					<p class="z-text-md z-muted">Автоматический подбор и&nbsp;предварительный расчёт остаются бесплатными. Если&nbsp;нужно изменить проект или&nbsp;проработать вашу планировку с&nbsp;дизайнером, согласуем отдельную услугу.</p>
+					<a href="../studio/" class="z-btn z-btn--secondary">Подробнее о&nbsp;студии</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<!-- Футер сайта -->
+<!-- preview-only -->
+<footer class="preview-footer-stub" aria-hidden="true">
+	<div class="container">
+		<div class="preview-footer-stub__cols"><span></span><span></span><span></span><span></span></div>
+		<p>Футер сайта (заглушка для&nbsp;превью)</p>
+	</div>
+</footer>
+<!-- /preview-only -->
+
+<script src="flats-item.js" defer></script>
+<!-- preview-only -->
+<!-- примеры галереи с другим числом комнат и фото; до z-rooms.js -->
+<script src="../preview/flat-galleries.js" defer></script>
+<!-- /preview-only -->
+<!-- модули общего слоя; z-reveal — последним -->
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.js" defer></script>
+<script src="../shared/js/z-interior.js" defer></script>
+<script src="../shared/js/z-rooms.js" defer></script>
+<script src="../shared/js/z-photos.js" defer></script>
+<script src="../shared/js/z-gallery.js" defer></script>
+<script src="../shared/js/z-fav.js" defer></script>
+<script src="../shared/js/z-form.js" defer></script>
+<!-- preview-only -->
+<!-- навигация по страницам макета -->
+<script src="../preview/nav.js" defer></script>
+<!-- /preview-only -->
+<script src="../shared/js/z-header.js" defer></script>
+<script src="../shared/js/z-reveal.js" defer></script>
+</body>
+</html>

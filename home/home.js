@@ -11,7 +11,7 @@ window.Z_REVEAL = {
 		'.home-picks__scene', '.home-picks__product', '.home-picks__list', '.home-picks__auto-title', '.home-picks__auto-text',
 		'.home-furnish__intro', '.home-furnish .z-category',
 		'.z-gallery', '.z-journey__step',
-		'.home-calc__params', '.home-calc__result', // калькулятор — два острова, появляются каскадом
+		'.z-calc__main', '.z-calc__result', // калькулятор — два острова, появляются каскадом
 		'.z-auction__media', '.z-auction__offers', '.z-vs',
 		'.z-showcase__text', '.z-showcase__media',
 		'.home-about2__media', '.home-about2__content',

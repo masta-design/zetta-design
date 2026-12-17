@@ -1,0 +1,20 @@
+/* ZETTA — Квартира со сметой: стили страницы.
+   Подключать после shared/tokens.css, base.css, components.css.
+   Классы страницы — с префиксом fli-, общие — z- (папка shared). Токены — только var(--z-*).
+   Первый экран, галерея по комнатам, стоимость, карточки — общий слой (z-interior, z-rooms, z-photos, z-calc, z-row).
+   Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
+
+/* суммы меняются на месте: цифры одной ширины, строка не дёргается */
+[data-fli-sum] { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Стоимость всей квартиры ---------- */
+.fli-cost__intro {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+.fli-cost__lead { max-width: 480px; }
+.fli .fli-cost__note { margin-top: auto; } /* .fli — иначе отступ снимет сброс .z-page p */
+@media (max-width: 767px) {
+	.fli-cost__intro { gap: 16px; }
+}

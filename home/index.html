@@ -575,8 +575,8 @@
 			</div>
 
 			<!-- калькулятор: два белых острова — параметры (ползунок, чипы) и результат -->
-			<form class="home-calc home-calc--chips home-calc--ink z-chips" onsubmit="return false">
-				<div class="home-calc__params">
+			<form class="z-calc home-calc--chips z-chips" onsubmit="return false">
+				<div class="z-calc__main home-calc__params">
 					<!-- площадь: подпись и значение (можно ввести вручную) над широким ползунком; связаны в home.js -->
 					<div class="home-field home-calc__area z-slider-wrap" data-home-area>
 						<div class="z-slider-wrap__head">
@@ -610,20 +610,20 @@
 					<p class="home-calc__note z-text-sm z-muted">За&nbsp;основу взята типовая планировка для&nbsp;выбранной площади и&nbsp;количества комнат.<br>Расчёт включает выбранные категории по&nbsp;минимальным ценам в&nbsp;выбранном сегменте.</p>
 				</div>
 
-				<div class="home-calc__result">
-					<div class="home-calc__top">
+				<div class="z-calc__result">
+					<div class="z-calc__top">
 						<fieldset class="z-seg">
 							<legend class="z-visually-hidden">Ценовой сегмент</legend>
 							<label class="z-seg__item"><input type="radio" name="calc-segment" value="base" checked><span>Базовый</span></label>
 							<label class="z-seg__item"><input type="radio" name="calc-segment" value="optimal"><span>Оптимальный</span></label>
 							<label class="z-seg__item"><input type="radio" name="calc-segment" value="comfort"><span>Комфортный</span></label>
 						</fieldset>
-						<dl class="home-calc__rows" data-demo>
+						<dl class="z-calc__rows" data-demo>
 							<div><dt>Работы</dt><dd>1&nbsp;068&nbsp;000&nbsp;₽</dd></div>
 							<div><dt>Отделочные материалы</dt><dd>1&nbsp;176&nbsp;000&nbsp;₽</dd></div>
 							<div><dt>Мебель</dt><dd>1&nbsp;171&nbsp;000&nbsp;₽</dd></div>
 						</dl>
-						<p class="home-calc__total" data-demo>от&nbsp;3&nbsp;415&nbsp;000&nbsp;₽</p>
+						<p class="z-calc__total" data-demo>от&nbsp;3&nbsp;415&nbsp;000&nbsp;₽</p>
 					</div>
 					<div class="home-calc__bottom">
 						<div class="home-calc__btns">

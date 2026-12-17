@@ -570,7 +570,8 @@
 
 	/* Заявка на конкретный интерьер: карточка [data-z-form-interior-card] встаёт вместо блока выбора [data-z-form-attach].
 	   Открывает ссылка с data-z-form-open и data-z-form-interior внутри [data-z-interior]; данные — в атрибутах этого элемента:
-	   data-z-fav-title, -sub, -img (те же, что у избранного), data-area, data-price — если есть. Сегмент — выбранный пункт [data-z-segment].
+	   data-z-fav-title, -sub, -img (те же, что у избранного), data-area, data-price — если есть. Сегмент — выбранный пункт [data-z-segment]
+	   внутри него или, если там нет, на странице. data-z-form-title — свой заголовок карточки («Обсудим эту квартиру»).
 	   Крестик убирает интерьер и возвращает блок выбора. С формой уходят поля interior и segment. */
 	function initInterior(root) {
 		var box = root.querySelector('[data-z-form-interior-card]');
@@ -578,6 +579,8 @@
 		if (!box || !attach) return { set: function () {} };
 		function part(name) { return box.querySelector('[data-z-form-interior-' + name + ']'); }
 		function line(name, text) { part(name).textContent = text; part(name).hidden = !text; }
+		var heading = part('heading');
+		var headingText = heading.innerHTML;
 
 		function set(src) {
 			box.hidden = !src;
@@ -586,8 +589,11 @@
 			Array.prototype.forEach.call(attach.querySelectorAll('input'), function (i) { i.disabled = !!src; });
 			Array.prototype.forEach.call(box.querySelectorAll('input'), function (i) { i.disabled = !src; });
 			if (!src) return;
+			var ownHeading = src.getAttribute('data-z-form-title');
+			if (ownHeading) heading.textContent = ownHeading; else heading.innerHTML = headingText;
 			var title = src.getAttribute('data-z-fav-title');
-			var seg = src.querySelector('[data-z-segment] input:checked');
+			var picked = '[data-z-segment] input:checked';
+			var seg = src.querySelector(picked) || document.querySelector(picked);
 			var segName = seg ? seg.parentNode.textContent.trim() : '';
 			part('img').src = src.getAttribute('data-z-fav-img');
 			/* короткий предлог не остаётся в конце строки; в заявку уходит название без замен */

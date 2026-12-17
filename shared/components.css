@@ -3314,6 +3314,16 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-row--more > .z-concept { flex-basis: min(80%, 550px); }
 }
 
+/* ---------- Ряд, где нужны все карточки: z-row z-row--all ----------
+   От 1024 px — сетка без скрытых карточек, уже — как обычный z-row */
+@media (min-width: 1024px) {
+	.z-row--all { row-gap: 40px; }
+	.z-row--all > :nth-child(n) { display: flex; }
+}
+@media (max-width: 767px) {
+	.z-row--all > .z-concept { flex-basis: min(80%, 550px); }
+}
+
 /* ---------- Шапка раздела: крошки, разделы-кнопки, заголовок с подписью, фильтры ---------- */
 .z-catalog-head { padding-top: 48px; padding-bottom: 32px; }
 .z-catalog-head .z-subnav { margin-top: 24px; }
@@ -3943,20 +3953,27 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-plan__media { height: 84px; }
 }
 
+/* широкая планировка (квартира): чертёж во всю ширину колонки, в своих пропорциях, подпись под ним */
+.z-plan--wide { width: 100%; max-width: 720px; }
+.z-plan--wide .z-plan__media { display: block; height: auto; padding: 0; }
+.z-plan--wide img { display: block; width: 100%; max-height: none; }
+
 /* смета — отдельная часть колонки: до описания и до кнопок 40 px вместо 24 */
 .z-interior__info > .z-estimate { margin: 16px 0; }
 
-/* кнопки: рядом по правому краю, под суммой; где не помещаются — друг под другом */
+/* кнопки: рядом по левому краю; где не помещаются — друг под другом */
 .z-interior__actions {
 	display: grid;
 	gap: 8px;
 }
 @container z-interior (width >= 500px) {
-	.z-interior__actions { grid-template-columns: repeat(2, auto); justify-content: end; }
+	.z-interior__actions { grid-template-columns: repeat(2, auto); justify-content: start; }
 }
 
 /* нет сметы — кнопки под описанием: по левому краю, до них 40 px */
 .z-fold + .z-interior__actions { margin-top: 16px; justify-content: start; }
+/* то же под описанием в один абзац */
+.z-interior__text + .z-interior__actions { margin-top: 16px; }
 
 @media (max-width: 1023px) {
 	.z-interior__grid { grid-template-columns: minmax(0, 1fr); }
@@ -4137,6 +4154,99 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-photos::after { bottom: 20px; } /* стрелка — по середине фото, без полосы прокрутки */
 }
 
+/* ---------- Галерея по комнатам z-rooms (js/z-rooms.js): ряд чипов и под ним z-photos ----------
+   «Все» — сначала по одному фото каждой комнаты, потом остальные; чип комнаты — только её фото. Ряд виден всегда, сколько бы ни было фото.
+   Чипы — z-chips с радиокнопками. На компьютере и планшете не помещаются — встают во второй ряд, на телефоне ряд прокручивается вбок */
+.z-rooms {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+.z-rooms__nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.z-rooms__nav .z-radio {
+	flex: none;
+	padding: 12px 14px;
+	white-space: nowrap;
+}
+@media (max-width: 767px) {
+	/* ряд до краёв экрана, как z-subnav и лента фото под ним */
+	.z-rooms { gap: 12px; }
+	.z-rooms__nav {
+		flex-wrap: nowrap;
+		margin: 0 -16px;
+		padding: 0 16px;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.z-rooms__nav::-webkit-scrollbar { display: none; }
+	.z-rooms__nav .z-radio:has(input:focus-visible) { outline-offset: -2px; } /* ряд обрезает рамку снаружи */
+}
+/* название комнаты на фото — только в «Все». В ленте слева вверху счётчик, поэтому название внизу */
+.z-photos__room {
+	position: absolute;
+	z-index: 1;
+	top: 8px;
+	left: 8px;
+	display: none;
+	padding: 4px 10px;
+	border-radius: 999px; corner-shape: round;
+	background: rgba(22, 24, 28, .55);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	color: var(--z-text-invert);
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 500;
+	white-space: nowrap;
+	pointer-events: none;
+}
+.z-rooms.is-all .z-photos__room { display: block; }
+@media (max-width: 1023px) {
+	.z-photos__room { top: auto; bottom: 12px; left: 12px; }
+}
+/* «Все», фото пять и больше: кадры мельче и их больше, чтобы комнаты были видны сразу —
+   6 в двух колонках, 9 в трёх, от 1300 px места — 8 в четырёх. До 1023 px — обычная лента */
+@media (min-width: 1024px) {
+	@container z-photos (width < 640px) {
+		.z-rooms.is-all .z-photos__item:nth-child(-n+6) { display: block; }
+		.z-rooms.is-all .z-photos__item:nth-child(4) .z-photos__more { display: none; }
+		.z-rooms.is-all .z-photos__item:nth-child(6) .z-photos__more { display: inline-flex; }
+	}
+	@container z-photos (640px <= width < 1300px) {
+		.z-rooms.is-all .z-photos__grid:has(> :nth-child(5)) { --z-photos-n: 3; }
+		.z-rooms.is-all .z-photos__grid:has(> :nth-child(5)) > :nth-child(3n+1) { grid-column: 1; }
+		.z-rooms.is-all .z-photos__grid:has(> :nth-child(5)) > :nth-child(3n+2) { grid-column: 2; }
+		.z-rooms.is-all .z-photos__grid:has(> :nth-child(5)) > :nth-child(3n+3) { grid-column: 3; }
+		.z-rooms.is-all .z-photos__item:nth-child(-n+9) { display: block; }
+		.z-rooms.is-all .z-photos__item:nth-child(4) .z-photos__more { display: none; }
+		.z-rooms.is-all .z-photos__item:nth-child(9) .z-photos__more { display: inline-flex; }
+	}
+	@container z-photos (width >= 1300px) {
+		.z-rooms.is-all .z-photos__grid:has(> :nth-child(7)) { --z-photos-n: 4; }
+		.z-rooms.is-all .z-photos__grid:has(> :nth-child(7)) > :nth-child(4n+1) { grid-column: 1; }
+		.z-rooms.is-all .z-photos__grid:has(> :nth-child(7)) > :nth-child(4n+2) { grid-column: 2; }
+		.z-rooms.is-all .z-photos__grid:has(> :nth-child(7)) > :nth-child(4n+3) { grid-column: 3; }
+		.z-rooms.is-all .z-photos__grid:has(> :nth-child(7)) > :nth-child(4n+4) { grid-column: 4; }
+		.z-rooms.is-all .z-photos__item:nth-child(-n+8) { display: block; }
+		.z-rooms.is-all .z-photos__item:nth-child(6) .z-photos__more { display: none; }
+		.z-rooms.is-all .z-photos__item:nth-child(8) .z-photos__more { display: inline-flex; }
+	}
+}
+/* одно фото у комнаты: вертикальное не выше 1000 px. --z-photos-r — ширина к высоте, ставит скрипт */
+.z-rooms .z-photos__grid:not(:has(> :nth-child(2))) { --z-photos-w: min(100cqi, 1200px, calc(1000px * var(--z-photos-r, 1.2))); }
+@media (max-width: 1023px) {
+	.z-rooms .z-photos__item:only-child { max-width: calc(1000px * var(--z-photos-r, 1.2)); }
+}
+/* смена комнаты: новые фото проявляются; с клавиатуры — сразу */
+@keyframes z-rooms-in { from { opacity: 0; } }
+.z-rooms.is-switched .z-photos__grid { animation: z-rooms-in var(--z-dur-ui) var(--z-ease-out); }
+@media (prefers-reduced-motion: reduce) { .z-rooms.is-switched .z-photos__grid { animation: none; } }
+
 /* просмотр на весь экран (Fancybox, класс ставит z-photos.js): миниатюры столбиком справа, а не слева, как в библиотеке */
 .fancybox__container.z-photos-box.has-vertical-thumbs { flex-direction: row; }
 
@@ -4283,6 +4393,62 @@ a.z-estimate__row::after {
 	letter-spacing: -0.015em;
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
+}
+
+/* ---------- Калькулятор и стоимость z-calc: два белых острова на сером фоне, z-calc--outline — с обводкой на белом ----------
+   Слева z-calc__main — параметры или заголовок, справа z-calc__result — сегмент z-seg, строки расходов и сумма
+   (главная — калькулятор бюджета, квартира — стоимость всей квартиры) */
+.z-calc {
+	grid-column: 1 / -1; /* когда стоит в z-grid */
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 8px;
+}
+.z-calc__main, .z-calc__result {
+	padding: 32px;
+	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	background: var(--z-surface-island);
+}
+/* на белом фоне острова выделяет обводка */
+.z-calc--outline > * { box-shadow: inset 0 0 0 1px var(--z-border-weak); }
+.z-calc__main { grid-column: 1 / span 7; }
+.z-calc__result {
+	grid-column: 8 / span 5;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 32px;
+}
+.z-calc__top {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.z-calc__rows > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--z-border-weak);
+	font-size: 14px;
+	line-height: 20px;
+}
+.z-calc__rows > div:last-child { border-bottom: 0; }
+.z-calc__rows dd { text-align: right; white-space: nowrap; }
+.z-calc__total {
+	font-size: 32px;
+	line-height: 40px;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	text-align: right;
+}
+@media (max-width: 1023px) {
+	.z-calc__main, .z-calc__result { grid-column: 1 / -1; }
+	.z-calc__result { gap: 24px; }
+}
+@media (max-width: 767px) {
+	.z-calc__main, .z-calc__result { padding: 24px 16px; }
+	.z-calc__total { font-size: 28px; line-height: 36px; }
 }
 
 /* ---------- «Сохранить в избранное» кнопкой с текстом (js/z-fav.js) ----------

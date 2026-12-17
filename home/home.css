@@ -224,24 +224,12 @@
    БЮДЖЕТ — калькулятор (без расчёта: суммы в разметке статичные)
    ========================================================================= */
 
-.home-calc {
-	grid-column: 1 / -1;
-	display: grid;
-	grid-template-columns: repeat(12, minmax(0, 1fr));
-	column-gap: var(--z-gap);
-	min-height: 568px;
-	border: 1px solid var(--z-border-weak);
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: var(--z-bg-gray);
-	overflow: hidden;
-}
+/* острова, строки расхода и сумма — z-calc из shared, здесь только параметры и кнопки */
 .home-calc__params {
-	grid-column: 1 / span 7;
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	grid-template-rows: auto auto 1fr;
 	gap: var(--z-gap);
-	padding: 32px;
 }
 .home-calc__note {
 	grid-column: 1 / -1;
@@ -262,38 +250,6 @@
 }
 .home-field .home-options__label { margin-bottom: 8px; }
 
-.home-calc__result {
-	grid-column: 8 / span 5;
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	gap: 32px;
-	padding: 32px;
-	background: var(--z-surface-island);
-}
-.home-calc__top {
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
-}
-.home-calc__rows > div {
-	display: flex;
-	justify-content: space-between;
-	gap: 16px;
-	padding: 10px 0;
-	border-bottom: 1px solid var(--z-border-weak);
-	font-size: 14px;
-	line-height: 20px;
-}
-.home-calc__rows > div:last-child { border-bottom: 0; }
-.home-calc__rows dd { text-align: right; white-space: nowrap; }
-.home-calc__total {
-	font-size: 32px;
-	line-height: 40px;
-	font-weight: 600;
-	letter-spacing: -0.015em;
-	text-align: right;
-}
 .home-calc__bottom {
 	display: flex;
 	flex-direction: column;
@@ -375,7 +331,6 @@
 	.home-how__heading, .home-how__media, .home-how__steps,
 	.home-ideas__intro, .home-ideas__main,
 	.home-picks__scene, .home-picks__product, .home-picks__auto-title, .home-picks__auto-text,
-	.home-calc__params, .home-calc__result,
 	.home .z-faq__intro, .home .z-faq__list,
 	.home .z-split-head > .z-heading, .home .z-split-head__text {
 		grid-column: 1 / -1;
@@ -411,9 +366,6 @@
 
 	.home-center .z-grid { row-gap: 20px; }
 
-	.home-calc { min-height: 0; }
-	.home-calc__result { gap: 24px; }
-
 }
 
 /* ---------- Мобильные ---------- */
@@ -443,15 +395,11 @@
 	.home-furnish .z-grid { row-gap: var(--z-stack); }
 	.home-furnish .z-category__media { height: 260px; }
 
-	.home-calc { display: flex; flex-direction: column; }
 	.home-calc__params {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: none;
 		gap: 24px;
-		padding: 24px 16px;
 	}
-	.home-calc__result { padding: 24px 16px; }
-	.home-calc__total { font-size: 28px; line-height: 36px; }
 
 	.home-repair .z-grid { row-gap: var(--z-stack); }
 
@@ -895,22 +843,6 @@
 /* ---------- Центр: плашка «Почему по записи?» с адресом ---------- */
 .home-visit-plaque__copy { display: flex; flex-direction: column; gap: 8px; }
 .z-chapter--gray .home-repair { background: var(--z-surface-island); }
-/* калькулятор на сером фоне — два белых острова: параметры слева, результат справа */
-.z-chapter--gray .home-calc {
-	min-height: 0;
-	column-gap: 8px;
-	border: 0;
-	background: transparent;
-	overflow: visible;
-}
-.z-chapter--gray .home-calc__params,
-.z-chapter--gray .home-calc__result {
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
-	background: var(--z-surface-island);
-}
-@media (max-width: 1023px) {
-	.z-chapter--gray .home-calc { row-gap: 8px; }
-}
 
 /* ---------- Калькулятор: параметры — чипами, сверху ползунок площади ---------- */
 .home-calc__disclaimer {
