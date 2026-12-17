@@ -3905,6 +3905,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 @media (max-width: 767px) {
 	.z-photos__grid { --z-photos-bleed: 16px; }
+	/* телефон: лента выше, на 390 px — 363. Фото не обрезаем: ширина — по пропорциям, горизонтальное шире экрана и досматривается прокруткой */
+	.z-photos__item:nth-child(n) { height: min(93vw, 440px); }
+	.z-photos__item:only-child { height: auto; }
 }
 /* с мышью пальцем не прокрутить — показываем тонкую полосу прокрутки */
 @media (max-width: 1023px) and (hover: hover) and (pointer: fine) {
