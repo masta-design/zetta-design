@@ -3935,7 +3935,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 		background: linear-gradient(to left, rgba(22, 24, 28, .8) 0%, rgba(22, 24, 28, .77) 12.5%, rgba(22, 24, 28, .68) 25%, rgba(22, 24, 28, .55) 37.5%, rgba(22, 24, 28, .4) 50%, rgba(22, 24, 28, .25) 62.5%, rgba(22, 24, 28, .12) 75%, rgba(22, 24, 28, .034) 87.5%, rgba(22, 24, 28, 0) 100%);
 		opacity: 0;
 		pointer-events: none;
-		transition: opacity var(--z-dur-ui) var(--z-ease-out);
+		transition: opacity 600ms ease-in-out; /* медленнее токенов: с --z-ease-out тень возникала рывком */
 	}
 	.z-photos.has-next:not(.has-prev) .z-photos__item::after { opacity: 1; }
 	.z-photos__item:only-child { display: block; }
