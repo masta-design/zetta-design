@@ -44,73 +44,47 @@
 	.esi-title { font-size: 40px; line-height: 44px; }
 }
 
-/* паспорт помещения: характеристики строками, справа планировка; в узкой колонке планировка — под ними */
+/* характеристики строками, справа кнопка «Планировка»; в узкой колонке кнопка — под ними */
 .esi-passport {
 	display: grid;
 	gap: 20px 24px;
 	align-items: start;
+	justify-items: start;
 }
 .esi-specs {
 	display: grid;
 	gap: 12px;
+	width: 100%;
 }
 .esi-specs > div {
 	display: grid;
-	grid-template-columns: 92px minmax(0, 1fr);
-	gap: 12px;
+	grid-template-columns: 96px minmax(0, 1fr);
+	gap: 16px;
 	align-items: baseline;
 }
-.esi-specs dt {
-	font-size: 14px;
-	line-height: 20px;
-	color: var(--z-text-medium);
-}
+.esi-specs dt { color: var(--z-text-medium); }
 .esi-specs__palette {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 4px 12px;
 }
-/* карточка планировки: при наведении темнее обводка, появляется тень и окрашивается подпись */
-.esi-plan {
-	--z-a: var(--z-text-strong);
-	display: block;
-	padding: 8px 8px 12px;
-	border: 1px solid var(--z-border-weak);
-	border-radius: calc(12px * var(--z-rk, 1));
-	background: var(--z-surface-island);
-	font-size: 14px;
-	line-height: 20px;
-	font-weight: 500;
-	text-align: center;
-	text-decoration: none;
-	cursor: zoom-in;
-	transition: color var(--z-dur-ui) var(--z-ease-out), border-color var(--z-dur-ui) var(--z-ease-out), box-shadow var(--z-dur-ui) var(--z-ease-out), scale var(--z-dur-press) var(--z-ease-out);
+/* иконка — из меню «Квартиры со сметой», цветом текста кнопки */
+.esi-plan::before {
+	content: '';
+	flex: none;
+	width: 20px;
+	height: 20px;
+	background: currentColor;
+	-webkit-mask: url(../shared/icons/badge-plan.svg) center / contain no-repeat;
+	mask: url(../shared/icons/badge-plan.svg) center / contain no-repeat;
 }
-.esi-plan img {
-	width: 100%;
-	height: auto;
-	aspect-ratio: 4 / 3;
-	max-height: 220px;
-	object-fit: contain;
-	margin-bottom: 4px;
-}
-.esi-plan:active { scale: .99; }
-.esi-plan:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
-@media (hover: hover) {
-	.esi-plan:hover {
-		--z-a: var(--z-accent-text);
-		border-color: var(--z-border-default);
-		box-shadow: var(--z-shadow-raise);
-	}
-}
-/* 480 px: рядом с планировкой ещё помещаются пять кругов палитры */
 @container esi-info (width >= 480px) {
-	.esi-passport:has(.esi-plan) { grid-template-columns: minmax(0, 1fr) 200px; }
+	.esi-passport:has(.esi-plan) { grid-template-columns: minmax(0, 1fr) auto; }
 }
-@container esi-info (width >= 600px) {
-	.esi-passport:has(.esi-plan) { grid-template-columns: minmax(0, 1fr) 240px; }
-}
+
+/* смета — отдельная часть колонки: до описания и до кнопок 40 px вместо 24 */
+.esi-hero__info > .z-estimate { margin: 16px 0; }
 
 /* кнопки: рядом по правому краю, под суммой; где не помещаются — друг под другом */
 .esi-actions {
@@ -131,7 +105,7 @@
 
 @media (max-width: 1023px) {
 	.esi-hero__grid { grid-template-columns: minmax(0, 1fr); }
-	.esi-hero__info { max-width: 720px; } /* строки описания не длиннее ~90 знаков */
+	.esi-hero__info { width: 100%; max-width: 720px; margin: 0 auto; } /* строки описания не длиннее ~90 знаков; шире — по центру */
 }
 @media (max-width: 767px) {
 	.esi-hero { padding-top: 24px; }
