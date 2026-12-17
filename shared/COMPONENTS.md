@@ -345,7 +345,7 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 ```
 Единица — любая: м² пола, м² стен, точки, кг, л.
 
-**Товары проекта:** `div.z-products[id]` > `div.z-products__head` (`h3.z-h3` + `p.z-products__sum`) + `div.z-cards` > карточки (ширина и пропорции фото — как у карточек интерьеров).
+**Товары проекта:** `div.z-products[id]` > `div.z-products__head` (`h3.z-h3` + `p.z-products__sum`) + `div.z-cards` > карточки (ширина и пропорции фото — как у карточек интерьеров, до 575 px — по две в ряд).
 ```html
 <article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
   <div class="z-concept__media"><img class="z-concept__img" …><button class="z-fav" aria-pressed="false" data-z-fav …></button></div>   <!-- нет фото: класс z-ph и span.z-ph__label -->

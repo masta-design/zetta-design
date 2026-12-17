@@ -4050,9 +4050,10 @@ a.z-estimate__row::after {
 }
 
 /* ---------- Товары и материалы проекта ----------
-   Карточки — в сетке каталога z-cards: ширина и фото — как у карточек интерьеров.
+   Карточки — в сетке каталога z-cards: ширина и фото — как у карточек интерьеров; на телефоне — по две в ряд: товаров много.
    Карточка z-product — на базе z-concept: фото с «Избранным», название-ссылка, цена за единицу, количество в проекте */
 .z-products { scroll-margin-top: var(--z-sticky-top); }
+@media (max-width: 575px) { .z-products .z-cards { --z-cards-n: 2; gap: 24px 12px; } }
 .z-products + .z-products { margin-top: 56px; }
 .z-products__head {
 	display: flex;
