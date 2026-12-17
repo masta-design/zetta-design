@@ -3911,11 +3911,30 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 /* Подсказка, что лента прокручивается: пока её не тронули, фото, не поместившееся по ширине, у правого края экрана темнеет —
    плавной кривой (smoothstep). Начали листать — тень пропадает, вернулись к началу — появляется снова. Слева тени нет.
+   Поверх тени — белая стрелка вправо (.z-photos::after), появляется и пропадает вместе с ней. Это только знак: нажатие достаётся фото.
    Слева вверху — счётчик z-gallery__counter, как в галерее на главной. Классы has-prev и has-next ставит z-photos.js.
    Тень лежит внутри фото, поэтому зазоры и скругления остаются чистыми: полоска ждёт за правым краем фото (отрицательный отступ)
    и прилипает к краю экрана (sticky). Нужен overflow: clip — с hidden прилипание не работает */
 @media (max-width: 1023px) {
-	.z-photos { position: relative; }
+	.z-photos {
+		--z-photos-hint: opacity 600ms ease-in-out; /* тень и стрелка. Медленнее токенов: с --z-ease-out тень возникала рывком */
+		position: relative;
+	}
+	.z-photos::after {
+		content: '';
+		position: absolute;
+		z-index: 2;
+		top: 0;
+		right: -4px; /* ближе к краю экрана, где тень плотнее */
+		bottom: 0;
+		width: 24px;
+		background: #fff;
+		-webkit-mask: url(icons/arrow-right-16.svg) center / 24px no-repeat;
+		mask: url(icons/arrow-right-16.svg) center / 24px no-repeat;
+		opacity: 0;
+		pointer-events: none;
+		transition: var(--z-photos-hint);
+	}
 	.z-photos__item:nth-child(n) {
 		--z-photos-shade: 60px; /* ширина тени */
 		display: grid;
@@ -3935,8 +3954,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 		background: linear-gradient(to left, rgba(22, 24, 28, .8) 0%, rgba(22, 24, 28, .77) 12.5%, rgba(22, 24, 28, .68) 25%, rgba(22, 24, 28, .55) 37.5%, rgba(22, 24, 28, .4) 50%, rgba(22, 24, 28, .25) 62.5%, rgba(22, 24, 28, .12) 75%, rgba(22, 24, 28, .034) 87.5%, rgba(22, 24, 28, 0) 100%);
 		opacity: 0;
 		pointer-events: none;
-		transition: opacity 600ms ease-in-out; /* медленнее токенов: с --z-ease-out тень возникала рывком */
+		transition: var(--z-photos-hint);
 	}
+	.z-photos.has-next:not(.has-prev)::after,
 	.z-photos.has-next:not(.has-prev) .z-photos__item::after { opacity: 1; }
 	.z-photos__item:only-child { display: block; }
 	.z-photos__item:only-child::after { content: none; }
@@ -3946,6 +3966,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (max-width: 1023px) and (hover: hover) and (pointer: fine) {
 	.z-photos__grid { padding-bottom: 12px; scrollbar-width: thin; }
 	.z-photos__grid::-webkit-scrollbar { display: block; height: 8px; }
+	.z-photos::after { bottom: 20px; } /* стрелка — по середине фото, без полосы прокрутки */
 }
 
 /* просмотр на весь экран (Fancybox, класс ставит z-photos.js): миниатюры столбиком справа, а не слева, как в библиотеке */
