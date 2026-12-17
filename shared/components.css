@@ -3292,6 +3292,28 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-cards-empty[hidden] { display: none; }
 
+/* ---------- Ряд с «Показать ещё» (js/z-row.js): z-row z-row--more и сразу за ним z-cards-more z-row-more ----------
+   От 1024 px виден один полный ряд, остальные карточки открывает кнопка; помещаются все — кнопки нет.
+   До 1023 px — как обычный z-row: лента, с мышью сетка со всеми карточками, кнопка не нужна */
+.z-row-more { display: none; }
+@media (min-width: 1024px) {
+	.z-row--more { row-gap: 40px; }
+	.z-row--more.is-open > :nth-child(n) { display: flex; }
+}
+@media (min-width: 1024px) and (max-width: 1439px) {
+	.z-row--more:has(> :nth-child(4)):not(.is-open) + .z-row-more { display: block; }
+}
+@media (min-width: 1440px) and (max-width: 2199px) {
+	.z-row--more:has(> :nth-child(5)):not(.is-open) + .z-row-more { display: block; }
+}
+@media (min-width: 2200px) {
+	.z-row--more:has(> :nth-child(6)):not(.is-open) + .z-row-more { display: block; }
+}
+/* в ленте карточка не шире исходного фото */
+@media (max-width: 767px) {
+	.z-row--more > .z-concept { flex-basis: min(80%, 550px); }
+}
+
 /* ---------- Шапка раздела: крошки, разделы-кнопки, заголовок с подписью, фильтры ---------- */
 .z-catalog-head { padding-top: 48px; padding-bottom: 32px; }
 .z-catalog-head .z-subnav { margin-top: 24px; }
@@ -3803,9 +3825,151 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 /* =========================================================================
-   СТРАНИЦА ИНТЕРЬЕРА: галерея z-photos, смета z-estimate, товары z-products,
+   СТРАНИЦА ИНТЕРЬЕРА: первый экран z-interior, галерея z-photos, смета z-estimate, товары z-products,
    сворачиваемый текст z-fold, кнопка «Сохранить в избранное» z-fav-btn
    ========================================================================= */
+
+/* ---------- Первый экран страницы интерьера: слева галерея, справа название, характеристики, описание (js/z-interior.js) ----------
+   Смета и планировка — по необходимости: у «Идей» их нет.
+   Ширину окна забирает галерея: правая колонка растёт до 640 px и останавливается, отступ между колонками — от 32 до 80 px */
+.z-interior { padding: 48px 0 var(--z-section); }
+.z-interior__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) clamp(400px, 40%, 640px);
+	gap: var(--z-stack) clamp(32px, 3.3vw, 80px);
+	align-items: start;
+	margin-top: 24px;
+}
+/* одно фото не шире исходника (980 px): описание встаёт рядом с ним, а не у дальнего края широкого экрана */
+@media (min-width: 1024px) {
+	.z-interior__grid:has(.z-photos__item:only-child) { grid-template-columns: minmax(0, 980px) clamp(400px, 40%, 640px); }
+}
+.z-interior__media { min-width: 0; }
+.z-interior__info {
+	container: z-interior / inline-size;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	min-width: 0;
+}
+/* остаётся на экране та колонка, которая короче: длинной двигаться некуда.
+   --z-interior-top считает скрипт: колонка выше окна сначала прокручивается до своего низа, потом залипает */
+@media (min-width: 1024px) {
+	.z-interior__media, .z-interior__info {
+		position: sticky;
+		top: var(--z-interior-top, var(--z-sticky-top));
+	}
+}
+
+/* название: размеры — ступени z-h2 для планшета и телефона, по ширине колонки; рассчитано на 5–8 слов */
+.z-interior__title {
+	font-size: 30px;
+	line-height: 34px;
+	font-weight: 400;
+	letter-spacing: -0.04em;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+@container z-interior (width >= 480px) {
+	.z-interior__title { font-size: 40px; line-height: 44px; }
+}
+
+/* характеристики строками, справа кнопка «Планировка»; в узкой колонке кнопка — под ними */
+.z-interior__passport {
+	display: grid;
+	gap: 20px 24px;
+	align-items: start;
+	margin-bottom: 16px; /* до описания 40: 24 (gap колонки) + 16 */
+}
+.z-specs {
+	display: grid;
+	gap: 12px;
+}
+.z-specs > div {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr);
+	gap: 16px;
+}
+.z-specs dt { color: var(--z-text-medium); }
+.z-specs__palette {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+/* планировка: чертёж целиком и подпись под ним. Чертежи на белом фоне, поэтому поверх — серая вуаль, как у товаров;
+   на весь экран открывается без неё. Справа от характеристик — 112 px, под ними (телефон) — на всю ширину */
+.z-plan {
+	--z-a: var(--z-text-strong);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	border-radius: calc(12px * var(--z-rk, 1));
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+	text-align: center;
+	text-decoration: none;
+	color: var(--z-a);
+	transition: color var(--z-dur-ui) var(--z-ease-out), scale var(--z-dur-press) var(--z-ease-out);
+}
+.z-plan:active { scale: .97; }
+.z-plan:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 4px; }
+.z-plan__media {
+	position: relative;
+	display: grid;
+	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+	place-items: center;
+	height: 180px;
+	padding: 4px;
+	border-radius: calc(12px * var(--z-rk, 1));
+	overflow: hidden;
+	background: var(--z-surface-island);
+}
+.z-plan__media::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: var(--z-media-veil);
+}
+.z-plan img {
+	/* рамка img — по самому чертежу, без пустых полей: из неё он раскрывается на весь экран */
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 100%;
+	transition: transform var(--z-dur-panel) var(--z-ease-out);
+}
+@media (hover: hover) { .z-plan:hover { --z-a: var(--z-accent-text); } }
+@media (hover: hover) and (pointer: fine) { .z-plan:hover img { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .z-plan:hover img { transform: none; } }
+@container z-interior (width >= 400px) {
+	.z-interior__passport:has(.z-plan) { grid-template-columns: minmax(0, 1fr) 112px; }
+	.z-plan__media { height: 84px; }
+}
+
+/* смета — отдельная часть колонки: до описания и до кнопок 40 px вместо 24 */
+.z-interior__info > .z-estimate { margin: 16px 0; }
+
+/* кнопки: рядом по правому краю, под суммой; где не помещаются — друг под другом */
+.z-interior__actions {
+	display: grid;
+	gap: 8px;
+}
+@container z-interior (width >= 500px) {
+	.z-interior__actions { grid-template-columns: repeat(2, auto); justify-content: end; }
+}
+
+/* нет сметы — кнопки под описанием: по левому краю, до них 40 px */
+.z-fold + .z-interior__actions { margin-top: 16px; justify-content: start; }
+
+@media (max-width: 1023px) {
+	.z-interior__grid { grid-template-columns: minmax(0, 1fr); }
+	.z-interior__info { width: 100%; max-width: 720px; margin: 0 auto; } /* строки описания не длиннее ~90 знаков; шире — по центру */
+}
+@media (max-width: 767px) {
+	.z-interior { padding-top: 24px; }
+	.z-interior__grid { margin-top: 16px; row-gap: 24px; }
+}
 
 /* ---------- Галерея интерьера: колонки, до 1023 px — лента (js/z-photos.js) ----------
    Колонки: фото целиком, в своих пропорциях; идут слева направо по колонкам — 1-е, 2-е, 3-е, — порядок на экране

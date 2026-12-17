@@ -10,6 +10,7 @@
 		{ slug: 'repair', title: 'Ремонт' },
 		{ slug: 'design', title: 'Интерьеры' },
 		{ slug: 'ideas', title: 'Идеи интерьеров' },
+		{ slug: 'ideas-item', title: 'Идея интерьера' },
 		{ slug: 'estimates', title: 'Интерьеры со сметой' },
 		{ slug: 'estimates-item', title: 'Интерьер со сметой' },
 		{ slug: 'flats', title: 'Квартиры со сметой' },

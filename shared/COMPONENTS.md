@@ -317,6 +317,22 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
   </div>
 </article>
 ```
+**Первый экран интерьера** `z-interior` (`js/z-interior.js`; примеры — `estimates-item` со сметой и планировкой, `ideas-item` без них):
+```html
+<section class="z-interior"><div class="container z-wide">
+  <nav …><ol class="z-crumbs">…</ol></nav>
+  <div class="z-interior__grid" data-z-interior data-z-fav-card …>
+    <div class="z-interior__media"> z-photos </div>
+    <div class="z-interior__info">
+      <h1 class="z-interior__title">…</h1>
+      <div class="z-interior__passport"><dl class="z-specs"><div><dt>Стиль</dt><dd>…</dd></div></dl><a class="z-plan" …>…</a></div>   <!-- нет планировки — z-plan не выводить -->
+      <div class="z-fold" data-z-fold>…</div>
+      <div class="z-estimate">…</div>   <!-- нет сметы — не выводить -->
+      <div class="z-interior__actions"> две кнопки </div>
+    </div>
+  </div>
+</div></section>
+```
 **Галерея из колонок** `z-photos` (`js/z-photos.js`, до него — Fancybox; пример целиком — страница `estimates-item`):
 ```html
 <div class="z-photos" data-z-photos>
@@ -368,6 +384,9 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
 
 **Ряд-превью:** `div.z-row-head` > `div.z-heading` (h2 + подпись) + `a.z-btn.z-btn--neutral`; ниже `div.z-row` > до 5 `z-concept`.
 5 от 2200 px, 4 до 2199, 3 до 1439; ≤1023 — лента со всеми карточками до краёв экрана.
+
+**Ряд с «Показать ещё»** (`js/z-row.js`): `div.z-row.z-row--more` > все подходящие `z-concept`, сразу за ним `div.z-cards-more.z-row-more` > `button.z-btn.z-btn--neutral.z-btn--lg.z-btn--block` «Показать ещё».
+Один ряд (5 / 4 / 3) виден сразу, кнопка открывает остальные и пропадает; карточек не больше ряда — её нет. ≤1023 — как `z-row`, без кнопки. Пример — `ideas-item`.
 
 **Шапка раздела и сетка** (`js/z-filters.js`):
 ```html
