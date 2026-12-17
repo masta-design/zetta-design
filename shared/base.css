@@ -50,6 +50,11 @@ html { min-height: calc(100vh + 1px); }
 
 .z-section { padding: var(--z-section) 0; }
 .z-section--pt0 { padding-top: 0; }
+/* просторная страница (страницы интерьеров): на больших экранах между секциями 144 px; последняя до подвала — как обычно, 96 */
+@media (min-width: 1440px) {
+	.z-page--spacious { --z-section: 144px; }
+	.z-page--spacious > .z-section:last-child { padding-bottom: 96px; }
+}
 .z-section--pb64 { padding-bottom: 64px; }
 .z-section--gray { background: var(--z-bg-gray); }
 
