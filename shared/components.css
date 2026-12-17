@@ -3909,49 +3909,36 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-photos__item:nth-child(n) { height: min(93vw, 440px); }
 	.z-photos__item:only-child { height: auto; }
 }
-/* Подсказка, что лента прокручивается: фото, уходящее за край экрана, у этого края темнеет — плавной кривой (smoothstep);
-   слева вверху — счётчик z-gallery__counter, как в галерее на главной. Классы has-prev и has-next ставит z-photos.js.
-   Тень лежит внутри каждого фото, поэтому зазоры и скругления остаются чистыми: полоска ждёт за краем фото (отрицательный отступ)
-   и прилипает к краю экрана (sticky), когда фото до него доходит. Нужен overflow: clip — с hidden прилипание не работает */
+/* Подсказка, что лента прокручивается: пока её не тронули, фото, не поместившееся по ширине, у правого края экрана темнеет —
+   плавной кривой (smoothstep). Начали листать — тень пропадает, вернулись к началу — появляется снова. Слева тени нет.
+   Слева вверху — счётчик z-gallery__counter, как в галерее на главной. Классы has-prev и has-next ставит z-photos.js.
+   Тень лежит внутри фото, поэтому зазоры и скругления остаются чистыми: полоска ждёт за правым краем фото (отрицательный отступ)
+   и прилипает к краю экрана (sticky). Нужен overflow: clip — с hidden прилипание не работает */
 @media (max-width: 1023px) {
 	.z-photos { position: relative; }
 	.z-photos__item:nth-child(n) {
-		--z-photos-shade: 24px; /* ширина тени */
+		--z-photos-shade: 60px; /* ширина тени */
 		display: grid;
 		grid-template: 100% / 100%;
 		overflow: clip;
 	}
 	.z-photos__item > *,
-	.z-photos__item::before,
 	.z-photos__item::after { grid-area: 1 / 1; }
-	.z-photos__item::before,
 	.z-photos__item::after {
 		content: '';
 		position: sticky;
 		z-index: 1;
+		right: calc(-1 * var(--z-photos-bleed)); /* отсчёт — от внутреннего края ленты, поэтому минус её боковое поле */
+		justify-self: end;
 		width: var(--z-photos-shade);
-		background: linear-gradient(var(--z-photos-dir), rgba(22, 24, 28, .6) 0%, rgba(22, 24, 28, .574) 12.5%, rgba(22, 24, 28, .506) 25%, rgba(22, 24, 28, .41) 37.5%, rgba(22, 24, 28, .3) 50%, rgba(22, 24, 28, .19) 62.5%, rgba(22, 24, 28, .0936) 75%, rgba(22, 24, 28, .0258) 87.5%, rgba(22, 24, 28, 0) 100%);
+		margin-right: calc(-1 * var(--z-photos-shade));
+		background: linear-gradient(to left, rgba(22, 24, 28, .8) 0%, rgba(22, 24, 28, .77) 12.5%, rgba(22, 24, 28, .68) 25%, rgba(22, 24, 28, .55) 37.5%, rgba(22, 24, 28, .4) 50%, rgba(22, 24, 28, .25) 62.5%, rgba(22, 24, 28, .12) 75%, rgba(22, 24, 28, .034) 87.5%, rgba(22, 24, 28, 0) 100%);
 		opacity: 0;
 		pointer-events: none;
 		transition: opacity var(--z-dur-ui) var(--z-ease-out);
 	}
-	/* отсчёт прилипания — от внутреннего края ленты, поэтому минус её боковое поле */
-	.z-photos__item::before {
-		--z-photos-dir: to right;
-		left: calc(-1 * var(--z-photos-bleed));
-		justify-self: start;
-		margin-left: calc(-1 * var(--z-photos-shade));
-	}
-	.z-photos__item::after {
-		--z-photos-dir: to left;
-		right: calc(-1 * var(--z-photos-bleed));
-		justify-self: end;
-		margin-right: calc(-1 * var(--z-photos-shade));
-	}
-	.z-photos.has-prev .z-photos__item::before,
-	.z-photos.has-next .z-photos__item::after { opacity: 1; }
+	.z-photos.has-next:not(.has-prev) .z-photos__item::after { opacity: 1; }
 	.z-photos__item:only-child { display: block; }
-	.z-photos__item:only-child::before,
 	.z-photos__item:only-child::after { content: none; }
 	.z-photos:is(.has-prev, .has-next) .z-gallery__counter { display: block; }
 }
