@@ -49,38 +49,43 @@
 	display: grid;
 	gap: 20px 24px;
 	align-items: start;
-	justify-items: start;
+	margin-bottom: 16px; /* до описания 40: 24 (gap колонки) + 16 */
 }
 .esi-specs {
 	display: grid;
 	gap: 12px;
-	width: 100%;
 }
 .esi-specs > div {
 	display: grid;
 	grid-template-columns: 96px minmax(0, 1fr);
 	gap: 16px;
-	align-items: baseline;
 }
 .esi-specs dt { color: var(--z-text-medium); }
 .esi-specs__palette {
 	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 4px 12px;
+	flex-direction: column;
+	gap: 4px;
 }
-/* иконка — из меню «Квартиры со сметой», цветом текста кнопки */
+/* кнопка-плитка: иконка из меню «Квартиры со сметой» сверху, подпись снизу; скругление — как у сегментов сметы.
+   Справа от характеристик — квадрат, под ними (телефон) — на всю ширину */
+.esi-plan {
+	flex-direction: column;
+	min-height: 112px;
+	padding: 12px;
+	border-radius: calc(12px * var(--z-rk, 1));
+	font-weight: 500;
+}
 .esi-plan::before {
 	content: '';
 	flex: none;
-	width: 20px;
-	height: 20px;
-	background: currentColor;
+	width: 32px;
+	height: 32px;
+	background: var(--z-text-medium);
 	-webkit-mask: url(../shared/icons/badge-plan.svg) center / contain no-repeat;
 	mask: url(../shared/icons/badge-plan.svg) center / contain no-repeat;
 }
-@container esi-info (width >= 480px) {
-	.esi-passport:has(.esi-plan) { grid-template-columns: minmax(0, 1fr) auto; }
+@container esi-info (width >= 400px) {
+	.esi-passport:has(.esi-plan) { grid-template-columns: minmax(0, 1fr) 112px; }
 }
 
 /* смета — отдельная часть колонки: до описания и до кнопок 40 px вместо 24 */
