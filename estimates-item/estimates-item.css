@@ -66,26 +66,27 @@
 	flex-direction: column;
 	gap: 4px;
 }
-/* кнопка-плитка: иконка из меню «Квартиры со сметой» сверху, подпись снизу; скругление — как у сегментов сметы.
-   Справа от характеристик — квадрат, под ними (телефон) — на всю ширину */
+/* кнопка-плитка: сверху чертёж целиком на белой подложке, снизу подпись; поле и скругления — как у сегментов сметы.
+   Справа от характеристик — квадрат 112 px, под ними (телефон) — на всю ширину */
 .esi-plan {
 	flex-direction: column;
-	min-height: 112px;
-	padding: 12px;
+	gap: 4px;
+	padding: 4px 4px 6px;
 	border-radius: calc(12px * var(--z-rk, 1));
+	line-height: 20px;
 	font-weight: 500;
 }
-.esi-plan::before {
-	content: '';
-	flex: none;
-	width: 32px;
-	height: 32px;
-	background: var(--z-text-medium);
-	-webkit-mask: url(../shared/icons/badge-plan.svg) center / contain no-repeat;
-	mask: url(../shared/icons/badge-plan.svg) center / contain no-repeat;
+.esi-plan img {
+	width: 100%;
+	height: 160px;
+	padding: 4px;
+	border-radius: calc(8px * var(--z-rk, 1));
+	background: var(--z-surface-island);
+	object-fit: contain;
 }
 @container esi-info (width >= 400px) {
 	.esi-passport:has(.esi-plan) { grid-template-columns: minmax(0, 1fr) 112px; }
+	.esi-plan img { height: 78px; }
 }
 
 /* смета — отдельная часть колонки: до описания и до кнопок 40 px вместо 24 */
