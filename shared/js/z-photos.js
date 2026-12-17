@@ -4,7 +4,7 @@
    Открываются все фото, в том числе скрытые на странице; плашка «Ещё N» (.z-photos__more) — с первого скрытого.
    Миниатюры — столбиком справа, на телефоне в вертикальном положении — снизу: сбоку они отняли бы ширину у фото.
    Лента (до 1023 px): классы has-prev и has-next на [data-z-photos] — есть ли фото за краем, по ним CSS растворяет край;
-   кнопка [data-z-photos-next] листает к следующему фото, в [data-z-photos-current] — номер фото на экране, в [data-z-photos-total] — сколько всего.
+   в счётчике [data-z-photos-current] — номер фото на экране, в [data-z-photos-total] — сколько всего.
    Просмотр — Fancybox (подключается до этого файла); без него откроется само фото. */
 (function () {
 	'use strict';
@@ -32,7 +32,6 @@
 
 	document.querySelectorAll('[data-z-photos]').forEach(function (root) {
 		var track = root.querySelector('.z-photos__grid');
-		var next = root.querySelector('[data-z-photos-next]');
 		var current = root.querySelector('[data-z-photos-current]');
 		if (!track) return;
 		var total = root.querySelector('[data-z-photos-total]');
@@ -51,7 +50,6 @@
 			var hasNext = max > 2 && track.scrollLeft < max - 2;
 			root.classList.toggle('has-prev', hasPrev);
 			root.classList.toggle('has-next', hasNext);
-			if (next) next.setAttribute('aria-disabled', String(!hasNext));
 			if (!current) return;
 			var items = photos();
 			var index = 0; // текущее — фото под серединой ленты; у краёв ленты — первое и последнее
@@ -63,14 +61,5 @@
 
 		track.addEventListener('scroll', update, { passive: true });
 		new ResizeObserver(update).observe(track); // первый вызов — сразу после подключения
-
-		if (next) next.addEventListener('click', function () {
-			var target = photos().find(function (item) { return offset(item) > 2; });
-			if (!target) return;
-			track.scrollBy({
-				left: offset(target),
-				behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-			});
-		});
 	});
 })();

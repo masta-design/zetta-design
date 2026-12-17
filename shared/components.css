@@ -3909,47 +3909,28 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-photos__item:nth-child(n) { height: min(93vw, 440px); }
 	.z-photos__item:only-child { height: auto; }
 }
-/* Подсказка, что лента прокручивается: у края, за которым есть ещё фото, картинка растворяется;
-   на фото — кнопка «1 / 7 →», листает к следующему. Классы has-prev и has-next ставит z-photos.js */
+/* Подсказка, что лента прокручивается: у края, за которым есть ещё фото, картинка растворяется — плавной кривой (smoothstep),
+   а не линейно, чтобы не было видно границы; слева вверху — счётчик z-gallery__counter, как в галерее на главной.
+   Классы has-prev и has-next ставит z-photos.js */
 @property --z-photos-fade-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @property --z-photos-fade-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
-.z-photos__next { display: none; }
 @media (max-width: 1023px) {
 	.z-photos { position: relative; }
 	.z-photos__grid {
-		-webkit-mask-image: linear-gradient(to right, transparent, #000 var(--z-photos-fade-l), #000 calc(100% - var(--z-photos-fade-r)), transparent);
-		mask-image: linear-gradient(to right, transparent, #000 var(--z-photos-fade-l), #000 calc(100% - var(--z-photos-fade-r)), transparent);
+		--z-photos-mask: linear-gradient(to right, transparent, rgba(0, 0, 0, .043) calc(var(--z-photos-fade-l) * .125), rgba(0, 0, 0, .156) calc(var(--z-photos-fade-l) * .25), rgba(0, 0, 0, .316) calc(var(--z-photos-fade-l) * .375), rgba(0, 0, 0, .5) calc(var(--z-photos-fade-l) * .5), rgba(0, 0, 0, .684) calc(var(--z-photos-fade-l) * .625), rgba(0, 0, 0, .844) calc(var(--z-photos-fade-l) * .75), rgba(0, 0, 0, .957) calc(var(--z-photos-fade-l) * .875), #000 var(--z-photos-fade-l),
+			#000 calc(100% - var(--z-photos-fade-r)), rgba(0, 0, 0, .957) calc(100% - var(--z-photos-fade-r) * .875), rgba(0, 0, 0, .844) calc(100% - var(--z-photos-fade-r) * .75), rgba(0, 0, 0, .684) calc(100% - var(--z-photos-fade-r) * .625), rgba(0, 0, 0, .5) calc(100% - var(--z-photos-fade-r) * .5), rgba(0, 0, 0, .316) calc(100% - var(--z-photos-fade-r) * .375), rgba(0, 0, 0, .156) calc(100% - var(--z-photos-fade-r) * .25), rgba(0, 0, 0, .043) calc(100% - var(--z-photos-fade-r) * .125), transparent);
+		-webkit-mask-image: var(--z-photos-mask);
+		mask-image: var(--z-photos-mask);
 		transition: --z-photos-fade-l var(--z-dur-ui) var(--z-ease-out), --z-photos-fade-r var(--z-dur-ui) var(--z-ease-out);
 	}
-	.z-photos.has-prev .z-photos__grid { --z-photos-fade-l: 40px; }
-	.z-photos.has-next .z-photos__grid { --z-photos-fade-r: 72px; }
-	.z-photos:is(.has-prev, .has-next) .z-photos__next { display: inline-flex; }
-	.z-photos__next {
-		right: 0;
-		bottom: 12px;
-		white-space: nowrap;
-		font-variant-numeric: tabular-nums;
-		transition: background-color var(--z-dur-ui) var(--z-ease-out), scale var(--z-dur-press) var(--z-ease-out);
-	}
-	.z-photos__next:active { scale: .96; }
-	.z-photos__next::before { /* стрелка; ::after занят зоной нажатия */
-		content: '';
-		order: 1;
-		width: 16px;
-		height: 16px;
-		background: currentColor;
-		-webkit-mask: url(icons/arrow-right-16.svg) center / contain no-repeat;
-		mask: url(icons/arrow-right-16.svg) center / contain no-repeat;
-	}
-	/* последнее фото: листать некуда, остаётся счётчик */
-	.z-photos:not(.has-next) .z-photos__next { pointer-events: none; }
-	.z-photos:not(.has-next) .z-photos__next::before { display: none; }
+	.z-photos.has-prev .z-photos__grid { --z-photos-fade-l: 24px; }
+	.z-photos.has-next .z-photos__grid { --z-photos-fade-r: 24px; }
+	.z-photos:is(.has-prev, .has-next) .z-gallery__counter { display: block; }
 }
 /* с мышью пальцем не прокрутить — показываем тонкую полосу прокрутки */
 @media (max-width: 1023px) and (hover: hover) and (pointer: fine) {
 	.z-photos__grid { padding-bottom: 12px; scrollbar-width: thin; }
 	.z-photos__grid::-webkit-scrollbar { display: block; height: 8px; }
-	.z-photos__next { bottom: 32px; } /* над полосой прокрутки */
 }
 
 /* просмотр на весь экран (Fancybox, класс ставит z-photos.js): миниатюры столбиком справа, а не слева, как в библиотеке */
