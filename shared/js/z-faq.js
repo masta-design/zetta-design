@@ -1,4 +1,5 @@
-/* ZETTA — общий слой: FAQ-аккордеон [data-z-faq]: плавное раскрытие, можно открыть сразу несколько вопросов */
+/* ZETTA — общий слой: FAQ-аккордеон [data-z-faq]: плавное раскрытие, можно открыть сразу несколько вопросов.
+   Подходит любому списку из <details>: раскрываемая часть — .z-faq__answer или [data-z-faq-body] (смета z-estimate) */
 (function () {
 	'use strict';
 	var EASE = 'cubic-bezier(.32, .72, 0, 1)';
@@ -12,7 +13,7 @@
 
 		function run(item, from, to, opening, done) {
 			if (item._faqAnim) item._faqAnim.cancel();
-			var answer = item.querySelector('.z-faq__answer');
+			var answer = item.querySelector('.z-faq__answer, [data-z-faq-body]');
 			// прерванная анимация: прозрачность ответа продолжаем с текущей
 			var running = answer.getAnimations ? answer.getAnimations() : [];
 			var alpha = running.length ? +getComputedStyle(answer).opacity : (opening ? 0 : 1);

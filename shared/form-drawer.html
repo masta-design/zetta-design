@@ -1,6 +1,7 @@
 <!-- ZETTA — боковая форма записи: выезжает справа поверх любой страницы. Одна на страницу, прямой потомок body.
      Стили — components.css (z-drawer), поведение — js/z-form.js; перед ним нужен js/z-fav.js.
-     Открывают ссылки и кнопки с data-z-form-open: без значения — обычная запись, "project" — сразу выбран «Дизайн-проект».
+     Открывают ссылки и кнопки с data-z-form-open: без значения — обычная запись, "project" — сразу выбран «Дизайн-проект»,
+     вместе с data-z-form-interior — заявка на интерьер этой страницы.
      Демо: отправку на сервер нужно подключить на сайте. -->
 <dialog class="z-page z-drawer" aria-labelledby="z-form-drawer-title" data-z-form-drawer>
 	<div class="z-drawer__head">
@@ -28,6 +29,26 @@
 				<textarea class="z-input z-input--area" name="comment" rows="3" placeholder="Помещения, пожелания, ориентир по бюджету — если уже определились"></textarea>
 			</label>
 
+			<!-- заявка на конкретный интерьер: карточка вместо блока выбора ниже, заполняет js/z-form.js -->
+			<div class="z-form-interior z-field--wide" data-z-form-interior-card hidden>
+				<div class="z-form__head">
+					<h3 class="z-h3">Обсудим этот интерьер</h3>
+					<p class="z-text-sm z-muted">Состав и&nbsp;стоимость уточним под&nbsp;вашу квартиру.</p>
+				</div>
+				<div class="z-form-interior__card">
+					<img class="z-form-interior__img" alt="" width="120" height="90" data-z-form-interior-img>
+					<div class="z-form-interior__text">
+						<p class="z-form-interior__title" data-z-form-interior-title></p>
+						<p data-z-form-interior-price></p>
+						<p data-z-form-interior-segment></p>
+					</div>
+					<button type="button" class="z-form-fav__remove" aria-label="Убрать интерьер из&nbsp;заявки" data-z-form-interior-remove></button>
+				</div>
+				<input type="hidden" name="interior" data-z-form-interior-id>
+				<input type="hidden" name="segment" data-z-form-interior-segment-id>
+			</div>
+
+			<div class="z-form__attach" data-z-form-attach>
 			<div class="z-form__head z-form__head--gap z-field--wide">
 				<h3 class="z-h3">Подготовимся к&nbsp;вашей встрече</h3>
 				<p class="z-text-sm z-muted">Выберите до&nbsp;пяти интерьеров из&nbsp;избранного или&nbsp;приложите свой проект. Готовые сметы и&nbsp;ваши изменения обсудим на&nbsp;встрече.</p>
@@ -64,6 +85,7 @@
 				</label>
 				<ul class="z-files" data-z-form-files hidden></ul>
 				<p class="z-upload__hint">PDF, JPG, PNG или&nbsp;архив ZIP, RAR, 7z до&nbsp;50&nbsp;МБ&nbsp;— если&nbsp;файлов много, соберите их&nbsp;в&nbsp;один архив.</p>
+			</div>
 			</div>
 
 			<label class="z-check z-field--wide">

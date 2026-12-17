@@ -4,50 +4,70 @@
 (function () {
 	'use strict';
 
-	var KEY = 'zetta-fav-demo';
+	/* интерьеры и товары лежат отдельно: форма записи предлагает только интерьеры, счётчик в шапке — общий */
+	var KEYS = { interior: 'zetta-fav-demo', product: 'zetta-fav-goods-demo' };
 
 	var flights = [];
 
-	function read() {
-		try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
+	function read(kind) {
+		if (!kind) return read('interior').concat(read('product'));
+		try { return JSON.parse(localStorage.getItem(KEYS[kind])) || []; } catch (e) { return []; }
 	}
-	function write(list) {
-		try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* приватный режим: избранное живёт до перезагрузки */ }
+	function write(kind, list) {
+		try { localStorage.setItem(KEYS[kind], JSON.stringify(list)); } catch (e) { /* приватный режим: избранное живёт до перезагрузки */ }
 		document.dispatchEvent(new CustomEvent('z-fav-change'));
 	}
-	/* запись: { id, title, sub, img } — название, подпись «Комната, Стиль», адрес фото (полный: страницы в разных папках) */
+	/* один интерьер на разных страницах узнаём по id; неразрывные и обычные пробелы в названии не различаем */
+	function same(a, b) { return a.replace(/\s+/g, ' ') === b.replace(/\s+/g, ' '); }
+	/* запись: { id, title, sub, img, kind } — название, подпись «Комната, Стиль», адрес фото (полный: страницы в разных папках),
+	   вид: interior или product. list('interior') — только интерьеры, list() — всё избранное */
 	window.zFav = {
 		list: read,
 		/* сколько миниатюр ещё летит в шапку: счётчик их пока не считает */
 		pending: function () { return flights.filter(function (f) { return f.counts; }).length; },
-		has: function (id) { return read().some(function (x) { return x.id === id; }); },
+		has: function (id) { return read().some(function (x) { return same(x.id, id); }); },
 		set: function (item, on) {
-			var list = read().filter(function (x) { return x.id !== item.id; });
+			var kind = item.kind || 'interior';
+			var list = read(kind).filter(function (x) { return !same(x.id, item.id); });
 			if (on) list.push(item);
-			write(list);
+			write(kind, list);
 		}
 	};
+	function isKey(key) { return key === KEYS.interior || key === KEYS.product; }
 	/* избранное поменяли в другой вкладке */
 	window.addEventListener('storage', function (e) {
-		if (e.key === KEY) document.dispatchEvent(new CustomEvent('z-fav-change'));
+		if (isKey(e.key)) document.dispatchEvent(new CustomEvent('z-fav-change'));
 	});
 
-	/* данные карточки z-concept для хранилища; id — название и подпись (одна идея на разных страницах — одна запись) */
+	/* Данные для хранилища — из карточки z-concept; id — название и подпись (одна идея на разных страницах — одна запись).
+	   Карточка товара — data-z-fav-kind="product" на [data-z-fav-card]. На странице интерьера карточки нет: название, подпись
+	   и адрес фото — в data-z-fav-title, -sub, -img того же элемента */
 	function itemOf(card) {
 		if (!card) return null;
+		var kind = card.getAttribute('data-z-fav-kind') || 'interior';
 		var title = card.querySelector('.z-concept__title');
 		var sub = card.querySelector('.z-concept__text > p');
 		var img = card.querySelector('.z-concept__img');
-		if (!title || !img) return null;
-		var t = title.textContent.trim();
-		var s = sub ? sub.textContent.trim() : '';
-		return { id: t + '|' + s, title: t, sub: s, img: img.currentSrc || img.src };
+		var t = card.getAttribute('data-z-fav-title') || (title ? title.textContent.trim() : '');
+		var s = card.getAttribute('data-z-fav-sub') || (sub ? sub.textContent.trim() : '');
+		var src = card.getAttribute('data-z-fav-img');
+		src = src ? new URL(src, document.baseURI).href : img ? img.currentSrc || img.src : '';
+		if (!t || (!src && kind === 'interior')) return null; // у товара фото может ещё не быть
+		return { id: (kind === 'product' ? 'product|' : '') + t + '|' + s, title: t, sub: s, img: src, kind: kind };
+	}
+
+	/* фото, которое летит в шапку: у карточки — её фото, на странице интерьера — открытый кадр галереи */
+	function photoOf(card) {
+		return card && (card.querySelector('.z-concept__img') || card.querySelector('.z-photos__item.is-current img'));
 	}
 
 	/* состояние и подпись сердца: с названием карточки — иначе у всех сердец страницы одна подпись */
 	function label(btn, item, on) {
-		var t = item ? ' «' + item.title + '»' : '';
 		btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+		/* кнопка с текстом (data-z-fav-text="Сохранить в избранное|В избранном") — меняется сам текст */
+		var texts = btn.getAttribute('data-z-fav-text');
+		if (texts) { btn.textContent = texts.split('|')[on ? 1 : 0]; return; }
+		var t = item ? ' «' + item.title + '»' : '';
 		btn.setAttribute('aria-label', on ? 'Убрать' + t + ' из избранного' : 'Добавить' + t + ' в избранное');
 	}
 
@@ -56,7 +76,7 @@
 	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 	var STEPS = 16;   /* точек на дуге */
 	function fly(card, counts) {
-		var img = card && card.querySelector('.z-concept__img');
+		var img = photoOf(card);
 		var link = Array.prototype.filter.call(document.querySelectorAll('[data-z-header-counter="favorite"]'), function (el) {
 			return el.getClientRects().length;
 		})[0];
@@ -121,9 +141,11 @@
 
 	/* Избранное: переключение и отклик карточки (добавление — «вздох» фото и волна, снятие — только «вздох»); сердце размер не меняет */
 	document.querySelectorAll('[data-z-fav]').forEach(function (btn) {
-		var fill = document.createElement('span');
-		fill.className = 'z-fav__fill';
-		btn.appendChild(fill);
+		if (btn.classList.contains('z-fav')) {
+			var fill = document.createElement('span');
+			fill.className = 'z-fav__fill';
+			btn.appendChild(fill);
+		}
 		var card = btn.closest('[data-z-fav-card]');
 		var item = itemOf(card);
 
@@ -157,7 +179,7 @@
 	});
 	/* то же избранное в другой вкладке: сердца без анимации приводим к хранилищу */
 	window.addEventListener('storage', function (e) {
-		if (e.key !== KEY) return;
+		if (!isKey(e.key)) return;
 		document.querySelectorAll('[data-z-fav]').forEach(function (btn) {
 			var item = itemOf(btn.closest('[data-z-fav-card]'));
 			if (!item) return;

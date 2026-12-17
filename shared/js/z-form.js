@@ -360,7 +360,7 @@
 		}
 		function favs() {
 			var map = {};
-			zFav.list().forEach(function (x) { map[x.id] = x; });
+			zFav.list('interior').forEach(function (x) { map[x.id] = x; });
 			return map;
 		}
 		function el(tag, cls, text) {
@@ -417,7 +417,7 @@
 
 		/* ---------- панель ---------- */
 		function renderCards() {
-			var list = zFav.list();
+			var list = zFav.list('interior');
 			total.textContent = 'В избранном ' + list.length + '\u00a0' + plural(list.length, 'идея', 'идеи', 'идей');
 			cards.innerHTML = '';
 			/* избранное опустело (удалили на другой вкладке) — подсказка и ссылка в каталог */
@@ -568,6 +568,44 @@
 		renderField(false);
 	}
 
+	/* Заявка на конкретный интерьер: карточка [data-z-form-interior-card] встаёт вместо блока выбора [data-z-form-attach].
+	   Открывает ссылка с data-z-form-open и data-z-form-interior внутри [data-z-interior]; данные — в атрибутах этого элемента:
+	   data-z-fav-title, -sub, -img (те же, что у избранного), data-area, data-price. Сегмент — выбранный пункт [data-z-segment].
+	   Крестик убирает интерьер и возвращает блок выбора. С формой уходят поля interior и segment. */
+	function initInterior(root) {
+		var box = root.querySelector('[data-z-form-interior-card]');
+		var attach = root.querySelector('[data-z-form-attach]');
+		if (!box || !attach) return { set: function () {} };
+		function part(name) { return box.querySelector('[data-z-form-interior-' + name + ']'); }
+
+		function set(src) {
+			box.hidden = !src;
+			attach.hidden = !!src;
+			/* скрытый блок в заявку не уходит */
+			Array.prototype.forEach.call(attach.querySelectorAll('input'), function (i) { i.disabled = !!src; });
+			Array.prototype.forEach.call(box.querySelectorAll('input'), function (i) { i.disabled = !src; });
+			if (!src) return;
+			var title = src.getAttribute('data-z-fav-title');
+			var seg = src.querySelector('[data-z-segment] input:checked');
+			var segName = seg ? seg.parentNode.textContent.trim() : '';
+			part('img').src = src.getAttribute('data-z-fav-img');
+			part('title').textContent = title;
+			part('price').textContent = src.getAttribute('data-area') + '\u00a0м², ' + src.getAttribute('data-price') + '\u00a0₽';
+			part('segment').textContent = segName ? 'Сегмент «' + segName + '»' : '';
+			part('id').value = title + '|' + src.getAttribute('data-z-fav-sub');
+			part('segment-id').value = seg ? seg.value : '';
+		}
+		box.addEventListener('click', function (e) {
+			if (!e.target.closest('[data-z-form-interior-remove]')) return;
+			set(null);
+			/* фокус — на вернувшийся переключатель: крестика больше нет */
+			var radio = attach.querySelector('[data-z-form-seg] input:checked');
+			if (radio) radio.focus();
+		});
+		set(null);
+		return { set: set };
+	}
+
 	/* Форма в секции страницы */
 	Array.prototype.forEach.call(document.querySelectorAll('[data-z-form-card]'), function (root) {
 		if (!root.querySelector('[data-z-form]')) return;
@@ -599,6 +637,7 @@
 		var fields = initFields(dlg);
 		var choice = initSwitch(dlg);
 		initPick(dlg);
+		var interior = initInterior(dlg);
 
 		/* посетитель уже что-то заполнил или выбрал — открытие без указания пункта его выбор не меняет */
 		var touched = false;
@@ -619,7 +658,9 @@
 			sent(false);
 			touched = false;
 		});
-		function open(attach) {
+		/* about — элемент [data-z-interior]: заявка на этот интерьер; из шапки и других мест — обычная запись */
+		function open(attach, about) {
+			interior.set(about || null);
 			if (attach || !touched) choice.set(attach || 'fav');
 			panel.open();
 		}
@@ -631,7 +672,8 @@
 			/* Ctrl, Shift, Cmd + щелчок — обычный переход по ссылке в новой вкладке */
 			if (!opener || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
 			e.preventDefault();
-			open(opener.getAttribute('data-z-form-open'));
+			open(opener.getAttribute('data-z-form-open'),
+				opener.hasAttribute('data-z-form-interior') ? opener.closest('[data-z-interior]') : null);
 		});
 		window.zForm = { open: open };
 	})();

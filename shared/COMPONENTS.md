@@ -317,6 +317,61 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
   </div>
 </article>
 ```
+**Галерея с миниатюрами** `z-photos` (`js/z-photos.js`, до него — Fancybox; пример целиком — страница `estimates-item`):
+```html
+<div class="z-photos" data-z-photos>
+  <div class="z-photos__stage">
+    <div class="z-photos__track" data-z-photos-track role="group" aria-label="Фото интерьера">
+      <a class="z-photos__item" href="полное.webp"><img src="…" alt="…" width="…" height="…"></a> …      <!-- z-photos__item--tall — фото выше, чем шире -->
+      <a class="z-photos__item z-photos__item--plan" href="plan.webp" data-z-photos-plan><img …></a>      <!-- планировка — последней -->
+    </div>
+    <div class="z-seg z-photos__switch" role="radiogroup" aria-label="Что показать" data-z-photos-switch> … value="photo" checked / value="plan" … </div>
+    <div class="z-photos__nav"><span class="z-photos__counter" data-z-photos-counter>1 из 7</span><button class="z-photos__arrow z-photos__arrow--prev" data-z-photos-go="-1">…<button class="z-photos__arrow" data-z-photos-go="1"></div>
+  </div>
+  <div class="z-photos__thumbs">
+    <ul class="z-photos__list" data-z-photos-list><li><button class="z-photos__thumb" aria-label="Фото 1" data-z-photos-thumb><img …></button></li> …</ul>
+    <button class="z-photos__thumb z-photos__thumb--plan" data-z-photos-thumb><img …>Планировка</button>
+  </div>
+</div>
+```
+Одно фото — стрелки, счётчик и миниатюры скрипт прячет. Нет планировки — сервер не выводит её кадр и миниатюру, переключатель скрипт прячет.
+Высоту кадра на невысоком экране ограничивает страница (`max-height` у `z-photos__stage`).
+
+**Смета** `z-estimate` (раскрытие — `js/z-faq.js`): `fieldset.z-seg[data-z-segment]` + `div.z-estimate__rows[data-z-faq]` + `p.z-estimate__total > span + b`.
+```html
+<a class="z-estimate__row" href="#товары"><span class="z-estimate__name">Мебель и оснащение</span><span class="z-estimate__sum">371 390 ₽</span></a>   <!-- не раскрывается -->
+<details class="z-estimate__group">
+  <summary class="z-estimate__row"> …name… …sum… </summary>
+  <ul class="z-estimate__list" data-z-faq-body>
+    <li><span class="z-estimate__name">Укладка напольного покрытия<span class="z-estimate__calc">13,26 м² × 650 ₽</span></span><span class="z-estimate__sum">8 619 ₽</span></li>
+  </ul>
+</details>
+```
+Единица — любая: м² пола, м² стен, точки, кг, л.
+
+**Товары проекта:** `div.z-products[id]` > `div.z-products__head` (`h3.z-h3` + `p.z-products__sum`) + `div.z-products__grid` > карточки.
+```html
+<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
+  <div class="z-concept__media"><img class="z-concept__img" …><button class="z-fav" aria-pressed="false" data-z-fav …></button></div>   <!-- нет фото: класс z-ph и span.z-ph__label -->
+  <div class="z-product__text">
+    <h4 class="z-concept__title z-product__title"><a href="…">Название</a></h4>
+    <p class="z-product__price"><b>14 500 ₽</b> <span>за шт.</span></p>
+    <p class="z-product__qty">В проекте 2 шт., 29 000 ₽</p>
+  </div>
+</article>
+```
+
+**Сворачиваемый текст:** `div.z-fold[data-z-fold]` > `div.z-fold__body[id]` (абзацы) + `button.z-fold__btn[aria-expanded][aria-controls][data-z-fold-btn="Свернуть"]` «Развернуть». Короткий текст — кнопки нет.
+
+**Страница интерьера: избранное и заявка.** Общий корень `[data-z-interior][data-z-fav-card]` с `data-z-fav-title`, `data-z-fav-sub`, `data-z-fav-img` (как в карточке каталога), `data-area`, `data-price`. Внутри:
+```html
+<a href="../center/#ctr-form" class="z-btn z-btn--accent z-btn--lg" aria-haspopup="dialog" data-z-form-open data-z-form-interior>Обсудить этот интерьер</a>
+<button type="button" class="z-btn z-btn--neutral z-btn--lg z-fav-btn" aria-pressed="false" data-z-fav data-z-fav-text="Сохранить в избранное|В избранном">Сохранить в избранное</button>
+```
+В боковой форме вместо выбора «Избранное / Дизайн-проект» встаёт карточка интерьера; с формой уходят `interior` и `segment`. Крестик возвращает выбор.
+
+**Ещё карточки без фильтров:** `div.z-cards.z-cards--3#id` (лишние — `hidden`) + `div.z-cards-more[data-z-more="#id"][data-z-more-step="6"]` > `button` «Показать ещё» + `a[hidden]` на раздел.
+
 **Широкий контейнер:** `<div class="container z-wide">` — на всю ширину экрана, не шире 2560.
 
 **Ряд-превью:** `div.z-row-head` > `div.z-heading` (h2 + подпись) + `a.z-btn.z-btn--neutral`; ниже `div.z-row` > до 5 `z-concept`.

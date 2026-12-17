@@ -26,7 +26,7 @@
 	all('a[href="../' + slug + '/"]').forEach(function (a) {
 		if (!a.matches('.z-header__logo, .z-header__call')) a.setAttribute('aria-current', 'page');
 	});
-	if (['ideas', 'estimates', 'flats'].indexOf(slug) !== -1) {
+	if (['ideas', 'estimates', 'estimates-item', 'flats'].indexOf(slug) !== -1) {
 		header.querySelector('.z-header__link[href="../design/"]').setAttribute('aria-current', 'true');
 	}
 

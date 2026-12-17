@@ -1,0 +1,90 @@
+/* ZETTA — Интерьер со сметой: стили страницы.
+   Подключать после shared/tokens.css, base.css, components.css.
+   Классы страницы — с префиксом esi-, общие — z- (папка shared). Токены — только var(--z-*).
+   Галерея, смета, товары, сворачиваемый текст — общий слой (z-photos, z-estimate, z-products, z-fold).
+   Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
+
+/* ---------- Первый экран: слева галерея, справа описание и смета ---------- */
+.esi-hero { padding: 48px 0 var(--z-section); }
+.esi-hero__grid {
+	margin-top: 24px;
+	row-gap: var(--z-stack);
+}
+.esi-hero__media { grid-column: 1 / span 7; }
+.esi-hero__info {
+	container: esi-info / inline-size;
+	grid-column: 8 / span 5;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	min-width: 0;
+}
+/* галерея остаётся на экране, пока справа читают описание и раскрывают смету */
+@media (min-width: 1024px) {
+	.esi-hero__media {
+		position: sticky;
+		top: var(--z-sticky-top);
+		align-self: start;
+	}
+}
+/* на невысоком экране кадр ниже, чтобы миниатюры (60 + 8 px) не уходили за нижний край */
+@media (min-width: 768px) {
+	.esi-hero .z-photos__stage { max-height: max(360px, calc(100vh - var(--z-sticky-top) - 68px - 16px)); }
+}
+
+/* название: размеры — ступени z-h2 для планшета и телефона, по ширине колонки; рассчитано на 5–8 слов */
+.esi-title {
+	font-size: 30px;
+	line-height: 34px;
+	font-weight: 400;
+	letter-spacing: -0.04em;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+@container esi-info (width >= 480px) {
+	.esi-title { font-size: 40px; line-height: 44px; }
+}
+
+/* характеристики: три в ряд и палитра строкой ниже, в узкой колонке — по две */
+.esi-specs {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+.esi-specs dt {
+	font-size: 14px;
+	line-height: 20px;
+	color: var(--z-text-medium);
+}
+.esi-specs__palette {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 12px;
+}
+@container esi-info (width >= 480px) {
+	.esi-specs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.esi-specs > :last-child { grid-column: 1 / -1; }
+}
+
+/* кнопки: рядом, а где не помещаются — друг под другом */
+.esi-actions {
+	display: grid;
+	gap: 8px;
+}
+@container esi-info (width >= 540px) {
+	.esi-actions { grid-template-columns: repeat(2, auto); }
+}
+
+/* ---------- Заголовки секций ---------- */
+.esi .esi-head { margin-bottom: 40px; } /* .esi — иначе отступ снимет сброс .z-page h2 */
+
+@media (max-width: 1023px) {
+	.esi-hero__media, .esi-hero__info { grid-column: 1 / -1; }
+	.esi-hero__info { max-width: 720px; } /* строки описания не длиннее ~90 знаков */
+}
+@media (max-width: 767px) {
+	.esi-hero { padding-top: 24px; }
+	.esi-hero__grid { margin-top: 16px; row-gap: 24px; }
+	.esi .esi-head { margin-bottom: 24px; }
+}
