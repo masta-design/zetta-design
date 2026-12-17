@@ -4169,6 +4169,18 @@ a.z-estimate__row::after {
 	background: var(--z-media-veil);
 	pointer-events: none;
 }
+/* узкая карточка (телефон, две в ряд): сердце на четверть меньше и ближе к углу. Зона нажатия — 48×48, сердце точно по её центру */
+.z-product { container: z-product / inline-size; }
+@container z-product (width < 240px) {
+	.z-product .z-fav {
+		--z-fav-h: 26px;
+		--z-fav-o: 11px;
+		width: 48px;
+		height: 48px;
+	}
+	.z-product .z-fav:focus-visible { outline-offset: -4px; }
+	.z-product .z-concept__media::after { top: 24px; left: calc(100% - 24px); } /* центр волны — центр сердца */
+}
 .z-product .z-concept__media.z-ph .z-ph__label { font-size: 12px; line-height: 16px; padding: 4px 10px; }
 .z-product__text {
 	display: flex;
