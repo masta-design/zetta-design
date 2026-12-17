@@ -4041,7 +4041,7 @@ a.z-estimate__row::after {
 }
 /* сумма и пояснение — по правому краю, под суммами строк */
 .z-estimate__total { text-align: right; }
-.z-estimate__note { text-align: right; text-wrap: balance; }
+.z-page .z-estimate__note { margin-top: -12px; text-align: right; text-wrap: balance; } /* 4 px до суммы: 16 (gap) − 12; .z-page — иначе отступ снимет сброс p */
 .z-estimate__total b {
 	font-size: 32px;
 	line-height: 40px;
