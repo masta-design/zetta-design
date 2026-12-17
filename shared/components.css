@@ -3816,22 +3816,23 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-photos__grid {
 	--z-photos-n: 2;        /* колонок */
-	--z-photos-gap: 3;      /* зазор в единицах u: 11 px при колонке 380 px, 17 px при 570 px */
+	--z-photos-gap: 8px;    /* между фото по обеим осям */
+	--z-photos-rows: 2;     /* строк u под зазор: разницу с 8 px (до 4 px) забирает высота кадра, обрезка меньше 1,5% */
 	--z-photos-w: 100cqi;   /* ширина всей раскладки */
-	--z-photos-u: calc(var(--z-photos-w) / (100 * var(--z-photos-n) + var(--z-photos-gap) * (var(--z-photos-n) - 1)));
+	--z-photos-u: calc((var(--z-photos-w) - var(--z-photos-gap) * (var(--z-photos-n) - 1)) / (100 * var(--z-photos-n)));
 	display: grid;
 	grid-template-columns: repeat(var(--z-photos-n), minmax(0, 1fr));
 	grid-auto-rows: var(--z-photos-u);
 	grid-auto-flow: dense; /* кадр встаёт сразу под предыдущим в своей колонке */
-	column-gap: calc(var(--z-photos-gap) * var(--z-photos-u));
+	column-gap: var(--z-photos-gap);
 	max-width: var(--z-photos-w);
-	margin-bottom: calc(-1 * var(--z-photos-gap) * var(--z-photos-u)); /* зазор под последним рядом не нужен */
+	margin-bottom: calc(-1 * var(--z-photos-gap)); /* зазор под последним рядом не нужен */
 }
 .z-photos__item {
-	grid-row: span calc(100 * var(--h, 3) / var(--w, 4) + var(--z-photos-gap));
+	grid-row: span calc(100 * var(--h, 3) / var(--w, 4) + var(--z-photos-rows));
 	position: relative;
 	display: block;
-	margin-bottom: calc(var(--z-photos-gap) * var(--z-photos-u));
+	margin-bottom: var(--z-photos-gap);
 	border-radius: calc(12px * var(--z-rk, 1));
 	overflow: hidden;
 	background: var(--z-bg-gray);
@@ -3856,7 +3857,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-photos__more { display: none; }
 
 /* одно фото — на всю ширину места, но не шире исходника */
-.z-photos__grid:not(:has(> :nth-child(2))) { --z-photos-n: 1; --z-photos-w: min(100cqi, 980px); }
+.z-photos__grid:not(:has(> :nth-child(2))) { --z-photos-n: 1; --z-photos-rows: 1; --z-photos-w: min(100cqi, 980px); }
 
 @container z-photos (width < 1300px) {
 	.z-photos__item:nth-child(2n+1) { grid-column: 1; }
