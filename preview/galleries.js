@@ -65,6 +65,7 @@
 		var set = SETS.filter(function (s) { return s.slug === slug; })[0];
 		grid.innerHTML = set ? markup(set) : own;
 		grid.scrollLeft = 0;
+		grid.dispatchEvent(new Event('scroll')); // счётчик ленты (z-photos.js) пересчитает фото
 		select.value = set ? slug : '';
 		var url = new URL(location.href);
 		if (set) url.searchParams.set('gallery', slug); else url.searchParams.delete('gallery');
