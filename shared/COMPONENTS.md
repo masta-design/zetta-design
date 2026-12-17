@@ -344,7 +344,7 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
 ```
 Единица — любая: м² пола, м² стен, точки, кг, л.
 
-**Товары проекта:** `div.z-products[id]` > `h3.z-h3.z-products__head` («Мебель и оснащение, » + `span.z-products__sum`) + `div.z-cards` > карточки (ширина и пропорции фото — как у карточек интерьеров, до 575 px — по две в ряд).
+**Товары проекта:** `div.z-products[id]` > `h3.z-h3.z-products__head` («Мебель и оснащение, » + `span.z-products__sum`) + `div.z-cards` > карточки (пропорции фото — как у карточек интерьеров, в ряд на одну больше: 6 / 5 / 4 / 3 / 2).
 ```html
 <article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
   <div class="z-concept__media"><img class="z-concept__img" …><button class="z-fav" aria-pressed="false" data-z-fav …></button></div>   <!-- нет фото: класс z-ph и span.z-ph__label -->
@@ -396,7 +396,7 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
 («от/до» + `input[type=number]` + единица) + `div.z-range__track` > `span.z-range__fill` + 2 × `input[type=range]`.
 Несколько значений у карточки — через «|» (`data-style="Минимализм|Джапанди"`), для range — число (`data-area="49.29"`).
 
-**Две плашки:** `div.z-grid.z-duo` > 2 × `div.z-duo__item` > `h2|h3.z-h3` + `p.z-text-md.z-muted` + `a.z-btn`; ≤1023 — друг под другом.
+**Две плашки:** `div.z-grid.z-duo` > 2 × `div.z-duo__item` > `h2|h3.z-h3` + `p.z-text-md.z-muted` + `a.z-btn`; ≤1023 — друг под другом. «Есть свой дизайн-проект?» — кнопка с `data-z-form-open="project"`, открывает боковую форму.
 
 
 ## Иллюстрации проекта — z-project-art

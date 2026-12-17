@@ -3090,6 +3090,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	padding-top: 8px;
 }
 .z-concept__palette-row {
+	container-type: inline-size;
 	display: flex;
 	align-items: center;
 	gap: 12px;
@@ -3109,6 +3110,11 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	border-radius: 50%; corner-shape: round;
 	background: var(--c);
 	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05);
+}
+/* узкая карточка (лента на телефоне): кружки меньше, чтобы название палитры вошло в строку */
+@container (width < 300px) {
+	.z-concept__palette-row .z-palette { gap: 2px; }
+	.z-concept__palette-row .z-palette > * { width: 14px; height: 14px; } /* как в z-tag */
 }
 .z-concept__text {
 	display: flex;
@@ -4148,10 +4154,15 @@ a.z-estimate__row::after {
 @media (prefers-reduced-motion: reduce) { .z-fav-btn__on::before { transition: none; } }
 
 /* ---------- Товары и материалы проекта ----------
-   Карточки — в сетке каталога z-cards: ширина и фото — как у карточек интерьеров; на телефоне — по две в ряд: товаров много.
+   Карточки — в сетке каталога z-cards, но на одну в ряд больше, чем интерьеров: 6 / 5 / 4 / 3 / 2 против 5 / 4 / 3 / 2 / 1.
+   Ширины экрана — те же, что у z-cards: меняются там — менять и здесь.
    Карточка z-product — на базе z-concept: фото с «Избранным», название-ссылка,
-   в строку — сумма и расчёт «2 шт. × 14 500 ₽», в узкой карточке расчёт переходит под сумму */
+   в строку — сумма и расчёт «2 шт. × 14 500 ₽»; не помещается — расчёт целиком переходит под сумму */
 .z-products { scroll-margin-top: var(--z-sticky-top); }
+.z-products .z-cards { --z-cards-n: 5; }
+@media (min-width: 2200px) { .z-products .z-cards { --z-cards-n: 6; } }
+@media (max-width: 1439px) { .z-products .z-cards { --z-cards-n: 4; } }
+@media (max-width: 1023px) { .z-products .z-cards { --z-cards-n: 3; } }
 @media (max-width: 575px) { .z-products .z-cards { --z-cards-n: 2; gap: 24px 12px; } }
 .z-products + .z-products { margin-top: 56px; }
 .z-page .z-products__head { margin-bottom: 24px; } /* .z-page — иначе отступ снимет сброс h3 */
@@ -4169,7 +4180,7 @@ a.z-estimate__row::after {
 	background: var(--z-media-veil);
 	pointer-events: none;
 }
-/* узкая карточка (телефон, две в ряд): сердце на четверть меньше и ближе к углу. Зона нажатия — 48×48, сердце точно по её центру */
+/* узкая карточка (телефон, планшет): сердце на четверть меньше и ближе к углу. Зона нажатия — 48×48, сердце точно по её центру */
 .z-product { container: z-product / inline-size; }
 @container z-product (width < 240px) {
 	.z-product .z-fav {
@@ -4207,9 +4218,7 @@ a.z-estimate__row::after {
 	gap: 0 8px;
 	font-variant-numeric: tabular-nums;
 }
-.z-product__price b {
-	font-size: 16px;
-	line-height: 24px;
+.z-product__price b { /* кегль — как у названия, 14/20 от z-product__text */
 	font-weight: 500;
 	white-space: nowrap;
 }
