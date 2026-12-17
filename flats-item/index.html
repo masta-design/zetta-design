@@ -43,7 +43,7 @@
 				</ol>
 			</nav>
 			<div class="z-interior__grid" data-z-interior data-z-fav-card
-				data-z-fav-title="Четырёхкомнатная квартира 98,2 м²" data-z-fav-sub="Современная классика, бюджет «Комфортный»" data-z-fav-img="images/card-kitchen.webp"
+				data-z-fav-title="Четырёхкомнатная квартира 98,2 м²" data-z-fav-sub="Современная классика, 4-комн. квартира" data-z-fav-img="images/card-kitchen.webp"
 				data-area="98,2" data-price="5&nbsp;874&nbsp;300" data-z-form-title="Обсудим эту квартиру">
 
 				<div class="z-interior__media">
@@ -133,8 +133,8 @@
 	</section>
 
 	<!-- ===================== СТОИМОСТЬ ВСЕЙ КВАРТИРЫ: сумма смет всех комнат =====================
-	     Открыт сегмент, который указан в карточке каталога. У каждой суммы на странице — три значения: data-base, data-optimal, data-comfort;
-	     при смене сегмента flats-item.js показывает нужное. Сумма карточек ниже всегда равна итогу, сумма строк — тоже -->
+	     По умолчанию выбран базовый сегмент. От сегмента зависят строки, итог и цены карточек ниже: данные отдаёт сервер,
+	     в макете переключатель меняется только внешне. Сумма строк и сумма карточек равны итогу -->
 	<section class="z-section z-section--pt0 fli-cost" data-section="cost">
 		<div class="container">
 			<div class="z-calc z-calc--outline">
@@ -147,17 +147,17 @@
 					<div class="z-calc__top">
 						<fieldset class="z-seg" data-z-segment>
 							<legend class="z-visually-hidden">Ценовой сегмент</legend>
-							<label class="z-seg__item"><input type="radio" name="segment-view" value="base"><span>Базовый</span></label>
+							<label class="z-seg__item"><input type="radio" name="segment-view" value="base" checked><span>Базовый</span></label>
 							<label class="z-seg__item"><input type="radio" name="segment-view" value="optimal"><span>Оптимальный</span></label>
-							<label class="z-seg__item"><input type="radio" name="segment-view" value="comfort" checked><span>Комфортный</span></label>
+							<label class="z-seg__item"><input type="radio" name="segment-view" value="comfort"><span>Комфортный</span></label>
 						</fieldset>
 						<dl class="z-calc__rows" data-demo>
-							<div><dt>Мебель и&nbsp;оснащение</dt><dd><span data-fli-sum data-base="2&nbsp;114&nbsp;800" data-optimal="2&nbsp;535&nbsp;300" data-comfort="3&nbsp;201&nbsp;500">3&nbsp;201&nbsp;500</span>&nbsp;₽</dd></div>
-							<div><dt>Отделочные материалы</dt><dd><span data-fli-sum data-base="803&nbsp;600" data-optimal="975&nbsp;100" data-comfort="1&nbsp;233&nbsp;600">1&nbsp;233&nbsp;600</span>&nbsp;₽</dd></div>
-							<div><dt>Черновые материалы</dt><dd><span data-fli-sum data-base="253&nbsp;800" data-optimal="268&nbsp;200" data-comfort="264&nbsp;300">264&nbsp;300</span>&nbsp;₽</dd></div>
-							<div><dt>Ремонтные работы</dt><dd><span data-fli-sum data-base="1&nbsp;057&nbsp;300" data-optimal="1&nbsp;096&nbsp;900" data-comfort="1&nbsp;174&nbsp;900">1&nbsp;174&nbsp;900</span>&nbsp;₽</dd></div>
+							<div><dt>Мебель и&nbsp;оснащение</dt><dd>3&nbsp;201&nbsp;500&nbsp;₽</dd></div>
+							<div><dt>Отделочные материалы</dt><dd>1&nbsp;233&nbsp;600&nbsp;₽</dd></div>
+							<div><dt>Черновые материалы</dt><dd>264&nbsp;300&nbsp;₽</dd></div>
+							<div><dt>Ремонтные работы</dt><dd>1&nbsp;174&nbsp;900&nbsp;₽</dd></div>
 						</dl>
-						<p class="z-calc__total" data-demo aria-live="polite" aria-atomic="true"><span class="z-visually-hidden">Вся квартира: </span><span data-fli-sum data-base="4&nbsp;229&nbsp;500" data-optimal="4&nbsp;875&nbsp;500" data-comfort="5&nbsp;874&nbsp;300">5&nbsp;874&nbsp;300</span>&nbsp;₽</p>
+						<p class="z-calc__total" data-demo><span class="z-visually-hidden">Вся квартира: </span>5&nbsp;874&nbsp;300&nbsp;₽</p>
 					</div>
 				</div>
 			</div>
@@ -184,7 +184,7 @@
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Тёплая графика дерева</a></h3>
 							<p class="z-text-sm z-muted">Кухня-гостиная, Современный</p>
-							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="1&nbsp;727&nbsp;000" data-optimal="1&nbsp;990&nbsp;800" data-comfort="2&nbsp;398&nbsp;600">2&nbsp;398&nbsp;600</span>&nbsp;₽</b> — 39,73&nbsp;м²</p>
+							<p class="z-concept__price" data-demo><b>2&nbsp;398&nbsp;600&nbsp;₽</b> — 39,73&nbsp;м²</p>
 						</div>
 					</div>
 				</article>
@@ -201,7 +201,7 @@
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Терракота, стекло и&nbsp;свет</a></h3>
 							<p class="z-text-sm z-muted">Спальня, Современный</p>
-							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="584&nbsp;900" data-optimal="674&nbsp;300" data-comfort="812&nbsp;400">812&nbsp;400</span>&nbsp;₽</b> — 14,93&nbsp;м²</p>
+							<p class="z-concept__price" data-demo><b>812&nbsp;400&nbsp;₽</b> — 14,93&nbsp;м²</p>
 						</div>
 					</div>
 				</article>
@@ -218,7 +218,7 @@
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Терракотовый сад для&nbsp;двоих</a></h3>
 							<p class="z-text-sm z-muted">Детская, Современный</p>
-							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="609&nbsp;300" data-optimal="702&nbsp;400" data-comfort="846&nbsp;300">846&nbsp;300</span>&nbsp;₽</b> — 16,16&nbsp;м²</p>
+							<p class="z-concept__price" data-demo><b>846&nbsp;300&nbsp;₽</b> — 16,16&nbsp;м²</p>
 						</div>
 					</div>
 				</article>
@@ -235,7 +235,7 @@
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Графит и&nbsp;терракота</a></h3>
 							<p class="z-text-sm z-muted">Кабинет, Современный</p>
-							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="461&nbsp;400" data-optimal="531&nbsp;900" data-comfort="640&nbsp;900">640&nbsp;900</span>&nbsp;₽</b> — 12,16&nbsp;м²</p>
+							<p class="z-concept__price" data-demo><b>640&nbsp;900&nbsp;₽</b> — 12,16&nbsp;м²</p>
 						</div>
 					</div>
 				</article>
@@ -252,7 +252,7 @@
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Тёплый порядок</a></h3>
 							<p class="z-text-sm z-muted">Гардеробная, Контемпорари</p>
-							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="179&nbsp;100" data-optimal="206&nbsp;400" data-comfort="248&nbsp;700">248&nbsp;700</span>&nbsp;₽</b> — 3,04&nbsp;м²</p>
+							<p class="z-concept__price" data-demo><b>248&nbsp;700&nbsp;₽</b> — 3,04&nbsp;м²</p>
 						</div>
 					</div>
 				</article>
@@ -269,7 +269,7 @@
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Тёплая геометрия</a></h3>
 							<p class="z-text-sm z-muted">Прихожая, Современный</p>
-							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="266&nbsp;300" data-optimal="306&nbsp;900" data-comfort="369&nbsp;800">369&nbsp;800</span>&nbsp;₽</b> — 7,03&nbsp;м²</p>
+							<p class="z-concept__price" data-demo><b>369&nbsp;800&nbsp;₽</b> — 7,03&nbsp;м²</p>
 						</div>
 					</div>
 				</article>
@@ -286,7 +286,7 @@
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Травертин, дерево и&nbsp;свет</a></h3>
 							<p class="z-text-sm z-muted">Ванная, Современный</p>
-							<p class="z-concept__price" data-demo><b><span data-fli-sum data-base="401&nbsp;500" data-optimal="462&nbsp;800" data-comfort="557&nbsp;600">557&nbsp;600</span>&nbsp;₽</b> — 5,15&nbsp;м²</p>
+							<p class="z-concept__price" data-demo><b>557&nbsp;600&nbsp;₽</b> — 5,15&nbsp;м²</p>
 						</div>
 					</div>
 				</article>

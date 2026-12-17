@@ -4,9 +4,6 @@
    Первый экран, галерея по комнатам, стоимость, карточки — общий слой (z-interior, z-rooms, z-photos, z-calc, z-row).
    Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
 
-/* суммы меняются на месте: цифры одной ширины, строка не дёргается */
-[data-fli-sum] { font-variant-numeric: tabular-nums; white-space: nowrap; }
-
 /* ---------- Стоимость всей квартиры ---------- */
 .fli-cost__intro {
 	display: flex;
