@@ -3801,180 +3801,98 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
    сворачиваемый текст z-fold, кнопка «Сохранить в избранное» z-fav-btn
    ========================================================================= */
 
-/* ---------- Галерея с миниатюрами и планировкой (js/z-photos.js) ----------
-   Крупный кадр — лента со снапом: на телефоне листается пальцем, с мышью — стрелками и миниатюрами.
-   Последний кадр — планировка: к ней ведут переключатель на фото и подписанная миниатюра справа, она не прокручивается */
+/* ---------- Галерея из колонок с планировкой (js/z-photos.js) ----------
+   Фото целиком, в своих пропорциях: каждое следующее встаёт в самую короткую колонку, поэтому порядок на экране
+   и с клавиатуры — как в разметке. Пропорции — из размеров файла: style="--w:980;--h:1470" у каждого кадра.
+   Строка сетки — мелкая единица u, 1/100 ширины колонки; кадр занимает столько строк, сколько нужно по пропорции.
+   Число колонок — по ширине места галереи: до 640 px — первое фото на всю ширину и под ним две, от 640 — две, от 1300 — три.
+   Лишние кадры скрыты, все вместе открывает «Показать все N фото» (просмотр на весь экран) */
 .z-photos {
 	container: z-photos / inline-size;
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
+	gap: 16px;
 	min-width: 0;
 }
-.z-photos [hidden] { display: none; }
-.z-photos__stage {
+.z-photos__grid {
+	--z-photos-n: 2;        /* колонок */
+	--z-photos-gap: 3;      /* зазор в единицах u: 11 px при колонке 380 px, 17 px при 570 px */
+	--z-photos-w: 100cqi;   /* ширина всей раскладки */
+	--z-photos-u: calc(var(--z-photos-w) / (100 * var(--z-photos-n) + var(--z-photos-gap) * (var(--z-photos-n) - 1)));
+	display: grid;
+	grid-template-columns: repeat(var(--z-photos-n), minmax(0, 1fr));
+	grid-auto-rows: var(--z-photos-u);
+	column-gap: calc(var(--z-photos-gap) * var(--z-photos-u));
+	max-width: var(--z-photos-w);
+	margin-bottom: calc(-1 * var(--z-photos-gap) * var(--z-photos-u)); /* зазор под последним рядом не нужен */
+}
+.z-photos__item {
+	--z-photos-span: 1;
+	grid-column: span var(--z-photos-span);
+	grid-row: span calc((100 * var(--z-photos-span) + var(--z-photos-gap) * (var(--z-photos-span) - 1)) * var(--h, 3) / var(--w, 4) + var(--z-photos-gap));
 	position: relative;
-	width: 100%;
-	aspect-ratio: 4 / 3;
-	border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+	display: block;
+	margin-bottom: calc(var(--z-photos-gap) * var(--z-photos-u));
+	border-radius: calc(12px * var(--z-rk, 1));
 	overflow: hidden;
 	background: var(--z-bg-gray);
-}
-.z-photos__track {
-	display: flex;
-	height: 100%;
-	overflow-x: auto;
-	overflow-y: hidden;
-	scroll-snap-type: x mandatory;
-	overscroll-behavior-x: contain;
-	scrollbar-width: none;
-	-webkit-overflow-scrolling: touch;
-}
-.z-photos__track::-webkit-scrollbar,
-.z-photos__list::-webkit-scrollbar { display: none; }
-.z-photos__item {
-	flex: 0 0 100%;
-	display: block;
-	height: 100%;
-	scroll-snap-align: start;
-	scroll-snap-stop: always;
 	cursor: zoom-in;
+	transition: scale var(--z-dur-press) var(--z-ease-out);
 }
-.z-photos__item:focus-visible { outline: 2px solid var(--z-accent); outline-offset: -4px; }
+.z-photos__item:active { scale: .99; }
+.z-photos__item:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 .z-photos__item img {
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
+	object-fit: cover; /* высота кадра округлена до единицы u — без полос по краю */
+	transition: transform var(--z-dur-panel) var(--z-ease-out);
 }
-/* вертикальное фото и планировка — целиком, без обрезки */
-.z-photos__item--tall img,
-.z-photos__item--plan img { object-fit: contain; }
-/* белый фон чертежа сливается с серой подложкой */
-.z-photos__item--plan img,
-.z-photos__thumb--plan img { mix-blend-mode: multiply; }
-
-/* «Фото / Планировка» поверх кадра: тёмное стекло, выбранный пункт — белый */
-.z-photos__switch {
+@media (hover: hover) and (pointer: fine) {
+	.z-photos__item:hover img { transform: scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.z-photos__item:hover img { transform: none; }
+}
+/* планировка: белый фон чертежа сливается с серой подложкой, подпись — на кадре */
+.z-photos__item--plan img { object-fit: contain; mix-blend-mode: multiply; }
+.z-photos__label {
 	position: absolute;
-	z-index: 2;
-	top: 16px;
-	left: 16px;
-	background: var(--z-glass-dark);
-	-webkit-backdrop-filter: blur(12px) saturate(1.4);
-	backdrop-filter: blur(12px) saturate(1.4);
-}
-.z-photos__switch .z-seg__item span {
-	padding: 8px 14px;
-	font-size: 14px;
-	white-space: nowrap;
-	color: var(--z-text-invert);
-}
-.z-photos__switch .z-seg__item input:checked + span { color: var(--z-text-strong); }
-
-/* стрелки и счётчик — справа внизу; без мыши стрелок нет, фото листают пальцем */
-.z-photos__nav {
-	position: absolute;
-	z-index: 2;
-	right: 16px;
-	bottom: 16px;
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-.z-photos__counter {
-	padding: 4px 10px;
+	left: 12px;
+	bottom: 12px;
+	padding: 6px 12px;
 	border-radius: 999px; corner-shape: round;
-	background: var(--z-glass-dark);
-	color: var(--z-text-invert);
-	font-size: 12px;
-	line-height: 16px;
-	font-weight: 500;
-	font-variant-numeric: tabular-nums;
-	white-space: nowrap;
-}
-.z-photos__arrow {
-	display: grid;
-	place-items: center;
-	width: 44px;
-	height: 44px;
-	padding: 0;
-	border: 0;
-	border-radius: 50%; corner-shape: round;
 	background: var(--z-surface-island);
 	box-shadow: var(--z-shadow-soft);
-	color: var(--z-text-strong);
-	cursor: pointer;
-	transition: color var(--z-dur-ui) var(--z-ease-out), scale var(--z-dur-press) var(--z-ease-out);
-}
-.z-photos__arrow::before {
-	content: '';
-	width: 20px;
-	height: 20px;
-	background: currentColor;
-	-webkit-mask: url(icons/chevron-down-line-16.svg) center / contain no-repeat;
-	mask: url(icons/chevron-down-line-16.svg) center / contain no-repeat;
-	rotate: -90deg;
-}
-.z-photos__arrow--prev::before { rotate: 90deg; }
-.z-photos__arrow[aria-disabled="true"] { color: var(--z-text-weak); cursor: default; }
-.z-photos__arrow:not([aria-disabled="true"]):active { scale: .94; }
-.z-photos__arrow:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
-@media (hover: none) { .z-photos__arrow { display: none; } }
-
-/* миниатюры: лента фото прокручивается, планировка справа закреплена */
-.z-photos__thumbs {
-	display: flex;
-	gap: 8px;
-}
-.z-photos__list {
-	position: relative; /* от неё скрипт считает положение миниатюры */
-	flex: 1 1 0;
-	min-width: 0;
-	display: flex;
-	gap: 8px;
-	overflow-x: auto;
-	scrollbar-width: none;
-}
-.z-photos__list li { flex: none; }
-.z-photos__thumb {
-	display: block;
-	width: 80px;
-	height: 60px;
-	padding: 0;
-	border: 0;
-	border-radius: calc(8px * var(--z-rk, 1));
-	overflow: hidden;
-	background: var(--z-bg-gray);
-	cursor: pointer;
-}
-.z-photos__thumb img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	transition: opacity var(--z-dur-ui) var(--z-ease-out);
-}
-.z-photos__thumb:not([aria-current="true"]) img { opacity: .7; }
-@media (hover: hover) { .z-photos__thumb:hover img { opacity: 1; } }
-.z-photos__thumb[aria-current="true"] { outline: 2px solid var(--z-text-strong); outline-offset: -2px; }
-.z-photos__thumb:focus-visible { outline: 2px solid var(--z-accent); outline-offset: -2px; }
-.z-photos__thumb--plan {
-	flex: none;
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	width: auto;
-	padding: 0 16px 0 4px;
 	font-size: 14px;
 	line-height: 20px;
 	font-weight: 500;
 	white-space: nowrap;
+	color: var(--z-text-strong);
 }
-.z-photos__thumb--plan img { width: 68px; object-fit: contain; }
-/* узкое место (телефон): вместо миниатюр — листание пальцем, планировка остаётся в переключателе на фото */
-@container z-photos (width < 560px) {
-	.z-photos__thumbs { display: none; }
-	.z-photos__switch { top: 12px; left: 12px; }
-	.z-photos__nav { right: 12px; bottom: 12px; }
+.z-photos__all { display: none; align-self: flex-start; flex: none; }
+
+/* одно фото — на всю ширину места, но не шире исходника */
+.z-photos__grid:not(:has(> :nth-child(2))) { --z-photos-n: 1; --z-photos-w: min(100cqi, 980px); }
+
+@container z-photos (width < 640px) {
+	.z-photos__item:first-child:not(:last-child),
+	.z-photos__item:nth-child(2):last-child { --z-photos-span: 2; }
+	.z-photos__item:nth-child(n+4) { display: none; }
+	.z-photos__grid:has(> :nth-child(4)) + .z-photos__all { display: inline-flex; }
+}
+@container z-photos (width < 480px) {
+	.z-photos__grid { --z-photos-gap: 5; } /* 8 px при колонке 160 px */
+	.z-photos__label { left: 8px; bottom: 8px; padding: 4px 10px; font-size: 12px; line-height: 16px; }
+	.z-photos__all { align-self: stretch; }
+}
+@container z-photos (640px <= width < 1300px) {
+	.z-photos__item:nth-child(n+7) { display: none; }
+	.z-photos__grid:has(> :nth-child(7)) + .z-photos__all { display: inline-flex; }
+}
+@container z-photos (width >= 1300px) {
+	.z-photos__grid:has(> :nth-child(3)) { --z-photos-n: 3; }
+	.z-photos__item:nth-child(n+8) { display: none; }
+	.z-photos__grid:has(> :nth-child(8)) + .z-photos__all { display: inline-flex; }
 }
 
 /* ---------- Сворачиваемый текст (js/z-fold.js): четыре строки и «Развернуть» ---------- */
@@ -4131,12 +4049,10 @@ a.z-estimate__row::after {
 	mask-image: url(icons/heart-fav-mask.svg);
 }
 
-/* ---------- Товары и материалы проекта: 5 / 3 / 2 карточки по ширине места ----------
+/* ---------- Товары и материалы проекта ----------
+   Карточки — в сетке каталога z-cards: ширина и фото — как у карточек интерьеров.
    Карточка z-product — на базе z-concept: фото с «Избранным», название-ссылка, цена за единицу, количество в проекте */
-.z-products {
-	container: z-products / inline-size;
-	scroll-margin-top: var(--z-sticky-top);
-}
+.z-products { scroll-margin-top: var(--z-sticky-top); }
 .z-products + .z-products { margin-top: 56px; }
 .z-products__head {
 	display: flex;
@@ -4152,21 +4068,6 @@ a.z-estimate__row::after {
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
 	color: var(--z-text-medium);
-}
-.z-products__grid {
-	display: grid;
-	grid-template-columns: repeat(5, minmax(0, 1fr));
-	gap: 32px 20px;
-}
-@container z-products (width < 940px) {
-	.z-products__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@container z-products (width < 600px) {
-	.z-products__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
-}
-.z-product .z-concept__media {
-	aspect-ratio: 4 / 3;
-	border-radius: calc(12px * var(--z-rk, 1));
 }
 .z-product .z-concept__media.z-ph .z-ph__label { font-size: 12px; line-height: 16px; padding: 4px 10px; }
 .z-product__text {
@@ -4193,12 +4094,6 @@ a.z-estimate__row::after {
 }
 .z-product__price span { white-space: nowrap; color: var(--z-text-medium); }
 .z-product__qty { color: var(--z-text-medium); }
-
-/* ---------- Сетка каталога: вариант по три в ряд, «Показать ещё» со ссылкой на раздел (js/z-more.js) ---------- */
-@media (min-width: 768px) {
-	.z-cards.z-cards--3 { --z-cards-n: 3; }
-}
-.z-cards-more .z-btn[hidden] { display: none; }
 
 /* ---------- Интерьер в боковой форме: закреплённая карточка вместо выбора из избранного (js/z-form.js) ---------- */
 .z-form__attach { display: contents; } /* обёртка блока выбора: поля остаются в сетке формы */

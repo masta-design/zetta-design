@@ -1,6 +1,6 @@
 # shared — общий слой страниц ZETTA
 
-Версия: **82** (2026-12-17, страница интерьера: `z-photos`, `z-estimate`, `z-product`, `z-fold`, заявка на интерьер в боковой форме, товары в избранном отдельно).
+Версия: **83** (2026-12-17, страница интерьера на всю ширину: галерея `z-photos` колонками, товары в сетке `z-cards`, убраны `z-more.js` и `z-cards--3`).
 Номер версии поднимаем при каждом изменении, которое затрагивает страницы: запись — в `CHANGELOG.md` (новые сверху),
 строку «Версия» выше — обновить. Номера `?v=` у файлов в макете не ставим: их добавит Битрикс при вёрстке. Разметка компонентов — `COMPONENTS.md`.
 
@@ -29,9 +29,8 @@
 <script src="../shared/js/z-paint.js" defer></script>     <!-- если есть аукцион z-auction (покраска стены) -->
 <script src="../shared/js/z-filters.js" defer></script>   <!-- если есть фильтры каталога z-filters -->
 <script src="../shared/js/z-subnav.js" defer></script>    <!-- если есть разделы-пилюли z-subnav -->
-<script src="../shared/js/z-photos.js" defer></script>  <!-- если есть галерея с миниатюрами z-photos: после Fancybox -->
+<script src="../shared/js/z-photos.js" defer></script>  <!-- если есть галерея интерьера z-photos: после Fancybox -->
 <script src="../shared/js/z-fold.js" defer></script>    <!-- если есть сворачиваемый текст z-fold -->
-<script src="../shared/js/z-more.js" defer></script>    <!-- если есть «Показать ещё» без фильтров (data-z-more) -->
 <!-- галерея в лайтбоксе [data-z-gallery]: сначала Fancybox (CDN), затем z-gallery.js; в <head> — fancybox.css -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.css">
 <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.js" defer></script>
@@ -103,12 +102,11 @@
 | `z-gallery` | галерея-мозаика 5 фото, на телефоне лента | `z-gallery.js` |
 | `z-choice` | выбор ситуации: карточки-табы | `z-choice.js` |
 | `z-ph` | заглушка фото | |
-| `z-photos` | галерея интерьера: крупный кадр, миниатюры, планировка, просмотр на весь экран | `z-photos.js`, Fancybox |
+| `z-photos` | галерея интерьера: фото в 2–3 колонки по ширине места, без обрезки, подписанная планировка, «Показать все N фото», просмотр на весь экран | `z-photos.js`, Fancybox |
 | `z-estimate` | смета: сегмент, строки с раскрытием и расчётом, общая стоимость | `z-faq.js` |
-| `z-products`, `z-product` | товары и материалы по группам, 5/3/2 в ряд по ширине места; карточка — на базе `z-concept` | `z-fav.js` |
+| `z-products`, `z-product` | товары и материалы по группам, карточки — в сетке `z-cards`; карточка — на базе `z-concept` | `z-fav.js` |
 | `z-fold` | сворачиваемый текст: четыре строки и «Развернуть» | `z-fold.js` |
 | `z-fav-btn` | «Сохранить в избранное» кнопкой с текстом, на базе `z-btn` | `z-fav.js` |
-| `z-cards--3`, `data-z-more` | сетка `z-cards` по три в ряд; «Показать ещё» без фильтров, затем ссылка на раздел | `z-more.js` |
 | `z-form-interior` | карточка интерьера в боковой форме вместо блока выбора | `z-form.js` |
 | `z-category` | карточка-ссылка: фото, заголовок, текст (главная, «О ZETTA HOME») | |
 | `z-speaker` | видео-обращение 4:5 с именем, на базе `z-video` (главная, «О ZETTA HOME») | `z-video.js` |

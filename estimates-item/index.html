@@ -34,7 +34,7 @@
 	     data-z-fav-* и data-area, data-price — для избранного и заявки на этот интерьер (z-fav.js, z-form.js).
 	     Название, подпись и фото — те же, что в карточке каталога: по ним избранное узнаёт интерьер -->
 	<section class="esi-hero" data-section="hero">
-		<div class="container">
+		<div class="container z-wide">
 			<nav aria-label="Хлебные крошки">
 				<ol class="z-crumbs">
 					<li><a href="../home/">Главная</a></li>
@@ -42,47 +42,25 @@
 					<li><a href="../estimates/">Интерьеры со&nbsp;сметой</a></li>
 				</ol>
 			</nav>
-			<div class="z-grid esi-hero__grid" data-z-interior data-z-fav-card
+			<div class="esi-hero__grid" data-z-interior data-z-fav-card
 				data-z-fav-title="Спальня «Зелёный ритм» в современном стиле" data-z-fav-sub="Спальня, Современный" data-z-fav-img="images/room-1.webp"
 				data-area="13,26" data-price="635&nbsp;445">
 
 				<div class="esi-hero__media">
-					<!-- z-photos__item--tall — фото выше, чем шире: показываем целиком. Нет планировки — не выводим переключатель,
-					     кадр data-z-photos-plan и миниатюру z-photos__thumb--plan -->
+					<!-- Порядок кадров — порядок на экране: главное фото, планировка, остальные. Скрытые кадры и кнопка — по ширине места (CSS).
+					     --w и --h — размеры файла, по ним сетка держит пропорции. Нет планировки — её кадр не выводить. Число в кнопке — сколько всего фото -->
 					<div class="z-photos" data-z-photos>
-						<div class="z-photos__stage">
-						<div class="z-photos__track" data-z-photos-track role="group" aria-label="Фото интерьера">
-							<a class="z-photos__item" href="images/room-1.webp"><img src="images/room-1.webp" alt="Спальня «Зелёный ритм»: кровать у зелёной стены и встроенный шкаф" width="1200" height="896" fetchpriority="high"></a>
-							<a class="z-photos__item" href="images/room-2.webp"><img src="images/room-2.webp" alt="Зона ТВ: подвесная консоль, зеркало и рельефная панель" width="980" height="653" loading="lazy"></a>
-							<a class="z-photos__item" href="images/room-3.webp"><img src="images/room-3.webp" alt="Кровать с мягким изголовьем, вид от окна" width="980" height="653" loading="lazy"></a>
-							<a class="z-photos__item z-photos__item--tall" href="images/room-4.webp"><img src="images/room-4.webp" alt="Кровать, окно со шторами и паркет английской ёлкой" width="980" height="1470" loading="lazy"></a>
-							<a class="z-photos__item z-photos__item--tall" href="images/room-5.webp"><img src="images/room-5.webp" alt="Прикроватная тумба и подвесной светильник у изголовья" width="980" height="1470" loading="lazy"></a>
-							<a class="z-photos__item z-photos__item--tall" href="images/room-6.webp"><img src="images/room-6.webp" alt="Вид от кровати на окно и консоль" width="980" height="1470" loading="lazy"></a>
-							<a class="z-photos__item z-photos__item--tall" href="images/room-7.webp"><img src="images/room-7.webp" alt="Тумба, светильник и фасады встроенного шкафа" width="980" height="1470" loading="lazy"></a>
-							<a class="z-photos__item z-photos__item--plan" href="images/plan.webp" data-z-photos-plan><img src="images/plan.webp" alt="Планировка спальни с размерами" width="980" height="735" loading="lazy"></a>
+						<div class="z-photos__grid" role="group" aria-label="Фото и&nbsp;планировка интерьера">
+							<a class="z-photos__item" href="images/room-1.webp" style="--w:1200;--h:896" data-z-photos-thumb="images/room-1-s.webp"><img src="images/room-1.webp" alt="Спальня «Зелёный ритм»: кровать у зелёной стены и встроенный шкаф" width="1200" height="896" fetchpriority="high"></a>
+							<a class="z-photos__item z-photos__item--plan" href="images/plan.webp" style="--w:980;--h:735" data-z-photos-thumb="images/plan-s.webp" data-z-photos-plan><img src="images/plan.webp" alt="Планировка спальни с размерами" width="980" height="735"><span class="z-photos__label" aria-hidden="true">Планировка</span></a>
+							<a class="z-photos__item" href="images/room-2.webp" style="--w:980;--h:653" data-z-photos-thumb="images/room-2-s.webp"><img src="images/room-2.webp" alt="Зона ТВ: подвесная консоль, зеркало и рельефная панель" width="980" height="653" loading="lazy"></a>
+							<a class="z-photos__item" href="images/room-3.webp" style="--w:980;--h:653" data-z-photos-thumb="images/room-3-s.webp"><img src="images/room-3.webp" alt="Кровать с мягким изголовьем, вид от окна" width="980" height="653" loading="lazy"></a>
+							<a class="z-photos__item" href="images/room-4.webp" style="--w:980;--h:1470" data-z-photos-thumb="images/room-4-s.webp"><img src="images/room-4.webp" alt="Кровать, окно со шторами и паркет английской ёлкой" width="980" height="1470" loading="lazy"></a>
+							<a class="z-photos__item" href="images/room-5.webp" style="--w:980;--h:1470" data-z-photos-thumb="images/room-5-s.webp"><img src="images/room-5.webp" alt="Прикроватная тумба и подвесной светильник у изголовья" width="980" height="1470" loading="lazy"></a>
+							<a class="z-photos__item" href="images/room-6.webp" style="--w:980;--h:1470" data-z-photos-thumb="images/room-6-s.webp"><img src="images/room-6.webp" alt="Вид от кровати на окно и консоль" width="980" height="1470" loading="lazy"></a>
+							<a class="z-photos__item" href="images/room-7.webp" style="--w:980;--h:1470" data-z-photos-thumb="images/room-7-s.webp"><img src="images/room-7.webp" alt="Тумба, светильник и фасады встроенного шкафа" width="980" height="1470" loading="lazy"></a>
 						</div>
-						<div class="z-seg z-photos__switch" role="radiogroup" aria-label="Что показать" data-z-photos-switch>
-							<label class="z-seg__item"><input type="radio" name="photos-view" value="photo" checked><span>Фото</span></label>
-							<label class="z-seg__item"><input type="radio" name="photos-view" value="plan"><span>Планировка</span></label>
-						</div>
-						<div class="z-photos__nav">
-							<span class="z-photos__counter" data-z-photos-counter>1 из&nbsp;7</span>
-							<button type="button" class="z-photos__arrow z-photos__arrow--prev" aria-label="Предыдущее фото" data-z-photos-go="-1"></button>
-							<button type="button" class="z-photos__arrow" aria-label="Следующее фото" data-z-photos-go="1"></button>
-						</div>
-						</div>
-						<div class="z-photos__thumbs">
-							<ul class="z-photos__list" aria-label="Все фото" data-z-photos-list>
-							<li><button type="button" class="z-photos__thumb" aria-label="Фото 1" data-z-photos-thumb><img src="images/room-1-s.webp" alt="" width="160" height="120"></button></li>
-							<li><button type="button" class="z-photos__thumb" aria-label="Фото 2" data-z-photos-thumb><img src="images/room-2-s.webp" alt="" width="160" height="120"></button></li>
-							<li><button type="button" class="z-photos__thumb" aria-label="Фото 3" data-z-photos-thumb><img src="images/room-3-s.webp" alt="" width="160" height="120"></button></li>
-							<li><button type="button" class="z-photos__thumb" aria-label="Фото 4" data-z-photos-thumb><img src="images/room-4-s.webp" alt="" width="160" height="120"></button></li>
-							<li><button type="button" class="z-photos__thumb" aria-label="Фото 5" data-z-photos-thumb><img src="images/room-5-s.webp" alt="" width="160" height="120"></button></li>
-							<li><button type="button" class="z-photos__thumb" aria-label="Фото 6" data-z-photos-thumb><img src="images/room-6-s.webp" alt="" width="160" height="120"></button></li>
-							<li><button type="button" class="z-photos__thumb" aria-label="Фото 7" data-z-photos-thumb><img src="images/room-7-s.webp" alt="" width="160" height="120"></button></li>
-							</ul>
-							<button type="button" class="z-photos__thumb z-photos__thumb--plan" data-z-photos-thumb><img src="images/plan-s.webp" alt="" width="160" height="120">Планировка</button>
-						</div>
+						<button type="button" class="z-btn z-btn--neutral z-photos__all" aria-haspopup="dialog" data-z-photos-all>Показать все 7&nbsp;фото</button>
 					</div>
 				</div>
 
@@ -163,14 +141,14 @@
 
 	<!-- ===================== ТОВАРЫ И МАТЕРИАЛЫ: три подгруппы, суммы — те же, что в смете ===================== -->
 	<section class="z-section z-section--pt0" data-section="goods">
-		<div class="container">
+		<div class="container z-wide">
 			<h2 class="z-h2 esi-head">Мебель и&nbsp;материалы этого интерьера</h2>
 			<div class="z-products" id="esi-furniture">
 				<div class="z-products__head">
 					<h3 class="z-h3">Мебель и&nbsp;оснащение</h3>
 					<p class="z-products__sum" data-demo>371&nbsp;390&nbsp;₽</p>
 				</div>
-				<div class="z-products__grid">
+				<div class="z-cards">
 					<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
 						<div class="z-concept__media">
 							<img class="z-concept__img" src="images/gd-bed.webp" alt="" width="600" height="449" loading="lazy">
@@ -228,7 +206,7 @@
 					</article>
 					<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
 						<div class="z-concept__media">
-							<img class="z-concept__img" src="images/gd-spot.webp" alt="" width="480" height="360" loading="lazy">
+							<img class="z-concept__img" src="images/gd-spot.webp" alt="" width="540" height="405" loading="lazy">
 							<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
 						</div>
 						<div class="z-product__text">
@@ -239,7 +217,7 @@
 					</article>
 					<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
 						<div class="z-concept__media">
-							<img class="z-concept__img" src="images/gd-mirror.webp" alt="" width="480" height="360" loading="lazy">
+							<img class="z-concept__img" src="images/gd-mirror.webp" alt="" width="560" height="420" loading="lazy">
 							<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
 						</div>
 						<div class="z-product__text">
@@ -250,7 +228,7 @@
 					</article>
 					<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
 						<div class="z-concept__media">
-							<img class="z-concept__img" src="images/gd-pouf.webp" alt="" width="480" height="360" loading="lazy">
+							<img class="z-concept__img" src="images/gd-pouf.webp" alt="" width="560" height="420" loading="lazy">
 							<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
 						</div>
 						<div class="z-product__text">
@@ -261,7 +239,7 @@
 					</article>
 					<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
 						<div class="z-concept__media">
-							<img class="z-concept__img" src="images/gd-rug.webp" alt="" width="480" height="360" loading="lazy">
+							<img class="z-concept__img" src="images/gd-rug.webp" alt="" width="560" height="420" loading="lazy">
 							<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
 						</div>
 						<div class="z-product__text">
@@ -272,7 +250,7 @@
 					</article>
 					<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
 						<div class="z-concept__media">
-							<img class="z-concept__img" src="images/gd-curtain.webp" alt="" width="480" height="360" loading="lazy">
+							<img class="z-concept__img" src="images/gd-curtain.webp" alt="" width="560" height="420" loading="lazy">
 							<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
 						</div>
 						<div class="z-product__text">
@@ -288,10 +266,10 @@
 					<h3 class="z-h3">Отделочные материалы</h3>
 					<p class="z-products__sum" data-demo>141&nbsp;960&nbsp;₽</p>
 				</div>
-				<div class="z-products__grid">
+				<div class="z-cards">
 					<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
 						<div class="z-concept__media">
-							<img class="z-concept__img" src="images/fn-parquet.webp" alt="" width="480" height="360" loading="lazy">
+							<img class="z-concept__img" src="images/fn-parquet.webp" alt="" width="440" height="330" loading="lazy">
 							<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
 						</div>
 						<div class="z-product__text">
@@ -302,7 +280,7 @@
 					</article>
 					<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
 						<div class="z-concept__media">
-							<img class="z-concept__img" src="images/fn-white.webp" alt="" width="480" height="360" loading="lazy">
+							<img class="z-concept__img" src="images/fn-white.webp" alt="" width="420" height="315" loading="lazy">
 							<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
 						</div>
 						<div class="z-product__text">
@@ -313,7 +291,7 @@
 					</article>
 					<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
 						<div class="z-concept__media">
-							<img class="z-concept__img" src="images/fn-green.webp" alt="" width="480" height="360" loading="lazy">
+							<img class="z-concept__img" src="images/fn-green.webp" alt="" width="344" height="258" loading="lazy">
 							<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
 						</div>
 						<div class="z-product__text">
@@ -324,7 +302,7 @@
 					</article>
 					<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
 						<div class="z-concept__media">
-							<img class="z-concept__img" src="images/fn-panel.webp" alt="" width="480" height="360" loading="lazy">
+							<img class="z-concept__img" src="images/fn-panel.webp" alt="" width="540" height="405" loading="lazy">
 							<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
 						</div>
 						<div class="z-product__text">
@@ -335,7 +313,7 @@
 					</article>
 					<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
 						<div class="z-concept__media">
-							<img class="z-concept__img" src="images/fn-plinth.webp" alt="" width="480" height="360" loading="lazy">
+							<img class="z-concept__img" src="images/fn-plinth.webp" alt="" width="560" height="420" loading="lazy">
 							<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
 						</div>
 						<div class="z-product__text">
@@ -351,7 +329,7 @@
 					<h3 class="z-h3">Черновые материалы</h3>
 					<p class="z-products__sum" data-demo>28&nbsp;260&nbsp;₽</p>
 				</div>
-				<div class="z-products__grid">
+				<div class="z-cards">
 					<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
 						<div class="z-concept__media z-ph">
 							<span class="z-ph__label">Фото товара</span>
@@ -412,11 +390,14 @@
 		</div>
 	</section>
 
-	<!-- ===================== ДРУГИЕ ИНТЕРЬЕРЫ: три карточки, «Показать ещё» открывает до шести, затем ссылка на раздел ===================== -->
-	<section class="z-section z-section--pt0" data-section="others">
-		<div class="container">
-			<h2 class="z-h2 esi-head">Другие интерьеры со&nbsp;сметой</h2>
-			<div class="z-cards z-cards--3" id="esi-others">
+	<!-- ===================== ДРУГИЕ ИНТЕРЬЕРЫ: ряд, как на странице «Интерьеры». Выводить пять карточек, сколько видно — решает CSS ===================== -->
+	<section class="z-section z-section--pt0 esi-others" data-section="others">
+		<div class="container z-wide">
+			<div class="z-row-head">
+				<h2 class="z-h2">Другие интерьеры со&nbsp;сметой</h2>
+				<a href="../estimates/" class="z-btn z-btn--secondary">Все интерьеры со&nbsp;сметой</a>
+			</div>
+			<div class="z-row">
 				<article data-z-fav-card class="z-concept">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/bd-silence.webp" alt="Спальня «Утро в тишине»" width="550" height="410" loading="lazy">
@@ -468,7 +449,7 @@
 						</div>
 					</div>
 				</article>
-				<article hidden data-z-fav-card class="z-concept">
+				<article data-z-fav-card class="z-concept">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/kt-museum.webp" alt="Кухня «Утро в музее»" width="550" height="309" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -485,7 +466,7 @@
 						</div>
 					</div>
 				</article>
-				<article hidden data-z-fav-card class="z-concept">
+				<article data-z-fav-card class="z-concept">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/tn-wood.webp" alt="Комната подростка «Тёплый свет и дерево»" width="575" height="429" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -502,85 +483,13 @@
 						</div>
 					</div>
 				</article>
-				<article hidden data-z-fav-card class="z-concept">
-					<div class="z-concept__media">
-						<img class="z-concept__img" src="images/kt-waves.webp" alt="Кухня «Скандинавские волны»" width="550" height="309" loading="lazy">
-						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
-					</div>
-					<div class="z-concept__info">
-						<div class="z-concept__palette-row">
-							<ul class="z-palette" aria-label="Палитра"><li style="--c:#dad6c6"></li><li style="--c:#9ba38a"></li><li style="--c:#697b58"></li><li style="--c:#af674b"></li><li style="--c:#6f503e"></li></ul>
-							<span class="z-text-sm z-muted" data-demo>Оливковый контур</span>
-						</div>
-						<div class="z-concept__text">
-							<h3 class="z-concept__title"><a href="../estimates-item/">Скандинавские волны</a></h3>
-							<p class="z-text-sm z-muted">Кухня, Скандинавский</p>
-							<p class="z-concept__price" data-demo><b>401&nbsp;520&nbsp;₽</b> — 10,3&nbsp;м²</p>
-						</div>
-					</div>
-				</article>
-				<article hidden data-z-fav-card class="z-concept">
-					<div class="z-concept__media">
-						<img class="z-concept__img" src="images/bt-blue.webp" alt="Ванная «Голубое спокойствие»" width="550" height="733" loading="lazy">
-						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
-					</div>
-					<div class="z-concept__info">
-						<div class="z-concept__palette-row">
-							<ul class="z-palette" aria-label="Палитра"><li style="--c:#e6ddd0"></li><li style="--c:#8fb0cc"></li><li style="--c:#3f6aa6"></li><li style="--c:#22396b"></li><li style="--c:#b07a4f"></li></ul>
-							<span class="z-text-sm z-muted" data-demo>Кобальтовый акцент</span>
-						</div>
-						<div class="z-concept__text">
-							<h3 class="z-concept__title"><a href="../estimates-item/">Голубое спокойствие</a></h3>
-							<p class="z-text-sm z-muted">Ванная, Минимализм</p>
-							<p class="z-concept__price" data-demo><b>296&nbsp;310&nbsp;₽</b> — 5,4&nbsp;м²</p>
-						</div>
-					</div>
-				</article>
-				<article hidden data-z-fav-card class="z-concept">
-					<div class="z-concept__media">
-						<img class="z-concept__img" src="images/lv-quiet.webp" alt="Гостиная «Тихий пейзаж»" width="550" height="366" loading="lazy">
-						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
-					</div>
-					<div class="z-concept__info">
-						<div class="z-concept__palette-row">
-							<ul class="z-palette" aria-label="Палитра"><li style="--c:#e7ddd3"></li><li style="--c:#b8927f"></li><li style="--c:#7a3546"></li><li style="--c:#4a1e2c"></li><li style="--c:#5a4636"></li></ul>
-							<span class="z-text-sm z-muted" data-demo>Винная глубина</span>
-						</div>
-						<div class="z-concept__text">
-							<h3 class="z-concept__title"><a href="../estimates-item/">Тихий пейзаж</a></h3>
-							<p class="z-text-sm z-muted">Гостиная, Неоклассика</p>
-							<p class="z-concept__price" data-demo><b>486&nbsp;300&nbsp;₽</b> — 19,8&nbsp;м²</p>
-						</div>
-					</div>
-				</article>
-				<article hidden data-z-fav-card class="z-concept">
-					<div class="z-concept__media">
-						<img class="z-concept__img" src="images/of-order.webp" alt="Кабинет «Светлый порядок»" width="550" height="410" loading="lazy">
-						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
-					</div>
-					<div class="z-concept__info">
-						<div class="z-concept__palette-row">
-							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f4ecdc"></li><li style="--c:#e3c99a"></li><li style="--c:#c99a4f"></li><li style="--c:#8e6a35"></li><li style="--c:#3b3025"></li></ul>
-							<span class="z-text-sm z-muted" data-demo>Медовое золото</span>
-						</div>
-						<div class="z-concept__text">
-							<h3 class="z-concept__title"><a href="../estimates-item/">Светлый порядок</a></h3>
-							<p class="z-text-sm z-muted">Кабинет, Неоклассика</p>
-							<p class="z-concept__price" data-demo><b>231&nbsp;750&nbsp;₽</b> — 9,6&nbsp;м²</p>
-						</div>
-					</div>
-				</article>
-			</div>
-			<div class="z-cards-more" data-z-more="#esi-others" data-z-more-step="6">
-				<button type="button" class="z-btn z-btn--neutral z-btn--lg z-btn--block">Показать ещё <img src="../shared/icons/chevron-down-16.svg" alt="" width="16" height="16"></button>
-				<a href="../estimates/" class="z-btn z-btn--neutral z-btn--lg z-btn--block" hidden>Все интерьеры со&nbsp;сметой</a>
 			</div>
 		</div>
 	</section>
 
 	<!-- ===================== ПОДБОРКА И СВОЙ ПРОЕКТ ===================== -->
 	<section class="z-section z-section--pt0" data-section="cta">
-		<div class="container">
+		<div class="container z-wide">
 			<div class="z-grid z-duo z-duo--3">
 				<div class="z-duo__item">
 					<h2 class="z-h3">Подготовим подборку к&nbsp;встрече</h2>
@@ -620,7 +529,6 @@
 <script src="../shared/js/z-photos.js" defer></script>
 <script src="../shared/js/z-fold.js" defer></script>
 <script src="../shared/js/z-faq.js" defer></script>
-<script src="../shared/js/z-more.js" defer></script>
 <script src="../shared/js/z-fav.js" defer></script>
 <script src="../shared/js/z-form.js" defer></script>
 <!-- preview-only -->

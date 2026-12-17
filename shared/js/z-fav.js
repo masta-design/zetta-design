@@ -56,9 +56,18 @@
 		return { id: (kind === 'product' ? 'product|' : '') + t + '|' + s, title: t, sub: s, img: src, kind: kind };
 	}
 
-	/* фото, которое летит в шапку: у карточки — её фото, на странице интерьера — открытый кадр галереи */
+	/* фото, которое летит в шапку: у карточки — её фото, на странице интерьера — первое фото галереи, которое сейчас на экране
+	   (планировку не берём); все за краем экрана — главное */
 	function photoOf(card) {
-		return card && (card.querySelector('.z-concept__img') || card.querySelector('.z-photos__item.is-current img'));
+		if (!card) return null;
+		var own = card.querySelector('.z-concept__img');
+		if (own) return own;
+		var shots = card.querySelectorAll('.z-photos__item:not([data-z-photos-plan]) img');
+		return Array.prototype.filter.call(shots, function (img) {
+			var box = img.parentNode.getBoundingClientRect();
+			var middle = box.top + box.height / 2;
+			return box.width && middle > 0 && middle < window.innerHeight;
+		})[0] || shots[0];
 	}
 
 	/* состояние и подпись сердца: с названием карточки — иначе у всех сердец страницы одна подпись */

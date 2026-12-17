@@ -317,25 +317,21 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
   </div>
 </article>
 ```
-**Галерея с миниатюрами** `z-photos` (`js/z-photos.js`, до него — Fancybox; пример целиком — страница `estimates-item`):
+**Галерея из колонок** `z-photos` (`js/z-photos.js`, до него — Fancybox; пример целиком — страница `estimates-item`):
 ```html
 <div class="z-photos" data-z-photos>
-  <div class="z-photos__stage">
-    <div class="z-photos__track" data-z-photos-track role="group" aria-label="Фото интерьера">
-      <a class="z-photos__item" href="полное.webp"><img src="…" alt="…" width="…" height="…"></a> …      <!-- z-photos__item--tall — фото выше, чем шире -->
-      <a class="z-photos__item z-photos__item--plan" href="plan.webp" data-z-photos-plan><img …></a>      <!-- планировка — последней -->
-    </div>
-    <div class="z-seg z-photos__switch" role="radiogroup" aria-label="Что показать" data-z-photos-switch> … value="photo" checked / value="plan" … </div>
-    <div class="z-photos__nav"><span class="z-photos__counter" data-z-photos-counter>1 из 7</span><button class="z-photos__arrow z-photos__arrow--prev" data-z-photos-go="-1">…<button class="z-photos__arrow" data-z-photos-go="1"></div>
+  <div class="z-photos__grid" role="group" aria-label="Фото и планировка интерьера">
+    <a class="z-photos__item" href="полное.webp" style="--w:1200;--h:896" data-z-photos-thumb="мини-160.webp"><img src="…" alt="…" width="1200" height="896"></a>   <!-- главное -->
+    <a class="z-photos__item z-photos__item--plan" href="plan.webp" style="--w:980;--h:735" data-z-photos-plan …><img …><span class="z-photos__label" aria-hidden="true">Планировка</span></a>   <!-- второй -->
+    <a class="z-photos__item" …> …   <!-- остальные фото по порядку -->
   </div>
-  <div class="z-photos__thumbs">
-    <ul class="z-photos__list" data-z-photos-list><li><button class="z-photos__thumb" aria-label="Фото 1" data-z-photos-thumb><img …></button></li> …</ul>
-    <button class="z-photos__thumb z-photos__thumb--plan" data-z-photos-thumb><img …>Планировка</button>
-  </div>
+  <button type="button" class="z-btn z-btn--neutral z-photos__all" aria-haspopup="dialog" data-z-photos-all>Показать все 7 фото</button>
 </div>
 ```
-Одно фото — стрелки, счётчик и миниатюры скрипт прячет. Нет планировки — сервер не выводит её кадр и миниатюру, переключатель скрипт прячет.
-Высоту кадра на невысоком экране ограничивает страница (`max-height` у `z-photos__stage`).
+`--w` и `--h` — размеры файла, обязательны: по ним сетка держит пропорции. Кадр встаёт в самую короткую колонку, порядок на экране — как в разметке.
+Ширина места галереи: до 640 px — первое фото на всю ширину и под ним две колонки, видно 3 кадра; 640–1299 — две колонки, 6 кадров; от 1300 — три, 7 кадров.
+Кнопка видна, только когда есть скрытые кадры; число в ней — все фото без планировки. Одно фото — на всю ширину, не шире 980 px. Нет планировки — её кадр не выводить.
+Главное фото — горизонтальное: до 640 px оно стоит на всю ширину.
 
 **Смета** `z-estimate` (раскрытие — `js/z-faq.js`): `fieldset.z-seg[data-z-segment]` + `div.z-estimate__rows[data-z-faq]` + `p.z-estimate__total > span + b`.
 ```html
@@ -349,7 +345,7 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 ```
 Единица — любая: м² пола, м² стен, точки, кг, л.
 
-**Товары проекта:** `div.z-products[id]` > `div.z-products__head` (`h3.z-h3` + `p.z-products__sum`) + `div.z-products__grid` > карточки.
+**Товары проекта:** `div.z-products[id]` > `div.z-products__head` (`h3.z-h3` + `p.z-products__sum`) + `div.z-cards` > карточки (ширина и пропорции фото — как у карточек интерьеров).
 ```html
 <article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
   <div class="z-concept__media"><img class="z-concept__img" …><button class="z-fav" aria-pressed="false" data-z-fav …></button></div>   <!-- нет фото: класс z-ph и span.z-ph__label -->
@@ -369,8 +365,6 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 <button type="button" class="z-btn z-btn--neutral z-btn--lg z-fav-btn" aria-pressed="false" data-z-fav data-z-fav-text="Сохранить в избранное|В избранном">Сохранить в избранное</button>
 ```
 В боковой форме вместо выбора «Избранное / Дизайн-проект» встаёт карточка интерьера; с формой уходят `interior` и `segment`. Крестик возвращает выбор.
-
-**Ещё карточки без фильтров:** `div.z-cards.z-cards--3#id` (лишние — `hidden`) + `div.z-cards-more[data-z-more="#id"][data-z-more-step="6"]` > `button` «Показать ещё» + `a[hidden]` на раздел.
 
 **Широкий контейнер:** `<div class="container z-wide">` — на всю ширину экрана, не шире 2560.
 

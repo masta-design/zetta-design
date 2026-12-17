@@ -4,32 +4,31 @@
    Галерея, смета, товары, сворачиваемый текст — общий слой (z-photos, z-estimate, z-products, z-fold).
    Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
 
-/* ---------- Первый экран: слева галерея, справа описание и смета ---------- */
+/* ---------- Первый экран: слева галерея, справа описание и смета ----------
+   Ширину окна забирает галерея: правая колонка растёт до 640 px и останавливается, отступ между колонками — от 32 до 80 px */
 .esi-hero { padding: 48px 0 var(--z-section); }
 .esi-hero__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) clamp(400px, 40%, 640px);
+	gap: var(--z-stack) clamp(32px, 3.3vw, 80px);
+	align-items: start;
 	margin-top: 24px;
-	row-gap: var(--z-stack);
 }
-.esi-hero__media { grid-column: 1 / span 7; }
+.esi-hero__media { min-width: 0; }
 .esi-hero__info {
 	container: esi-info / inline-size;
-	grid-column: 8 / span 5;
 	display: flex;
 	flex-direction: column;
 	gap: 24px;
 	min-width: 0;
 }
-/* галерея остаётся на экране, пока справа читают описание и раскрывают смету */
+/* остаётся на экране та колонка, которая короче: длинной двигаться некуда.
+   --esi-top считает скрипт: колонка выше окна сначала прокручивается до своего низа, потом залипает */
 @media (min-width: 1024px) {
-	.esi-hero__media {
+	.esi-hero__media, .esi-hero__info {
 		position: sticky;
-		top: var(--z-sticky-top);
-		align-self: start;
+		top: var(--esi-top, var(--z-sticky-top));
 	}
-}
-/* на невысоком экране кадр ниже, чтобы миниатюры (60 + 8 px) не уходили за нижний край */
-@media (min-width: 768px) {
-	.esi-hero .z-photos__stage { max-height: max(360px, calc(100vh - var(--z-sticky-top) - 68px - 16px)); }
 }
 
 /* название: размеры — ступени z-h2 для планшета и телефона, по ширине колонки; рассчитано на 5–8 слов */
@@ -79,9 +78,17 @@
 /* ---------- Заголовки секций ---------- */
 .esi .esi-head { margin-bottom: 40px; } /* .esi — иначе отступ снимет сброс .z-page h2 */
 
+/* ---------- Другие интерьеры: в ленте карточка не шире исходного фото, как на странице «Интерьеры» ---------- */
+@media (max-width: 767px) {
+	.esi-others .z-row > .z-concept { flex-basis: min(80%, 550px); }
+}
+
 @media (max-width: 1023px) {
-	.esi-hero__media, .esi-hero__info { grid-column: 1 / -1; }
+	.esi-hero__grid { grid-template-columns: minmax(0, 1fr); }
 	.esi-hero__info { max-width: 720px; } /* строки описания не длиннее ~90 знаков */
+	/* галерея стоит над названием — не больше четырёх кадров, остальные по кнопке */
+	.esi .z-photos__item:nth-child(n+5) { display: none; }
+	.esi .z-photos__grid:has(> :nth-child(5)) + .z-photos__all { display: inline-flex; }
 }
 @media (max-width: 767px) {
 	.esi-hero { padding-top: 24px; }
