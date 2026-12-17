@@ -3312,9 +3312,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-crumbs li { margin: 0; list-style: none; }
 .z-crumbs li::before { display: none; }
-/* разделитель — стрелка вправо (как на сайте) */
+/* разделитель — стрелка вправо (как на сайте), стоит после пункта: при переносе новая строка начинается с названия */
 .z-crumbs li { display: inline-flex; align-items: center; gap: 8px; }
-.z-crumbs li + li::before {
+.z-crumbs li:not(:last-child)::after {
 	content: '';
 	display: block;
 	width: 12px;
@@ -3915,7 +3915,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 /* просмотр на весь экран (Fancybox, класс ставит z-photos.js): миниатюры столбиком справа, а не слева, как в библиотеке */
 .fancybox__container.z-photos-box.has-vertical-thumbs { flex-direction: row; }
 
-/* ---------- Сворачиваемый текст (js/z-fold.js): четыре строки и «Развернуть» ---------- */
+/* ---------- Сворачиваемый текст (js/z-fold.js): четыре строки и «Развернуть» ----------
+   Затухание привязано к нижнему краю блока и уходит плавно: пока высота меняется, текст не пропадает рывком */
+@property --z-fold-fade { syntax: '<length>'; inherits: false; initial-value: 0px; }
 .z-fold {
 	display: flex;
 	flex-direction: column;
@@ -3926,17 +3928,16 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	--z-fold-h: 96px; /* четыре строки по 24 px */
 	display: grid;
 	gap: 12px;
+	--z-fold-fade: 48px;
 	max-height: var(--z-fold-h);
 	overflow: hidden;
-	-webkit-mask-image: linear-gradient(#000 calc(var(--z-fold-h) - 48px), transparent var(--z-fold-h));
-	mask-image: linear-gradient(#000 calc(var(--z-fold-h) - 48px), transparent var(--z-fold-h));
+	-webkit-mask-image: linear-gradient(#000 calc(100% - var(--z-fold-fade)), transparent);
+	mask-image: linear-gradient(#000 calc(100% - var(--z-fold-fade)), transparent);
+	transition: --z-fold-fade var(--z-dur-panel) var(--z-ease-drawer);
 }
-.z-fold.is-open .z-fold__body,
-.z-fold.is-short .z-fold__body {
-	max-height: none;
-	-webkit-mask-image: none;
-	mask-image: none;
-}
+.z-fold.is-open .z-fold__body { max-height: none; --z-fold-fade: 0px; }
+.z-fold.is-short .z-fold__body { max-height: none; -webkit-mask-image: none; mask-image: none; }
+@media (prefers-reduced-motion: reduce) { .z-fold__body { transition: none; } }
 .z-fold.is-short .z-fold__btn { display: none; }
 .z-fold__btn {
 	position: relative;
@@ -3952,7 +3953,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	white-space: nowrap;
 	color: var(--z-text-strong);
 	cursor: pointer;
+	transition: color var(--z-dur-ui) var(--z-ease-out), scale var(--z-dur-press) var(--z-ease-out);
 }
+.z-fold__btn:active { scale: .97; }
 .z-fold__btn::before { content: ''; position: absolute; inset: -12px -8px; } /* зона нажатия 44 px */
 .z-fold__btn::after {
 	content: '';
@@ -3986,8 +3989,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	text-decoration: none;
 	list-style: none;
 	cursor: pointer;
-	transition: color var(--z-dur-ui) var(--z-ease-out);
+	transition: color var(--z-dur-ui) var(--z-ease-out), scale var(--z-dur-press) var(--z-ease-out);
 }
+.z-estimate__row:active { scale: .99; }
 .z-estimate__row::-webkit-details-marker { display: none; }
 .z-estimate__row::after {
 	content: '';
@@ -4051,8 +4055,24 @@ a.z-estimate__row::after {
 	white-space: nowrap;
 }
 
-/* ---------- «Сохранить в избранное» кнопкой с текстом (js/z-fav.js, data-z-fav-text) ---------- */
-.z-fav-btn::before {
+/* ---------- «Сохранить в избранное» кнопкой с текстом (js/z-fav.js) ----------
+   Обе подписи лежат друг на друге, ширина — по длинной: после нажатия кнопка не сжимается и соседняя не сдвигается */
+.z-fav-btn { display: inline-grid; }
+.z-fav-btn__off, .z-fav-btn__on {
+	grid-area: 1 / 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	transition: opacity var(--z-dur-ui) var(--z-ease-out), visibility var(--z-dur-ui);
+}
+.z-fav-btn[aria-pressed="false"] .z-fav-btn__on,
+.z-fav-btn[aria-pressed="true"] .z-fav-btn__off {
+	opacity: 0;
+	visibility: hidden;
+	transition-duration: var(--z-dur-press); /* старая подпись уходит быстрее, чем приходит новая */
+}
+.z-fav-btn__off::before, .z-fav-btn__on::before {
 	content: '';
 	flex: none;
 	width: 20px;
@@ -4061,11 +4081,14 @@ a.z-estimate__row::after {
 	-webkit-mask: url(icons/heart-fav-stroke.svg) center / contain no-repeat;
 	mask: url(icons/heart-fav-stroke.svg) center / contain no-repeat;
 }
-.z-fav-btn[aria-pressed="true"]::before {
+.z-fav-btn__on::before {
 	background: var(--z-accent);
 	-webkit-mask-image: url(icons/heart-fav-mask.svg);
 	mask-image: url(icons/heart-fav-mask.svg);
+	transition: scale var(--z-dur-ui) var(--z-ease-out);
 }
+.z-fav-btn[aria-pressed="false"] .z-fav-btn__on::before { scale: .8; }
+@media (prefers-reduced-motion: reduce) { .z-fav-btn__on::before { transition: none; } }
 
 /* ---------- Товары и материалы проекта ----------
    Карточки — в сетке каталога z-cards: ширина и фото — как у карточек интерьеров; на телефоне — по две в ряд: товаров много.
@@ -4079,6 +4102,15 @@ a.z-estimate__row::after {
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
 	color: var(--z-text-medium);
+}
+/* вуаль поверх фото: товары снимают на белом, без неё край картинки теряется на белой странице. Сердце — выше неё */
+.z-product .z-concept__media:not(.z-ph)::before {
+	content: '';
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+	background: var(--z-media-veil);
+	pointer-events: none;
 }
 .z-product .z-concept__media.z-ph .z-ph__label { font-size: 12px; line-height: 16px; padding: 4px 10px; }
 .z-product__text {
@@ -4097,6 +4129,8 @@ a.z-estimate__row::after {
 	letter-spacing: normal;
 	overflow-wrap: anywhere; /* длинные артикулы */
 }
+/* артикул не рвётся на дефисах; длиннее карточки — перенесётся внутри */
+.z-sku { display: inline-block; max-width: 100%; }
 .z-product__price {
 	display: flex;
 	flex-wrap: wrap;

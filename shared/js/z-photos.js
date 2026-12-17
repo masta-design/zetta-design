@@ -16,10 +16,13 @@
 		var side = window.matchMedia('(min-width: 768px), (orientation: landscape)').matches; // просмотр занимает всё окно
 		e.preventDefault();
 		window.Fancybox.show(items.map(function (item) {
-			var alt = item.querySelector('img').alt;
-			return { src: item.href, type: 'image', thumbSrc: item.getAttribute('data-z-photos-thumb') || item.href, alt: alt, caption: alt };
+			var img = item.querySelector('img');
+			var alt = img.alt;
+			/* thumbEl — фото вырастает из своего места на странице и возвращается в него */
+			return { src: item.href, type: 'image', thumbEl: img, triggerEl: item, thumbSrc: item.getAttribute('data-z-photos-thumb') || item.href, alt: alt, caption: alt };
 		}), {
 			mainClass: 'z-photos-box',
+			zoomEffect: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 			startIndex: items.indexOf(link) + (e.target.closest('.z-photos__more') ? 1 : 0),
 			Carousel: { transition: 'slide', Thumbs: { type: side ? 'scrollable' : 'classic' } }
 		});

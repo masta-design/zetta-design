@@ -1,6 +1,7 @@
 /* ZETTA — общий слой: галерея в лайтбоксе (Fancybox, fancyapps.com).
    Разметка: ссылка с data-z-gallery="картинка1 | подпись; картинка2 | подпись; …" (подпись необязательна) —
    по клику лайтбокс со всеми картинками по порядку, листание со сдвигом, подпись под картинкой. href ссылки — первая картинка (без JS она откроется сама).
+   data-z-gallery-zoom на ссылке с картинкой — первая картинка вырастает из своего места на странице и возвращается в него.
    Подключение на странице: fancybox.css и fancybox.umd.js (CDN @fancyapps/ui@6), затем этот файл. */
 (function () {
 	'use strict';
@@ -16,7 +17,13 @@
 			var part = item.split('|');
 			return { src: part[0].trim(), type: 'image', caption: (part[1] || '').trim() };
 		});
+		var img = link.hasAttribute('data-z-gallery-zoom') && link.querySelector('img');
+		if (img) {
+			items[0].thumbEl = img;
+			items[0].triggerEl = link;
+		}
 		window.Fancybox.show(items, {
+			zoomEffect: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 			startIndex: start ? Number(start.getAttribute('data-z-gallery-index')) : 0,
 			Carousel: { transition: 'slide' }
 		});

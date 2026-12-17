@@ -348,7 +348,7 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
 <article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
   <div class="z-concept__media"><img class="z-concept__img" …><button class="z-fav" aria-pressed="false" data-z-fav …></button></div>   <!-- нет фото: класс z-ph и span.z-ph__label -->
   <div class="z-product__text">
-    <h4 class="z-concept__title z-product__title"><a href="…">Название</a></h4>
+    <h4 class="z-concept__title z-product__title"><a href="…">Название <span class="z-sku">артикул</span></a></h4>
     <p class="z-product__price"><b>29 000 ₽</b> <span>2 шт. × 14 500 ₽</span></p>   <!-- сумма и расчёт; одна штука — «1 шт.» без цены -->
   </div>
 </article>
@@ -359,7 +359,7 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
 **Страница интерьера: избранное и заявка.** Общий корень `[data-z-interior][data-z-fav-card]` с `data-z-fav-title`, `data-z-fav-sub`, `data-z-fav-img` (как в карточке каталога), `data-area`, `data-price`. Внутри:
 ```html
 <a href="../center/#ctr-form" class="z-btn z-btn--accent z-btn--lg" aria-haspopup="dialog" data-z-form-open data-z-form-interior>Обсудить этот интерьер</a>
-<button type="button" class="z-btn z-btn--neutral z-btn--lg z-fav-btn" aria-pressed="false" data-z-fav data-z-fav-text="Сохранить в избранное|В избранном">Сохранить в избранное</button>
+<button type="button" class="z-btn z-btn--neutral z-btn--lg z-fav-btn" aria-pressed="false" data-z-fav><span class="z-fav-btn__off">Сохранить в избранное</span><span class="z-fav-btn__on">В избранном</span></button>
 ```
 В боковой форме вместо выбора «Избранное / Дизайн-проект» встаёт карточка интерьера; с формой уходят `interior` и `segment`. Крестик возвращает выбор.
 

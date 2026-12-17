@@ -23,7 +23,7 @@
 			if (reduce.matches || !body.animate) return;
 			var to = body.getBoundingClientRect().height;
 			anim = body.animate([{ height: from + 'px', maxHeight: 'none' }, { height: to + 'px', maxHeight: 'none' }],
-				{ duration: 300, easing: 'cubic-bezier(.32, .72, 0, 1)' });
+				{ duration: open ? 300 : 250, easing: 'cubic-bezier(.32, .72, 0, 1)' });
 			anim.onfinish = function () { anim = null; };
 		}
 		btn.addEventListener('click', function () {

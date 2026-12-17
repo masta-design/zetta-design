@@ -589,7 +589,8 @@
 			var seg = src.querySelector('[data-z-segment] input:checked');
 			var segName = seg ? seg.parentNode.textContent.trim() : '';
 			part('img').src = src.getAttribute('data-z-fav-img');
-			part('title').textContent = title;
+			/* короткий предлог не остаётся в конце строки; в заявку уходит название без замен */
+			part('title').textContent = title.replace(/(^|[\s\u00a0])([а-яё]{1,2}) /gi, '$1$2\u00a0');
 			part('price').textContent = src.getAttribute('data-area') + '\u00a0м², ' + src.getAttribute('data-price') + '\u00a0₽';
 			part('segment').textContent = segName ? 'Сегмент «' + segName + '»' : '';
 			part('id').value = title + '|' + src.getAttribute('data-z-fav-sub');

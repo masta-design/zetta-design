@@ -74,9 +74,8 @@
 	/* состояние и подпись сердца: с названием карточки — иначе у всех сердец страницы одна подпись */
 	function label(btn, item, on) {
 		btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-		/* кнопка с текстом (data-z-fav-text="Сохранить в избранное|В избранном") — меняется сам текст */
-		var texts = btn.getAttribute('data-z-fav-text');
-		if (texts) { btn.textContent = texts.split('|')[on ? 1 : 0]; return; }
+		/* кнопка с текстом z-fav-btn: обе подписи в разметке, нужную показывает CSS по aria-pressed */
+		if (btn.classList.contains('z-fav-btn')) return;
 		var t = item ? ' «' + item.title + '»' : '';
 		btn.setAttribute('aria-label', on ? 'Убрать' + t + ' из избранного' : 'Добавить' + t + ' в избранное');
 	}

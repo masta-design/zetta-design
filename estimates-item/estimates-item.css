@@ -66,27 +66,55 @@
 	flex-direction: column;
 	gap: 4px;
 }
-/* кнопка-плитка: сверху чертёж целиком на белой подложке, снизу подпись; поле и скругления — как у сегментов сметы.
-   Справа от характеристик — квадрат 112 px, под ними (телефон) — на всю ширину */
+/* планировка: чертёж целиком и подпись под ним. Чертежи на белом фоне, поэтому поверх — серая вуаль, как у товаров;
+   на весь экран открывается без неё. Справа от характеристик — 112 px, под ними (телефон) — на всю ширину */
 .esi-plan {
+	--z-a: var(--z-text-strong);
+	display: flex;
 	flex-direction: column;
-	gap: 4px;
-	padding: 4px 4px 6px;
+	gap: 8px;
 	border-radius: calc(12px * var(--z-rk, 1));
+	font-size: 14px;
 	line-height: 20px;
 	font-weight: 500;
+	text-align: center;
+	text-decoration: none;
+	color: var(--z-a);
+	transition: color var(--z-dur-ui) var(--z-ease-out), scale var(--z-dur-press) var(--z-ease-out);
+}
+.esi-plan:active { scale: .97; }
+.esi-plan:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 4px; }
+.esi-plan__media {
+	position: relative;
+	display: grid;
+	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+	place-items: center;
+	height: 180px;
+	padding: 4px;
+	border-radius: calc(12px * var(--z-rk, 1));
+	overflow: hidden;
+	background: var(--z-surface-island);
+}
+.esi-plan__media::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: var(--z-media-veil);
 }
 .esi-plan img {
-	width: 100%;
-	height: 160px;
-	padding: 4px;
-	border-radius: calc(8px * var(--z-rk, 1));
-	background: var(--z-surface-island);
-	object-fit: contain;
+	/* рамка img — по самому чертежу, без пустых полей: из неё он раскрывается на весь экран */
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 100%;
+	transition: transform var(--z-dur-panel) var(--z-ease-out);
 }
+@media (hover: hover) { .esi-plan:hover { --z-a: var(--z-accent-text); } }
+@media (hover: hover) and (pointer: fine) { .esi-plan:hover img { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .esi-plan:hover img { transform: none; } }
 @container esi-info (width >= 400px) {
 	.esi-passport:has(.esi-plan) { grid-template-columns: minmax(0, 1fr) 112px; }
-	.esi-plan img { height: 78px; }
+	.esi-plan__media { height: 84px; }
 }
 
 /* смета — отдельная часть колонки: до описания и до кнопок 40 px вместо 24 */
