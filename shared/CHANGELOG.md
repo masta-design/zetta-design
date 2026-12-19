@@ -2,6 +2,10 @@
 
 Новые сверху. Последняя версия и подключение — в `README.md`.
 
+- **110** — 2026-12-19. Просьба пользователя. `z-page--spacious`: от 1024 px `z-h2` — 40/44 вместо 48/52, как название страницы. Затронуты `ideas-item`, `estimates-item`, `flats-item`.
+
+- **109** — 2026-12-19. Просьба пользователя после аудита. Фото карточек интерьеров в сетке `z-cards` — `--z-radius` (16), как в рядах и на главной; 12 px осталось у товаров `z-product`. Боковая форма: в карточке интерьера нет строки сегмента (`data-z-form-interior-segment` удалён), поле `segment` в заявку уходит. В `z-concept__price` — «от». Затронуты `ideas`, `estimates`, `flats`, `design`, `ideas-item`, `estimates-item`, `flats-item`.
+
 - **108** — 2026-12-18. Просьба пользователя. `z-interior__actions`: кнопки под сметой — по левому краю, как на `ideas-item` и `flats-item`. `z-calc--outline` — острова с серой обводкой вместо серого фона секции. Затронуты `estimates-item` и `flats-item`.
 
 - **107** — 2026-12-17. Для страницы `flats-item`. Новое: `z-rooms` и `js/z-rooms.js` — чипы комнат над `z-photos` (подключать до `z-photos.js`); `z-plan--wide` — планировка во всю ширину колонки; `z-row--all`; `z-interior__text` — описание в один абзац. `z-calc` — острова калькулятора, перенесены с главной (`home-calc`, `__params`, `__result`, `__top`, `__rows`, `__total`), вид главной не менялся. `z-form.js`: сегмент ищется и вне `[data-z-interior]`, свой заголовок карточки — `data-z-form-title`; в `form-drawer.html` — `data-z-form-interior-heading`. Затронуты `home` и `flats-item`.

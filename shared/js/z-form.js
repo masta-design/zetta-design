@@ -572,7 +572,7 @@
 	   Открывает ссылка с data-z-form-open и data-z-form-interior внутри [data-z-interior]; данные — в атрибутах этого элемента:
 	   data-z-fav-title, -sub, -img (те же, что у избранного), data-area, data-price — если есть. Сегмент — выбранный пункт [data-z-segment]
 	   внутри него или, если там нет, на странице. data-z-form-title — свой заголовок карточки («Обсудим эту квартиру»).
-	   Крестик убирает интерьер и возвращает блок выбора. С формой уходят поля interior и segment. */
+	   Крестик убирает интерьер и возвращает блок выбора. С формой уходят поля interior и segment; сегмент в карточке не показываем. */
 	function initInterior(root) {
 		var box = root.querySelector('[data-z-form-interior-card]');
 		var attach = root.querySelector('[data-z-form-attach]');
@@ -594,15 +594,13 @@
 			var title = src.getAttribute('data-z-fav-title');
 			var picked = '[data-z-segment] input:checked';
 			var seg = src.querySelector(picked) || document.querySelector(picked);
-			var segName = seg ? seg.parentNode.textContent.trim() : '';
 			part('img').src = src.getAttribute('data-z-fav-img');
 			/* короткий предлог не остаётся в конце строки; в заявку уходит название без замен */
 			part('title').textContent = title.replace(/(^|[\s\u00a0])([а-яё]{1,2}) /gi, '$1$2\u00a0');
-			/* у «Идей» нет площади, цены и сегмента — пустые строки не показываем */
+			/* у «Идей» нет площади и цены — пустую строку не показываем */
 			var area = src.getAttribute('data-area');
 			var price = src.getAttribute('data-price');
 			line('price', [area && area + '\u00a0м²', price && price + '\u00a0₽'].filter(Boolean).join(', '));
-			line('segment', segName ? 'Сегмент «' + segName + '»' : '');
 			part('id').value = title + '|' + src.getAttribute('data-z-fav-sub');
 			part('segment-id').value = seg ? seg.value : '';
 		}

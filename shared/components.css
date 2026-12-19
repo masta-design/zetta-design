@@ -3270,7 +3270,6 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	gap: 40px var(--z-gap);
 }
 .z-cards > [hidden] { display: none; }
-.z-cards .z-concept__media { border-radius: calc(12px * var(--z-rk, 1)); }
 @media (min-width: 2200px) { .z-cards { --z-cards-n: 5; } }
 @media (max-width: 1439px) { .z-cards { --z-cards-n: 3; } }
 @media (max-width: 1023px) { .z-cards { --z-cards-n: 2; row-gap: 32px; } }
@@ -4515,6 +4514,7 @@ a.z-estimate__row::after {
 }
 /* узкая карточка (телефон, планшет): сердце на четверть меньше и ближе к углу. Зона нажатия — 48×48, сердце точно по её центру */
 .z-product { container: z-product / inline-size; }
+.z-product .z-concept__media { border-radius: calc(12px * var(--z-rk, 1)); } /* карточки товаров мельче интерьеров — и скругление меньше */
 @container z-product (width < 240px) {
 	.z-product .z-fav {
 		--z-fav-h: 26px;

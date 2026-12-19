@@ -72,6 +72,10 @@ html { min-height: calc(100vh + 1px); }
 	font-weight: 400;
 	letter-spacing: -0.045em;
 }
+/* страницы интерьеров: заголовки секций не крупнее названия страницы (z-interior__title) */
+@media (min-width: 1024px) {
+	.z-page--spacious .z-h2 { font-size: 40px; line-height: 44px; letter-spacing: -0.04em; }
+}
 .z-h3 {
 	font-size: 24px;
 	line-height: 32px;
