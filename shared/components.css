@@ -1043,7 +1043,8 @@ a.z-steps__title {
 	.z-gallery__track { aspect-ratio: 2 / 1; }
 }
 @media (max-width: 767px) {
-	.z-hero { padding-top: 24px; }
+	/* clip: при появлении фото чуть увеличено и вышло бы за края экрана — страница прокручивалась бы вбок */
+	.z-hero { padding-top: 24px; overflow-x: clip; }
 	.z-hero__head { margin-bottom: 20px; }
 	.z-hero__media {
 		display: flex;
