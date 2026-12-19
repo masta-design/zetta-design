@@ -2,9 +2,13 @@
      Стили — components.css, поведение — js/z-header.js. Меню и разделы каталога на сайте выводит Битрикс: раздел каталога
      на компьютере — li[data-z-cat], в мобильном меню — a[data-z-cat-mobile]; число разделов любое, подразделы не выводим.
      Картинка раздела — 16:9, от 800 px по ширине; нет картинки — пустой z-header__card-media, останется серая плашка.
+     В мобильном меню у картинок есть вторая версия, 560 px (srcset): на телефоне они показаны мелко.
+     data-visit-keep — чтобы js/visit-lead.js шаблона не перехватывал «Записаться в Центр»: эти кнопки открывают нашу боковую форму.
      Текущий раздел отмечает сервер: aria-current="page" — открыта сама страница, aria-current="true" — её подраздел.
      Шапка — прямой потомок body (или обёртки во всю высоту страницы), иначе она не будет липкой. -->
-<header class="z-header" data-z-header>
+<header class="z-header" data-z-header data-visit-keep>
+	<!-- видна только при переходе клавишей Tab: мимо меню сразу к странице. На каждой странице сайта основному блоку нужен id="z-content" и tabindex="-1" -->
+	<a class="z-btn z-btn--secondary z-header__skip" href="#z-content">К&nbsp;содержанию</a>
 	<div class="z-header__scrim"></div>
 
 	<!-- верхняя строка: от 1080 px, уезжает при прокрутке -->
@@ -26,7 +30,7 @@
 		<!-- общий фон двух списков, пока один сменяется другим (js/z-header.js) -->
 		<div class="z-header__sheet"></div>
 		<div class="container z-header__bar-in">
-			<!-- на самой главной вместо ссылки — span с теми же классом и атрибутом -->
+			<!-- на самой главной вместо ссылки — span с теми же классом и data-z-header-logo, плюс role="img" и aria-label="ZETTA HOME" -->
 			<a class="z-header__logo" href="../home/" aria-label="ZETTA HOME, на главную" data-z-header-logo>
 			<svg class="z-header__logo-img" width="220" height="37" viewBox="0 0 250 42.1" fill="none" aria-hidden="true">
 				<rect class="z-header__logo-plate" x="120.275" width="129.725" height="42.1"/>
@@ -84,7 +88,7 @@
 						<div class="z-header__panel" id="z-header-catalog">
 							<div class="container z-header__panel-in">
 								<a class="z-header__all" href="/catalog/">Весь каталог</a>
-								<ul class="z-header__catalog" data-z-cats>
+								<ul class="z-header__catalog">
 									<li data-z-cat>
 										<a class="z-header__card" href="/catalog/mebel_i_dekor/">
 											<span class="z-header__card-media"><img src="../shared/media/cat-furniture.webp" alt="" width="800" height="450" loading="lazy"></span>
@@ -188,17 +192,17 @@
 					<a class="z-header__all z-header__row" href="../design/">Все интерьеры</a>
 					<div class="z-header__cards z-header__cards--rows">
 						<a class="z-header__card" href="../ideas/">
-							<span class="z-header__card-media"><img src="../shared/media/nav-ideas.webp" alt="" width="1056" height="792" loading="lazy"></span>
+							<span class="z-header__card-media"><img src="../shared/media/nav-ideas.webp" srcset="../shared/media/nav-ideas-560.webp 560w, ../shared/media/nav-ideas.webp 1056w" sizes="(max-width: 575px) 128px, (max-width: 767px) 33vw, 40vw" alt="" width="1056" height="792" loading="lazy"></span>
 							<span class="z-header__card-title">Идеи интерьеров</span>
 							<span class="z-header__card-text">Образы, стили и&nbsp;цветовые палитры</span>
 						</a>
 						<a class="z-header__card" href="../estimates/">
-							<span class="z-header__card-media z-header__card-media--badge"><img src="../shared/media/nav-estimates.webp" alt="" width="1056" height="792" loading="lazy"><img class="z-header__card-badge" src="../shared/icons/badge-estimate.svg" alt="" width="32" height="32" loading="lazy"></span>
+							<span class="z-header__card-media z-header__card-media--badge"><img src="../shared/media/nav-estimates.webp" srcset="../shared/media/nav-estimates-560.webp 560w, ../shared/media/nav-estimates.webp 1056w" sizes="(max-width: 575px) 128px, (max-width: 767px) 33vw, 40vw" alt="" width="1056" height="792" loading="lazy"><img class="z-header__card-badge" src="../shared/icons/badge-estimate.svg" alt="" width="32" height="32" loading="lazy"></span>
 							<span class="z-header__card-title">Интерьеры со&nbsp;сметой</span>
 							<span class="z-header__card-text">С&nbsp;мебелью, материалами и&nbsp;работами</span>
 						</a>
 						<a class="z-header__card" href="../flats/">
-							<span class="z-header__card-media z-header__card-media--badge"><img src="../shared/media/nav-flats.webp" alt="" width="1056" height="792" loading="lazy"><img class="z-header__card-badge" src="../shared/icons/badge-plan.svg" alt="" width="32" height="32" loading="lazy"></span>
+							<span class="z-header__card-media z-header__card-media--badge"><img src="../shared/media/nav-flats.webp" srcset="../shared/media/nav-flats-560.webp 560w, ../shared/media/nav-flats.webp 1056w" sizes="(max-width: 575px) 128px, (max-width: 767px) 33vw, 40vw" alt="" width="1056" height="792" loading="lazy"><img class="z-header__card-badge" src="../shared/icons/badge-plan.svg" alt="" width="32" height="32" loading="lazy"></span>
 							<span class="z-header__card-title">Квартиры со&nbsp;сметой</span>
 							<span class="z-header__card-text">Решения для&nbsp;всей квартиры</span>
 						</a>
@@ -239,27 +243,27 @@
 					<a class="z-header__all" href="/catalog/">Весь каталог</a>
 					<div class="z-header__cards">
 						<a class="z-header__card" href="/catalog/mebel_i_dekor/" data-z-cat-mobile>
-							<span class="z-header__card-media"><img src="../shared/media/cat-furniture.webp" alt="" width="800" height="450" loading="lazy"></span>
+							<span class="z-header__card-media"><img src="../shared/media/cat-furniture.webp" srcset="../shared/media/cat-furniture-560.webp 560w, ../shared/media/cat-furniture.webp 800w" sizes="(max-width: 575px) calc(50vw - 20px), 33vw" alt="" width="800" height="450" loading="lazy"></span>
 							<span class="z-header__card-title">Мебель и&nbsp;декор</span>
 						</a>
 						<a class="z-header__card" href="/catalog/finishnaya_otdelka/" data-z-cat-mobile>
-							<span class="z-header__card-media"><img src="../shared/media/cat-finishing.webp" alt="" width="800" height="450" loading="lazy"></span>
+							<span class="z-header__card-media"><img src="../shared/media/cat-finishing.webp" srcset="../shared/media/cat-finishing-560.webp 560w, ../shared/media/cat-finishing.webp 800w" sizes="(max-width: 575px) calc(50vw - 20px), 33vw" alt="" width="800" height="450" loading="lazy"></span>
 							<span class="z-header__card-title">Финишная отделка</span>
 						</a>
 						<a class="z-header__card" href="/catalog/santekhnika/" data-z-cat-mobile>
-							<span class="z-header__card-media"><img src="../shared/media/cat-plumbing.webp" alt="" width="800" height="450" loading="lazy"></span>
+							<span class="z-header__card-media"><img src="../shared/media/cat-plumbing.webp" srcset="../shared/media/cat-plumbing-560.webp 560w, ../shared/media/cat-plumbing.webp 800w" sizes="(max-width: 575px) calc(50vw - 20px), 33vw" alt="" width="800" height="450" loading="lazy"></span>
 							<span class="z-header__card-title">Сантехника</span>
 						</a>
 						<a class="z-header__card" href="/catalog/chernovaya_otdelka/" data-z-cat-mobile>
-							<span class="z-header__card-media"><img src="../shared/media/cat-rough.webp" alt="" width="800" height="450" loading="lazy"></span>
+							<span class="z-header__card-media"><img src="../shared/media/cat-rough.webp" srcset="../shared/media/cat-rough-560.webp 560w, ../shared/media/cat-rough.webp 800w" sizes="(max-width: 575px) calc(50vw - 20px), 33vw" alt="" width="800" height="450" loading="lazy"></span>
 							<span class="z-header__card-title">Черновая отделка</span>
 						</a>
 						<a class="z-header__card" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>
-							<span class="z-header__card-media"><img src="../shared/media/cat-kitchens.webp" alt="" width="800" height="450" loading="lazy"></span>
+							<span class="z-header__card-media"><img src="../shared/media/cat-kitchens.webp" srcset="../shared/media/cat-kitchens-560.webp 560w, ../shared/media/cat-kitchens.webp 800w" sizes="(max-width: 575px) calc(50vw - 20px), 33vw" alt="" width="800" height="450" loading="lazy"></span>
 							<span class="z-header__card-title">Кухни на&nbsp;<span class="z-header__out">заказ</span><span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></span>
 						</a>
 						<a class="z-header__card" href="https://zetta.ru/" target="_blank" rel="noopener" data-demo>
-							<span class="z-header__card-media"><img src="../shared/media/cat-cabinets.webp" alt="" width="800" height="450" loading="lazy"></span>
+							<span class="z-header__card-media"><img src="../shared/media/cat-cabinets.webp" srcset="../shared/media/cat-cabinets-560.webp 560w, ../shared/media/cat-cabinets.webp 800w" sizes="(max-width: 575px) calc(50vw - 20px), 33vw" alt="" width="800" height="450" loading="lazy"></span>
 							<span class="z-header__card-title">Корпусная мебель на&nbsp;<span class="z-header__out">заказ</span><span class="z-visually-hidden"> (откроется в&nbsp;новой вкладке)</span></span>
 						</a>
 					</div>

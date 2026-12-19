@@ -4926,7 +4926,7 @@ a.z-estimate__row::after {
 	height: calc(var(--z-header-top) + var(--z-header-rest));   /* место в странице не меняется: сжатие строки её не сдвигает */
 	pointer-events: none;    /* под сжатой строкой остаётся пустая полоса 16 px: нажатия проходят на страницу */
 	--z-header-gap: 8px;     /* зазор между карточками в списках и мобильном меню */
-	--z-header-blur: 6px;    /* размытие страницы под открытым списком */
+	--z-header-blur: 6px;    /* размытие страницы под открытым списком; то же число — в -webkit-backdrop-filter ниже */
 	--z-header-side: 32px;   /* боковое поле .container шаблона */
 	font-family: 'Inter', Arial, sans-serif;
 	font-size: 14px;
@@ -4954,7 +4954,14 @@ a.z-estimate__row::after {
 	outline-offset: 2px;
 	border-radius: calc(4px * var(--z-rk, 1));
 }
-.z-header .z-btn:focus-visible { border-radius: calc(8px * var(--z-rk, 1)); }
+.z-header :is(.z-btn, .z-header__call-btn):focus-visible { border-radius: calc(8px * var(--z-rk, 1)); }
+
+/* «К содержанию»: видна, только когда на ней фокус с клавиатуры */
+.z-header__skip { position: fixed; z-index: 3; top: 8px; left: 8px; pointer-events: auto; }
+.z-header__skip:not(:focus) { opacity: 0; translate: 0 -100px; }
+.z-header.is-menu .z-header__skip { display: none; }
+#z-content { scroll-margin-top: var(--z-sticky-top); }
+#z-content:focus { outline: none; }   /* фокус ставит ссылка, рамка вокруг всей страницы не нужна */
 
 /* во всю ширину окна, без предела */
 .z-header .container { max-width: none; }
@@ -4966,7 +4973,7 @@ a.z-estimate__row::after {
 	z-index: -1;
 	inset: 0;
 	background: var(--z-scrim);
-	-webkit-backdrop-filter: blur(var(--z-header-blur));
+	-webkit-backdrop-filter: blur(6px);   /* числом: старый Safari переменную здесь не понимает */
 	backdrop-filter: blur(var(--z-header-blur));
 	opacity: 0;
 	visibility: hidden;
@@ -5042,7 +5049,7 @@ a.z-estimate__row::after {
 	left: 0;
 	right: 0;
 	height: var(--z-header-veil, 0px);
-	-webkit-backdrop-filter: blur(var(--z-header-blur));
+	-webkit-backdrop-filter: blur(6px);   /* числом: старый Safari переменную здесь не понимает */
 	backdrop-filter: blur(var(--z-header-blur));
 	opacity: 0;
 	pointer-events: none;
@@ -5458,7 +5465,7 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	background: var(--z-surface-island);
 	color: var(--z-text-medium);
 }
-.z-header__back + .z-header__all { margin-bottom: 12px; }
+.z-header__back + .z-header__all { margin-bottom: 0; padding-bottom: 16px; }   /* отступ до карточек — полем внутри ссылки: зона нажатия 44 px */
 
 /* карточки «Интерьеров» (открыты всегда) и каталога: по три в ряд, на телефоне — по две */
 .z-header__cards { --z-header-shade: 120px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--z-header-gap); }
@@ -5508,13 +5515,19 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-header__bar .z-header__book { display: none; }
 	.z-header__logo-img { width: 180px; }
 	.z-header__contacts { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+	/* зона нажатия 44 px, сам номер на месте */
+	.z-header__contacts .z-header__phone { position: relative; }
+	.z-header__contacts .z-header__phone::after { content: ''; position: absolute; inset: -12px 0; }
 	.z-header__icons { gap: 4px; margin-left: 12px; }   /* меньше нельзя: «99+» заденет соседнюю иконку */
 	.z-header__burger { display: flex; margin-left: 4px; margin-right: -13px; }   /* линии — по краю контейнера */
-	.z-header__drawer { display: flex; }
+	.z-header__drawer.is-ready { display: flex; }   /* до первого открытия меню его нет на экране, поэтому фото в нём не загружаются (js/z-header.js) */
 }
 
 @media (max-width: 1023px) { .z-header { --z-header-side: 20px; } }
-@media (max-width: 899px) { .z-header__logo-img { width: 160px; } }
+@media (max-width: 899px) {
+	.z-header__logo-img { width: 160px; }
+	.z-header__logo { padding: 11px 0; }   /* зона нажатия от 44 px */
+}
 
 /* телефон: логотип и три иконки, запись и звонок — внизу меню */
 @media (max-width: 767px) {
@@ -5530,12 +5543,10 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (max-width: 575px) {
 	.z-header__cards--rows { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
 	.z-header__cards--rows .z-header__card { display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 16px; align-content: center; }
-	.z-header__cards--rows .z-header__card-media { grid-row: 1 / 3; margin: 0; aspect-ratio: 4 / 3; }
+	.z-header__cards--rows .z-header__card-media { grid-row: 1 / 3; margin: 0; }
 	.z-header__cards--rows .z-header__card-title { align-self: end; }
-}
 
-/* каталог — по две карточки в ряд, фото 4:3 — крупнее, чем 16:9 */
-@media (max-width: 575px) {
+	/* каталог — по две карточки в ряд, фото 4:3 — крупнее, чем 16:9 */
 	.z-header__cards:not(.z-header__cards--rows) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
 	.z-header__cards .z-header__card-media { aspect-ratio: 4 / 3; }
 	.z-header__cards--rows { --z-header-shade: 80px; }
@@ -5564,6 +5575,7 @@ html.z-header-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 /* небольшой телефон: весь текст меню 14 px */
 @media (max-width: 375.98px) {   /* .98 — при масштабе экрана ширина бывает дробной */
 	.z-header__row { min-height: 48px; }
+	.z-header__back + .z-header__all { padding-bottom: 20px; }   /* строка ниже на 4 px — зона нажатия те же 44 */
 	.z-header__drawer :is(.z-header__row, .z-header__all, .z-header__card-title, .z-header__call-title) { font-size: 14px; line-height: 20px; }
 }
 

@@ -17,7 +17,6 @@
 	var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
 	/* значения токенов из tokens.css */
 	var EASE = 'cubic-bezier(.32, .72, 0, 1)';     /* --z-ease-drawer */
-	var EASE_OUT = 'cubic-bezier(.23, 1, .32, 1)'; /* --z-ease-out */
 	var PANEL = 300;                               /* --z-dur-panel */
 	var UI = 200;                                  /* --z-dur-ui */
 	var FAST = 140;                                /* --z-dur-press */
@@ -259,6 +258,7 @@
 	function openMenu(instant) {
 		hide(true);
 		showCatalog(false, true); /* меню всегда открывается с главного экрана */
+		drawer.classList.add('is-ready'); /* с первого открытия меню на экране: тогда же загружаются его фото */
 		void drawer.offsetWidth;  /* экран встал на место без движения, дальше анимируется только само меню */
 		header.classList.toggle('is-instant', !!instant);
 		/* место полосы прокрутки займёт отступ справа: страница не сдвинется */
@@ -373,7 +373,8 @@
 	$$(header, '[data-z-header-counter]').forEach(function (link) {
 		setCount(link.dataset.zHeaderCounter, link.querySelector('[data-counter-text]').textContent);
 	});
-	/* избранное макета (window.zFav): при добавлении счётчик растёт, когда миниатюра долетела (z-fav-land), при снятии — сразу */
+	/* Только для макета: на сайте число берёт из своего избранного сам сайт, вместо этого блока — вызов setCount.
+	   Избранное макета (window.zFav): при добавлении счётчик растёт, когда миниатюра долетела (z-fav-land), при снятии — сразу */
 	function syncFav() { if (window.zFav) setCount('favorite', window.zFav.list().length - window.zFav.pending()); }
 	document.addEventListener('z-fav-change', syncFav);
 	document.addEventListener('z-fav-land', function () {
