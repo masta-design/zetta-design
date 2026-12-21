@@ -353,14 +353,14 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
 ```html
 <div class="z-rooms is-all" data-z-rooms>
   <div class="z-rooms__nav z-chips" role="radiogroup" aria-label="Фото по комнатам" data-z-rooms-nav>
-    <label class="z-radio"><input type="radio" name="room" value="" checked><span class="z-radio__mark"></span>Все</label>
+    <label class="z-radio"><input type="radio" name="room" value="" checked><span class="z-radio__mark"></span>Все&nbsp;фото</label>
     <label class="z-radio"><input type="radio" name="room" value="kitchen"><span class="z-radio__mark"></span>Кухня-гостиная</label> …
   </div>
   <div class="z-photos" data-z-photos> … <a class="z-photos__item" data-z-room="kitchen" …><img …><span class="z-photos__room" aria-hidden="true">Кухня-гостиная</span></a> … </div>
 </div>
 ```
-Порядок в «Все» собирает скрипт: первые фото всех комнат, потом вторые, третьи; в разметке кадры могут идти подряд по комнатам. Чипы выводить всегда; у комнаты нет фото — без чипа.
-В «Все» на компьютере видно 6, 9 или 8 кадров — по ширине места; плашка «Ещё N» — в 6-м, 8-м и 9-м кадре, для комнат её ставит скрипт.
+Порядок в «Все фото» собирает скрипт: первые фото всех комнат, потом вторые, третьи; в разметке кадры могут идти подряд по комнатам. Чипы выводить всегда; у комнаты нет фото — без чипа.
+В «Все фото» на компьютере видно 6, 9 или 8 кадров — по ширине места; плашка «Ещё N» — в 6-м, 8-м и 9-м кадре, для комнат её ставит скрипт.
 
 **Стоимость двумя островами** `z-calc` (внутри `z-section--gray`; на белом фоне — `z-calc z-calc--outline`): `div.z-calc` > `div.z-calc__main` + `div.z-calc__result` > `div.z-calc__top` > `fieldset.z-seg` + `dl.z-calc__rows` (`div > dt + dd`) + `p.z-calc__total`.
 

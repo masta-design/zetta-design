@@ -1,7 +1,7 @@
 /* ZETTA — Квартира со сметой: интерактив страницы. Галерея, избранное и форма — общий слой (../shared/js/).
    Выбор планировки [data-fli-plans]: без перезагрузки меняет всё, что от неё зависит, — название, площадь, число помещений, чертёж,
    описание, фото и чипы комнат, стоимость, карточки комнат, данные для избранного и заявки. Остаются стиль, палитра, вариант бюджета,
-   место на странице и чип комнаты (нет такой комнаты — «Все»). Адрес: ?plan=<код>, у первой — без параметра; в историю шаги не пишем:
+   место на странице и чип комнаты (нет такой комнаты — «Все фото»). Адрес: ?plan=<код>, у первой — без параметра; в историю шаги не пишем:
    «Назад» возвращает в каталог.
    Данные — [data-fli-plans-data]. На сайте их отдаёт сервер, у каждой планировки свои фото.
    Подключать до z-rooms.js и z-fav.js */
@@ -28,7 +28,7 @@ window.Z_REVEAL = {
 	var scheme = root.querySelector('[data-fli-plan]');
 	var current = plans[0].id;
 
-	/* все фото квартиры и комната каждого; чип «Все» — образец для остальных */
+	/* все фото квартиры и комната каждого; чип «Все фото» — образец для остальных */
 	var photos = Array.prototype.map.call(grid.querySelectorAll('.z-photos__item'), function (el) {
 		return { el: el, room: el.getAttribute('data-z-room'), file: el.getAttribute('href').replace(/^.*\/|\.\w+$/g, '') };
 	});
@@ -114,9 +114,33 @@ window.Z_REVEAL = {
 
 	function byId(id) { return plans.filter(function (p) { return p.id === id; })[0]; }
 
-	/* плитка целиком в видимой части ряда; страница не двигается */
+	/* Больше восьми планировок: на компьютере видны семь и «Ещё N», по нажатию — все. Прячет CSS (is-short); без скрипта видны все */
+	var SHORT = 7;
+	var list = picker.querySelector('.fli-plans__list');
+	var items = list.querySelectorAll('.fli-plans__item');
+	var more = null;
+	if (items.length > SHORT + 1) {
+		more = document.createElement('button');
+		more.type = 'button';
+		more.className = 'fli-plans__more';
+		more.textContent = 'Ещё' + NBSP + (items.length - SHORT);
+		more.setAttribute('aria-label', 'Показать ещё планировки: ' + (items.length - SHORT));
+		more.addEventListener('click', function () {
+			expand();
+			items[SHORT].querySelector('input').focus({ preventScroll: true }); // кнопки больше нет — фокус на первую открытую
+		});
+		list.appendChild(more);
+		list.classList.add('is-short');
+	}
+	function expand() {
+		if (!more) return;
+		list.classList.remove('is-short');
+		more.remove();
+		more = null;
+	}
+
+	/* чип целиком в видимой части ряда; страница не двигается */
 	function reveal(input, smooth) {
-		var list = picker.querySelector('.fli-plans__list');
 		var t = input.closest('.fli-plans__item').getBoundingClientRect(), l = list.getBoundingClientRect();
 		var by = t.left < l.left ? t.left - l.left : t.right > l.right ? t.right - l.right : 0;
 		if (by) list.scrollBy({ left: by, behavior: smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
@@ -140,6 +164,7 @@ window.Z_REVEAL = {
 		if (input) {
 			input.checked = true;
 			apply(asked);
+			if (plans.indexOf(asked) >= SHORT) expand();
 			reveal(input, false);
 		}
 	}

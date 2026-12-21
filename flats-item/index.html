@@ -51,7 +51,7 @@
 					     value чипа — код комнаты, тот же, что data-z-room у её кадров -->
 					<div class="z-rooms is-all" data-z-rooms>
 						<div class="z-rooms__nav z-chips" role="radiogroup" aria-label="Фото по комнатам" data-z-rooms-nav>
-							<label class="z-radio"><input type="radio" name="room" value="" checked><span class="z-radio__mark"></span>Все</label>
+							<label class="z-radio"><input type="radio" name="room" value="" checked><span class="z-radio__mark"></span>Все&nbsp;фото</label>
 							<label class="z-radio"><input type="radio" name="room" value="kitchen"><span class="z-radio__mark"></span>Кухня-гостиная</label>
 							<label class="z-radio"><input type="radio" name="room" value="bedroom"><span class="z-radio__mark"></span>Спальня</label>
 							<label class="z-radio"><input type="radio" name="room" value="kids"><span class="z-radio__mark"></span>Детская</label>
@@ -120,15 +120,16 @@
 					</dl>
 
 					<!-- Выбор планировки: меняет всю страницу — название, площадь, чертёж, описание, фото и чипы комнат, стоимость, карточки комнат.
-					     Планировок может быть сколько угодно: больше четырёх — ряд прокручивается вбок. Планировка одна — весь fieldset не выводить,
+					     Планировок может быть сколько угодно: на компьютере — по четыре в ряд, больше восьми — первые семь и «Ещё N»
+					     (кнопку ставит flats-item.js), на планшете и телефоне — лента. Планировка одна — весь fieldset не выводить,
 					     а подпись под чертежом — «Планировка». value — код планировки, он же в адресе: ?plan=2 (у первой адрес без параметра) -->
 					<fieldset class="fli-plans" data-fli-plans data-demo>
 						<legend class="fli-plans__title">Выберите планировку</legend>
-						<div class="fli-plans__list">
-							<label class="fli-plans__item"><input type="radio" name="plan" value="1" autocomplete="off" checked><span class="fli-plans__pic"><img src="images/plan-s.webp" alt="" width="360" height="320"></span><span class="fli-plans__area">98,2&nbsp;м²</span><span class="fli-plans__count">7&nbsp;помещений</span></label>
-							<label class="fli-plans__item"><input type="radio" name="plan" value="2" autocomplete="off"><span class="fli-plans__pic"><img src="images/plan-2-s.webp" alt="" width="360" height="320"></span><span class="fli-plans__area">92,6&nbsp;м²</span><span class="fli-plans__count">6&nbsp;помещений</span></label>
-							<label class="fli-plans__item"><input type="radio" name="plan" value="3" autocomplete="off"><span class="fli-plans__pic"><img src="images/plan-3-s.webp" alt="" width="360" height="320"></span><span class="fli-plans__area">103,2&nbsp;м²</span><span class="fli-plans__count">7&nbsp;помещений</span></label>
-							<label class="fli-plans__item"><input type="radio" name="plan" value="4" autocomplete="off"><span class="fli-plans__pic"><img src="images/plan-4-s.webp" alt="" width="360" height="320"></span><span class="fli-plans__area">106,5&nbsp;м²</span><span class="fli-plans__count">8&nbsp;помещений</span></label>
+						<div class="fli-plans__list z-chips">
+							<label class="z-radio fli-plans__item"><input type="radio" name="plan" value="1" autocomplete="off" checked><span class="z-radio__mark"></span><span class="fli-plans__area">98,2&nbsp;м²</span><span class="fli-plans__count">7&nbsp;помещений</span></label>
+							<label class="z-radio fli-plans__item"><input type="radio" name="plan" value="2" autocomplete="off"><span class="z-radio__mark"></span><span class="fli-plans__area">92,6&nbsp;м²</span><span class="fli-plans__count">6&nbsp;помещений</span></label>
+							<label class="z-radio fli-plans__item"><input type="radio" name="plan" value="3" autocomplete="off"><span class="z-radio__mark"></span><span class="fli-plans__area">103,2&nbsp;м²</span><span class="fli-plans__count">7&nbsp;помещений</span></label>
+							<label class="z-radio fli-plans__item"><input type="radio" name="plan" value="4" autocomplete="off"><span class="z-radio__mark"></span><span class="fli-plans__area">106,5&nbsp;м²</span><span class="fli-plans__count">8&nbsp;помещений</span></label>
 						</div>
 						<p class="z-visually-hidden" role="status" data-fli-status></p>
 					</fieldset>
