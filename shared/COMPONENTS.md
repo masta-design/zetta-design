@@ -368,7 +368,6 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
 
 **Смета** `z-estimate` (раскрытие — `js/z-faq.js`): `fieldset.z-seg[data-z-segment]` + `div.z-estimate__rows[data-z-faq]` + `p.z-estimate__total > span.z-visually-hidden + b` + `p.z-estimate__note`.
 ```html
-<a class="z-estimate__row" href="#товары"><span class="z-estimate__name">Мебель и оснащение</span><span class="z-estimate__sum">371 390 ₽</span></a>   <!-- не раскрывается -->
 <details class="z-estimate__group">
   <summary class="z-estimate__row"> …name… …sum… </summary>
   <ul class="z-estimate__list" data-z-faq-body>
@@ -376,7 +375,7 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
   </ul>
 </details>
 ```
-Единица — любая: м² пола, м² стен, точки, кг, л.
+Мебель и материалы — те же позиции, что в карточках товаров ниже; при одной штуке — «1 шт.» без цены. Единица — любая: м² пола, м² стен, точки, кг, л.
 
 **Товары проекта:** `div.z-products[id]` > `h3.z-h3.z-products__head` («Мебель и оснащение, » + `span.z-products__sum`) + `div.z-cards` > карточки (пропорции фото — как у карточек интерьеров, в ряд на одну больше: 6 / 5 / 4 / 3 / 2).
 ```html

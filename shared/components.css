@@ -4326,7 +4326,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-fold__btn:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 4px; }
 
 /* ---------- Смета: сегмент, строки с раскрытием, общая стоимость ----------
-   Раскрытие — js/z-faq.js (data-z-faq на z-estimate__rows). Строка-ссылка не раскрывается, ведёт к товарам ниже */
+   Раскрытие — js/z-faq.js (data-z-faq на z-estimate__rows). */
 .z-estimate {
 	display: flex;
 	flex-direction: column;
@@ -4357,13 +4357,6 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	-webkit-mask: url(icons/chevron-down-10.svg) center / 10px 8px no-repeat;
 	mask: url(icons/chevron-down-10.svg) center / 10px 8px no-repeat;
 	transition: rotate var(--z-dur-ui) var(--z-ease-out);
-}
-a.z-estimate__row::after {
-	-webkit-mask-image: url(icons/arrow-right-16.svg);
-	mask-image: url(icons/arrow-right-16.svg);
-	-webkit-mask-size: contain;
-	mask-size: contain;
-	rotate: 90deg;
 }
 .z-estimate__group[open]:not(.is-closing) > .z-estimate__row::after { rotate: 180deg; }
 @media (hover: hover) {
