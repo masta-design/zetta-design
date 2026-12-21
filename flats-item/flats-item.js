@@ -139,11 +139,12 @@ window.Z_REVEAL = {
 		more = null;
 	}
 
-	/* чип целиком в видимой части ряда; страница не двигается */
+	/* чип — по центру ленты, если она прокручивается; страница не двигается */
 	function reveal(input, smooth) {
-		var t = input.closest('.fli-plans__item').getBoundingClientRect(), l = list.getBoundingClientRect();
-		var by = t.left < l.left ? t.left - l.left : t.right > l.right ? t.right - l.right : 0;
-		if (by) list.scrollBy({ left: by, behavior: smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+		if (list.scrollWidth <= list.clientWidth) return;
+		var c = input.closest('.fli-plans__item').getBoundingClientRect(), l = list.getBoundingClientRect();
+		var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		list.scrollTo({ left: list.scrollLeft + (c.left - l.left) - (list.clientWidth - c.width) / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' });
 	}
 
 	picker.addEventListener('change', function (e) {

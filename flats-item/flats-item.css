@@ -86,6 +86,7 @@
 @media (max-width: 767px) {
 	/* ряд до краёв экрана, как чипы комнат */
 	.fli-plans__list {
+		gap: 6px; /* на 360 px виден край четвёртого чипа */
 		margin: 0 -16px;
 		padding: 0 16px;
 	}
