@@ -110,20 +110,34 @@
 				</div>
 
 				<div class="z-interior__info">
-					<h1 class="z-interior__title">Четырёхкомнатная квартира 98,2&nbsp;м²</h1>
+					<h1 class="z-interior__title" data-fli-title>Четырёхкомнатная квартира 98,2&nbsp;м²</h1>
 
 					<dl class="z-specs">
-						<div><dt>Комнаты</dt><dd>4&nbsp;жилые, всего 7&nbsp;помещений</dd></div>
+						<div><dt>Комнаты</dt><dd>4&nbsp;жилые, всего <span data-fli-count>7&nbsp;помещений</span></dd></div>
 						<div><dt>Стиль</dt><dd>Современный</dd></div>
-						<div><dt>Площадь</dt><dd>98,2&nbsp;м²</dd></div>
+						<div><dt>Площадь</dt><dd data-fli-area>98,2&nbsp;м²</dd></div>
 						<div><dt>Палитра</dt><dd class="z-specs__palette" data-demo><ul class="z-palette" aria-hidden="true"><li style="--c:#e9e0d2"></li><li style="--c:#d1a183"></li><li style="--c:#c06a48"></li><li style="--c:#8f4630"></li><li style="--c:#3f3d3a"></li></ul><span class="z-text-sm z-muted">Терракотовый баланс</span></dd></div>
 					</dl>
 
-					<!-- Планировка открывается на весь экран. Не загружена — ссылку не выводить -->
-					<a class="z-plan z-plan--wide" href="images/plan.webp" data-z-gallery="images/plan.webp | Планировка квартиры с размерами" data-z-gallery-zoom aria-haspopup="dialog"><span class="z-plan__media"><img src="images/plan.webp" alt="" width="890" height="790"></span>Планировка</a>
+					<!-- Выбор планировки: меняет всю страницу — название, площадь, чертёж, описание, фото и чипы комнат, стоимость, карточки комнат.
+					     Планировок может быть сколько угодно: больше четырёх — ряд прокручивается вбок. Планировка одна — весь fieldset не выводить,
+					     а подпись под чертежом — «Планировка». value — код планировки, он же в адресе: ?plan=2 (у первой адрес без параметра) -->
+					<fieldset class="fli-plans" data-fli-plans data-demo>
+						<legend class="fli-plans__title">Выберите планировку</legend>
+						<div class="fli-plans__list">
+							<label class="fli-plans__item"><input type="radio" name="plan" value="1" autocomplete="off" checked><span class="fli-plans__pic"><img src="images/plan-s.webp" alt="" width="360" height="320"></span><span class="fli-plans__area">98,2&nbsp;м²</span><span class="fli-plans__count">7&nbsp;помещений</span></label>
+							<label class="fli-plans__item"><input type="radio" name="plan" value="2" autocomplete="off"><span class="fli-plans__pic"><img src="images/plan-2-s.webp" alt="" width="360" height="320"></span><span class="fli-plans__area">92,6&nbsp;м²</span><span class="fli-plans__count">6&nbsp;помещений</span></label>
+							<label class="fli-plans__item"><input type="radio" name="plan" value="3" autocomplete="off"><span class="fli-plans__pic"><img src="images/plan-3-s.webp" alt="" width="360" height="320"></span><span class="fli-plans__area">103,2&nbsp;м²</span><span class="fli-plans__count">7&nbsp;помещений</span></label>
+							<label class="fli-plans__item"><input type="radio" name="plan" value="4" autocomplete="off"><span class="fli-plans__pic"><img src="images/plan-4-s.webp" alt="" width="360" height="320"></span><span class="fli-plans__area">106,5&nbsp;м²</span><span class="fli-plans__count">8&nbsp;помещений</span></label>
+						</div>
+						<p class="z-visually-hidden" role="status" data-fli-status></p>
+					</fieldset>
+
+					<!-- Чертёж выбранной планировки открывается на весь экран. Не загружен — ссылку не выводить -->
+					<a class="z-plan z-plan--wide" data-fli-plan href="images/plan.webp" data-z-gallery="images/plan.webp | Планировка квартиры с размерами" data-z-gallery-zoom aria-haspopup="dialog"><span class="z-plan__media"><img src="images/plan.webp" alt="" width="890" height="790"></span>Увеличить планировку</a>
 
 					<!-- один абзац -->
-					<p class="z-interior__text z-text-md" data-demo>Квартира для&nbsp;семьи с&nbsp;двумя детьми: кухня-гостиная, спальня с&nbsp;гардеробной, общая детская и&nbsp;отдельный кабинет. Комнаты связывают тёмное дерево и&nbsp;терракота. Она повторяется в&nbsp;картине над&nbsp;диваном, изголовье кровати, креслах кабинета и&nbsp;текстиле детской. Кухню отделяет от&nbsp;гостиной остров с&nbsp;тремя барными стульями.</p>
+					<p class="z-interior__text z-text-md" data-demo data-fli-text>Квартира для&nbsp;семьи с&nbsp;двумя детьми: кухня-гостиная, спальня с&nbsp;гардеробной, общая детская и&nbsp;отдельный кабинет. Комнаты связывают тёмное дерево и&nbsp;терракота. Она повторяется в&nbsp;картине над&nbsp;диваном, изголовье кровати, креслах кабинета и&nbsp;текстиле детской. Кухню отделяет от&nbsp;гостиной остров с&nbsp;тремя барными стульями.</p>
 
 					<div class="z-interior__actions">
 						<a href="../center/#ctr-form" class="z-btn z-btn--accent" aria-haspopup="dialog" data-z-form-open data-z-form-interior>Обсудить эту квартиру</a>
@@ -153,13 +167,13 @@
 							<label class="z-seg__item"><input type="radio" name="segment-view" value="optimal"><span>Оптимальный</span></label>
 							<label class="z-seg__item"><input type="radio" name="segment-view" value="comfort"><span>Комфортный</span></label>
 						</fieldset>
-						<dl class="z-calc__rows" data-demo>
+						<dl class="z-calc__rows" data-demo data-fli-rows>
 							<div><dt>Мебель и&nbsp;оснащение</dt><dd>3&nbsp;201&nbsp;500&nbsp;₽</dd></div>
 							<div><dt>Отделочные материалы</dt><dd>1&nbsp;233&nbsp;600&nbsp;₽</dd></div>
 							<div><dt>Черновые материалы</dt><dd>264&nbsp;300&nbsp;₽</dd></div>
 							<div><dt>Ремонтные работы</dt><dd>1&nbsp;174&nbsp;900&nbsp;₽</dd></div>
 						</dl>
-						<p class="z-calc__total" data-demo><span class="z-visually-hidden">Вся квартира: </span>5&nbsp;874&nbsp;300&nbsp;₽</p>
+						<p class="z-calc__total" data-demo><span class="z-visually-hidden">Вся квартира: </span><span data-fli-total>5&nbsp;874&nbsp;300&nbsp;₽</span></p>
 					</div>
 				</div>
 			</div>
@@ -173,7 +187,7 @@
 				<h2 class="z-h2">Интерьеры этой квартиры</h2>
 			</div>
 			<div class="z-row z-row--all">
-				<article data-z-fav-card class="z-concept">
+				<article data-fli-room="kitchen" data-z-fav-card class="z-concept">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-kitchen.webp" alt="Кухня-гостиная «Тёплая графика дерева»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -190,7 +204,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept">
+				<article data-fli-room="bedroom" data-z-fav-card class="z-concept">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-bedroom.webp" alt="Спальня «Терракота, стекло и свет»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -207,7 +221,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept">
+				<article data-fli-room="kids" data-z-fav-card class="z-concept">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-kids.webp" alt="Детская «Терракотовый сад для двоих»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -224,7 +238,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept">
+				<article data-fli-room="cabinet" data-z-fav-card class="z-concept">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-cabinet.webp" alt="Кабинет «Графит и терракота»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -241,7 +255,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept">
+				<article data-fli-room="wardrobe" data-z-fav-card class="z-concept">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-wardrobe.webp" alt="Гардеробная «Тёплый порядок»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -258,7 +272,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept">
+				<article data-fli-room="hall" data-z-fav-card class="z-concept">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-hall.webp" alt="Прихожая «Тёплая геометрия»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -275,7 +289,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept">
+				<article data-fli-room="bath" data-z-fav-card class="z-concept">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-bath.webp" alt="Ванная «Травертин, дерево и свет»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -289,6 +303,24 @@
 							<h3 class="z-concept__title"><a href="../estimates-item/">Травертин, дерево и&nbsp;свет</a></h3>
 							<p class="z-text-sm z-muted">Ванная, Современный</p>
 							<p class="z-concept__price" data-demo>от&nbsp;<b>557&nbsp;600&nbsp;₽</b> — 5,15&nbsp;м²</p>
+						</div>
+					</div>
+				</article>
+				<!-- комната есть не во всех планировках: сейчас скрыта -->
+				<article data-fli-room="wc" data-z-fav-card class="z-concept" hidden>
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/card-wc.webp" alt="Санузел «Травертин и орех»" width="640" height="480" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#e6dccb"></li><li style="--c:#cdbb9f"></li><li style="--c:#a98d68"></li><li style="--c:#77593b"></li><li style="--c:#2d2620"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Песочный минимализм</span>
+						</div>
+						<div class="z-concept__text">
+							<h3 class="z-concept__title"><a href="../estimates-item/">Травертин и&nbsp;орех</a></h3>
+							<p class="z-text-sm z-muted">Санузел, Современный</p>
+							<p class="z-concept__price" data-demo>от&nbsp;<b>324&nbsp;000&nbsp;₽</b> — 2,76&nbsp;м²</p>
 						</div>
 					</div>
 				</article>
@@ -331,11 +363,22 @@
 </footer>
 <!-- /preview-only -->
 
-<script src="flats-item.js" defer></script>
+<!-- Планировки квартиры: данные отдаёт сервер, в макете — демо. Первая — основная, она же в разметке выше.
+     photos — фото, которые в этой планировке относятся к другой комнате (в макете один набор фото на все планировки) -->
+<script type="application/json" data-fli-plans-data>
+[
+	{"id": "1", "area": "98,2", "plan": "images/plan.webp", "rooms": [{"code": "kitchen", "name": "Кухня-гостиная", "area": "39,73", "price": "2 398 600"}, {"code": "bedroom", "name": "Спальня", "area": "14,93", "price": "812 400"}, {"code": "kids", "name": "Детская", "area": "16,16", "price": "846 300"}, {"code": "cabinet", "name": "Кабинет", "area": "12,16", "price": "640 900"}, {"code": "wardrobe", "name": "Гардеробная", "area": "3,04", "price": "248 700"}, {"code": "hall", "name": "Прихожая", "area": "7,03", "price": "369 800"}, {"code": "bath", "name": "Ванная", "area": "5,15", "price": "557 600"}], "rows": ["3 201 500", "1 233 600", "264 300", "1 174 900"], "total": "5 874 300", "text": "Квартира для семьи с двумя детьми: кухня-гостиная, спальня с гардеробной, общая детская и отдельный кабинет. Комнаты связывают тёмное дерево и терракота. Она повторяется в картине над диваном, изголовье кровати, креслах кабинета и текстиле детской. Кухню отделяет от гостиной остров с тремя барными стульями."},
+	{"id": "2", "area": "92,6", "plan": "images/plan-2.webp", "rooms": [{"code": "kitchen", "name": "Кухня-гостиная", "area": "39,20", "price": "2 379 400"}, {"code": "bedroom", "name": "Спальня", "area": "15,30", "price": "824 500"}, {"code": "kids", "name": "Детская", "area": "13,18", "price": "752 700"}, {"code": "cabinet", "name": "Кабинет", "area": "15,23", "price": "738 000"}, {"code": "hall", "name": "Прихожая", "area": "4,95", "price": "304 200"}, {"code": "bath", "name": "Ванная", "area": "4,77", "price": "532 900"}], "rows": ["3 014 700", "1 161 700", "248 900", "1 106 400"], "total": "5 531 700", "text": "Квартира для семьи с двумя детьми: кухня-гостиная, спальня, общая детская и кабинет. Гардеробной нет, вещи хранятся в шкафах спальни, детской и прихожей. Во всех комнатах повторяются тёмное дерево и терракота."},
+	{"id": "3", "area": "103,2", "plan": "images/plan-3.webp", "rooms": [{"code": "kitchen", "name": "Кухня-гостиная", "area": "38,94", "price": "2 370 000"}, {"code": "bedroom", "name": "Спальня", "area": "18,92", "price": "942 700"}, {"code": "kids", "name": "Детская", "area": "13,54", "price": "764 000"}, {"code": "cabinet", "name": "Кабинет", "area": "12,58", "price": "654 200"}, {"code": "hall", "name": "Прихожая", "area": "6,66", "price": "358 100"}, {"code": "bath", "name": "Ванная", "area": "6,66", "price": "655 700"}, {"code": "wc", "name": "Санузел", "area": "5,93", "price": "513 200"}], "rows": ["3 410 500", "1 314 200", "281 600", "1 251 600"], "total": "6 257 900", "text": "Квартира для семьи с двумя детьми: кухня-гостиная, спальня, общая детская и кабинет. У спальни свой санузел, общая ванная рядом с прихожей. Гардеробной нет, вещи хранятся в шкафах. Во всех комнатах повторяются тёмное дерево и терракота.", "photos": {"bath-2": "wc", "bath-4": "wc"}},
+	{"id": "4", "area": "106,5", "plan": "images/plan-4.webp", "rooms": [{"code": "kitchen", "name": "Кухня-гостиная", "area": "47,12", "price": "2 666 300"}, {"code": "bedroom", "name": "Спальня", "area": "14,96", "price": "813 400"}, {"code": "kids", "name": "Детская", "area": "13,68", "price": "768 400"}, {"code": "cabinet", "name": "Кабинет", "area": "16,20", "price": "768 700"}, {"code": "wardrobe", "name": "Гардеробная", "area": "2,76", "price": "235 000"}, {"code": "hall", "name": "Прихожая", "area": "4,39", "price": "286 500"}, {"code": "bath", "name": "Ванная", "area": "4,59", "price": "521 200"}, {"code": "wc", "name": "Санузел", "area": "2,76", "price": "324 000"}], "rows": ["3 479 100", "1 340 500", "287 200", "1 276 700"], "total": "6 383 500", "text": "Квартира для семьи с двумя детьми: кухня-гостиная, спальня, общая детская и кабинет. У спальни своя гардеробная и свой санузел, общая ванная рядом с прихожей. Во всех комнатах повторяются тёмное дерево и терракота.", "photos": {"bath-2": "wc", "bath-4": "wc"}}
+]
+</script>
 <!-- preview-only -->
 <!-- примеры галереи с другим числом комнат и фото; до z-rooms.js -->
 <script src="../preview/flat-galleries.js" defer></script>
 <!-- /preview-only -->
+<!-- до z-rooms.js и z-fav.js: планировку из адреса ставит до того, как они прочитают страницу -->
+<script src="flats-item.js" defer></script>
 <!-- модули общего слоя; z-reveal — последним -->
 <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.js" defer></script>
 <script src="../shared/js/z-interior.js" defer></script>

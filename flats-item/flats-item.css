@@ -15,3 +15,76 @@
 @media (max-width: 767px) {
 	.fli-cost__intro { gap: 16px; }
 }
+
+/* ---------- Выбор планировки: ряд мини-чертежей над большим ----------
+   До четырёх — на всю ширину колонки. Больше четырёх или колонка узкая — ряд прокручивается вбок, последний чертёж виден наполовину */
+.fli-plans { max-width: 720px; } /* как z-plan--wide */
+.fli-plans__title {
+	margin-bottom: 12px;
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 500;
+	color: var(--z-text-strong);
+}
+.fli-plans__list {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max(108px, (100% - 24px) / 4);
+	gap: 8px;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: thin;
+}
+.fli-plans__list:has(> :nth-child(5)) {
+	grid-auto-columns: max(108px, (100% - 32px) / 4.5);
+	padding-bottom: 8px; /* до полосы прокрутки */
+}
+.fli-plans__item {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	font-size: 14px;
+	line-height: 20px;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.fli-plans__item input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: inherit;
+}
+/* рамка — внутри: снаружи её обрезал бы ряд с прокруткой */
+.fli-plans__pic {
+	position: relative;
+	display: block;
+	margin-bottom: 8px;
+	padding: 6px;
+	border-radius: calc(12px * var(--z-rk, 1));
+	background: var(--z-surface-island);
+	box-shadow: inset 0 0 0 1px var(--z-border-weak);
+	transition: box-shadow var(--z-dur-ui) var(--z-ease-out);
+}
+.fli-plans__pic img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 9 / 8;
+	object-fit: contain;
+}
+.fli-plans__area { font-weight: 500; color: var(--z-text-strong); }
+.fli-plans__count {
+	font-size: 12px;
+	line-height: 16px;
+	color: var(--z-text-medium);
+}
+@media (hover: hover) { .fli-plans__item:hover .fli-plans__pic { box-shadow: inset 0 0 0 1px var(--z-text-weak); } }
+.fli-plans__item input:checked + .fli-plans__pic { box-shadow: inset 0 0 0 2px var(--z-text-strong); }
+.fli-plans__item input:focus-visible + .fli-plans__pic { outline: 2px solid var(--z-accent); outline-offset: -5px; }
+
+/* комнаты нет в выбранной планировке (перебивает показ карточек ряда z-row) */
+.fli .z-row > [data-fli-room][hidden] { display: none; }

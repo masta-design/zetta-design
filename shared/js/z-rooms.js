@@ -4,6 +4,7 @@
    в разметке кадры могут идти подряд по комнатам; внутри комнаты порядок — как в разметке, первое фото — главное.
    Фото других комнат на время убираем из галереи: раскладка, счётчик ленты и просмотр на весь экран работают с теми, что остались.
    Плашку «Ещё N» ставим заново на 4-й, 6-й, 8-й и 9-й кадр; какая видна — решает CSS (components.css, z-photos и z-rooms).
+   Фото и чипы заменили целиком (другая планировка) — событие z-rooms-refresh на [data-z-rooms]: скрипт прочитает их заново.
    Без скрипта видна вкладка «Все». Подключать до z-photos.js. */
 (function () {
 	'use strict';
@@ -27,8 +28,9 @@
 		var grid = root.querySelector('.z-photos__grid');
 		if (!nav || !grid) return;
 
-		var photos = Array.prototype.slice.call(grid.querySelectorAll('.z-photos__item'));
-		photos = alternate(photos, nav);
+		var photos;
+		function read() { photos = alternate(Array.prototype.slice.call(grid.querySelectorAll('.z-photos__item')), nav); }
+		read();
 		var more = grid.querySelector('.z-photos__more');
 		var icon = more ? more.querySelector('svg') : null;
 
@@ -80,5 +82,12 @@
 		/* браузер мог восстановить выбранный чип после «Назад» */
 		var checked = nav.querySelector('input:checked');
 		show(checked ? checked.value : '');
+
+		root.addEventListener('z-rooms-refresh', function () {
+			var now = nav.querySelector('input:checked');
+			read();
+			show(now ? now.value : '');
+			if (now) reveal(now.closest('.z-radio') || now);
+		});
 	});
 })();

@@ -161,6 +161,12 @@
 		var flight = null;
 		function mark(on) { label(btn, item, on); }
 		if (item) mark(zFav.has(item.id));
+		/* на странице выбрали другой вариант (планировку): название в карточке уже новое — у него своя запись в избранном */
+		if (card) card.addEventListener('z-fav-refresh', function (e) {
+			if (e.target !== card) return;
+			item = itemOf(card);
+			if (item) mark(zFav.has(item.id));
+		});
 
 		function restart(el, cls) {
 			el.classList.remove(cls);
