@@ -3851,6 +3851,21 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	margin-top: 24px;
 }
 .z-interior__media { min-width: 0; }
+/* одно фото шире 1200 px не растягивается (z-photos): дальше растёт правая часть, а текст стоит по её центру —
+   от фото до правого края контейнера, по верху фото. Отступ от фото — не меньше обычного, поэтому на ширинах,
+   где фото ещё растёт, раскладка прежняя. Зависит от окна, как раскладка первого экрана.
+   Квартира: только если фото одно на всю квартиру (чипов не больше двух), иначе текст прыгал бы при смене комнаты */
+@media (min-width: 1024px) {
+	.z-interior__grid:has(.z-photos__item:only-child):not(:has(.z-rooms__nav > :nth-child(3))) {
+		--z-interior-gap: clamp(32px, 3.3vw, 80px);
+		grid-template-columns: minmax(0, 1200px) minmax(calc(clamp(400px, 40%, 640px) + var(--z-interior-gap)), 1fr);
+		column-gap: 0; /* отступ — внутри правой части, чтобы центр считался от края фото */
+	}
+	.z-interior__grid:has(.z-photos__item:only-child):not(:has(.z-rooms__nav > :nth-child(3))) > .z-interior__info {
+		max-width: 640px;
+		margin-left: max(var(--z-interior-gap), (100% - 640px) / 2);
+	}
+}
 .z-interior__info {
 	container: z-interior / inline-size;
 	display: flex;
