@@ -15,6 +15,9 @@ window.Z_REVEAL = {
 	var totals = document.querySelectorAll('[data-fli-total]');
 	var bar = document.querySelector('[data-fli-bar]');
 	var count = document.querySelector('[data-fli-count]');
+	var result = document.querySelector('[data-fli-result]');
+	var partial = false;
+	var resultSeen = false; // карточка с итогом на экране — плашка не нужна
 
 	function money(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0₽'; }
 
@@ -32,9 +35,19 @@ window.Z_REVEAL = {
 		var total = money(sums.reduce(function (a, b) { return a + b; }));
 		totals.forEach(function (el) { el.textContent = total; });
 		count.textContent = 'Выбрано ' + on + ' из ' + rooms.length;
-		bar.hidden = on === rooms.length;
+		partial = on < rooms.length;
+		showBar();
 	}
 
+	function showBar() { bar.hidden = !partial || resultSeen; }
+
 	rooms.forEach(function (room) { room.querySelector('input').addEventListener('change', update); });
+	result.style.setProperty('--fli-rooms', rooms.length);
+	if (window.IntersectionObserver) {
+		new IntersectionObserver(function (entries) {
+			resultSeen = entries[entries.length - 1].isIntersecting;
+			showBar();
+		}).observe(result);
+	}
 	update();
 })();

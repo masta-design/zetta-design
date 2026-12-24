@@ -135,28 +135,20 @@
 		</div>
 	</section>
 
-	<!-- ===================== СТОИМОСТЬ ВСЕЙ КВАРТИРЫ: итог по группам и смета по комнатам =====================
+	<!-- ===================== СТОИМОСТЬ ВСЕЙ КВАРТИРЫ: слева смета по комнатам, справа итог по группам =====================
 	     Суммы комнат — те же, что в карточках ниже, порядок тоже. Сумма комнат = сумма групп = итог.
 	     Внутри комнаты — четыре группы её сметы, товары и работы — на странице интерьера.
-	     data-fli-room — суммы групп комнаты в рублях, порядок как в строках слева: по ним flats-item.js считает итог выбранных комнат -->
+	     data-fli-room — суммы групп комнаты в рублях, порядок как в строках итога: по ним flats-item.js считает итог выбранных комнат -->
 	<section class="z-section z-section--pt0 fli-cost" data-section="cost">
-		<div class="container">
+		<div class="container z-grid">
+			<div class="z-split-head">
+				<div class="z-heading">
+					<h2 class="z-h2">Стоимость всей квартиры</h2>
+				</div>
+				<p class="z-split-head__text z-text-md z-muted">Сложили сметы всех комнат: мебель, материалы и&nbsp;ремонтные работы.</p>
+			</div>
 			<div class="z-calc z-calc--outline">
 				<div class="z-calc__main">
-					<div class="fli-cost__summary">
-						<h2 class="z-h2">Стоимость всей квартиры</h2>
-						<p class="z-text-md z-muted">Сложили сметы всех комнат: мебель, материалы и&nbsp;ремонтные работы.</p>
-						<p class="z-text-sm z-muted">Расчёт предварительный. Состав и&nbsp;стоимость уточним под&nbsp;вашу квартиру.</p>
-						<dl class="z-calc__rows" data-demo data-fli-groups>
-							<div><dt>Мебель и&nbsp;оснащение</dt><dd>3&nbsp;201&nbsp;500&nbsp;₽</dd></div>
-							<div><dt>Отделочные материалы</dt><dd>1&nbsp;233&nbsp;600&nbsp;₽</dd></div>
-							<div><dt>Черновые материалы</dt><dd>264&nbsp;300&nbsp;₽</dd></div>
-							<div><dt>Ремонтные работы</dt><dd>1&nbsp;174&nbsp;900&nbsp;₽</dd></div>
-						</dl>
-						<p class="z-calc__total" aria-live="polite" data-demo><span class="z-visually-hidden">Итого: </span><span data-fli-total>5&nbsp;874&nbsp;300&nbsp;₽</span></p>
-					</div>
-				</div>
-				<div class="z-calc__result">
 					<div class="z-calc__top">
 						<h3 class="z-h3">Смета по&nbsp;комнатам</h3>
 						<p class="z-text-sm z-muted">Снимите галочку, если&nbsp;комната не&nbsp;нужна в&nbsp;расчёте.</p>
@@ -268,8 +260,22 @@
 							</div>
 						</div>
 					</div>
-					<!-- до 1023 px итог выше списка и уходит с экрана: сумма выбранных комнат — плашкой внизу -->
+					<!-- до 1023 px карточка с итогом ниже списка: пока её не видно, сумма выбранных комнат — плашкой внизу экрана -->
 					<p class="fli-cost__bar" aria-hidden="true" data-fli-bar hidden><span data-fli-count></span><b data-fli-total></b></p>
+				</div>
+				<div class="z-calc__result" data-fli-result>
+					<div class="fli-cost__summary">
+						<dl class="z-calc__rows" data-demo data-fli-groups>
+							<div><dt>Мебель и&nbsp;оснащение</dt><dd>3&nbsp;201&nbsp;500&nbsp;₽</dd></div>
+							<div><dt>Отделочные материалы</dt><dd>1&nbsp;233&nbsp;600&nbsp;₽</dd></div>
+							<div><dt>Черновые материалы</dt><dd>264&nbsp;300&nbsp;₽</dd></div>
+							<div><dt>Ремонтные работы</dt><dd>1&nbsp;174&nbsp;900&nbsp;₽</dd></div>
+						</dl>
+						<div class="fli-cost__total">
+							<p class="z-calc__total" aria-live="polite" data-demo><span class="z-visually-hidden">Итого: </span><span data-fli-total>5&nbsp;874&nbsp;300&nbsp;₽</span></p>
+							<p class="z-text-sm z-muted">Расчёт предварительный. Состав и&nbsp;стоимость уточним под&nbsp;вашу квартиру.</p>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
