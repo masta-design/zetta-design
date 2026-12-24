@@ -10,8 +10,31 @@
 	flex-direction: column;
 	gap: 16px;
 }
-.fli-cost .z-calc__total { margin-top: 8px; text-align: left; }
 .fli-cost .z-estimate__rows > :last-child { border-bottom: 0; }
+/* комната: галочка «учитывать в расчёте» и раскрывающаяся строка */
+.fli-room { display: flex; align-items: flex-start; }
+.fli-room > .z-estimate__group { flex: 1 1 auto; min-width: 0; }
+.fli-room__check { position: relative; flex: none; padding: 16px 12px 16px 0; } /* зона нажатия — вся высота строки */
+.fli-room__check .z-check__mark { margin: 1px 0; }
+.fli-room .z-estimate__name, .fli-room .z-estimate__sum { transition: opacity var(--z-dur-ui) var(--z-ease-out); }
+.fli-room.is-off :is(.z-estimate__name, .z-estimate__sum) { opacity: .45; }
+.fli .fli-cost__bar {
+	position: sticky;
+	bottom: 16px;
+	z-index: 2;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	padding: 12px 16px;
+	border-radius: calc(12px * var(--z-rk, 1));
+	background: var(--z-surface-secondary);
+	color: #fff;
+	font-size: 14px;
+	line-height: 24px;
+}
+.fli .fli-cost__bar[hidden] { display: none; }
+.fli-cost__bar b { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* раскрытая комната: четыре группы и ссылка на полную смету */
 .fli-cost .z-estimate__list { padding-bottom: 16px; }
 .fli-cost__room { padding-bottom: 20px; font-size: 14px; line-height: 20px; }
@@ -19,6 +42,7 @@
 	/* строкам комнат нужно больше места, чем итогу */
 	.fli-cost .z-calc__main { grid-column: 1 / span 5; }
 	.fli-cost .z-calc__result { grid-column: 6 / span 7; }
+	.fli .fli-cost__bar { display: none; }
 	/* комнаты раскрыты — итог остаётся на виду */
 	.fli-cost__summary { position: sticky; top: calc(var(--z-sticky-top) + 32px); }
 }

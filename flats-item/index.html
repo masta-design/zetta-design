@@ -137,7 +137,8 @@
 
 	<!-- ===================== СТОИМОСТЬ ВСЕЙ КВАРТИРЫ: итог по группам и смета по комнатам =====================
 	     Суммы комнат — те же, что в карточках ниже, порядок тоже. Сумма комнат = сумма групп = итог.
-	     Внутри комнаты — четыре группы её сметы, товары и работы — на странице интерьера -->
+	     Внутри комнаты — четыре группы её сметы, товары и работы — на странице интерьера.
+	     data-fli-room — суммы групп комнаты в рублях, порядок как в строках слева: по ним flats-item.js считает итог выбранных комнат -->
 	<section class="z-section z-section--pt0 fli-cost" data-section="cost">
 		<div class="container">
 			<div class="z-calc z-calc--outline">
@@ -145,106 +146,130 @@
 					<div class="fli-cost__summary">
 						<h2 class="z-h2">Стоимость всей квартиры</h2>
 						<p class="z-text-md z-muted">Сложили сметы всех комнат: мебель, материалы и&nbsp;ремонтные работы.</p>
-						<p class="z-calc__total" data-demo><span class="z-visually-hidden">Вся квартира: </span>5&nbsp;874&nbsp;300&nbsp;₽</p>
-						<dl class="z-calc__rows" data-demo>
+						<p class="z-text-sm z-muted">Расчёт предварительный. Состав и&nbsp;стоимость уточним под&nbsp;вашу квартиру.</p>
+						<dl class="z-calc__rows" data-demo data-fli-groups>
 							<div><dt>Мебель и&nbsp;оснащение</dt><dd>3&nbsp;201&nbsp;500&nbsp;₽</dd></div>
 							<div><dt>Отделочные материалы</dt><dd>1&nbsp;233&nbsp;600&nbsp;₽</dd></div>
 							<div><dt>Черновые материалы</dt><dd>264&nbsp;300&nbsp;₽</dd></div>
 							<div><dt>Ремонтные работы</dt><dd>1&nbsp;174&nbsp;900&nbsp;₽</dd></div>
 						</dl>
-						<p class="z-text-sm z-muted">Расчёт предварительный. Состав и&nbsp;стоимость уточним под&nbsp;вашу квартиру.</p>
+						<p class="z-calc__total" aria-live="polite" data-demo><span class="z-visually-hidden">Итого: </span><span data-fli-total>5&nbsp;874&nbsp;300&nbsp;₽</span></p>
 					</div>
 				</div>
 				<div class="z-calc__result">
 					<div class="z-calc__top">
 						<h3 class="z-h3">Смета по&nbsp;комнатам</h3>
+						<p class="z-text-sm z-muted">Снимите галочку, если&nbsp;комната не&nbsp;нужна в&nbsp;расчёте.</p>
 						<div class="z-estimate__rows" data-z-faq>
-							<details class="z-estimate__group">
-								<summary class="z-estimate__row"><span class="z-estimate__name">Кухня-гостиная, <span class="z-muted" data-demo>39,73&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>2&nbsp;398&nbsp;600&nbsp;₽</span></summary>
-								<div class="fli-cost__room" data-z-faq-body>
-									<ul class="z-estimate__list" data-demo>
-										<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">1&nbsp;360&nbsp;000&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">470&nbsp;000&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">92&nbsp;000&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">476&nbsp;600&nbsp;₽</span></li>
-									</ul>
-									<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: кухня-гостиная</span></a></p>
-								</div>
-							</details>
-							<details class="z-estimate__group">
-								<summary class="z-estimate__row"><span class="z-estimate__name">Спальня, <span class="z-muted" data-demo>14,93&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>812&nbsp;400&nbsp;₽</span></summary>
-								<div class="fli-cost__room" data-z-faq-body>
-									<ul class="z-estimate__list" data-demo>
-										<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">476&nbsp;000&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">170&nbsp;400&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">34&nbsp;000&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">132&nbsp;000&nbsp;₽</span></li>
-									</ul>
-									<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: спальня</span></a></p>
-								</div>
-							</details>
-							<details class="z-estimate__group">
-								<summary class="z-estimate__row"><span class="z-estimate__name">Детская, <span class="z-muted" data-demo>16,16&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>846&nbsp;300&nbsp;₽</span></summary>
-								<div class="fli-cost__room" data-z-faq-body>
-									<ul class="z-estimate__list" data-demo>
-										<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">494&nbsp;500&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">176&nbsp;800&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">36&nbsp;500&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">138&nbsp;500&nbsp;₽</span></li>
-									</ul>
-									<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: детская</span></a></p>
-								</div>
-							</details>
-							<details class="z-estimate__group">
-								<summary class="z-estimate__row"><span class="z-estimate__name">Кабинет, <span class="z-muted" data-demo>12,16&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>640&nbsp;900&nbsp;₽</span></summary>
-								<div class="fli-cost__room" data-z-faq-body>
-									<ul class="z-estimate__list" data-demo>
-										<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">352&nbsp;000&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">134&nbsp;600&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">28&nbsp;900&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">125&nbsp;400&nbsp;₽</span></li>
-									</ul>
-									<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: кабинет</span></a></p>
-								</div>
-							</details>
-							<details class="z-estimate__group">
-								<summary class="z-estimate__row"><span class="z-estimate__name">Гардеробная, <span class="z-muted" data-demo>3,04&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>248&nbsp;700&nbsp;₽</span></summary>
-								<div class="fli-cost__room" data-z-faq-body>
-									<ul class="z-estimate__list" data-demo>
-										<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">178&nbsp;000&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">31&nbsp;700&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">8&nbsp;500&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">30&nbsp;500&nbsp;₽</span></li>
-									</ul>
-									<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: гардеробная</span></a></p>
-								</div>
-							</details>
-							<details class="z-estimate__group">
-								<summary class="z-estimate__row"><span class="z-estimate__name">Прихожая, <span class="z-muted" data-demo>7,03&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>369&nbsp;800&nbsp;₽</span></summary>
-								<div class="fli-cost__room" data-z-faq-body>
-									<ul class="z-estimate__list" data-demo>
-										<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">152&nbsp;000&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">98&nbsp;300&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">22&nbsp;400&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">97&nbsp;100&nbsp;₽</span></li>
-									</ul>
-									<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: прихожая</span></a></p>
-								</div>
-							</details>
-							<details class="z-estimate__group">
-								<summary class="z-estimate__row"><span class="z-estimate__name">Ванная, <span class="z-muted" data-demo>5,15&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>557&nbsp;600&nbsp;₽</span></summary>
-								<div class="fli-cost__room" data-z-faq-body>
-									<ul class="z-estimate__list" data-demo>
-										<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">189&nbsp;000&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">151&nbsp;800&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">42&nbsp;000&nbsp;₽</span></li>
-										<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">174&nbsp;800&nbsp;₽</span></li>
-									</ul>
-									<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: ванная</span></a></p>
-								</div>
-							</details>
+							<div class="fli-room" data-fli-room="1360000|470000|92000|476600">
+								<label class="z-check fli-room__check"><input type="checkbox" checked autocomplete="off"><span class="z-check__mark"></span><span class="z-visually-hidden">Учитывать в&nbsp;расчёте: кухня-гостиная</span></label>
+								<details class="z-estimate__group">
+									<summary class="z-estimate__row"><span class="z-estimate__name">Кухня-гостиная, <span class="z-muted" data-demo>39,73&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>2&nbsp;398&nbsp;600&nbsp;₽</span></summary>
+									<div class="fli-cost__room" data-z-faq-body>
+										<ul class="z-estimate__list" data-demo>
+											<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">1&nbsp;360&nbsp;000&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">470&nbsp;000&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">92&nbsp;000&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">476&nbsp;600&nbsp;₽</span></li>
+										</ul>
+										<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: кухня-гостиная</span></a></p>
+									</div>
+								</details>
+							</div>
+							<div class="fli-room" data-fli-room="476000|170400|34000|132000">
+								<label class="z-check fli-room__check"><input type="checkbox" checked autocomplete="off"><span class="z-check__mark"></span><span class="z-visually-hidden">Учитывать в&nbsp;расчёте: спальня</span></label>
+								<details class="z-estimate__group">
+									<summary class="z-estimate__row"><span class="z-estimate__name">Спальня, <span class="z-muted" data-demo>14,93&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>812&nbsp;400&nbsp;₽</span></summary>
+									<div class="fli-cost__room" data-z-faq-body>
+										<ul class="z-estimate__list" data-demo>
+											<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">476&nbsp;000&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">170&nbsp;400&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">34&nbsp;000&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">132&nbsp;000&nbsp;₽</span></li>
+										</ul>
+										<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: спальня</span></a></p>
+									</div>
+								</details>
+							</div>
+							<div class="fli-room" data-fli-room="494500|176800|36500|138500">
+								<label class="z-check fli-room__check"><input type="checkbox" checked autocomplete="off"><span class="z-check__mark"></span><span class="z-visually-hidden">Учитывать в&nbsp;расчёте: детская</span></label>
+								<details class="z-estimate__group">
+									<summary class="z-estimate__row"><span class="z-estimate__name">Детская, <span class="z-muted" data-demo>16,16&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>846&nbsp;300&nbsp;₽</span></summary>
+									<div class="fli-cost__room" data-z-faq-body>
+										<ul class="z-estimate__list" data-demo>
+											<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">494&nbsp;500&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">176&nbsp;800&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">36&nbsp;500&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">138&nbsp;500&nbsp;₽</span></li>
+										</ul>
+										<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: детская</span></a></p>
+									</div>
+								</details>
+							</div>
+							<div class="fli-room" data-fli-room="352000|134600|28900|125400">
+								<label class="z-check fli-room__check"><input type="checkbox" checked autocomplete="off"><span class="z-check__mark"></span><span class="z-visually-hidden">Учитывать в&nbsp;расчёте: кабинет</span></label>
+								<details class="z-estimate__group">
+									<summary class="z-estimate__row"><span class="z-estimate__name">Кабинет, <span class="z-muted" data-demo>12,16&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>640&nbsp;900&nbsp;₽</span></summary>
+									<div class="fli-cost__room" data-z-faq-body>
+										<ul class="z-estimate__list" data-demo>
+											<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">352&nbsp;000&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">134&nbsp;600&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">28&nbsp;900&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">125&nbsp;400&nbsp;₽</span></li>
+										</ul>
+										<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: кабинет</span></a></p>
+									</div>
+								</details>
+							</div>
+							<div class="fli-room" data-fli-room="178000|31700|8500|30500">
+								<label class="z-check fli-room__check"><input type="checkbox" checked autocomplete="off"><span class="z-check__mark"></span><span class="z-visually-hidden">Учитывать в&nbsp;расчёте: гардеробная</span></label>
+								<details class="z-estimate__group">
+									<summary class="z-estimate__row"><span class="z-estimate__name">Гардеробная, <span class="z-muted" data-demo>3,04&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>248&nbsp;700&nbsp;₽</span></summary>
+									<div class="fli-cost__room" data-z-faq-body>
+										<ul class="z-estimate__list" data-demo>
+											<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">178&nbsp;000&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">31&nbsp;700&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">8&nbsp;500&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">30&nbsp;500&nbsp;₽</span></li>
+										</ul>
+										<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: гардеробная</span></a></p>
+									</div>
+								</details>
+							</div>
+							<div class="fli-room" data-fli-room="152000|98300|22400|97100">
+								<label class="z-check fli-room__check"><input type="checkbox" checked autocomplete="off"><span class="z-check__mark"></span><span class="z-visually-hidden">Учитывать в&nbsp;расчёте: прихожая</span></label>
+								<details class="z-estimate__group">
+									<summary class="z-estimate__row"><span class="z-estimate__name">Прихожая, <span class="z-muted" data-demo>7,03&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>369&nbsp;800&nbsp;₽</span></summary>
+									<div class="fli-cost__room" data-z-faq-body>
+										<ul class="z-estimate__list" data-demo>
+											<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">152&nbsp;000&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">98&nbsp;300&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">22&nbsp;400&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">97&nbsp;100&nbsp;₽</span></li>
+										</ul>
+										<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: прихожая</span></a></p>
+									</div>
+								</details>
+							</div>
+							<div class="fli-room" data-fli-room="189000|151800|42000|174800">
+								<label class="z-check fli-room__check"><input type="checkbox" checked autocomplete="off"><span class="z-check__mark"></span><span class="z-visually-hidden">Учитывать в&nbsp;расчёте: ванная</span></label>
+								<details class="z-estimate__group">
+									<summary class="z-estimate__row"><span class="z-estimate__name">Ванная, <span class="z-muted" data-demo>5,15&nbsp;м²</span></span><span class="z-estimate__sum" data-demo>557&nbsp;600&nbsp;₽</span></summary>
+									<div class="fli-cost__room" data-z-faq-body>
+										<ul class="z-estimate__list" data-demo>
+											<li><span class="z-estimate__name">Мебель и&nbsp;оснащение</span><span class="z-estimate__sum">189&nbsp;000&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Отделочные материалы</span><span class="z-estimate__sum">151&nbsp;800&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Черновые материалы</span><span class="z-estimate__sum">42&nbsp;000&nbsp;₽</span></li>
+											<li><span class="z-estimate__name">Ремонтные работы</span><span class="z-estimate__sum">174&nbsp;800&nbsp;₽</span></li>
+										</ul>
+										<p><a href="../estimates-item/" class="z-link">Смотреть смету комнаты<span class="z-visually-hidden">: ванная</span></a></p>
+									</div>
+								</details>
+							</div>
 						</div>
 					</div>
+					<!-- до 1023 px итог выше списка и уходит с экрана: сумма выбранных комнат — плашкой внизу -->
+					<p class="fli-cost__bar" aria-hidden="true" data-fli-bar hidden><span data-fli-count></span><b data-fli-total></b></p>
 				</div>
 			</div>
 		</div>
