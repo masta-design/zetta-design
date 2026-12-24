@@ -3566,7 +3566,16 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (hover: hover) { .z-option.is-empty:hover .z-check__mark { border-color: transparent; background-color: var(--z-surface-neutral); } }
 
 /* сортировка: справа в строке фильтров, рядом со счётчиком; выбор применяется сразу */
-.z-filters__side { display: flex; align-items: center; gap: 24px; }
+.z-filters__side { display: flex; flex-shrink: 0; align-items: center; gap: 24px; }
+/* четыре фильтра, счётчик и самый длинный вариант сортировки в одну строку не помещаются — счётчик с сортировкой уходят под фильтры.
+   До 767 px контейнера нет: он привязал бы к себе шторку фильтра, а ей нужен весь экран */
+@media (min-width: 768px) {
+	.z-filters:has(.z-filters__side) { container: z-filters / inline-size; }
+}
+@container z-filters (width < 960px) {
+	.z-filters__bar { flex-direction: column; align-items: stretch; }
+	.z-filters__side { justify-content: space-between; }
+}
 .z-filter--sort .z-filter__btn { color: var(--z-text-medium); font-weight: 400; }
 @media (hover: hover) { .z-filter--sort .z-filter__btn:hover { color: var(--z-text-strong); } }
 .z-filter__panel--end { left: auto; right: -16px; width: 260px; }
@@ -4170,7 +4179,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 		right: -4px; /* ближе к краю экрана, где тень плотнее */
 		bottom: 0;
 		width: 24px;
-		background: #fff;
+		background: var(--z-surface-island);
 		-webkit-mask: url(icons/arrow-right-16.svg) center / 24px no-repeat;
 		mask: url(icons/arrow-right-16.svg) center / 24px no-repeat;
 		opacity: 0;
@@ -4523,6 +4532,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	flex: none;
 	width: 20px;
 	height: 20px;
+	margin: -2px 0; /* строка кнопки — 16 px: иконка не делает её выше соседней */
 	background: currentColor;
 	-webkit-mask: url(icons/heart-fav-stroke.svg) center / contain no-repeat;
 	mask: url(icons/heart-fav-stroke.svg) center / contain no-repeat;

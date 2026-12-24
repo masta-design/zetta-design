@@ -17,7 +17,7 @@ window.Z_REVEAL = {
 	var count = document.querySelector('[data-fli-count]');
 	var result = document.querySelector('[data-fli-result]');
 	var partial = false;
-	var resultSeen = false; // карточка с итогом на экране — плашка не нужна
+	var totalSeen = false; // до суммы в карточке с итогом уже долистали — плашка не нужна
 
 	function money(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0₽'; }
 
@@ -39,15 +39,15 @@ window.Z_REVEAL = {
 		showBar();
 	}
 
-	function showBar() { bar.hidden = !partial || resultSeen; }
+	function showBar() { bar.hidden = !partial || totalSeen; }
 
 	rooms.forEach(function (room) { room.querySelector('input').addEventListener('change', update); });
 	result.style.setProperty('--fli-rooms', rooms.length);
 	if (window.IntersectionObserver) {
 		new IntersectionObserver(function (entries) {
-			resultSeen = entries[entries.length - 1].isIntersecting;
+			totalSeen = entries[entries.length - 1].isIntersecting;
 			showBar();
-		}).observe(result);
+		}, { rootMargin: '100000px 0px 0px' }).observe(result.querySelector('[data-fli-total]')); // запас сверху: сумма выше экрана — тоже «долистали»
 	}
 	update();
 })();

@@ -31,7 +31,7 @@
 <main id="z-content" tabindex="-1" class="z-page z-page--spacious fli">
 
 	<!-- ===================== КВАРТИРА: слева галерея по комнатам, справа описание, планировка, кнопки =====================
-	     data-z-fav-* и data-area, data-price — для избранного и заявки на эту квартиру (z-fav.js, z-form.js).
+	     data-z-fav-* — для избранного и заявки на эту квартиру (z-fav.js, z-form.js).
 	     Название, подпись и фото — те же, что в карточке каталога: по ним избранное узнаёт квартиру -->
 	<section class="z-interior" data-section="hero">
 		<div class="container z-wide">
@@ -44,7 +44,7 @@
 			</nav>
 			<div class="z-interior__grid" data-z-interior data-z-fav-card
 				data-z-fav-title="Четырёхкомнатная квартира 98,2 м²" data-z-fav-sub="Современный" data-z-fav-img="images/card-kitchen.webp"
-				data-area="98,2" data-price="5&nbsp;874&nbsp;300" data-z-form-title="Обсудим эту квартиру">
+				data-z-form-title="Обсудим эту квартиру">
 
 				<div class="z-interior__media">
 					<!-- Чипы комнат видны всегда, даже когда у каждой комнаты одно фото. У комнаты нет фото — чип не выводить.
@@ -259,8 +259,6 @@
 							</div>
 						</div>
 					</div>
-					<!-- до 1023 px карточка с итогом ниже списка: пока её не видно, сумма выбранных комнат — плашкой внизу экрана -->
-					<p class="fli-cost__bar" aria-hidden="true" data-fli-bar hidden><span data-fli-count></span><b data-fli-total></b></p>
 				</div>
 				<div class="z-calc__result" data-fli-result>
 					<div class="fli-cost__summary">
@@ -283,6 +281,10 @@
 					</div>
 				</div>
 			</div>
+		</div>
+		<!-- до 1023 px карточка с итогом ниже списка: пока суммы не видно, она — плашкой внизу экрана -->
+		<div class="container fli-cost__float" aria-hidden="true" data-fli-bar hidden>
+			<p class="fli-cost__bar"><span data-fli-count></span><b data-fli-total></b></p>
 		</div>
 	</section>
 

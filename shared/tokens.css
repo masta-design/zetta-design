@@ -19,7 +19,7 @@
 	--z-dur-panel: 300ms;  /* панели, высота, смена контента */
 	--z-dur-fly: 650ms;    /* перелёт миниатюры в «Избранное» */
 
-	/* Токены из Figma (дизайн-система ZETTA; значения совпадают с переменными сайта) */
+	/* Цвета дизайн-системы ZETTA; в комментарии — имя токена в ней, значения совпадают с переменными сайта */
 	--z-text-strong: #16181c;          /* text&icon/neutral/strong */
 	--z-text-medium: rgba(2, 18, 45, .6); /* text&icon/neutral/medium */
 	--z-text-weak: rgba(6, 32, 72, .35);  /* text&icon/neutral/weak */

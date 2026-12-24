@@ -20,15 +20,19 @@
 /* комната: галочка «учитывать в расчёте» и раскрывающаяся строка */
 .fli-room { display: flex; align-items: flex-start; }
 .fli-room > .z-estimate__group { flex: 1 1 auto; min-width: 0; }
-.fli-room__check { position: relative; flex: none; padding: 16px 12px 16px 0; } /* зона нажатия — вся высота строки */
+.fli-room__check { position: relative; flex: none; margin-left: -12px; padding: 16px 12px; } /* зона нажатия — вся высота строки, 42 px в ширину */
 .fli-room__check .z-check__mark { margin: 1px 0; }
 .fli-room .z-estimate__name, .fli-room .z-estimate__sum { transition: opacity var(--z-dur-ui) var(--z-ease-out); }
 .fli-room.is-off :is(.z-estimate__name, .z-estimate__sum) { opacity: .45; }
-.fli .fli-cost__bar {
+.fli-cost__float { /* держится у низа экрана, пока видна секция */
 	position: sticky;
 	bottom: 16px;
-	margin-top: -48px; /* высота плашки: она лежит поверх списка и не сдвигает его */
 	z-index: 2;
+	margin-top: -48px; /* высота плашки: она лежит поверх карточек и не сдвигает их */
+	pointer-events: none; /* поля слева и справа от плашки не закрывают строки сметы */
+}
+.fli-cost__float[hidden] { display: none; }
+.fli .fli-cost__bar {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -36,11 +40,10 @@
 	padding: 12px 16px;
 	border-radius: calc(12px * var(--z-rk, 1));
 	background: var(--z-surface-secondary);
-	color: #fff;
+	color: var(--z-text-invert);
 	font-size: 14px;
 	line-height: 24px;
 }
-.fli .fli-cost__bar[hidden] { display: none; }
 .fli-cost__bar b { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* раскрытая комната: четыре группы и ссылка на полную смету */
 .fli-cost .z-estimate__list { padding-bottom: 16px; }
@@ -48,7 +51,7 @@
 @media (min-width: 1024px) {
 	.fli-cost .z-calc__main { grid-column: 1 / span 6; }
 	.fli-cost .z-calc__result { grid-column: 7 / span 6; }
-	.fli .fli-cost__bar { display: none; }
+	.fli-cost__float { display: none; }
 	/* комнаты раскрыты — итог остаётся на виду. Высота — как у свёрнутого списка: заголовок с подсказкой и строки по 53 px,
 	   поэтому сумма стоит в нижнем углу, а при раскрытии не уезжает. Число комнат ставит flats-item.js */
 	.fli-cost__summary {
