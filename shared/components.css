@@ -3090,14 +3090,15 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	gap: 12px;
 	padding-top: 12px;
 }
-/* палитра — полосой внизу фото, тень как у сердца: светлые цвета видны на светлом фото */
+/* палитра — сплошной полосой внизу фото */
 .z-concept__palette {
 	position: absolute;
 	z-index: 2;
 	left: 16px;
 	right: 16px;
 	bottom: 16px;
-	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25));
+	overflow: hidden;
+	border-radius: 999px; corner-shape: round;
 	pointer-events: none; /* клик по полосе — клик по карточке */
 }
 .z-palette {
@@ -3111,15 +3112,22 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	background: var(--c);
 	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05);
 }
-/* в карточке цвета делят ширину поровну: внешние края полосы круглые, между цветами — почти прямые */
+/* в карточке цвета делят ширину поровну, без промежутков и своих скруглений */
+.z-palette.z-concept__palette { gap: 0; }
 .z-concept__palette > * {
 	flex: 1 1 0;
 	width: auto;
-	height: 16px;
-	border-radius: 2px;
+	height: 20px;
+	border-radius: 0;
+	box-shadow: none;
 }
-.z-concept__palette > :first-child { border-radius: 8px 2px 2px 8px; }
-.z-concept__palette > :last-child { border-radius: 2px 8px 8px 2px; }
+.z-concept__palette::after { /* светлый контур всей полосы; поверх цветов — иначе они его закроют */
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit; corner-shape: round;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
+}
 .z-concept__text {
 	display: flex;
 	flex-direction: column;
