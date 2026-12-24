@@ -1,17 +1,24 @@
 /* ZETTA — Квартира со сметой: стили страницы.
    Подключать после shared/tokens.css, base.css, components.css.
    Классы страницы — с префиксом fli-, общие — z- (папка shared). Токены — только var(--z-*).
-   Первый экран, галерея по комнатам, стоимость, карточки — общий слой (z-interior, z-rooms, z-photos, z-calc, z-row).
+   Первый экран, галерея по комнатам, стоимость, карточки — общий слой (z-interior, z-rooms, z-photos, z-calc, z-estimate, z-row).
    Брейкпоинты шаблона: 1439 / 1023 / 767 / 575. */
 
-/* ---------- Стоимость всей квартиры ---------- */
-.fli-cost__intro {
+/* ---------- Стоимость всей квартиры: слева итог по группам, справа смета по комнатам ---------- */
+.fli-cost__summary {
 	display: flex;
 	flex-direction: column;
-	gap: 24px;
+	gap: 16px;
 }
-.fli-cost__lead { max-width: 480px; }
-.fli .fli-cost__note { margin-top: auto; } /* .fli — иначе отступ снимет сброс .z-page p */
-@media (max-width: 767px) {
-	.fli-cost__intro { gap: 16px; }
+.fli-cost .z-calc__total { margin-top: 8px; text-align: left; }
+.fli-cost .z-estimate__rows > :last-child { border-bottom: 0; }
+/* раскрытая комната: четыре группы и ссылка на полную смету */
+.fli-cost .z-estimate__list { padding-bottom: 16px; }
+.fli-cost__room { padding-bottom: 20px; font-size: 14px; line-height: 20px; }
+@media (min-width: 1024px) {
+	/* строкам комнат нужно больше места, чем итогу */
+	.fli-cost .z-calc__main { grid-column: 1 / span 5; }
+	.fli-cost .z-calc__result { grid-column: 6 / span 7; }
+	/* комнаты раскрыты — итог остаётся на виду */
+	.fli-cost__summary { position: sticky; top: calc(var(--z-sticky-top) + 32px); }
 }
