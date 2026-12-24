@@ -315,7 +315,7 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
     <div class="z-concept__palette-row"><ul class="z-palette" aria-label="Палитра"><li style="--c:#e1dbce"></li>…</ul><span class="z-text-sm z-muted">Название палитры</span></div>
     <div class="z-concept__text"><h3 class="z-concept__title"><a href="#">Название</a></h3><p class="z-text-sm z-muted">Комната, стиль</p>
       <div class="z-concept__cost"><p class="z-concept__price">от <b>263 198 ₽</b> — 14,96 м²</p>
-        <p class="z-concept__budget"><span class="z-visually-hidden">Категория бюджета: </span>Базовый</p></div></div>  <!-- у идей z-concept__cost не выводить -->
+        <p class="z-concept__budget"><span class="z-visually-hidden">Категория бюджета: </span>Базовый</p></div></div>  <!-- у идеи вместо z-concept__cost — категории её вариантов: <ul class="z-concept__budgets" aria-label="Категории бюджета"><li class="z-concept__budget">Базовый</li>…</ul>; вариантов нет — не выводить -->
   </div>
 </article>
 ```

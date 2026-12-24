@@ -3198,6 +3198,13 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	justify-content: space-between;
 	gap: 4px 12px;
 }
+/* идея: категории всех её вариантов — под подписью */
+.z-concept .z-concept__budgets { /* .z-concept — иначе отступ снимет сброс .z-page ul */
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 4px;
+}
 .z-concept__budget {
 	padding: 4px 10px;
 	border-radius: 999px; corner-shape: round;
