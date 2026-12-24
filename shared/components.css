@@ -3190,13 +3190,12 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	color: var(--z-text-medium);
 }
 .z-concept__price b { font-weight: 500; color: var(--z-text-strong); }
-/* Цена и справа категория бюджета; не помещаются в строку — категория под ценой */
+/* Цена, площадь и сразу за ними категория бюджета; не помещаются в строку — категория под ценой */
 .z-concept__cost {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	justify-content: space-between;
-	gap: 4px 12px;
+	gap: 4px 8px;
 }
 /* идея: категории всех её вариантов — под подписью */
 .z-concept .z-concept__budgets { /* .z-concept — иначе отступ снимет сброс .z-page ul */
@@ -3979,25 +3978,17 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-interior__passport:has(.z-plan) .z-specs > div { column-gap: 16px; }
 }
 
-/* планировка плашкой: светлый оттенок цвета темы отделяет её от белой страницы и строк характеристик,
-   круглый значок показывает, что чертёж открывается. Белый фон чертежа растворяется в плашке (multiply).
-   Справа от характеристик — 152 или 200 px, под ними (телефон) — на всю ширину */
-.z-plan--card {
-	isolation: isolate; /* чертёж смешивается только с цветом плашки */
-	gap: 0;
-	height: 280px;
-	overflow: hidden;
-	background: var(--z-accent-weak);
-	text-align: left;
-}
+/* планировка карточкой: чертёж в сером квадрате, под ним подпись и справа значок «развернуть».
+   Белый фон чертежа растворяется в сером (multiply). Справа от характеристик — 152 или 200 px, под ними (телефон) — на всю ширину */
+.z-plan--card { text-align: left; }
 .z-plan--card .z-plan__media {
-	flex: 1;
+	isolation: isolate; /* чертёж смешивается только с цветом квадрата */
 	display: grid;
 	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 	place-items: center;
-	min-height: 0;
-	padding: 12px 12px 0;
-	border-radius: 0;
+	aspect-ratio: 1;
+	padding: 12px;
+	background: var(--z-bg-gray);
 }
 .z-plan--card img {
 	/* рамка img — по самому чертежу, без пустых полей: из неё он раскрывается на весь экран */
@@ -4008,25 +3999,20 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	mix-blend-mode: multiply;
 }
 .z-plan__label {
-	flex: none;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 8px;
-	padding: 8px 8px 8px 12px;
 }
 .z-plan__label::after {
 	content: '';
 	flex: none;
-	width: 32px;
-	height: 32px;
-	border-radius: 50%; corner-shape: round;
-	background: var(--z-accent) url(icons/expand-invert-16.svg) center / 16px no-repeat;
-	transition: background-color var(--z-dur-ui) var(--z-ease-out);
+	width: 16px;
+	height: 16px;
+	background: currentColor;
+	-webkit-mask: url(icons/expand-16.svg) center / contain no-repeat;
+	mask: url(icons/expand-16.svg) center / contain no-repeat;
 }
-@media (hover: hover) { .z-plan--card:hover .z-plan__label::after { background-color: var(--z-accent-strong); } }
-@container z-interior (width >= 400px) { .z-plan--card { height: 216px; } }
-@container z-interior (width >= 520px) { .z-plan--card { height: 256px; } }
 
 /* широкая планировка (квартира): чертёж во всю ширину колонки, в своих пропорциях, подпись под ним.
    Поверх — серая вуаль: чертёж на белом фоне виден на белой странице; на весь экран открывается без неё */
@@ -4572,7 +4558,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (max-width: 1439px) { .z-products .z-cards { --z-cards-n: 4; } }
 @media (max-width: 1023px) { .z-products .z-cards { --z-cards-n: 3; } }
 @media (max-width: 575px) { .z-products .z-cards { --z-cards-n: 2; gap: 24px 12px; } }
-.z-products + .z-products { margin-top: 56px; }
+.z-products + .z-products { margin-top: 96px; }
+@media (max-width: 1023px) { .z-products + .z-products { margin-top: 80px; } }
+@media (max-width: 767px) { .z-products + .z-products { margin-top: 64px; } }
 .z-page .z-products__head { margin-bottom: 24px; } /* .z-page — иначе отступ снимет сброс h3 */
 .z-products__sum {
 	font-variant-numeric: tabular-nums;

@@ -365,7 +365,7 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
 
 **Стоимость двумя островами** `z-calc` (внутри `z-section--gray`; на белом фоне — `z-calc z-calc--outline`): `div.z-calc` > `div.z-calc__main` + `div.z-calc__result` > `div.z-calc__top` > [`fieldset.z-seg` +] `dl.z-calc__rows` (`div > dt + dd`) + `p.z-calc__total`.
 
-**Планировка плашкой:** `z-plan z-plan--card` в `z-interior__passport`. Белые поля вокруг чертежа обрезать: он показан целиком, с полями станет мельче.
+**Планировка квадратом:** `z-plan z-plan--card` в `z-interior__passport`. Белые поля вокруг чертежа обрезать: он показан целиком, с полями станет мельче.
 
 **Широкая планировка:** `z-plan z-plan--wide` прямо в `z-interior__info`, после `z-specs`.
 
