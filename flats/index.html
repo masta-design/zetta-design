@@ -121,11 +121,11 @@
 					</div>
 				</div>
 				<div class="z-filter" data-z-filter="budget" data-z-type="single">
-					<button type="button" class="z-filter__btn" aria-expanded="false" aria-controls="flt-f-budget">Вариант бюджета<span class="z-filter__num"></span></button>
-					<div class="z-filter__panel" id="flt-f-budget" role="dialog" aria-label="Вариант бюджета" tabindex="-1">
-						<div class="z-filter__head"><span>Вариант бюджета</span><button type="button" class="z-filter__close" aria-label="Закрыть"></button></div>
-						<div class="z-filter__body" role="radiogroup" aria-label="Вариант бюджета">
-							<label class="z-option"><input type="radio" name="flt-budget" value="" checked><span class="z-radio__mark"></span><span class="z-option__label">Любой</span></label>
+					<button type="button" class="z-filter__btn" aria-expanded="false" aria-controls="flt-f-budget">Категория бюджета<span class="z-filter__num"></span></button>
+					<div class="z-filter__panel" id="flt-f-budget" role="dialog" aria-label="Категория бюджета" tabindex="-1">
+						<div class="z-filter__head"><span>Категория бюджета</span><button type="button" class="z-filter__close" aria-label="Закрыть"></button></div>
+						<div class="z-filter__body" role="radiogroup" aria-label="Категория бюджета">
+							<label class="z-option"><input type="radio" name="flt-budget" value="" checked><span class="z-radio__mark"></span><span class="z-option__label">Любая</span></label>
 							<label class="z-option"><input type="radio" name="flt-budget" value="Базовый"><span class="z-radio__mark"></span><span class="z-option__label">Базовый</span><span class="z-option__num"></span></label>
 							<label class="z-option"><input type="radio" name="flt-budget" value="Оптимальный"><span class="z-radio__mark"></span><span class="z-option__label">Оптимальный</span><span class="z-option__num"></span></label>
 							<label class="z-option"><input type="radio" name="flt-budget" value="Комфортный"><span class="z-radio__mark"></span><span class="z-option__label">Комфортный</span><span class="z-option__num"></span></label>
@@ -172,11 +172,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../flats-item/">Двухкомнатная квартира 49,29&nbsp;м²</a></h2>
 							<p class="z-text-sm z-muted">Минимализм</p>
-						<p class="z-concept__price" data-demo>от&nbsp;<b>2&nbsp;451&nbsp;098&nbsp;₽</b></p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>2&nbsp;451&nbsp;098&nbsp;₽</b></p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Оптимальный</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card data-z-fav-sub="Современный" class="z-concept" data-rooms="4" data-style="Современный" data-palette="terra" data-area="98.2|92.6|103.2|106.5" data-flt-plans="1:98.2:5874300|2:92.6:5531700|3:103.2:6257900|4:106.5:6383500" data-budget="Комфортный" data-price="5874300">
+				<article data-z-fav-card class="z-concept" data-rooms="4" data-style="Современный" data-palette="terra" data-area="98.2" data-budget="Комфортный" data-price="5874300">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/fl-4.webp" alt="Четырёхкомнатная квартира 98,2 м²" width="550" height="410" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -188,8 +191,11 @@
 						</div>
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../flats-item/">Четырёхкомнатная квартира 98,2&nbsp;м²</a></h2>
-							<p class="z-text-sm z-muted">Современный, <span data-demo>4&nbsp;планировки</span></p>
-						<p class="z-concept__price" data-demo>от&nbsp;<b>5&nbsp;874&nbsp;300&nbsp;₽</b></p>
+							<p class="z-text-sm z-muted">Современный</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>5&nbsp;874&nbsp;300&nbsp;₽</b></p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Комфортный</p>
+							</div>
 						</div>
 					</div>
 				</article>
@@ -206,7 +212,10 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../flats-item/">Трёхкомнатная квартира 65,8&nbsp;м²</a></h2>
 							<p class="z-text-sm z-muted">Контемпорари</p>
-						<p class="z-concept__price" data-demo>от&nbsp;<b>2&nbsp;963&nbsp;500&nbsp;₽</b></p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>2&nbsp;963&nbsp;500&nbsp;₽</b></p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Базовый</p>
+							</div>
 						</div>
 					</div>
 				</article>

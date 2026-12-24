@@ -110,9 +110,22 @@
 						<div class="z-filter__foot"><button type="button" class="z-btn z-btn--secondary z-btn--block" data-z-filter-apply>Применить</button></div>
 					</div>
 				</div>
+				<div class="z-filter" data-z-filter="budget" data-z-type="single">
+					<button type="button" class="z-filter__btn" aria-expanded="false" aria-controls="est-f-budget">Категория бюджета<span class="z-filter__num"></span></button>
+					<div class="z-filter__panel" id="est-f-budget" role="dialog" aria-label="Категория бюджета" tabindex="-1">
+						<div class="z-filter__head"><span>Категория бюджета</span><button type="button" class="z-filter__close" aria-label="Закрыть"></button></div>
+						<div class="z-filter__body" role="radiogroup" aria-label="Категория бюджета">
+							<label class="z-option"><input type="radio" name="est-budget" value="" checked><span class="z-radio__mark"></span><span class="z-option__label">Любая</span></label>
+							<label class="z-option"><input type="radio" name="est-budget" value="Базовый"><span class="z-radio__mark"></span><span class="z-option__label">Базовый</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="radio" name="est-budget" value="Оптимальный"><span class="z-radio__mark"></span><span class="z-option__label">Оптимальный</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="radio" name="est-budget" value="Комфортный"><span class="z-radio__mark"></span><span class="z-option__label">Комфортный</span><span class="z-option__num"></span></label>
+						</div>
+						<div class="z-filter__foot"><button type="button" class="z-btn z-btn--secondary z-btn--block" data-z-filter-apply>Применить</button></div>
+					</div>
+				</div>
 					</div>
 					<div class="z-filters__side">
-						<p class="z-filters__found">Найдено интерьеров: <span data-z-found>15</span></p>
+						<p class="z-filters__found">Найдено интерьеров: <span data-z-found>18</span></p>
 						<div class="z-filter z-filter--sort" data-z-sort>
 							<button type="button" class="z-filter__btn" aria-expanded="false" aria-controls="est-sort"><span class="z-visually-hidden">Сортировка: </span><span data-z-sort-label>По&nbsp;умолчанию</span></button>
 							<div class="z-filter__panel z-filter__panel--end" id="est-sort" role="dialog" aria-label="Сортировка" tabindex="-1">
@@ -136,7 +149,7 @@
 	<section class="z-section z-section--pt0" data-section="list">
 		<div class="container z-wide">
 			<div class="z-cards" id="est-list">
-				<article data-z-fav-card class="z-concept" data-price="412870" data-area="21.4" data-room="Гостиная" data-style="Минимализм" data-palette="sky">
+				<article data-z-fav-card class="z-concept" data-price="412870" data-area="21.4" data-budget="Базовый" data-room="Гостиная" data-style="Минимализм" data-palette="sky">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/lv-north.webp" alt="Гостиная «Северный штрих»" width="550" height="410" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -149,11 +162,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Северный штрих</a></h2>
 							<p class="z-text-sm z-muted">Гостиная, Минимализм</p>
-						<p class="z-concept__price" data-demo>от&nbsp;<b>412&nbsp;870&nbsp;₽</b> — 21,4&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>412&nbsp;870&nbsp;₽</b> — 21,4&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Базовый</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="538400" data-area="12.6" data-room="Кухня" data-style="Современная классика" data-palette="powder">
+				<article data-z-fav-card class="z-concept" data-price="538400" data-area="12.6" data-budget="Оптимальный" data-room="Кухня" data-style="Современная классика" data-palette="powder">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/kt-museum.webp" alt="Кухня «Утро в музее»" width="550" height="309" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -166,11 +182,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Утро в&nbsp;музее</a></h2>
 							<p class="z-text-sm z-muted">Кухня, Современная классика</p>
-						<p class="z-concept__price" data-demo>от&nbsp;<b>538&nbsp;400&nbsp;₽</b> — 12,6&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>538&nbsp;400&nbsp;₽</b> — 12,6&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Оптимальный</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="347950" data-area="16.2" data-room="Спальня" data-style="Современная классика" data-palette="sand">
+				<article data-z-fav-card class="z-concept" data-price="347950" data-area="16.2" data-budget="Базовый" data-room="Спальня" data-style="Современная классика" data-palette="sand">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/bd-silence.webp" alt="Спальня «Утро в тишине»" width="550" height="410" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -183,11 +202,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Утро в&nbsp;тишине</a></h2>
 							<p class="z-text-sm z-muted">Спальня, Современная классика</p>
-						<p class="z-concept__price" data-demo>от&nbsp;<b>347&nbsp;950&nbsp;₽</b> — 16,2&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>347&nbsp;950&nbsp;₽</b> — 16,2&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Базовый</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="263198" data-area="11.8" data-room="Кабинет" data-style="Минимализм" data-palette="night">
+				<article data-z-fav-card class="z-concept" data-price="263198" data-area="11.8" data-budget="Базовый" data-room="Кабинет" data-style="Минимализм" data-palette="night">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/of-graphite.webp" alt="Кабинет «Графитовая тишина»" width="550" height="410" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -200,11 +222,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Графитовая тишина</a></h2>
 							<p class="z-text-sm z-muted">Кабинет, Минимализм</p>
-						<p class="z-concept__price" data-demo>от&nbsp;<b>263&nbsp;198&nbsp;₽</b> — 11,8&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>263&nbsp;198&nbsp;₽</b> — 11,8&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Базовый</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="296310" data-area="5.4" data-room="Ванная" data-style="Минимализм" data-palette="cobalt">
+				<article data-z-fav-card class="z-concept" data-price="296310" data-area="5.4" data-budget="Оптимальный" data-room="Ванная" data-style="Минимализм" data-palette="cobalt">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/bt-blue.webp" alt="Ванная «Голубое спокойствие»" width="550" height="733" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -217,11 +242,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Голубое спокойствие</a></h2>
 							<p class="z-text-sm z-muted">Ванная, Минимализм</p>
-						<p class="z-concept__price" data-demo>от&nbsp;<b>296&nbsp;310&nbsp;₽</b> — 5,4&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>296&nbsp;310&nbsp;₽</b> — 5,4&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Оптимальный</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="284640" data-area="14.96" data-room="Комната подростка" data-style="Контемпорари" data-palette="honey">
+				<article data-z-fav-card class="z-concept" data-price="284640" data-area="14.96" data-budget="Базовый" data-room="Комната подростка" data-style="Контемпорари" data-palette="honey">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/tn-wood.webp" alt="Комната подростка «Тёплый свет и дерево»" width="575" height="429" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -234,11 +262,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Тёплый свет и&nbsp;дерево</a></h2>
 							<p class="z-text-sm z-muted">Комната подростка, Контемпорари</p>
-						<p class="z-concept__price" data-demo>от&nbsp;<b>284&nbsp;640&nbsp;₽</b> — 14,96&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>284&nbsp;640&nbsp;₽</b> — 14,96&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Базовый</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="401520" data-area="10.3" data-room="Кухня" data-style="Скандинавский" data-palette="olive">
+				<article data-z-fav-card class="z-concept" data-price="401520" data-area="10.3" data-budget="Оптимальный" data-room="Кухня" data-style="Скандинавский" data-palette="olive">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/kt-waves.webp" alt="Кухня «Скандинавские волны»" width="550" height="309" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -251,11 +282,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Скандинавские волны</a></h2>
 							<p class="z-text-sm z-muted">Кухня, Скандинавский</p>
-						<p class="z-concept__price" data-demo>от&nbsp;<b>401&nbsp;520&nbsp;₽</b> — 10,3&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>401&nbsp;520&nbsp;₽</b> — 10,3&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Оптимальный</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="635445" data-area="13.26" data-room="Спальня" data-style="Современный" data-palette="olive">
+				<article data-z-fav-card class="z-concept" data-price="635445" data-area="13.26" data-budget="Оптимальный" data-room="Спальня" data-style="Современный" data-palette="olive">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/bd-green.webp" alt="Спальня «Зелёный ритм»" width="700" height="523" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -268,11 +302,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Спальня «Зелёный ритм» в&nbsp;современном стиле</a></h2>
 							<p class="z-text-sm z-muted">Спальня, Современный</p>
-						<p class="z-concept__price" data-demo>от&nbsp;<b>635&nbsp;445&nbsp;₽</b> — 13,26&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>635&nbsp;445&nbsp;₽</b> — 13,26&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Оптимальный</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="2398600" data-area="39.73" data-room="Кухня-гостиная" data-style="Современный" data-palette="walnut">
+				<article data-z-fav-card class="z-concept" data-price="2398600" data-area="39.73" data-budget="Комфортный" data-room="Кухня-гостиная" data-style="Современный" data-palette="walnut">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-kitchen.webp" alt="Кухня-гостиная «Тёплая графика дерева»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -285,11 +322,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Тёплая графика дерева</a></h2>
 							<p class="z-text-sm z-muted">Кухня-гостиная, Современный</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>2&nbsp;398&nbsp;600&nbsp;₽</b> — 39,73&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>2&nbsp;398&nbsp;600&nbsp;₽</b> — 39,73&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Комфортный</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="812400" data-area="14.93" data-room="Спальня" data-style="Современный" data-palette="terra">
+				<article data-z-fav-card class="z-concept" data-price="812400" data-area="14.93" data-budget="Комфортный" data-room="Спальня" data-style="Современный" data-palette="terra">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-bedroom.webp" alt="Спальня «Терракота, стекло и свет»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -302,11 +342,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Терракота, стекло и&nbsp;свет</a></h2>
 							<p class="z-text-sm z-muted">Спальня, Современный</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>812&nbsp;400&nbsp;₽</b> — 14,93&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>812&nbsp;400&nbsp;₽</b> — 14,93&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Комфортный</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="846300" data-area="16.16" data-room="Детская" data-style="Современный" data-palette="terra">
+				<article data-z-fav-card class="z-concept" data-price="846300" data-area="16.16" data-budget="Комфортный" data-room="Детская" data-style="Современный" data-palette="terra">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-kids.webp" alt="Детская «Терракотовый сад для двоих»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -319,11 +362,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Терракотовый сад для&nbsp;двоих</a></h2>
 							<p class="z-text-sm z-muted">Детская, Современный</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>846&nbsp;300&nbsp;₽</b> — 16,16&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>846&nbsp;300&nbsp;₽</b> — 16,16&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Комфортный</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="640900" data-area="12.16" data-room="Кабинет" data-style="Современный" data-palette="graphite">
+				<article data-z-fav-card class="z-concept" data-price="640900" data-area="12.16" data-budget="Комфортный" data-room="Кабинет" data-style="Современный" data-palette="graphite">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-cabinet.webp" alt="Кабинет «Графит и терракота»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -336,11 +382,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Графит и&nbsp;терракота</a></h2>
 							<p class="z-text-sm z-muted">Кабинет, Современный</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>640&nbsp;900&nbsp;₽</b> — 12,16&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>640&nbsp;900&nbsp;₽</b> — 12,16&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Комфортный</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="248700" data-area="3.04" data-room="Гардеробная" data-style="Контемпорари" data-palette="walnut">
+				<article data-z-fav-card class="z-concept" data-price="248700" data-area="3.04" data-budget="Комфортный" data-room="Гардеробная" data-style="Контемпорари" data-palette="walnut">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-wardrobe.webp" alt="Гардеробная «Тёплый порядок»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -353,11 +402,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Тёплый порядок</a></h2>
 							<p class="z-text-sm z-muted">Гардеробная, Контемпорари</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>248&nbsp;700&nbsp;₽</b> — 3,04&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>248&nbsp;700&nbsp;₽</b> — 3,04&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Комфортный</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="369800" data-area="7.03" data-room="Прихожая" data-style="Современный" data-palette="sand">
+				<article data-z-fav-card class="z-concept" data-price="369800" data-area="7.03" data-budget="Комфортный" data-room="Прихожая" data-style="Современный" data-palette="sand">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-hall.webp" alt="Прихожая «Тёплая геометрия»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -370,11 +422,14 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Тёплая геометрия</a></h2>
 							<p class="z-text-sm z-muted">Прихожая, Современный</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>369&nbsp;800&nbsp;₽</b> — 7,03&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>369&nbsp;800&nbsp;₽</b> — 7,03&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Комфортный</p>
+							</div>
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-price="557600" data-area="5.15" data-room="Ванная" data-style="Современный" data-palette="sand">
+				<article data-z-fav-card class="z-concept" data-price="557600" data-area="5.15" data-budget="Комфортный" data-room="Ванная" data-style="Современный" data-palette="sand">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/card-bath.webp" alt="Ванная «Травертин, дерево и свет»" width="640" height="480" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -387,7 +442,70 @@
 						<div class="z-concept__text">
 							<h2 class="z-concept__title"><a href="../estimates-item/">Травертин, дерево и&nbsp;свет</a></h2>
 							<p class="z-text-sm z-muted">Ванная, Современный</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>557&nbsp;600&nbsp;₽</b> — 5,15&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>557&nbsp;600&nbsp;₽</b> — 5,15&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Комфортный</p>
+							</div>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-price="313600" data-area="11.2" data-budget="Базовый" data-room="Кухня" data-style="Скандинавский" data-palette="walnut">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/kt-wood.webp" alt="Кухня «Тёплое дерево и свет»" width="575" height="767" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#efe6da"></li><li style="--c:#c9a27c"></li><li style="--c:#9a6b45"></li><li style="--c:#6b4428"></li><li style="--c:#2f2620"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Ореховое дерево</span>
+						</div>
+						<div class="z-concept__text">
+							<h2 class="z-concept__title"><a href="../estimates-item/">Тёплое дерево и&nbsp;свет</a></h2>
+							<p class="z-text-sm z-muted">Кухня, Скандинавский</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>313&nbsp;600&nbsp;₽</b> — 11,2&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Базовый</p>
+							</div>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-price="445200" data-area="10.6" data-budget="Оптимальный" data-room="Кухня" data-style="Скандинавский" data-palette="sand">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/kt-warm.webp" alt="Кухня «Тёплый ритм»" width="550" height="687" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f1ece4"></li><li style="--c:#e0d4c3"></li><li style="--c:#c8b49a"></li><li style="--c:#a08868"></li><li style="--c:#6e5a45"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Песочный минимализм</span>
+						</div>
+						<div class="z-concept__text">
+							<h2 class="z-concept__title"><a href="../estimates-item/">Тёплый ритм</a></h2>
+							<p class="z-text-sm z-muted">Кухня, Скандинавский</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>445&nbsp;200&nbsp;₽</b> — 10,6&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Оптимальный</p>
+							</div>
+						</div>
+					</div>
+				</article>
+				<article data-z-fav-card class="z-concept" data-price="945400" data-area="16.3" data-budget="Комфортный" data-room="Кухня" data-style="Скандинавский" data-palette="honey">
+					<div class="z-concept__media">
+						<img class="z-concept__img" src="images/kt-natural.webp" alt="Кухня «Тёплая натуральность»" width="550" height="309" loading="lazy">
+						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
+					</div>
+					<div class="z-concept__info">
+						<div class="z-concept__palette-row">
+							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f4ecdc"></li><li style="--c:#e3c99a"></li><li style="--c:#c99a4f"></li><li style="--c:#8e6a35"></li><li style="--c:#3b3025"></li></ul>
+							<span class="z-text-sm z-muted" data-demo>Медовое золото</span>
+						</div>
+						<div class="z-concept__text">
+							<h2 class="z-concept__title"><a href="../estimates-item/">Тёплая натуральность</a></h2>
+							<p class="z-text-sm z-muted">Кухня, Скандинавский</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>945&nbsp;400&nbsp;₽</b> — 16,3&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Комфортный</p>
+							</div>
 						</div>
 					</div>
 				</article>

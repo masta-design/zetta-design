@@ -314,7 +314,8 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
   <div class="z-concept__info">
     <div class="z-concept__palette-row"><ul class="z-palette" aria-label="Палитра"><li style="--c:#e1dbce"></li>…</ul><span class="z-text-sm z-muted">Название палитры</span></div>
     <div class="z-concept__text"><h3 class="z-concept__title"><a href="#">Название</a></h3><p class="z-text-sm z-muted">Комната, стиль</p>
-      <p class="z-concept__price"><b>263 198 ₽</b> — 14,96 м²</p></div>  <!-- строка цены необязательна -->
+      <div class="z-concept__cost"><p class="z-concept__price">от <b>263 198 ₽</b> — 14,96 м²</p>
+        <p class="z-concept__budget"><span class="z-visually-hidden">Категория бюджета: </span>Базовый</p></div></div>  <!-- у идей z-concept__cost не выводить -->
   </div>
 </article>
 ```
@@ -326,7 +327,7 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
     <div class="z-interior__media"> z-photos </div>
     <div class="z-interior__info">
       <h1 class="z-interior__title">…</h1>
-      <div class="z-interior__passport"><dl class="z-specs"><div><dt>Стиль</dt><dd>…</dd></div></dl><a class="z-plan" …>…</a></div>   <!-- нет планировки — z-plan не выводить -->
+      <div class="z-interior__passport"><dl class="z-specs"><div><dt>Стиль</dt><dd>…</dd></div></dl><a class="z-plan z-plan--card" …><span class="z-plan__media"><img …></span><span class="z-plan__label">Планировка</span></a></div>   <!-- нет планировки — z-plan не выводить -->
       <div class="z-fold" data-z-fold>…</div>
       <div class="z-estimate">…</div>   <!-- нет сметы — не выводить -->
       <div class="z-interior__actions"> две кнопки </div>
@@ -362,11 +363,13 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
 Порядок в «Все фото» собирает скрипт: первые фото всех комнат, потом вторые, третьи; в разметке кадры могут идти подряд по комнатам. Чипы выводить всегда; у комнаты нет фото — без чипа.
 В «Все фото» на компьютере видно 6, 9 или 8 кадров — по ширине места; плашка «Ещё N» — в 6-м, 8-м и 9-м кадре, для комнат её ставит скрипт.
 
-**Стоимость двумя островами** `z-calc` (внутри `z-section--gray`; на белом фоне — `z-calc z-calc--outline`): `div.z-calc` > `div.z-calc__main` + `div.z-calc__result` > `div.z-calc__top` > `fieldset.z-seg` + `dl.z-calc__rows` (`div > dt + dd`) + `p.z-calc__total`.
+**Стоимость двумя островами** `z-calc` (внутри `z-section--gray`; на белом фоне — `z-calc z-calc--outline`): `div.z-calc` > `div.z-calc__main` + `div.z-calc__result` > `div.z-calc__top` > [`fieldset.z-seg` +] `dl.z-calc__rows` (`div > dt + dd`) + `p.z-calc__total`.
+
+**Планировка плашкой:** `z-plan z-plan--card` в `z-interior__passport`. Белые поля вокруг чертежа обрезать: он показан целиком, с полями станет мельче.
 
 **Широкая планировка:** `z-plan z-plan--wide` прямо в `z-interior__info`, после `z-specs`.
 
-**Смета** `z-estimate` (раскрытие — `js/z-faq.js`): `fieldset.z-seg[data-z-segment]` + `div.z-estimate__rows[data-z-faq]` + `p.z-estimate__total > span.z-visually-hidden + b` + `p.z-estimate__note`.
+**Смета** `z-estimate` (раскрытие — `js/z-faq.js`): `div.z-estimate__rows[data-z-faq]` + `p.z-estimate__total > span.z-visually-hidden + b` + `p.z-estimate__note`.
 ```html
 <details class="z-estimate__group">
   <summary class="z-estimate__row"> …name… …sum… </summary>
@@ -390,12 +393,13 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
 
 **Сворачиваемый текст:** `div.z-fold[data-z-fold]` > `div.z-fold__body[id]` (абзацы) + `button.z-fold__btn[aria-expanded][aria-controls][data-z-fold-btn="Свернуть"]` «Развернуть». Короткий текст — кнопки нет. `z-fold--tall` — длинное описание рядом с крупным фото, без сметы.
 
-**Страница интерьера: избранное и заявка.** Общий корень `[data-z-interior][data-z-fav-card]` с `data-z-fav-title`, `data-z-fav-sub`, `data-z-fav-img` (как в карточке каталога), `data-area`, `data-price`. Внутри:
+**Страница интерьера: избранное и заявка.** Общий корень `[data-z-interior][data-z-fav-card]` с `data-z-fav-title`, `data-z-fav-sub`, `data-z-fav-img` (как в карточке каталога); `data-z-form-title` — свой заголовок формы («Обсудим эту квартиру»). Внутри:
 ```html
 <a href="../center/#ctr-form" class="z-btn z-btn--accent z-btn--lg" aria-haspopup="dialog" data-z-form-open data-z-form-interior>Обсудить этот интерьер</a>
 <button type="button" class="z-btn z-btn--neutral z-btn--lg z-fav-btn" aria-pressed="false" data-z-fav><span class="z-fav-btn__off">Сохранить в избранное</span><span class="z-fav-btn__on">В избранном</span></button>
 ```
-В боковой форме вместо выбора «Избранное / Дизайн-проект» встаёт карточка интерьера; с формой уходят `interior` и `segment`. Крестик возвращает выбор.
+В боковой форме — фото и название, имя, телефон, сообщение; выбора «Избранное / Дизайн-проект» нет. С формой уходит `interior`.
+Тексты этого вида — в `form-drawer.html`: `data-z-form-interior-text` и `data-z-form-interior-placeholder` рядом с обычными.
 
 **Широкий контейнер:** `<div class="container z-wide">` — на всю ширину экрана, не шире 2560.
 

@@ -1,19 +1,26 @@
 <!-- ZETTA — боковая форма записи: выезжает справа поверх любой страницы. Одна на страницу, прямой потомок body.
      Стили — components.css (z-drawer), поведение — js/z-form.js; перед ним нужен js/z-fav.js.
      Открывают ссылки и кнопки с data-z-form-open: без значения — обычная запись, "project" — сразу выбран «Дизайн-проект»,
-     вместе с data-z-form-interior — заявка на интерьер этой страницы.
+     вместе с data-z-form-interior — «Обсудить этот интерьер» на странице интерьера или квартиры: имя, телефон, сообщение и карточка.
+     Тексты для этого вида — в атрибутах data-z-form-interior-text и data-z-form-interior-placeholder рядом с обычными.
      Демо: отправку на сервер нужно подключить на сайте. -->
 <dialog class="z-page z-drawer" aria-labelledby="z-form-drawer-title" data-z-form-drawer>
 	<div class="z-drawer__head">
 		<div class="z-drawer__titles" data-z-drawer-titles>
-			<h2 class="z-h3" id="z-form-drawer-title">Оставьте контакты</h2>
-			<p class="z-text-sm z-muted">Менеджер позвонит и&nbsp;подтвердит время</p>
+			<h2 class="z-h3" id="z-form-drawer-title" data-z-form-title data-z-form-interior-text="Обсудим этот интерьер">Оставьте контакты</h2>
+			<p class="z-text-sm z-muted" data-z-form-interior-text="Состав и&nbsp;стоимость уточним под&nbsp;вашу квартиру">Менеджер позвонит и&nbsp;подтвердит время</p>
 		</div>
 		<button type="button" class="z-drawer__close" aria-label="Закрыть" data-z-drawer-close></button>
 	</div>
 
 	<form class="z-drawer__form" action="#" novalidate data-z-form>
 		<div class="z-drawer__body z-form__fields">
+			<!-- «Обсудить этот интерьер»: о чём заявка — фото и название, одинаково для идеи, интерьера и квартиры. Заполняет js/z-form.js -->
+			<div class="z-form-interior z-field--wide" data-z-form-interior-card hidden>
+				<img class="z-form-interior__img" alt="" width="120" height="90" data-z-form-interior-img>
+				<p class="z-form-interior__title" data-z-form-interior-title></p>
+				<input type="hidden" name="interior" data-z-form-interior-id>
+			</div>
 			<label class="z-field">
 				<span class="z-field__label">Имя<span class="z-req" aria-hidden="true">*</span></span>
 				<input class="z-input" type="text" name="name" autocomplete="name" required>
@@ -25,27 +32,9 @@
 				<span class="z-field__error">Укажите телефон полностью</span>
 			</label>
 			<label class="z-field z-field--wide">
-				<span class="z-field__label">Пожелания <span class="z-muted">(необязательно)</span></span>
-				<textarea class="z-input z-input--area" name="comment" rows="3" placeholder="Помещения, пожелания, ориентир по бюджету — если уже определились"></textarea>
+				<span class="z-field__label"><span data-z-form-interior-text="Сообщение">Пожелания</span> <span class="z-muted">(необязательно)</span></span>
+				<textarea class="z-input z-input--area" name="comment" rows="3" placeholder="Помещения, пожелания, ориентир по бюджету — если уже определились" data-z-form-interior-placeholder="Что&nbsp;хотите уточнить или&nbsp;изменить"></textarea>
 			</label>
-
-			<!-- заявка на конкретный интерьер: карточка вместо блока выбора ниже, заполняет js/z-form.js -->
-			<div class="z-form-interior z-field--wide" data-z-form-interior-card hidden>
-				<div class="z-form__head">
-					<h3 class="z-h3" data-z-form-interior-heading>Обсудим этот интерьер</h3>
-					<p class="z-text-sm z-muted">Состав и&nbsp;стоимость уточним под&nbsp;вашу квартиру.</p>
-				</div>
-				<div class="z-form-interior__card">
-					<img class="z-form-interior__img" alt="" width="120" height="90" data-z-form-interior-img>
-					<div class="z-form-interior__text">
-						<p class="z-form-interior__title" data-z-form-interior-title></p>
-						<p data-z-form-interior-price></p>
-					</div>
-					<button type="button" class="z-form-fav__remove" aria-label="Убрать интерьер из&nbsp;заявки" data-z-form-interior-remove></button>
-				</div>
-				<input type="hidden" name="interior" data-z-form-interior-id>
-				<input type="hidden" name="segment" data-z-form-interior-segment-id>
-			</div>
 
 			<div class="z-form__attach" data-z-form-attach>
 			<div class="z-form__head z-form__head--gap z-field--wide">
@@ -94,7 +83,7 @@
 			</label>
 		</div>
 		<div class="z-drawer__foot">
-			<button type="submit" class="z-btn z-btn--accent z-btn--block">Записаться в&nbsp;Интерьерный центр</button>
+			<button type="submit" class="z-btn z-btn--accent z-btn--block" data-z-form-interior-text="Отправить заявку">Записаться в&nbsp;Интерьерный центр</button>
 		</div>
 	</form>
 
@@ -102,7 +91,7 @@
 	<div class="z-drawer__body z-form-done" data-z-form-done hidden tabindex="-1">
 		<span class="z-form-done__icon" aria-hidden="true"></span>
 		<h2 class="z-h3" id="z-form-drawer-done">Заявка отправлена</h2>
-		<p class="z-text-md z-muted">Менеджер позвонит и&nbsp;подтвердит время визита.</p>
+		<p class="z-text-md z-muted" data-z-form-interior-text="Менеджер позвонит и&nbsp;ответит на&nbsp;вопросы.">Менеджер позвонит и&nbsp;подтвердит время визита.</p>
 		<button type="button" class="z-btn z-btn--neutral" data-z-drawer-close>Закрыть</button>
 	</div>
 

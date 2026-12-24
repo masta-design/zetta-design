@@ -31,7 +31,7 @@
 <main id="z-content" tabindex="-1" class="z-page z-page--spacious idi">
 
 	<!-- ===================== ИДЕЯ: слева фото, справа описание =====================
-	     data-z-fav-* — для избранного и заявки на этот интерьер (z-fav.js, z-form.js). Цены и площади у идей нет: data-area и data-price не ставить.
+	     data-z-fav-* — для избранного и заявки на этот интерьер (z-fav.js, z-form.js). Цены, площади и категории бюджета у идеи нет: они у её вариантов.
 	     Название, подпись и фото — те же, что в карточке каталога: по ним избранное узнаёт интерьер -->
 	<section class="z-interior" data-section="hero">
 		<div class="container z-wide">
@@ -84,32 +84,16 @@
 		</div>
 	</section>
 
-	<!-- ===================== СО СМЕТОЙ В ПОХОЖЕЙ ГАММЕ: то же помещение, близкая палитра =====================
-	     Выводить все подходящие карточки: сколько видно и нужна ли кнопка — решает CSS. Подходящих нет — секцию не выводить -->
-	<section class="z-section z-section--pt0" data-section="similar">
+	<!-- ===================== ВАРИАНТЫ РЕАЛИЗАЦИИ: интерьеры со сметой, привязанные к этой идее =====================
+	     У каждого свои фото, товары, смета и категория бюджета; вариантов может быть сколько угодно, в том числе несколько в одной категории.
+	     Порядок — от базового к комфортному. Сколько видно и нужна ли кнопка «Показать ещё» — решает CSS. Привязанных нет — секцию не выводить -->
+	<section class="z-section z-section--pt0" data-section="variants">
 		<div class="container z-wide">
 			<div class="z-row-head">
-				<h2 class="z-h2">Интерьеры со&nbsp;сметой в&nbsp;похожей гамме</h2>
+				<h2 class="z-h2">Варианты реализации этой&nbsp;идеи</h2>
 				<a href="../estimates/" class="z-btn z-btn--secondary">Все интерьеры со&nbsp;сметой</a>
 			</div>
 			<div class="z-row z-row--more">
-				<article data-z-fav-card class="z-concept">
-					<div class="z-concept__media">
-						<img class="z-concept__img" src="images/kt-stroke.webp" alt="Кухня «Сапфировый штрих»" width="575" height="429" loading="lazy">
-						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
-					</div>
-					<div class="z-concept__info">
-						<div class="z-concept__palette-row">
-							<ul class="z-palette" aria-label="Палитра"><li style="--c:#efe6da"></li><li style="--c:#c9a27c"></li><li style="--c:#9a6b45"></li><li style="--c:#6b4428"></li><li style="--c:#2f2620"></li></ul>
-							<span class="z-text-sm z-muted" data-demo>Ореховое дерево</span>
-						</div>
-						<div class="z-concept__text">
-							<h3 class="z-concept__title"><a href="../estimates-item/">Сапфировый штрих</a></h3>
-							<p class="z-text-sm z-muted">Кухня, Контемпорари</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>618&nbsp;300&nbsp;₽</b> — 15,8&nbsp;м²</p>
-						</div>
-					</div>
-				</article>
 				<article data-z-fav-card class="z-concept">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/kt-wood.webp" alt="Кухня «Тёплое дерево и свет»" width="575" height="767" loading="lazy">
@@ -122,42 +106,11 @@
 						</div>
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Тёплое дерево и&nbsp;свет</a></h3>
-							<p class="z-text-sm z-muted">Кухня, Современный</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>436&nbsp;750&nbsp;₽</b> — 11,2&nbsp;м²</p>
-						</div>
-					</div>
-				</article>
-				<article data-z-fav-card class="z-concept">
-					<div class="z-concept__media">
-						<img class="z-concept__img" src="images/kt-elegant.webp" alt="Кухня «Тёплая элегантность»" width="550" height="309" loading="lazy">
-						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
-					</div>
-					<div class="z-concept__info">
-						<div class="z-concept__palette-row">
-							<ul class="z-palette" aria-label="Палитра"><li style="--c:#f4ecdc"></li><li style="--c:#e3c99a"></li><li style="--c:#c99a4f"></li><li style="--c:#8e6a35"></li><li style="--c:#3b3025"></li></ul>
-							<span class="z-text-sm z-muted" data-demo>Медовое золото</span>
-						</div>
-						<div class="z-concept__text">
-							<h3 class="z-concept__title"><a href="../estimates-item/">Тёплая элегантность</a></h3>
-							<p class="z-text-sm z-muted">Кухня, Контемпорари</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>472&nbsp;900&nbsp;₽</b> — 13,4&nbsp;м²</p>
-						</div>
-					</div>
-				</article>
-				<article data-z-fav-card class="z-concept">
-					<div class="z-concept__media">
-						<img class="z-concept__img" src="images/kt-cobalt.webp" alt="Кухня «Кобальтовая линия»" width="575" height="429" loading="lazy">
-						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
-					</div>
-					<div class="z-concept__info">
-						<div class="z-concept__palette-row">
-							<ul class="z-palette" aria-label="Палитра"><li style="--c:#efe6da"></li><li style="--c:#c9a27c"></li><li style="--c:#9a6b45"></li><li style="--c:#6b4428"></li><li style="--c:#2f2620"></li></ul>
-							<span class="z-text-sm z-muted" data-demo>Ореховое дерево</span>
-						</div>
-						<div class="z-concept__text">
-							<h3 class="z-concept__title"><a href="../estimates-item/">Кобальтовая линия</a></h3>
-							<p class="z-text-sm z-muted">Кухня, Контемпорари</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>654&nbsp;120&nbsp;₽</b> — 17,1&nbsp;м²</p>
+							<p class="z-text-sm z-muted">Кухня, Скандинавский</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>313&nbsp;600&nbsp;₽</b> — 11,2&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Базовый</p>
+							</div>
 						</div>
 					</div>
 				</article>
@@ -173,8 +126,11 @@
 						</div>
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Тёплый ритм</a></h3>
-							<p class="z-text-sm z-muted">Кухня, Контемпорари</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>389&nbsp;600&nbsp;₽</b> — 10,6&nbsp;м²</p>
+							<p class="z-text-sm z-muted">Кухня, Скандинавский</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>445&nbsp;200&nbsp;₽</b> — 10,6&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Оптимальный</p>
+							</div>
 						</div>
 					</div>
 				</article>
@@ -191,24 +147,10 @@
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Тёплая натуральность</a></h3>
 							<p class="z-text-sm z-muted">Кухня, Скандинавский</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>587&nbsp;450&nbsp;₽</b> — 16,3&nbsp;м²</p>
-						</div>
-					</div>
-				</article>
-				<article data-z-fav-card class="z-concept">
-					<div class="z-concept__media">
-						<img class="z-concept__img" src="images/kt-rhythm.webp" alt="Кухня «Древесный ритм»" width="550" height="309" loading="lazy">
-						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
-					</div>
-					<div class="z-concept__info">
-						<div class="z-concept__palette-row">
-							<ul class="z-palette" aria-label="Палитра"><li style="--c:#efe6da"></li><li style="--c:#c9a27c"></li><li style="--c:#9a6b45"></li><li style="--c:#6b4428"></li><li style="--c:#2f2620"></li></ul>
-							<span class="z-text-sm z-muted" data-demo>Ореховое дерево</span>
-						</div>
-						<div class="z-concept__text">
-							<h3 class="z-concept__title"><a href="../estimates-item/">Древесный ритм</a></h3>
-							<p class="z-text-sm z-muted">Кухня, Современная классика</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>712&nbsp;800&nbsp;₽</b> — 19,5&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>945&nbsp;400&nbsp;₽</b> — 16,3&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Комфортный</p>
+							</div>
 						</div>
 					</div>
 				</article>

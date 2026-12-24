@@ -3,8 +3,7 @@
    - корень data-z-filters, атрибуты: data-z-filters-target (сетка карточек), -more (обёртка «Показать ещё»),
      -empty (блок «ничего не нашлось»), -page (сколько карточек показывать за раз, по умолчанию 12);
    - фильтр .z-filter[data-z-filter="<ключ>"][data-z-type="single|multi|range"]; ключ = data-<ключ> у карточки
-     (несколько значений карточки — через «|», для range — числа: подходит, если в диапазоне хотя бы одно);
-   - после отбора на корне — событие z-filters-change, в detail — выбранное: { ключ: [значения] или [от, до] };
+     (несколько значений карточки — через «|», для range — число);
    - выбор в панели применяется только кнопкой [data-z-filter-apply]; закрытие без неё возвращает прежний выбор.
    Демо: скрипт показывает поведение, на сайте фильтрацию и подгрузку должен делать сервер. */
 (function () {
@@ -130,10 +129,8 @@
 				var key = f.dataset.zFilter, v = state[key];
 				if (!v || !v.length) return true;
 				if (typeOf(f) === 'range') {
-					return (card.dataset[key] || '').split('|').some(function (s) {
-						var x = parseFloat(s);
-						return x >= v[0] && x <= v[1];
-					});
+					var x = parseFloat(card.dataset[key]);
+					return x >= v[0] && x <= v[1];
 				}
 				var cv = cardValues(card, key);
 				return v.some(function (s) { return cv.indexOf(s) !== -1; });
@@ -151,7 +148,6 @@
 				.forEach(function (c) { grid.appendChild(c); });
 			shown = pageSize;
 			render();
-			root.dispatchEvent(new CustomEvent('z-filters-change', { detail: state }));
 		}
 		function render() {
 			cards.forEach(function (c) { c.hidden = true; });

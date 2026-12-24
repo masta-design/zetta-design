@@ -68,15 +68,17 @@
 				<div class="z-interior__info">
 					<h1 class="z-interior__title">Спальня «Зелёный ритм» в&nbsp;современном стиле</h1>
 
-					<!-- Характеристики и планировка: кнопка открывает её на весь экран. Планировка не загружена — ссылку z-plan не выводить, характеристики займут всю ширину -->
+					<!-- Характеристики и планировка: по нажатию чертёж открывается на весь экран. Белые поля вокруг чертежа обрезать — иначе он мельче.
+					     Планировка не загружена — ссылку z-plan не выводить, характеристики займут всю ширину -->
 					<div class="z-interior__passport">
 						<dl class="z-specs">
 							<div><dt>Помещение</dt><dd>Спальня</dd></div>
 							<div><dt>Стиль</dt><dd>Современный</dd></div>
 							<div><dt>Площадь</dt><dd>13,26&nbsp;м²</dd></div>
+							<div><dt>Бюджет</dt><dd data-demo>Оптимальный</dd></div>
 							<div><dt>Палитра</dt><dd class="z-specs__palette" data-demo><ul class="z-palette" aria-hidden="true"><li style="--c:#dad6c6"></li><li style="--c:#9ba38a"></li><li style="--c:#697b58"></li><li style="--c:#af674b"></li><li style="--c:#6f503e"></li></ul><span class="z-text-sm z-muted">Оливковый контур</span></dd></div>
 						</dl>
-						<a class="z-plan" href="images/plan.webp" data-z-gallery="images/plan.webp | Планировка помещения с размерами" data-z-gallery-zoom aria-haspopup="dialog"><span class="z-plan__media"><img src="images/plan.webp" alt="" width="980" height="735"></span>Планировка</a>
+						<a class="z-plan z-plan--card" href="images/plan.webp" data-z-gallery="images/plan.webp | Планировка помещения с размерами" data-z-gallery-zoom aria-haspopup="dialog"><span class="z-plan__media"><img src="images/plan.webp" alt="" width="549" height="724"></span><span class="z-plan__label">Планировка</span></a>
 					</div>
 
 					<div class="z-fold" data-z-fold>
@@ -89,15 +91,9 @@
 						<button type="button" class="z-fold__btn" aria-expanded="false" aria-controls="esi-about" data-z-fold-btn="Свернуть">Развернуть</button>
 					</div>
 
-					<!-- Смета. От сегмента зависят все четыре строки, общая стоимость и товары ниже: данные отдаёт сервер, в макете цифры не меняются -->
+					<!-- Смета у интерьера одна. Суммы групп — те же, что у товаров ниже -->
 					<div class="z-estimate">
 						<h2 class="z-visually-hidden">Смета интерьера</h2>
-						<fieldset class="z-seg" data-z-segment>
-							<legend class="z-visually-hidden">Ценовой сегмент</legend>
-							<label class="z-seg__item"><input type="radio" name="segment-view" value="base" checked><span>Базовый</span></label>
-							<label class="z-seg__item"><input type="radio" name="segment-view" value="optimal"><span>Оптимальный</span></label>
-							<label class="z-seg__item"><input type="radio" name="segment-view" value="comfort"><span>Комфортный</span></label>
-						</fieldset>
 						<div class="z-estimate__rows" data-z-faq>
 							<!-- Мебель и материалы — те же позиции, количество и суммы, что в карточках товаров ниже -->
 							<details class="z-estimate__group">
@@ -403,7 +399,10 @@
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Утро в&nbsp;тишине</a></h3>
 							<p class="z-text-sm z-muted">Спальня, Современная классика</p>
-						<p class="z-concept__price" data-demo>от&nbsp;<b>347&nbsp;950&nbsp;₽</b> — 16,2&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>347&nbsp;950&nbsp;₽</b> — 16,2&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Базовый</p>
+							</div>
 						</div>
 					</div>
 				</article>
@@ -420,7 +419,10 @@
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Изумрудный акцент</a></h3>
 							<p class="z-text-sm z-muted">Спальня, Неоклассика</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>428&nbsp;600&nbsp;₽</b> — 17,4&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>428&nbsp;600&nbsp;₽</b> — 17,4&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Оптимальный</p>
+							</div>
 						</div>
 					</div>
 				</article>
@@ -437,7 +439,10 @@
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Терракота, стекло и&nbsp;свет</a></h3>
 							<p class="z-text-sm z-muted">Спальня, Современный</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>812&nbsp;400&nbsp;₽</b> — 14,93&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>812&nbsp;400&nbsp;₽</b> — 14,93&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Комфортный</p>
+							</div>
 						</div>
 					</div>
 				</article>
@@ -454,7 +459,10 @@
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Северное сияние</a></h3>
 							<p class="z-text-sm z-muted">Спальня, Скандинавский</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>296&nbsp;300&nbsp;₽</b> — 14,1&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>296&nbsp;300&nbsp;₽</b> — 14,1&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Базовый</p>
+							</div>
 						</div>
 					</div>
 				</article>
@@ -471,7 +479,10 @@
 						<div class="z-concept__text">
 							<h3 class="z-concept__title"><a href="../estimates-item/">Окно над&nbsp;городом</a></h3>
 							<p class="z-text-sm z-muted">Спальня, Минимализм</p>
-							<p class="z-concept__price" data-demo>от&nbsp;<b>573&nbsp;900&nbsp;₽</b> — 19,8&nbsp;м²</p>
+							<div class="z-concept__cost">
+								<p class="z-concept__price" data-demo>от&nbsp;<b>573&nbsp;900&nbsp;₽</b> — 19,8&nbsp;м²</p>
+								<p class="z-concept__budget" data-demo><span class="z-visually-hidden">Категория бюджета: </span>Оптимальный</p>
+							</div>
 						</div>
 					</div>
 				</article>

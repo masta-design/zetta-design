@@ -568,49 +568,39 @@
 		renderField(false);
 	}
 
-	/* Заявка на конкретный интерьер: карточка [data-z-form-interior-card] встаёт вместо блока выбора [data-z-form-attach].
+	/* «Обсудить этот интерьер»: карточка [data-z-form-interior-card] — фото и название, блока выбора [data-z-form-attach] нет.
 	   Открывает ссылка с data-z-form-open и data-z-form-interior внутри [data-z-interior]; данные — в атрибутах этого элемента:
-	   data-z-fav-title, -sub, -img (те же, что у избранного), data-area, data-price — если есть. Сегмент — выбранный пункт [data-z-segment]
-	   внутри него или, если там нет, на странице. data-z-form-title — свой заголовок карточки («Обсудим эту квартиру»).
-	   Крестик убирает интерьер и возвращает блок выбора. С формой уходят поля interior и segment; сегмент в карточке не показываем. */
+	   data-z-fav-title, -sub, -img (те же, что у избранного). data-z-form-title — свой заголовок формы («Обсудим эту квартиру»).
+	   Тексты этого вида формы — в разметке: data-z-form-interior-text и data-z-form-interior-placeholder. С формой уходит поле interior. */
 	function initInterior(root) {
 		var box = root.querySelector('[data-z-form-interior-card]');
 		var attach = root.querySelector('[data-z-form-attach]');
 		if (!box || !attach) return { set: function () {} };
 		function part(name) { return box.querySelector('[data-z-form-interior-' + name + ']'); }
-		function line(name, text) { part(name).textContent = text; part(name).hidden = !text; }
-		var heading = part('heading');
-		var headingText = heading.innerHTML;
+		var texts = Array.prototype.map.call(root.querySelectorAll('[data-z-form-interior-text]'), function (el) {
+			return { el: el, usual: el.textContent, interior: el.getAttribute('data-z-form-interior-text') };
+		});
+		var hints = Array.prototype.map.call(root.querySelectorAll('[data-z-form-interior-placeholder]'), function (el) {
+			return { el: el, usual: el.placeholder, interior: el.getAttribute('data-z-form-interior-placeholder') };
+		});
 
 		function set(src) {
 			box.hidden = !src;
 			attach.hidden = !!src;
 			/* скрытый блок в заявку не уходит */
 			Array.prototype.forEach.call(attach.querySelectorAll('input'), function (i) { i.disabled = !!src; });
-			Array.prototype.forEach.call(box.querySelectorAll('input'), function (i) { i.disabled = !src; });
+			part('id').disabled = !src;
+			texts.forEach(function (t) { t.el.textContent = src ? t.interior : t.usual; });
+			hints.forEach(function (h) { h.el.placeholder = src ? h.interior : h.usual; });
 			if (!src) return;
-			var ownHeading = src.getAttribute('data-z-form-title');
-			if (ownHeading) heading.textContent = ownHeading; else heading.innerHTML = headingText;
+			var ownTitle = src.getAttribute('data-z-form-title');
+			if (ownTitle) root.querySelector('[data-z-form-title]').textContent = ownTitle;
 			var title = src.getAttribute('data-z-fav-title');
-			var picked = '[data-z-segment] input:checked';
-			var seg = src.querySelector(picked) || document.querySelector(picked);
 			part('img').src = src.getAttribute('data-z-fav-img');
 			/* короткий предлог не остаётся в конце строки; в заявку уходит название без замен */
 			part('title').textContent = title.replace(/(^|[\s\u00a0])([а-яё]{1,2}) /gi, '$1$2\u00a0');
-			/* у «Идей» нет площади и цены — пустую строку не показываем */
-			var area = src.getAttribute('data-area');
-			var price = src.getAttribute('data-price');
-			line('price', [area && area + '\u00a0м²', price && price + '\u00a0₽'].filter(Boolean).join(', '));
 			part('id').value = title + '|' + src.getAttribute('data-z-fav-sub');
-			part('segment-id').value = seg ? seg.value : '';
 		}
-		box.addEventListener('click', function (e) {
-			if (!e.target.closest('[data-z-form-interior-remove]')) return;
-			set(null);
-			/* фокус — на вернувшийся переключатель: крестика больше нет */
-			var radio = attach.querySelector('[data-z-form-seg] input:checked');
-			if (radio) radio.focus();
-		});
 		set(null);
 		return { set: set };
 	}

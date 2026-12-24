@@ -3053,7 +3053,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 /* =========================================================================
-   КАРТОЧКА ИНТЕРЬЕРА z-concept: фото с «Избранным», палитра, название, подпись [, цена]
+   КАРТОЧКА ИНТЕРЬЕРА z-concept: фото с «Избранным», палитра, название, подпись [, цена и категория бюджета]
    ========================================================================= */
 
 .z-concept {
@@ -3190,6 +3190,23 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	color: var(--z-text-medium);
 }
 .z-concept__price b { font-weight: 500; color: var(--z-text-strong); }
+/* Цена и справа категория бюджета; не помещаются в строку — категория под ценой */
+.z-concept__cost {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 12px;
+}
+.z-concept__budget {
+	padding: 4px 10px;
+	border-radius: 999px; corner-shape: round;
+	background: var(--z-surface-neutral);
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 500;
+	white-space: nowrap;
+}
 
 /* ---------- Ряд-превью: 5 → 4 → 3 карточки, уже 1024 — лента со всеми карточками ---------- */
 .z-row {
@@ -3895,7 +3912,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	.z-interior__title { font-size: 40px; line-height: 44px; }
 }
 
-/* характеристики строками, справа кнопка «Планировка»; в узкой колонке кнопка — под ними */
+/* характеристики строками, справа планировка; в узкой колонке она под ними */
 .z-interior__passport {
 	display: grid;
 	gap: 20px 24px;
@@ -3917,8 +3934,8 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	flex-direction: column;
 	gap: 4px;
 }
-/* планировка: чертёж целиком и подпись под ним. Чертежи на белом фоне, поэтому поверх — серая вуаль, как у товаров;
-   на весь экран открывается без неё. Справа от характеристик — 112 px, под ними (телефон) — на всю ширину */
+/* планировка: чертёж целиком и подпись под ним, по нажатию — на весь экран. Два вида: z-plan--card — плашкой рядом
+   с характеристиками, z-plan--wide — во всю ширину колонки */
 .z-plan {
 	--z-a: var(--z-text-strong);
 	display: flex;
@@ -3937,41 +3954,84 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-plan:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 4px; }
 .z-plan__media {
 	position: relative;
-	display: grid;
-	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-	place-items: center;
-	height: 180px;
-	padding: 4px;
 	border-radius: calc(12px * var(--z-rk, 1));
 	overflow: hidden;
-	background: var(--z-surface-island);
-}
-.z-plan__media::after {
-	content: '';
-	position: absolute;
-	inset: 0;
-	background: var(--z-media-veil);
 }
 .z-plan img {
-	/* рамка img — по самому чертежу, без пустых полей: из неё он раскрывается на весь экран */
-	width: auto;
-	height: auto;
-	max-width: 100%;
-	max-height: 100%;
 	transition: transform var(--z-dur-panel) var(--z-ease-out);
 }
 @media (hover: hover) { .z-plan:hover { --z-a: var(--z-accent-text); } }
 @media (hover: hover) and (pointer: fine) { .z-plan:hover img { transform: scale(1.03); } }
 @media (prefers-reduced-motion: reduce) { .z-plan:hover img { transform: none; } }
 @container z-interior (width >= 400px) {
-	.z-interior__passport:has(.z-plan) { grid-template-columns: minmax(0, 1fr) 112px; }
-	.z-plan__media { height: 84px; }
+	.z-interior__passport:has(.z-plan) { grid-template-columns: minmax(0, 1fr) 152px; column-gap: 16px; }
+	.z-interior__passport:has(.z-plan) .z-specs > div { column-gap: 8px; } /* «Скандинавский» — в одну строку */
+}
+@container z-interior (width >= 520px) {
+	.z-interior__passport:has(.z-plan) { grid-template-columns: minmax(0, 1fr) 200px; column-gap: 24px; }
+	.z-interior__passport:has(.z-plan) .z-specs > div { column-gap: 16px; }
 }
 
-/* широкая планировка (квартира): чертёж во всю ширину колонки, в своих пропорциях, подпись под ним */
+/* планировка плашкой: светлый оттенок цвета темы отделяет её от белой страницы и строк характеристик,
+   круглый значок показывает, что чертёж открывается. Белый фон чертежа растворяется в плашке (multiply).
+   Справа от характеристик — 152 или 200 px, под ними (телефон) — на всю ширину */
+.z-plan--card {
+	isolation: isolate; /* чертёж смешивается только с цветом плашки */
+	gap: 0;
+	height: 280px;
+	overflow: hidden;
+	background: var(--z-accent-weak);
+	text-align: left;
+}
+.z-plan--card .z-plan__media {
+	flex: 1;
+	display: grid;
+	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+	place-items: center;
+	min-height: 0;
+	padding: 12px 12px 0;
+	border-radius: 0;
+}
+.z-plan--card img {
+	/* рамка img — по самому чертежу, без пустых полей: из неё он раскрывается на весь экран */
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 100%;
+	mix-blend-mode: multiply;
+}
+.z-plan__label {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 8px 8px 12px;
+}
+.z-plan__label::after {
+	content: '';
+	flex: none;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%; corner-shape: round;
+	background: var(--z-accent) url(icons/expand-invert-16.svg) center / 16px no-repeat;
+	transition: background-color var(--z-dur-ui) var(--z-ease-out);
+}
+@media (hover: hover) { .z-plan--card:hover .z-plan__label::after { background-color: var(--z-accent-strong); } }
+@container z-interior (width >= 400px) { .z-plan--card { height: 216px; } }
+@container z-interior (width >= 520px) { .z-plan--card { height: 256px; } }
+
+/* широкая планировка (квартира): чертёж во всю ширину колонки, в своих пропорциях, подпись под ним.
+   Поверх — серая вуаль: чертёж на белом фоне виден на белой странице; на весь экран открывается без неё */
 .z-plan--wide { width: 100%; max-width: 720px; }
-.z-plan--wide .z-plan__media { display: block; height: auto; padding: 0; }
-.z-plan--wide img { display: block; width: 100%; max-height: none; }
+.z-plan--wide .z-plan__media { display: block; background: var(--z-surface-island); }
+.z-plan--wide .z-plan__media::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: var(--z-media-veil);
+}
+.z-plan--wide img { display: block; width: 100%; height: auto; }
 
 /* смета — отдельная часть колонки: до описания и до кнопок 40 px вместо 24 */
 .z-interior__info > .z-estimate { margin: 16px 0; }
@@ -4325,7 +4385,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (hover: hover) { .z-fold__btn:hover { color: var(--z-accent-text); } }
 .z-fold__btn:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 4px; }
 
-/* ---------- Смета: сегмент, строки с раскрытием, общая стоимость ----------
+/* ---------- Смета: строки с раскрытием, общая стоимость ----------
    Раскрытие — js/z-faq.js (data-z-faq на z-estimate__rows). */
 .z-estimate {
 	display: flex;
@@ -4404,7 +4464,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 /* ---------- Калькулятор и стоимость z-calc: два белых острова на сером фоне, z-calc--outline — с обводкой на белом ----------
-   Слева z-calc__main — параметры или заголовок, справа z-calc__result — сегмент z-seg, строки расходов и сумма
+   Слева z-calc__main — параметры или заголовок, справа z-calc__result — строки расходов и сумма, над ними может стоять выбор z-seg
    (главная — калькулятор бюджета, квартира — стоимость всей квартиры) */
 .z-calc {
 	grid-column: 1 / -1; /* когда стоит в z-grid */
@@ -4566,21 +4626,14 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 .z-product__price span { white-space: nowrap; color: var(--z-text-medium); }
 
-/* ---------- Интерьер в боковой форме: закреплённая карточка вместо выбора из избранного (js/z-form.js) ---------- */
+/* ---------- «Обсудить этот интерьер» в боковой форме: фото и название над полями (js/z-form.js) ---------- */
 .z-form__attach { display: contents; } /* обёртка блока выбора: поля остаются в сетке формы */
 .z-form__attach[hidden], .z-form-interior[hidden] { display: none; }
 .z-form-interior {
-	container-type: inline-size;
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
-	margin-top: 16px;
-}
-.z-form-interior__card {
 	display: grid;
-	grid-template-columns: 120px minmax(0, 1fr) auto;
+	grid-template-columns: clamp(80px, 30%, 120px) minmax(0, 1fr);
 	gap: 16px;
-	align-items: start;
+	align-items: center;
 	padding: 12px;
 	border: 1px solid var(--z-border-default);
 	border-radius: calc(12px * var(--z-rk, 1));
@@ -4592,23 +4645,11 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	object-fit: cover;
 	background: var(--z-media-bg);
 }
-.z-form-interior__text {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	font-size: 14px;
-	line-height: 20px;
-	color: var(--z-text-medium);
-}
 .z-form-interior__title {
 	font-size: 16px;
 	line-height: 24px;
 	font-weight: 500;
-	color: var(--z-text-strong);
-}
-.z-form-interior .z-form-fav__remove { grid-column: auto; grid-row: auto; align-self: start; }
-@container (width < 440px) {
-	.z-form-interior__card { grid-template-columns: 80px minmax(0, 1fr) auto; gap: 12px; }
+	overflow-wrap: break-word;
 }
 
 /* Иллюстрации проекта: паспорт и личный кабинет */

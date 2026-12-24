@@ -105,6 +105,21 @@
 						<div class="z-filter__foot"><button type="button" class="z-btn z-btn--secondary z-btn--block" data-z-filter-apply>Применить</button></div>
 					</div>
 				</div>
+				<!-- У самой идеи сметы нет: в data-budget — категории всех привязанных к ней вариантов, через «|».
+				     Фильтр показывает идеи, у которых есть хотя бы один вариант выбранной категории -->
+				<div class="z-filter" data-z-filter="budget" data-z-type="single">
+					<button type="button" class="z-filter__btn" aria-expanded="false" aria-controls="ide-f-budget">Категория бюджета<span class="z-filter__num"></span></button>
+					<div class="z-filter__panel" id="ide-f-budget" role="dialog" aria-label="Категория бюджета" tabindex="-1">
+						<div class="z-filter__head"><span>Категория бюджета</span><button type="button" class="z-filter__close" aria-label="Закрыть"></button></div>
+						<div class="z-filter__body" role="radiogroup" aria-label="Категория бюджета">
+							<label class="z-option"><input type="radio" name="ide-budget" value="" checked><span class="z-radio__mark"></span><span class="z-option__label">Любая</span></label>
+							<label class="z-option"><input type="radio" name="ide-budget" value="Базовый"><span class="z-radio__mark"></span><span class="z-option__label">Базовый</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="radio" name="ide-budget" value="Оптимальный"><span class="z-radio__mark"></span><span class="z-option__label">Оптимальный</span><span class="z-option__num"></span></label>
+							<label class="z-option"><input type="radio" name="ide-budget" value="Комфортный"><span class="z-radio__mark"></span><span class="z-option__label">Комфортный</span><span class="z-option__num"></span></label>
+						</div>
+						<div class="z-filter__foot"><button type="button" class="z-btn z-btn--secondary z-btn--block" data-z-filter-apply>Применить</button></div>
+					</div>
+				</div>
 					</div>
 					<p class="z-filters__found">Найдено идей: <span data-z-found>16</span></p>
 				</div>
@@ -118,7 +133,7 @@
 	<section class="z-section z-section--pt0" data-section="list">
 		<div class="container z-wide">
 			<div class="z-cards" id="ide-list">
-				<article data-z-fav-card class="z-concept" data-room="Кухня" data-style="Скандинавский" data-palette="sand">
+				<article data-z-fav-card class="z-concept" data-budget="Базовый|Оптимальный|Комфортный" data-room="Кухня" data-style="Скандинавский" data-palette="sand">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/kt-light-wood.webp" alt="Кухня «Светлое дерево»" width="550" height="412" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -134,7 +149,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-room="Гостиная" data-style="Минимализм" data-palette="sand">
+				<article data-z-fav-card class="z-concept" data-budget="Оптимальный|Комфортный" data-room="Гостиная" data-style="Минимализм" data-palette="sand">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/lv-stone.webp" alt="Гостиная «Свет камня»" width="550" height="412" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -150,7 +165,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-room="Кухня" data-style="Скандинавский" data-palette="graphite">
+				<article data-z-fav-card class="z-concept" data-budget="Базовый|Оптимальный" data-room="Кухня" data-style="Скандинавский" data-palette="graphite">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/kt-forest.webp" alt="Кухня «Лесной дом»" width="550" height="309" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -166,7 +181,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-room="Спальня" data-style="Неоклассика" data-palette="emerald">
+				<article data-z-fav-card class="z-concept" data-budget="Оптимальный" data-room="Спальня" data-style="Неоклассика" data-palette="emerald">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/bd-emerald.webp" alt="Спальня «Изумрудный акцент»" width="550" height="410" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -182,7 +197,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-room="Кабинет" data-style="Контемпорари" data-palette="walnut">
+				<article data-z-fav-card class="z-concept" data-budget="Комфортный" data-room="Кабинет" data-style="Контемпорари" data-palette="walnut">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/of-library.webp" alt="Кабинет «Домашняя библиотека»" width="550" height="410" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -198,7 +213,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-room="Ванная" data-style="Скандинавский" data-palette="sage">
+				<article data-z-fav-card class="z-concept" data-budget="Базовый" data-room="Ванная" data-style="Скандинавский" data-palette="sage">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/bt-sage.webp" alt="Ванная «Шалфейное утро»" width="550" height="733" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -214,7 +229,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-room="Комната подростка" data-style="Джапанди" data-palette="nordic">
+				<article data-z-fav-card class="z-concept" data-budget="Базовый|Оптимальный" data-room="Комната подростка" data-style="Джапанди" data-palette="nordic">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/tn-lines.webp" alt="Комната подростка «Тёплые линии»" width="550" height="410" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -230,7 +245,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-room="Гостиная" data-style="Джапанди" data-palette="sand">
+				<article data-z-fav-card class="z-concept" data-budget="Оптимальный|Комфортный" data-room="Гостиная" data-style="Джапанди" data-palette="sand">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/lv-alcove.webp" alt="Гостиная «Тёплый альков»" width="550" height="410" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -246,7 +261,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-room="Кухня" data-style="Современная классика" data-palette="powder">
+				<article data-z-fav-card class="z-concept" data-budget="Комфортный" data-room="Кухня" data-style="Современная классика" data-palette="powder">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/kt-stone.webp" alt="Кухня «Каменная симфония»" width="550" height="443" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -262,7 +277,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-room="Спальня" data-style="Скандинавский" data-palette="nordic">
+				<article data-z-fav-card class="z-concept" data-budget="Базовый" data-room="Спальня" data-style="Скандинавский" data-palette="nordic">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/bd-north.webp" alt="Спальня «Северное сияние»" width="550" height="410" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -278,7 +293,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-room="Кабинет" data-style="Неоклассика" data-palette="honey">
+				<article data-z-fav-card class="z-concept" data-budget="Базовый|Оптимальный|Комфортный" data-room="Кабинет" data-style="Неоклассика" data-palette="honey">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/of-order.webp" alt="Кабинет «Светлый порядок»" width="550" height="410" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -294,7 +309,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-room="Комната подростка" data-style="Контемпорари" data-palette="honey">
+				<article data-z-fav-card class="z-concept" data-budget="Оптимальный" data-room="Комната подростка" data-style="Контемпорари" data-palette="honey">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/tn-gold.webp" alt="Комната подростка «Золотой баланс»" width="575" height="429" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -310,7 +325,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-room="Ванная" data-style="Минимализм" data-palette="walnut">
+				<article data-z-fav-card class="z-concept" data-budget="Базовый|Оптимальный" data-room="Ванная" data-style="Минимализм" data-palette="walnut">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/bt-honey.webp" alt="Ванная «Медовый дуб»" width="550" height="736" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
@@ -358,7 +373,7 @@
 						</div>
 					</div>
 				</article>
-				<article data-z-fav-card class="z-concept" data-room="Спальня" data-style="Минимализм" data-palette="terra">
+				<article data-z-fav-card class="z-concept" data-budget="Оптимальный|Комфортный" data-room="Спальня" data-style="Минимализм" data-palette="terra">
 					<div class="z-concept__media">
 						<img class="z-concept__img" src="images/bd-window.webp" alt="Спальня «Окно над городом»" width="550" height="410" loading="lazy">
 						<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>
