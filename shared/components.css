@@ -3053,7 +3053,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 /* =========================================================================
-   КАРТОЧКА ИНТЕРЬЕРА z-concept: фото с «Избранным», палитра, название, подпись [, цена и категория бюджета]
+   КАРТОЧКА ИНТЕРЬЕРА z-concept: фото с палитрой и «Избранным», название, подпись [, цена и категория бюджета]
    ========================================================================= */
 
 .z-concept {
@@ -3088,18 +3088,15 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
-	padding-top: 8px;
+	padding-top: 12px;
 }
-.z-concept__palette-row {
-	container-type: inline-size;
-	display: flex;
-	align-items: center;
-	gap: 12px;
-}
-.z-concept__palette-row > span {
-	flex: 1 1 0;
-	min-width: 0;
-	text-align: right;
+/* палитра — кружками в углу фото, тень как у сердца: светлые цвета видны на светлом фото */
+.z-concept__palette {
+	position: absolute;
+	z-index: 2;
+	left: 16px;
+	bottom: 16px;
+	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25));
 }
 .z-palette {
 	display: flex;
@@ -3111,11 +3108,6 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	border-radius: 50%; corner-shape: round;
 	background: var(--c);
 	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05);
-}
-/* узкая карточка (лента на телефоне): кружки меньше, чтобы название палитры вошло в строку */
-@container (width < 300px) {
-	.z-concept__palette-row .z-palette { gap: 2px; }
-	.z-concept__palette-row .z-palette > * { width: 14px; height: 14px; } /* как в z-tag */
 }
 .z-concept__text {
 	display: flex;
@@ -3183,36 +3175,14 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 /* Широкий контейнер: на всю ширину экрана, но не шире 2K (2560). Поля — шаблонные */
 .z-page .container.z-wide { max-width: 2560px; }
 
-/* Цена и площадь в карточке интерьера */
+/* Нижняя строка карточки: цена и категория бюджета, у идеи — категории бюджета всех её вариантов */
 .z-concept__price {
 	font-size: 14px;
 	line-height: 20px;
 	color: var(--z-text-medium);
 }
 .z-concept__price b { font-weight: 500; color: var(--z-text-strong); }
-/* Цена, площадь и сразу за ними категория бюджета; не помещаются в строку — категория под ценой */
-.z-concept__cost {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 4px 8px;
-}
-/* идея: категории всех её вариантов — под подписью */
-.z-concept .z-concept__budgets { /* .z-concept — иначе отступ снимет сброс .z-page ul */
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px;
-	margin-top: 4px;
-}
-.z-concept__budget {
-	padding: 4px 10px;
-	border-radius: 999px; corner-shape: round;
-	background: var(--z-surface-neutral);
-	font-size: 12px;
-	line-height: 16px;
-	font-weight: 500;
-	white-space: nowrap;
-}
+.z-concept__price span { white-space: nowrap; } /* «оптимальный бюджет» переходит на новую строку целиком */
 
 /* ---------- Ряд-превью: 5 → 4 → 3 карточки, уже 1024 — лента со всеми карточками ---------- */
 .z-row {

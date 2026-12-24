@@ -310,15 +310,15 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 **Карточка интерьера** `z-concept` (из главной; `js/z-fav.js`): вся карточка — ссылка (через `__title a`), сердце не перехватывается.
 ```html
 <article data-z-fav-card class="z-concept" data-room="Кухня" data-style="Минимализм" data-palette="sand">  <!-- data-* нужны фильтрам -->
-  <div class="z-concept__media"><img class="z-concept__img" src="…" alt="…" loading="lazy"><button type="button" class="z-fav" aria-pressed="false" aria-label="Добавить в избранное" data-z-fav></button></div>
+  <div class="z-concept__media"><img class="z-concept__img" src="…" alt="…" loading="lazy"><ul class="z-palette z-concept__palette" aria-label="Палитра: Песочный минимализм"><li style="--c:#e1dbce"></li>…</ul><button type="button" class="z-fav" aria-pressed="false" aria-label="Добавить в избранное" data-z-fav></button></div>
   <div class="z-concept__info">
-    <div class="z-concept__palette-row"><ul class="z-palette" aria-label="Палитра"><li style="--c:#e1dbce"></li>…</ul><span class="z-text-sm z-muted">Название палитры</span></div>
-    <div class="z-concept__text"><h3 class="z-concept__title"><a href="#">Название</a></h3><p class="z-text-sm z-muted">Комната, стиль</p>
-      <div class="z-concept__cost"><p class="z-concept__price">от <b>263 198 ₽</b> — 14,96 м²</p>
-        <p class="z-concept__budget"><span class="z-visually-hidden">Категория бюджета: </span>Базовый</p></div></div>  <!-- у идеи вместо z-concept__cost — категории её вариантов: <ul class="z-concept__budgets" aria-label="Категории бюджета"><li class="z-concept__budget">Базовый</li>…</ul>; вариантов нет — не выводить -->
+    <div class="z-concept__text"><h3 class="z-concept__title"><a href="#">Название</a></h3><p class="z-text-sm z-muted">Комната, стиль, 14,96 м²</p>
+      <p class="z-concept__price">от <b>263 198 ₽</b>, <span>базовый бюджет</span></p></div>  <!-- у идеи — категории её вариантов: «Бюджет: базовый, оптимальный», все три — «Бюджет: любой»; вариантов нет — не выводить -->
   </div>
 </article>
 ```
+Метраж в подписи — добавить `data-z-fav-sub="Комната, стиль"` на карточку: по названию и этой подписи избранное узнаёт интерьер на разных страницах.
+
 **Первый экран интерьера** `z-interior` (`js/z-interior.js`; примеры — `estimates-item` со сметой и планировкой, `ideas-item` без них):
 ```html
 <section class="z-interior"><div class="container z-wide">
