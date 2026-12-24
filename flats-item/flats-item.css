@@ -8,9 +8,11 @@
 .fli-cost__summary {
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
-	gap: 24px;
+	justify-content: space-between; /* заголовок сверху, строки групп и сумма — внизу карточки */
+	gap: 16px;
 }
+.fli-cost__sum { display: flex; flex-direction: column; gap: 16px; }
+.fli .fli-cost__hint { margin-top: -8px; } /* 8 px до заголовка: 16 (gap) − 8 */
 /* сумма и пояснение под ней — в правом нижнем углу карточки, как в смете интерьера */
 .fli-cost__total { text-align: right; text-wrap: balance; }
 .fli .fli-cost__total .z-calc__total { margin-bottom: 4px; }
@@ -52,6 +54,6 @@
 	.fli-cost__summary {
 		position: sticky;
 		top: calc(var(--z-sticky-top) + 32px);
-		min-height: calc(83px + 53px * var(--fli-rooms, 4));
+		min-height: calc(75px + 53px * var(--fli-rooms, 4));
 	}
 }
