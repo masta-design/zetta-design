@@ -280,7 +280,7 @@
 	& .catalog-top-actions > .flex { row-gap: 24px; }
 	& .catalog-title + .flex__el { flex: 0 0 auto; width: 100%; }
 	& .catalog-title + .flex__el > .flex { flex-wrap: nowrap; gap: 24px; }
-	& .flex__el:has(> .catalog-search) { flex: 1 1 0; width: auto; min-width: 0; max-width: 560px; order: 1; margin-left: auto; }
+	& .flex__el:has(> .catalog-search) { flex: 1 1 0; width: auto; min-width: 0; max-width: 376px; order: 1; margin-left: auto; }
 	& .flex__el:is(:has(> .catalog-sort), :has(> .catalog-filter)) { flex: 0 0 auto; }
 
 	& .catalog-search,
