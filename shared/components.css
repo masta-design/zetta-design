@@ -3053,7 +3053,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 /* =========================================================================
-   КАРТОЧКА ИНТЕРЬЕРА z-concept: фото с палитрой и «Избранным», название, подпись [, цена и категория бюджета]
+   КАРТОЧКА ИНТЕРЬЕРА z-concept: фото с «Избранным», полоса палитры, название, подпись [, цена и категория бюджета]
    ========================================================================= */
 
 .z-concept {
@@ -3090,13 +3090,9 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	gap: 12px;
 	padding-top: 12px;
 }
-/* палитра — сплошной полосой внизу фото */
+/* палитра — сплошной полосой под фото, над названием */
 .z-concept__palette {
-	position: absolute;
-	z-index: 2;
-	left: 16px;
-	right: 16px;
-	bottom: 16px;
+	position: relative; /* для контура ::after */
 	overflow: hidden;
 	border-radius: 999px; corner-shape: round;
 	pointer-events: none; /* клик по полосе — клик по карточке */
@@ -3117,16 +3113,16 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-concept__palette > * {
 	flex: 1 1 0;
 	width: auto;
-	height: 20px;
+	height: 16px;
 	border-radius: 0;
 	box-shadow: none;
 }
-.z-concept__palette::after { /* светлый контур всей полосы; поверх цветов — иначе они его закроют */
+.z-concept__palette::after { /* тёмный контур всей полосы: светлые цвета не сливаются с белым фоном; поверх цветов — иначе они его закроют */
 	content: '';
 	position: absolute;
 	inset: 0;
 	border-radius: inherit; corner-shape: round;
-	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
 }
 .z-concept__text {
 	display: flex;

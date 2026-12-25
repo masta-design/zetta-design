@@ -310,8 +310,9 @@ window.Z_REVEAL = { selectors: ['.page-intro', '.z-split-head', '.z-plaque'], gr
 **Карточка интерьера** `z-concept` (из главной; `js/z-fav.js`): вся карточка — ссылка (через `__title a`), сердце не перехватывается.
 ```html
 <article data-z-fav-card class="z-concept" data-room="Кухня" data-style="Минимализм" data-palette="sand">  <!-- data-* нужны фильтрам -->
-  <div class="z-concept__media"><img class="z-concept__img" src="…" alt="…" loading="lazy"><ul class="z-palette z-concept__palette" aria-label="Палитра: Песочный минимализм"><li style="--c:#e1dbce"></li>…</ul><button type="button" class="z-fav" aria-pressed="false" aria-label="Добавить в избранное" data-z-fav></button></div>
+  <div class="z-concept__media"><img class="z-concept__img" src="…" alt="…" loading="lazy"><button type="button" class="z-fav" aria-pressed="false" aria-label="Добавить в избранное" data-z-fav></button></div>
   <div class="z-concept__info">
+    <ul class="z-palette z-concept__palette" aria-label="Палитра: Песочный минимализм"><li style="--c:#e1dbce"></li>…</ul>
     <div class="z-concept__text"><h3 class="z-concept__title"><a href="#">Название</a></h3><p class="z-text-sm z-muted">Комната, стиль, 14,96 м²</p>
       <p class="z-concept__price">от <b>263 198 ₽</b>, <span>базовый бюджет</span></p></div>  <!-- у идеи — категории её вариантов: «Базовый и оптимальный бюджет», все три — «Любой бюджет»; вариантов нет — не выводить -->
   </div>
