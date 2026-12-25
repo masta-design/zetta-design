@@ -3053,7 +3053,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 /* =========================================================================
-   КАРТОЧКА ИНТЕРЬЕРА z-concept: фото с «Избранным», полоса палитры, название, подпись [, цена и категория бюджета]
+   КАРТОЧКА ИНТЕРЬЕРА z-concept: фото с «Избранным», название с палитрой справа, подпись [, цена и категория бюджета]
    ========================================================================= */
 
 .z-concept {
@@ -3090,13 +3090,17 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	gap: 12px;
 	padding-top: 12px;
 }
-/* палитра — сплошной полосой под фото, над названием; к фото ближе, чем к названию */
-.z-concept__info:has(> .z-concept__palette) { padding-top: 4px; }
+/* палитра — кружки внахлёст справа от названия. Палитра и текст лежат в одной ячейке сетки: место под кружки
+   уступает только название, подпись и цена идут на всю ширину карточки */
+.z-concept__info:has(> .z-concept__palette) { display: grid; }
+.z-concept__info > :is(.z-concept__text, .z-concept__palette) { grid-area: 1 / 1; }
+.z-page .z-concept__info:has(> .z-concept__palette) .z-concept__title { padding-right: 68px; } /* 5 кружков — 60, зазор 8 */
 .z-concept__palette {
-	position: relative; /* для контура ::after */
-	overflow: hidden;
-	border-radius: 999px; corner-shape: round;
-	pointer-events: none; /* клик по полосе — клик по карточке */
+	justify-self: end;
+	align-self: start;
+	align-items: center;
+	height: 28px;         /* строка названия */
+	pointer-events: none; /* клик по кружкам — клик по карточке */
 }
 .z-palette {
 	display: flex;
@@ -3109,22 +3113,14 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	background: var(--c);
 	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05);
 }
-/* в карточке цвета делят ширину поровну, без промежутков и своих скруглений */
 .z-palette.z-concept__palette { gap: 0; }
 .z-concept__palette > * {
-	flex: 1 1 0;
-	width: auto;
+	flex: none;
+	width: 16px;
 	height: 16px;
-	border-radius: 0;
-	box-shadow: none;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08), 0 0 0 2px #fff; /* белое кольцо отделяет кружки друг от друга */
 }
-.z-concept__palette::after { /* тёмный контур всей полосы: светлые цвета не сливаются с белым фоном; поверх цветов — иначе они его закроют */
-	content: '';
-	position: absolute;
-	inset: 0;
-	border-radius: inherit; corner-shape: round;
-	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
-}
+.z-page .z-concept__palette > * + * { margin-left: -5px; }
 .z-concept__text {
 	display: flex;
 	flex-direction: column;
