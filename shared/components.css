@@ -3107,7 +3107,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-concept__palette > * {
 	width: 20px;
 	height: 20px;
-	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08), 0 0 0 2px #fff; /* белое кольцо отделяет кружки друг от друга */
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08), 0 0 0 4px #fff; /* белое кольцо — просвет между кружками */
 }
 .z-page .z-concept__palette > * + * { margin-left: -10px; } /* нахлёст до середины кружка */
 .z-concept__text {
