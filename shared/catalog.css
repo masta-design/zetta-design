@@ -1,0 +1,490 @@
+/* ZETTA — каталог товаров: новый вид поверх разметки сайта (компоненты chelbit:catalog и Битрикса).
+   Меняется только CSS: классы, поиск, сортировка, фильтр, меню и пагинация — как на сайте, разметку не трогаем.
+   Подключать на страницах каталога вместе с tokens.css и components.css, порядок относительно стилей шаблона не важен.
+   Карточка товара .product-item — в components.css, рядом с z-product: она общая со страницей интерьера.
+
+   :is(.content, #z-catalog) поднимает вес правил до уровня id, чтобы перебить вложенные стили шаблона;
+   элемента с таким id нет. Брейкпоинты сайта: 1023 — меню сверху, фильтр и сортировка шторкой; 767; 575. */
+
+/* =========================================================================
+   КАРКАС: ширина окна, как у каталога интерьеров; старые переменные сайта внутри каталога — на новые
+   ========================================================================= */
+.content.container:has(.catalog-wrapper, .catalog-sections) {
+	--text-letter-spacing: normal;
+	--color-orange: var(--z-accent);
+	--color-black: var(--z-text-strong);
+	--color-gray-500: var(--z-text-medium);
+	--color-gray-200: var(--z-border-weak);
+	--color-gray-100: var(--z-border-weak);
+	--border-color: var(--z-border-default);
+
+	max-width: 2560px;
+	padding-top: 48px;
+	padding-bottom: 96px;
+	font-family: 'Inter', Arial, sans-serif;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: normal;
+	color: var(--z-text-strong);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+@media (max-width: 1023px) { .content.container:has(.catalog-wrapper, .catalog-sections) { padding-bottom: 72px; } }
+@media (max-width: 767px) { .content.container:has(.catalog-wrapper, .catalog-sections) { padding-top: 24px; padding-bottom: 56px; } }
+
+:is(.content, #z-catalog) {
+
+	/* ---------- Хлебные крошки: текущую страницу не показываем, на корневой странице крошек нет ---------- */
+	&:has(.catalog-sections) > .mb_12 { display: none; }
+	&:has(.catalog-wrapper) > .mb_12 { margin-bottom: 24px; }
+	&:has(.catalog-wrapper) > .mb_12 > .flex { gap: 8px; }
+	&:has(.catalog-wrapper) > .mb_12 > .flex > div:not(:has(a)) { display: none; }
+	&:has(.catalog-wrapper) > .mb_12 :is(a, span) {
+		font-size: 14px;
+		line-height: 20px;
+		letter-spacing: normal;
+		color: var(--z-text-medium);
+		transition: color var(--z-dur-ui);
+	}
+	&:has(.catalog-wrapper) > .mb_12 a:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+	&:has(.catalog-wrapper) > .mb_12 .fa {
+		width: 12px;
+		height: 12px;
+		font-size: 0;
+		background: var(--z-text-weak);
+		-webkit-mask: url(icons/chevron-down-16.svg) center / contain no-repeat;
+		mask: url(icons/chevron-down-16.svg) center / contain no-repeat;
+		rotate: -90deg;
+	}
+	&:has(.catalog-wrapper) > .mb_12 .fa::before { content: none; }
+	@media (hover: hover) {
+		&:has(.catalog-wrapper) > .mb_12 a:hover span { color: var(--z-text-strong); }
+	}
+
+	/* ---------- Заголовок ---------- */
+	& .catalog-title h1 {
+		margin: 0;
+		font-size: 48px;
+		line-height: 52px;
+		font-weight: 400;
+		letter-spacing: -0.045em;
+		text-wrap: balance;
+		color: var(--z-text-strong);
+		overflow: visible;
+	}
+	&:has(.catalog-sections) .catalog-title h1 { margin-bottom: 40px; font-size: 60px; line-height: 66px; }
+	@media (max-width: 1439px) {
+		&:has(.catalog-sections) .catalog-title h1 { font-size: 52px; line-height: 58px; }
+	}
+	@media (max-width: 1023px) {
+		& .catalog-title h1 { font-size: 40px; line-height: 44px; }
+		&:has(.catalog-sections) .catalog-title h1 { margin-bottom: 32px; font-size: 44px; line-height: 50px; }
+	}
+	@media (max-width: 767px) {
+		& .catalog-title h1 { font-size: 30px; line-height: 34px; letter-spacing: -0.04em; }
+		&:has(.catalog-sections) .catalog-title h1 { margin-bottom: 24px; font-size: 34px; line-height: 40px; }
+	}
+
+	/* =========================================================================
+	   КОРНЕВАЯ СТРАНИЦА: разделы с картинкой и списком подразделов
+	   ========================================================================= */
+	& .catalog-sections-items {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 64px var(--z-gap);
+	}
+	@media (max-width: 1023px) { & .catalog-sections-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px var(--z-gap); } }
+	@media (max-width: 575px) { & .catalog-sections-items { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+
+	& .catalog-sections-item {
+		container: z-catalog-sections-item / inline-size;
+		border-radius: 0;
+		background: none;
+		overflow: visible;
+	}
+	& .catalog-sections-item__image {
+		border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+		corner-shape: var(--z-corner);
+		background: var(--z-media-bg);
+		overflow: hidden;
+	}
+	& .catalog-sections-item__image a { display: block; height: 100%; }
+	& .catalog-sections-item__image:has(a:focus-visible) { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+	& .catalog-sections-item__image img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		scale: 1;
+		transition: scale .6s var(--z-ease-out);
+	}
+	& .catalog-sections-item.catalog-sections-item_w-image:hover .catalog-sections-item__image img { scale: 1; } /* на сайте 1.1 на всех устройствах */
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		& .catalog-sections-item.catalog-sections-item_w-image .catalog-sections-item__image:hover img { scale: 1.03; }
+	}
+	& .catalog-sections-item__content { padding: 20px 0 0; }
+	& .catalog-sections-item__title { font-size: 24px; line-height: 32px; font-weight: 400; letter-spacing: -0.025em; }
+	& .catalog-sections-item__title a { padding: 0; color: var(--z-text-strong); transition: color var(--z-dur-ui) var(--z-ease-out); }
+	& .catalog-sections-children-items { margin: 8px 0 0; }
+	/* список делится на колонки, когда карточке хватает ширины */
+	@container z-catalog-sections-item (width >= 320px) {
+		& .catalog-sections-children-items { columns: 2; column-gap: 24px; }
+	}
+	@container z-catalog-sections-item (width >= 680px) {
+		& .catalog-sections-children-items { columns: 3; }
+	}
+	& .catalog-sections-children-item { break-inside: avoid; }
+	& .catalog-sections-children-item__title { font-size: 14px; line-height: 20px; letter-spacing: normal; }
+	& .catalog-sections-children-item__title a {
+		display: block;
+		padding: 6px 0;
+		color: var(--z-text-medium);
+		transition: color var(--z-dur-ui) var(--z-ease-out);
+	}
+	& :is(.catalog-sections-item__title, .catalog-sections-children-item__title) a:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+	@media (hover: hover) {
+		& :is(.catalog-sections-item__title, .catalog-sections-children-item__title) a:hover { color: var(--z-accent-text); }
+	}
+	@media (max-width: 767px) {
+		& .catalog-sections-item__content { padding-top: 16px; }
+		& .catalog-sections-item__title { font-size: 20px; line-height: 28px; }
+		& .catalog-sections-children-item__title a { padding: 8px 0; }
+	}
+
+	/* =========================================================================
+	   РАЗДЕЛ: меню слева, товары справа
+	   ========================================================================= */
+	& > .flex:has(> .flex__el > .catalog-menu) { flex-wrap: nowrap; gap: 40px; }
+	& > .flex > .flex__el_elastic:has(> .catalog-wrapper) { min-width: 0; }
+	& .catalog-wrapper { padding: 0; border-radius: 0; background: none; }
+
+	/* ---------- Меню разделов ---------- */
+	& .catalog-menu {
+		position: sticky;
+		top: var(--z-sticky-top);
+		width: 264px;
+		max-height: calc(100vh - var(--z-sticky-top) - 16px);
+		margin: -4px 0 -4px -16px; /* текст пунктов — по краю контейнера, подложка выступает влево */
+		padding: 4px;
+		border-radius: 0;
+		background: none;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
+		scrollbar-color: var(--z-border-weak) transparent;
+	}
+	& .menu-sections__title { margin: 0 0 8px; padding: 0 12px; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--z-text-medium); }
+	& .menu-sections-item { margin: 0; }
+	& :is(.menu-sections-item__title, .menu-sections-children-item__title) a {
+		display: block;
+		padding: 6px 12px;
+		border-radius: calc(8px * var(--z-rk, 1));
+		corner-shape: var(--z-corner);
+		background: none;
+		letter-spacing: normal;
+		transition: background-color var(--z-dur-ui) var(--z-ease-out), color var(--z-dur-ui) var(--z-ease-out);
+	}
+	& .menu-sections-item__title { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: normal; }
+	& .menu-sections-item__title a { color: var(--z-text-strong); }
+	& .menu-sections-children-items { padding-bottom: 12px; }
+	& .menu-sections-children-item { margin: 0; }
+	& .menu-sections-children-item__title { font-size: 14px; line-height: 20px; letter-spacing: normal; }
+	& .menu-sections-children-item__title a { color: var(--z-text-medium); }
+	& :is(.menu-sections-item__title_selected, .menu-sections-children-item__title_selected) a {
+		background: var(--z-surface-neutral);
+		color: var(--z-text-strong);
+	}
+	& .menu-sections-children-item__title_selected a { font-weight: 500; }
+	& .menu-sections-children-item__title.menu-sections-children-item__title_selected a::before { content: none; }
+	& .menu-sections a:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 0; }
+	@media (hover: hover) {
+		& .menu-sections :is(.menu-sections-item__title, .menu-sections-children-item__title) a:hover { background: var(--z-surface-neutral); color: var(--z-text-strong); }
+	}
+	/* раскрыт только текущий раздел, остальные — одной строкой */
+	& .catalog-menu .menu-sections-item:not(:has(.menu-sections-item__title_selected, .menu-sections-children-item__title_selected)) .menu-sections-children-items { display: none; }
+
+	@media (max-width: 1279px) {
+		& > .flex:has(> .flex__el > .catalog-menu) { gap: 24px; }
+		& .catalog-menu { width: 232px; }
+	}
+
+	/* до 1023 px меню — лента кнопок над заголовком: на сайте его там нет, а в разделы без фильтра иначе не попасть */
+	@media (max-width: 1023px) {
+		& > .flex:has(> .flex__el > .catalog-menu) { flex-direction: column; gap: 24px !important; } /* у .md_column-gap_0 — !important */
+		& > .flex > .flex__el:has(> .catalog-menu),
+		& > .flex > .flex__el_elastic:has(> .catalog-wrapper) { flex: 0 0 auto; width: 100%; min-width: 0; }
+		& .catalog-menu {
+			display: block;
+			position: static;
+			width: auto;
+			max-height: none;
+			margin: -4px -20px;
+			padding: 4px 20px;
+			scroll-padding-inline: 20px;
+			overflow: auto hidden;
+			scrollbar-width: none;
+		}
+		& .catalog-menu::-webkit-scrollbar { display: none; }
+		& .catalog-menu .menu-sections__title { display: none; }
+		& .catalog-menu .menu-sections-items,
+		& .catalog-menu .menu-sections-children-items { display: flex; gap: 6px; padding: 0; }
+		& .catalog-menu .menu-sections-items { width: max-content; }
+		& .catalog-menu .menu-sections-item { display: flex; gap: 6px; }
+		& .catalog-menu :is(.menu-sections-item__title, .menu-sections-children-item__title) { font-size: 14px; line-height: 20px; font-weight: 400; }
+		& .catalog-menu :is(.menu-sections-item__title, .menu-sections-children-item__title) a {
+			padding: 10px 14px;
+			border-radius: 999px;
+			corner-shape: round;
+			background: var(--z-surface-neutral);
+			font-weight: 400;
+			color: var(--z-text-strong);
+			white-space: nowrap;
+		}
+		& .catalog-menu :is(.menu-sections-item__title_selected, .menu-sections-children-item__title_selected) a,
+		& .catalog-menu .menu-sections :is(.menu-sections-item__title_selected, .menu-sections-children-item__title_selected) a:hover {
+			background: var(--z-surface-secondary);
+			color: var(--z-text-invert);
+		}
+		/* в ленте — текущий раздел и его подразделы; у раздела без подразделов — все разделы */
+		& .catalog-menu .menu-sections-items:has(.menu-sections-children-items :is(.menu-sections-children-item__title_selected), .menu-sections-item__title_selected + .menu-sections-children-items)
+			> .menu-sections-item:not(:has(.menu-sections-item__title_selected, .menu-sections-children-item__title_selected)) { display: none; }
+		/* лента открывается на выбранном пункте (где браузер умеет) */
+		& .catalog-menu :is(.menu-sections-item__title_selected, .menu-sections-children-item__title_selected) { scroll-initial-target: nearest; }
+	}
+	@media (max-width: 767px) {
+		& > .flex:has(> .flex__el > .catalog-menu) { gap: 16px !important; }
+		& .catalog-menu { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
+		& .catalog-menu :is(.menu-sections-item__title, .menu-sections-children-item__title) a { padding: 8px 12px; }
+	}
+
+	/* ---------- Строка над товарами: поиск слева, сортировка и фильтр справа ---------- */
+	& .catalog-top-actions { margin: 0 0 32px; padding: 0; border: 0; border-radius: 0; background: none; }
+	& .catalog-top-actions > .flex { row-gap: 24px; }
+	& .catalog-title + .flex__el { flex: 0 0 auto; width: 100%; }
+	& .catalog-title + .flex__el > .flex { flex-wrap: nowrap; gap: 12px; }
+	& .flex__el:has(> .catalog-search) { flex: 1 1 0; width: auto; min-width: 0; max-width: 560px; margin-right: auto; }
+	& .flex__el:is(:has(> .catalog-sort), :has(> .catalog-filter)) { flex: 0 0 auto; }
+
+	& .catalog-search,
+	& .catalog-search__input { width: 100%; }
+	& .catalog-search__input input {
+		height: 48px;
+		padding: 0 16px 0 44px;
+		border: 1px solid var(--z-border-weak);
+		border-radius: calc(12px * var(--z-rk, 1));
+		corner-shape: var(--z-corner);
+		background: var(--z-surface-island);
+		font-family: inherit;
+		font-size: 16px; /* мельче 16 px iPhone увеличивает страницу при вводе */
+		line-height: 24px;
+		letter-spacing: normal;
+		color: var(--z-text-strong);
+		transition: border-color var(--z-dur-ui) var(--z-ease-out), box-shadow var(--z-dur-ui) var(--z-ease-out);
+	}
+	& .catalog-search__input input::placeholder { color: var(--z-text-medium); opacity: 1; }
+	& .catalog-search__input input:focus { border-color: var(--z-accent); box-shadow: 0 0 0 3px var(--z-accent-invert); }
+	& .catalog-search__icon { left: 16px; cursor: pointer; }
+	& .catalog-search__icon svg { width: 16px; height: 16px; }
+	& .catalog-search__icon svg path { fill: var(--z-text-medium); }
+	@media (hover: hover) {
+		& .catalog-search__input input:hover:not(:focus) { border-color: var(--z-border-default); }
+	}
+
+	& .catalog-sort { width: 200px; }
+	& .catalog-filter { width: auto; }
+	& :is(.catalog-sort-button, .catalog-filter-button) {
+		display: flex;
+		align-items: center;
+		height: 48px;
+		padding: 0 16px;
+		border: 1px solid var(--z-border-weak);
+		border-radius: calc(12px * var(--z-rk, 1));
+		corner-shape: var(--z-corner);
+		background: var(--z-surface-island);
+		transition: border-color var(--z-dur-ui) var(--z-ease-out), background-color var(--z-dur-ui) var(--z-ease-out);
+	}
+	& :is(.catalog-sort-button, .catalog-filter-button) > .flex_nowrap { width: 100%; }
+	& :is(.catalog-sort-button__text, .catalog-filter-button__text) { font-size: 16px; line-height: 24px; letter-spacing: normal; white-space: nowrap; color: var(--z-text-strong); }
+	& .catalog-sort-button__arrow { margin-left: 8px; }
+	& .catalog-filter-button__icon { margin: 0 8px 0 0; }
+	& :is(.catalog-sort-button__arrow, .catalog-filter-button__icon) svg path { fill: var(--z-text-strong); }
+	/* открыто: на сайте кнопка целиком оранжевая, здесь — тёмная обводка */
+	& [data-show] :is(.catalog-sort-button, .catalog-filter-button) { border-color: var(--z-text-strong); background: var(--z-surface-island); }
+	& [data-show] :is(.catalog-sort-button__text, .catalog-filter-button__text) { color: var(--z-text-strong); }
+	& [data-show] :is(.catalog-sort-button__arrow, .catalog-filter-button__icon) svg path { fill: var(--z-text-strong); }
+	& .catalog-filter-button[data-disabled="1"] { opacity: 1; border-color: transparent; background: var(--z-bg-gray); }
+	& .catalog-filter-button[data-disabled="1"] .catalog-filter-button__text { color: var(--z-text-weak); }
+	& .catalog-filter-button[data-disabled="1"] .catalog-filter-button__icon svg path { fill: var(--z-text-weak); }
+	& .catalog-sort-button:hover .catalog-sort-button__text,
+	& .catalog-filter-button:not([data-disabled="1"]):hover .catalog-filter-button__text { color: var(--z-text-strong); }
+	& .catalog-sort-button:hover .catalog-sort-button__arrow svg path,
+	& .catalog-filter-button:not([data-disabled="1"]):hover .catalog-filter-button__icon svg path { fill: var(--z-text-strong); }
+	& .catalog-sort-button:hover,
+	& .catalog-filter-button:not([data-disabled="1"]):hover { border-color: var(--z-border-default); background: var(--z-surface-island); }
+	& [data-show] :is(.catalog-sort-button, .catalog-filter-button):not([data-disabled="1"]):hover { border-color: var(--z-text-strong); }
+
+	/* выпадающие списки */
+	& :is(.catalog-dropdown, .catalog-filter-sections) {
+		margin: 8px 0 0;
+		padding: 8px 0;
+		border-radius: calc(var(--z-radius) * var(--z-rk, 1));
+		corner-shape: var(--z-corner);
+		background: var(--z-surface-island);
+		box-shadow: 0 0 0 1px var(--z-border-weak), 0 1px 2px rgba(5, 30, 80, .06), 0 16px 40px -12px rgba(5, 30, 80, .3);
+		transition: opacity var(--z-dur-ui) var(--z-ease-out), visibility var(--z-dur-ui);
+	}
+	& .catalog-filter-sections { left: auto; width: 320px; max-height: min(480px, 70vh); overscroll-behavior: contain; scrollbar-width: thin; }
+	& .catalog-dropdown-item { padding: 10px 16px; transition: background-color var(--z-dur-ui); }
+	& .catalog-dropdown-item__text { font-size: 16px; line-height: 24px; letter-spacing: normal; color: var(--z-text-strong); }
+	& .catalog-dropdown-item[data-selected] .catalog-dropdown-item__text { font-weight: 500; color: var(--z-accent-text); }
+	@media (hover: hover) {
+		& .catalog-dropdown-item:hover { background: var(--z-bg-gray); }
+		& .catalog-dropdown-item:not([data-selected]):hover .catalog-dropdown-item__text { color: var(--z-text-strong); }
+	}
+
+	/* фильтр: группы и флажки */
+	& .catalog-filter-title { padding: 10px 16px; }
+	& .catalog-filter-title__text { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: normal; color: var(--z-text-strong); }
+	& .catalog-filter-title__arrow svg path { fill: var(--z-text-medium); }
+	& .catalog-filter-title__count { min-width: 20px; height: 20px; padding: 0 6px; top: 0; background: var(--z-surface-secondary); font-size: 12px; line-height: 20px; font-weight: 500; color: var(--z-text-invert); }
+	& .catalog-filter__items__values { padding-bottom: 8px; }
+	& .catalog-filter__items__values label { padding: 8px 16px; font-size: 14px; line-height: 20px; letter-spacing: normal; color: var(--z-text-strong); transition: background-color var(--z-dur-ui); }
+	& .catalog-filter__items__values input[type="checkbox"] { display: block; position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; } /* на сайте display: none — с клавиатуры не попасть */
+	& .catalog-filter__items__values input[type="checkbox"]:focus-visible + .catalog-filter-param-checkbox { outline: 2px solid var(--z-accent); outline-offset: 2px; }
+	& .catalog-filter-param-checkbox {
+		top: 1px;
+		flex: none;
+		width: 18px;
+		height: 18px;
+		margin: 0 12px 0 0;
+		border-color: var(--z-border-default);
+		border-radius: calc(4px * var(--z-rk, 1));
+		corner-shape: var(--z-corner);
+	}
+	& .catalog-filter-param-checkbox svg { left: 0; }
+	& .catalog-filter__items__values .disabled { color: var(--z-text-weak) !important; }
+	& .catalog-filter__items__values .disabled .catalog-filter-param-checkbox { border-color: transparent !important; background: var(--z-surface-neutral) !important; }
+	& .count_filter { top: 0; font-size: 14px; line-height: 20px; color: var(--z-text-medium); }
+	& .catalog-filter-title:hover .catalog-filter-title__text { color: var(--z-text-strong); }
+	& .catalog-filter-title:hover .catalog-filter-title__arrow svg path { fill: var(--z-text-strong); }
+	& .catalog-filter__items__values label:hover { color: var(--z-text-strong); }
+	@media (hover: hover) {
+		& .catalog-filter__items__values label:not(.disabled):hover { background: var(--z-bg-gray); }
+	}
+
+	/* применённые фильтры */
+	& .catalog-filter-selected { margin: 16px 0 0; }
+	& .catalog-filter-selected__title { font-size: 14px; line-height: 20px; letter-spacing: normal; color: var(--z-text-medium); }
+	& .catalog-filter-selected-item.btn {
+		height: 36px;
+		padding: 0 14px;
+		background: var(--z-surface-neutral);
+		font-size: 14px;
+		line-height: 20px;
+		font-weight: 400;
+		color: var(--z-text-strong);
+		transition: background-color var(--z-dur-ui) var(--z-ease-out);
+	}
+	& .catalog-filter-selected-item__delete svg path { fill: var(--z-text-medium); }
+	& .catalog-filter-selected .btn_transparent { padding: 0 6px; height: 36px; background: none; font-weight: 500; color: var(--z-accent-text); }
+	@media (hover: hover) {
+		& .catalog-filter-selected-item.btn:hover { background: var(--z-surface-neutral-hover); }
+		& .catalog-filter-selected .btn_transparent:hover { color: var(--z-text-strong); }
+	}
+
+	/* шторки снизу: сортировка и фильтр на планшете и телефоне */
+	& .catalog-overlay { background: var(--z-scrim); backdrop-filter: none; transition: opacity var(--z-dur-panel) var(--z-ease-drawer), visibility var(--z-dur-panel); }
+	& .catalog-filter-mobile__panel { padding: 12px 16px; border-color: var(--z-border-weak); }
+	& .catalog-filter-mobile__title__text { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.015em; }
+	& .catalog-filter-mobile__sections .catalog-filter-mobile__title__text { font-size: 16px; line-height: 24px; letter-spacing: normal; }
+	& .catalog-filter-mobile__title__count { min-width: 24px; height: 24px; padding: 0 6px; background: var(--z-surface-secondary); line-height: 24px; font-weight: 500; color: var(--z-text-invert); }
+	& .catalog-filter-mobile__panel:hover .catalog-filter-mobile__title__text { color: var(--z-text-strong); }
+	& .catalog-filter-mobile__panel:hover :is(.catalog-filter-title__arrow, .catalog-filter-mobile__close) svg path { fill: var(--z-text-strong); }
+	& .catalog-filter-buttons { padding: 16px; border-top: 1px solid var(--z-border-weak); }
+	& .catalog-filter-buttons .btn {
+		height: 48px;
+		padding: 0 16px;
+		border: 0;
+		border-radius: calc(8px * var(--z-rk, 1));
+		corner-shape: var(--z-corner);
+		font-size: 14px;
+		line-height: 16px;
+		transition: background-color var(--z-dur-ui) var(--z-ease-out);
+	}
+	& .catalog-filter-buttons .btn_white { background: var(--z-surface-neutral); color: var(--z-text-strong); }
+	& .catalog-filter-buttons .btn_default { background: var(--z-accent); color: var(--z-accent-invert); }
+	@media (hover: hover) {
+		& .catalog-filter-buttons .btn_white:hover { background: var(--z-surface-neutral-hover); }
+		& .catalog-filter-buttons .btn_default:hover { background: var(--z-accent-strong); }
+	}
+
+	@media (max-width: 1023px) {
+		& .catalog-overlay { z-index: 1000; } /* выше шапки, как у фильтра интерьеров */
+		& :is(.catalog-dropdown, .catalog-filter-sections) {
+			z-index: 1001;
+			left: 0;
+			width: auto;
+			margin: 0;
+			padding: 20px 0 0;
+			border-radius: calc(20px * var(--z-rk, 1)) calc(20px * var(--z-rk, 1)) 0 0;
+			box-shadow: none;
+			transition: bottom var(--z-dur-panel) var(--z-ease-drawer);
+		}
+		& .catalog-filter-sections { max-height: none; }
+		& .catalog-dropdown-item { padding: 12px 16px; border-color: var(--z-border-weak); }
+		& .catalog-dropdown-item:last-child { border-bottom: 0; }
+		& .catalog-filter-title { padding: 12px 16px; border-color: var(--z-border-weak); }
+		& .catalog-filter__items__values label { padding: 12px 16px; border-bottom: 0; font-size: 16px; line-height: 24px; }
+		& .catalog-filter-param-checkbox { top: 2px; width: 20px; height: 20px; }
+	}
+	@media (max-width: 767px) {
+		& .catalog-top-actions { margin: 0 0 24px; }
+		& .catalog-top-actions > .flex { row-gap: 16px; }
+		& .catalog-title + .flex__el > .flex { flex-wrap: wrap; gap: 8px; }
+		& .flex__el:has(> .catalog-search) { flex: 0 0 100%; max-width: none; }
+		& .flex__el:is(:has(> .catalog-sort), :has(> .catalog-filter)) { flex: 1 0 auto; }
+		& :is(.catalog-sort, .catalog-filter) { width: 100%; }
+		& :is(.catalog-sort-button__text, .catalog-filter-button__text) { font-size: 14px; line-height: 20px; }
+		& .catalog-filter-button > .flex_nowrap { justify-content: center; }
+	}
+
+	/* ---------- Товары: 6 / 4 / 3 / 2 в ряд по ширине колонки. На странице 12 товаров — ряды всегда полные ---------- */
+	& .catalog-section-wrapper { container: z-catalog-list / inline-size; padding: 0; border-radius: 0; background: none; }
+	& .catalog-section.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+	@container z-catalog-list (width >= 540px) { & .catalog-section.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; } }
+	@container z-catalog-list (width >= 880px) { & .catalog-section.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; } }
+	@container z-catalog-list (width >= 1480px) { & .catalog-section.grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+	/* пустой раздел или поиск без результата: на сайте под строкой поиска ничего нет */
+	& #ajax-container:not(:has(*))::before { content: 'Товары не найдены'; display: block; padding: 48px 0; font-size: 16px; line-height: 24px; color: var(--z-text-medium); }
+
+	/* ---------- Пагинация ---------- */
+	& .navigation { gap: 4px; margin: 56px 0 0; }
+	& .navigation__item {
+		width: auto;
+		min-width: 40px;
+		height: 40px;
+		padding: 0 8px;
+		border: 0;
+		border-radius: calc(8px * var(--z-rk, 1));
+		corner-shape: var(--z-corner);
+		background: none;
+		font-size: 14px;
+		line-height: 20px;
+		letter-spacing: normal;
+		font-variant-numeric: tabular-nums;
+		color: var(--z-text-strong);
+		transition: background-color var(--z-dur-ui) var(--z-ease-out);
+	}
+	& .navigation__item.navigation__item_arrow svg { top: 0; }
+	& .navigation__item.navigation__item_arrow svg path { fill: var(--z-text-strong); }
+	& .navigation__item.navigation__item_arrow.disabled svg path { fill: var(--z-text-weak); }
+	& .navigation__item:hover:not(.disabled) { color: var(--z-text-strong); }
+	& a.navigation__item:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 0; }
+	& .navigation__item.navigation__item_selected,
+	& .navigation__item.navigation__item_selected:hover { background: var(--z-surface-secondary); color: var(--z-text-invert); }
+	& .navigation__points { align-self: center; min-width: 24px; padding: 0; font-size: 14px; line-height: 20px; letter-spacing: normal; text-align: center; color: var(--z-text-medium); }
+	@media (hover: hover) {
+		& a.navigation__item:hover { background: var(--z-surface-neutral); }
+	}
+	@media (max-width: 767px) { & .navigation { margin-top: 40px; } }
+}

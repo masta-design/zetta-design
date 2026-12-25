@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог товаров&nbsp;— ZETTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- preview-only -->
+<!-- база шаблона fresh-house и действующие стили каталога с сайта: новый вид ложится поверх них; на сайт не переносятся -->
+<link rel="stylesheet" href="../preview/preview.css">
+<link rel="stylesheet" href="../preview/site-catalog.css">
+<!-- /preview-only -->
+<!-- общий слой ZETTA; весь вид каталога — shared/catalog.css, карточка товара — shared/components.css -->
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="../shared/catalog.css">
+</head>
+<body>
+<!-- preview-only -->
+<!-- шапка сайта: разметка одна на все страницы — shared/header.html -->
+<script src="../preview/header.js"></script>
+<!-- /preview-only -->
+
+<!-- Хэдер сайта -->
+
+<!-- Разметка — как на сайте (catalog.section.list), без наших классов и обёрток: меняется только CSS.
+     <main> — обёртка макета для ссылки «к содержимому», вида у неё нет. -->
+<main id="z-content" tabindex="-1">
+<div class="content container">
+	<div class="mb_12">
+		<div class="flex flex_column-gap_12 flex_align-center">
+			<div class="flex flex_column-gap_8 flex_align-center"><span class="text_14">Каталог</span></div>
+		</div>
+	</div>
+	<div class="catalog-title">
+		<h1 id="pagetitle" class="mt_0 mb_24">Каталог</h1>
+	</div>
+	<div class="catalog-sections" data-section="sections">
+		<div class="catalog-sections-items grid grid-cols_4 gap_24 md_grid-cols_2 xs_grid-cols_1 xs_gap_16">
+			<div class="catalog-sections-item catalog-sections-item_w-image">
+				<div class="catalog-sections-item__image">
+					<a href="../catalog-section/?s=mebel_i_dekor"><img src="images/furniture.webp" alt="Мебель и декор" title="Мебель и декор" width="1600" height="686"></a>
+				</div>
+				<div class="catalog-sections-item__content">
+					<div class="catalog-sections-item__title"><a href="../catalog-section/?s=mebel_i_dekor">Мебель и&nbsp;декор</a></div>
+					<div class="catalog-sections-children-items">
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/aksessuary">Аксессуары</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/detskie_shkafy_stellazhi_i_polki">Детские шкафы, стеллажи и&nbsp;полки</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/divany">Диваны</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/stellazhi_i_polki">Стеллажи и&nbsp;полки</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/shkafy_vitriny_bufety">Шкафы, витрины, буфеты</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/garnitury">Гарнитуры</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/zerkala">Зеркала</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/konsoli_tualetnye_stoliki">Консоли, туалетные столики</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/kresla_i_pufy">Кресла и&nbsp;пуфы</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/krovati">Кровати</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/matrasy">Матрасы</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/stoly">Столы</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/stulya">Стулья</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/tekstil">Текстиль</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/tumby_i_komody">Тумбы и&nbsp;комоды</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/garderobnye_sistemy">Гардеробные системы</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/komplektuyushchie_dlya_mebeli">Комплектующие для&nbsp;мебели</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/ulichnaya_mebel">Уличная мебель</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=mebel_i_dekor/kukhonnye_garnitury">Кухонные гарнитуры</a></div></div>
+					</div>
+				</div>
+			</div>
+			<div class="catalog-sections-item catalog-sections-item_w-image">
+				<div class="catalog-sections-item__image">
+					<a href="../catalog-section/?s=finishnaya_otdelka"><img src="images/finishing.webp" alt="Финишная отделка" title="Финишная отделка" width="1600" height="686"></a>
+				</div>
+				<div class="catalog-sections-item__content">
+					<div class="catalog-sections-item__title"><a href="../catalog-section/?s=finishnaya_otdelka">Финишная отделка</a></div>
+					<div class="catalog-sections-children-items">
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=finishnaya_otdelka/radiatory_konvektory">Радиаторы, конвекторы</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=finishnaya_otdelka/spc_laminat_i_lvt">SPC ламинат и&nbsp;LVT</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=finishnaya_otdelka/derevyannye_napolnye_pokrytiya">Деревянные напольные покрытия</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=finishnaya_otdelka/interernye_kraski_dlya_sten_i_potolkov">Интерьерные краски для&nbsp;стен и&nbsp;потолков</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=finishnaya_otdelka/keramicheskaya_plitka_i_keramogranit">Керамическая плитка и&nbsp;керамогранит</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=finishnaya_otdelka/plintusy_profili_i_komplektuyushchie">Плинтусы, профили и&nbsp;комплектующие</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=finishnaya_otdelka/oboi">Обои</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=finishnaya_otdelka/osvetitelnye_pribory_i_trekovye_sistemy">Осветительные приборы и&nbsp;трековые системы</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=finishnaya_otdelka/paneli_nastennye">Панели настенные</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=finishnaya_otdelka/rozetki_vyklyuchateli_shinoprovody_silovye_ramki">Розетки, выключатели, шинопроводы силовые, рамки</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=finishnaya_otdelka/konditsionirovanie_i_ventilyatsiya">Кондиционирование и&nbsp;вентиляция</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=finishnaya_otdelka/kraski_dlya_izdeliy_i_konstruktsiy">Краски для&nbsp;изделий и&nbsp;конструкций</a></div></div>
+					</div>
+				</div>
+			</div>
+			<div class="catalog-sections-item catalog-sections-item_w-image">
+				<div class="catalog-sections-item__image">
+					<a href="../catalog-section/?s=santekhnika"><img src="images/plumbing.webp" alt="Сантехника" title="Сантехника" width="1600" height="686"></a>
+				</div>
+				<div class="catalog-sections-item__content">
+					<div class="catalog-sections-item__title"><a href="../catalog-section/?s=santekhnika">Сантехника</a></div>
+					<div class="catalog-sections-children-items">
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=santekhnika/vanny">Ванны</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=santekhnika/dushevye_poddony">Душевые поддоны</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=santekhnika/installyatsii_i_zakladnye_sistemy">Инсталляции и&nbsp;закладные системы</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=santekhnika/dushevye_kanaly">Душевые каналы</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=santekhnika/peregorodki_dlya_dusha_i_vannoy">Перегородки для&nbsp;душа и&nbsp;ванной</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=santekhnika/polotentsesushiteli_i_vodonagrevateli">Полотенцесушители и&nbsp;водонагреватели</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=santekhnika/dushevye_sistemy">Душевые системы</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=santekhnika/rakoviny_i_moyki">Раковины и&nbsp;мойки</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=santekhnika/smesiteli">Смесители</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=santekhnika/unitazy_bide">Унитазы, биде</a></div></div>
+					</div>
+				</div>
+			</div>
+			<div class="catalog-sections-item catalog-sections-item_w-image">
+				<div class="catalog-sections-item__image">
+					<a href="../catalog-section/?s=dveri_i_furnitura"><img src="images/doors.webp" alt="Двери и фурнитура" title="Двери и фурнитура" width="1600" height="800" loading="lazy"></a>
+				</div>
+				<div class="catalog-sections-item__content">
+					<div class="catalog-sections-item__title"><a href="../catalog-section/?s=dveri_i_furnitura">Двери и&nbsp;фурнитура</a></div>
+					<div class="catalog-sections-children-items">
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=dveri_i_furnitura/dvernye_korobki_i_dobory">Дверные коробки и&nbsp;доборы</a></div></div>
+					</div>
+				</div>
+			</div>
+			<div class="catalog-sections-item catalog-sections-item_w-image">
+				<div class="catalog-sections-item__image">
+					<a href="../catalog-section/?s=chernovaya_otdelka"><img src="images/rough.webp" alt="Черновая отделка" title="Черновая отделка" width="1536" height="864" loading="lazy"></a>
+				</div>
+				<div class="catalog-sections-item__content">
+					<div class="catalog-sections-item__title"><a href="../catalog-section/?s=chernovaya_otdelka">Черновая отделка</a></div>
+					<div class="catalog-sections-children-items">
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=chernovaya_otdelka/elektrooborudovanie">Электрооборудование</a></div></div>
+						<div class="catalog-sections-children-item"><div class="catalog-sections-children-item__title"><a href="../catalog-section/?s=chernovaya_otdelka/germetiki_gotovye_kleevye_sostavy">Герметики, готовые клеевые составы</a></div></div>
+					</div>
+				</div>
+			</div>
+			<div class="catalog-sections-item catalog-sections-item_w-image">
+				<div class="catalog-sections-item__image">
+					<a href="../catalog-section/?s=tovary_pod_zakaz_2"><img src="images/order.webp" alt="Товары под заказ" title="Товары под заказ" width="1600" height="800" loading="lazy"></a>
+				</div>
+				<div class="catalog-sections-item__content">
+					<div class="catalog-sections-item__title"><a href="../catalog-section/?s=tovary_pod_zakaz_2">Товары под&nbsp;заказ</a></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</main>
+
+<!-- Футер сайта -->
+<!-- preview-only -->
+<footer class="preview-footer-stub" aria-hidden="true">
+	<div class="container">
+		<div class="preview-footer-stub__cols"><span></span><span></span><span></span><span></span></div>
+		<p>Футер сайта (заглушка для&nbsp;превью)</p>
+	</div>
+</footer>
+<!-- /preview-only -->
+
+<script src="../shared/js/z-fav.js" defer></script>
+<script src="../shared/js/z-form.js" defer></script>
+<!-- preview-only -->
+<!-- временная навигация по страницам макета -->
+<script src="../preview/nav.js" defer></script>
+<!-- /preview-only -->
+<script src="../shared/js/z-header.js" defer></script>
+</body>
+</html>

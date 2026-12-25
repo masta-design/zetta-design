@@ -387,9 +387,13 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
   <div class="z-product__text">
     <h4 class="z-concept__title z-product__title"><a href="…">Название <span class="z-sku">артикул</span></a></h4>
     <p class="z-product__price"><b>29 000 ₽</b> <span>2 шт. × 14 500 ₽</span></p>   <!-- сумма и расчёт; одна штука — «1 шт.» без цены -->
+    <a class="z-btn z-btn--neutral z-btn--sm z-product__btn" href="…">Подробнее</a>   <!-- скрыта, как и сердце -->
   </div>
 </article>
 ```
+Сердце `z-fav` и кнопка «Подробнее» у товаров есть в разметке, но скрыты — одинаково здесь и в каталоге. Чтобы показать, убрать строку в блоке «СКРЫТО У ВСЕХ ТОВАРОВ» (`components.css`).
+
+**Каталог товаров сайта** (`catalog.css`, `.product-item`): разметку не меняем, она как у компонентов Битрикса — образец в `design/catalog/index.html` и `design/catalog-section/`. Единственное добавление в карточку, когда понадобится избранное: у `.product-item` — `data-z-fav-card data-z-fav-kind="product"`, после ссылки с фото — `<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>`.
 
 **Сворачиваемый текст:** `div.z-fold[data-z-fold]` > `div.z-fold__body[id]` (абзацы) + `button.z-fold__btn[aria-expanded][aria-controls][data-z-fold-btn="Свернуть"]` «Развернуть». Короткий текст — кнопки нет. `z-fold--tall` — длинное описание рядом с крупным фото, без сметы.
 

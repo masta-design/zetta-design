@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Раздел каталога&nbsp;— ZETTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- preview-only -->
+<!-- база шаблона fresh-house и действующие стили каталога с сайта: новый вид ложится поверх них; на сайт не переносятся -->
+<link rel="stylesheet" href="../preview/preview.css">
+<link rel="stylesheet" href="../preview/site-catalog.css">
+<!-- /preview-only -->
+<!-- общий слой ZETTA; весь вид каталога — shared/catalog.css, карточка товара — shared/components.css -->
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="../shared/catalog.css">
+</head>
+<body>
+<!-- preview-only -->
+<!-- шапка сайта: разметка одна на все страницы — shared/header.html -->
+<script src="../preview/header.js"></script>
+<!-- /preview-only -->
+
+<!-- Хэдер сайта -->
+
+<!-- Разметка — как на сайте (chelbit:catalog), без наших классов и обёрток: меняется только CSS.
+     Меню, фильтр, товары и пагинацию подставляет catalog-section.js из data.js: одна страница показывает любой раздел,
+     адрес — ?s=mebel_i_dekor/divany. На сайте это делает сервер. -->
+<main id="z-content" tabindex="-1">
+<div class="content container">
+	<div class="mb_12">
+		<div class="flex flex_column-gap_12 flex_align-center" data-demo-crumbs></div>
+	</div>
+	<div class="flex gap_8 md_row-gap_24 md_column-gap_0">
+		<div class="flex__el">
+			<div class="catalog-menu" data-section="menu">
+				<div class="menu-sections">
+					<div class="menu-sections__title">Категории</div>
+					<div class="menu-sections-items" data-demo-menu></div>
+				</div>
+			</div>
+		</div>
+		<div class="flex__el_elastic">
+			<div class="catalog-wrapper">
+				<div class="catalog-top-actions" data-section="head">
+					<div class="flex flex_space-between flex_column flex_row-gap_12">
+						<div class="catalog-title">
+							<h1 id="pagetitle"></h1>
+						</div>
+						<div class="flex__el md_flex__el_elastic">
+							<div class="flex flex_column-gap_12 flex_row-gap_12">
+								<div class="flex__el md_flex__el_elastic sm_flex__el sm_w_full">
+									<div class="catalog-search" id="catalog-search">
+										<div class="catalog-search__input">
+											<input type="text" name="q" value="" placeholder="Поиск товаров..." data-search="input">
+											<div class="catalog-search__icon" data-search="action"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none"><g clip-path="url(#clip0_6174_31773)"><path d="M10.8333 5.41667C10.8333 6.61198 10.4453 7.71615 9.79167 8.61198L13.0885 11.9115C13.4141 12.237 13.4141 12.7656 13.0885 13.0911C12.763 13.4167 12.2344 13.4167 11.9089 13.0911L8.61198 9.79167C7.71615 10.4479 6.61198 10.8333 5.41667 10.8333C2.42448 10.8333 0 8.40885 0 5.41667C0 2.42448 2.42448 0 5.41667 0C8.40885 0 10.8333 2.42448 10.8333 5.41667ZM5.41667 9.16667C5.90912 9.16667 6.39676 9.06967 6.85173 8.88122C7.3067 8.69276 7.7201 8.41654 8.06832 8.06832C8.41654 7.7201 8.69276 7.3067 8.88122 6.85173C9.06967 6.39676 9.16667 5.90912 9.16667 5.41667C9.16667 4.92421 9.06967 4.43657 8.88122 3.9816C8.69276 3.52663 8.41654 3.11324 8.06832 2.76502C7.7201 2.4168 7.3067 2.14057 6.85173 1.95212C6.39676 1.76366 5.90912 1.66667 5.41667 1.66667C4.92421 1.66667 4.43657 1.76366 3.9816 1.95212C3.52663 2.14057 3.11324 2.4168 2.76502 2.76502C2.4168 3.11324 2.14057 3.52663 1.95212 3.9816C1.76366 4.43657 1.66667 4.92421 1.66667 5.41667C1.66667 5.90912 1.76366 6.39676 1.95212 6.85173C2.14057 7.3067 2.4168 7.7201 2.76502 8.06832C3.11324 8.41654 3.52663 8.69276 3.9816 8.88122C4.43657 9.06967 4.92421 9.16667 5.41667 9.16667Z" fill="#7E8897"/></g><defs><clipPath id="clip0_6174_31773"><path d="M0 0H13.3333V13.3333H0V0Z" fill="white"/></clipPath></defs></svg></div>
+										</div>
+									</div>
+								</div>
+								<div class="flex__el sm_flex__el_elastic">
+									<div class="catalog-sort" id="catalog-sort" data-sort="parent">
+										<div class="catalog-sort-button" data-sort="button">
+											<div class="flex_nowrap flex_align-center flex_space-between">
+												<div class="flex__el_elastic">
+													<div class="catalog-sort-button__text" data-sort="selected-text">По&nbsp;популярности</div>
+												</div>
+												<div class="catalog-overlay"></div>
+												<div class="flex__el">
+													<div class="catalog-sort-button__arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.04844 6.52018C4.22725 6.34834 4.46704 6.25444 4.71512 6.25912C4.96319 6.26379 5.19927 6.36666 5.37145 6.54512L10.002 11.4548L14.6325 6.54512C14.7167 6.45243 14.8186 6.37756 14.9323 6.32494C15.046 6.27233 15.1691 6.24304 15.2943 6.23881C15.4195 6.23459 15.5442 6.25551 15.6612 6.30034C15.7782 6.34517 15.8849 6.413 15.9752 6.4998C16.0654 6.5866 16.1373 6.69062 16.1866 6.80568C16.2358 6.92074 16.2615 7.04451 16.262 7.16965C16.2625 7.29479 16.2378 7.41875 16.1894 7.5342C16.1411 7.64965 16.07 7.75423 15.9805 7.84174L10.676 13.4521C10.5887 13.5426 10.484 13.6146 10.3682 13.6638C10.2524 13.7129 10.1278 13.7383 10.002 13.7383C9.87616 13.7383 9.75162 13.7129 9.63582 13.6638C9.52002 13.6146 9.41532 13.5426 9.328 13.4521L4.02348 7.84174C3.85145 7.66313 3.75745 7.4236 3.76213 7.1758C3.76681 6.92799 3.86979 6.69218 4.04844 6.52018Z" fill="#7E8897"/></svg></div>
+												</div>
+											</div>
+										</div>
+										<div class="catalog-dropdown" data-sort="dropdown">
+											<div class="catalog-sort-mobile">
+												<div class="catalog-filter-mobile__panel flex flex_column-gap_8 flex_space-between" data-toggle="close">
+													<div class="catalog-filter-mobile__title flex flex_align-center flex_column-gap_8 flex__el">
+														<span class="catalog-filter-mobile__title__text flex__el">Сортировка</span>
+													</div>
+													<span class="catalog-filter-mobile__close flex__el"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.2972 8.29717C17.7366 7.85771 17.7366 7.14404 17.2972 6.70459C16.8577 6.26514 16.144 6.26514 15.7046 6.70459L12.0026 10.4101L8.29717 6.70811C7.85771 6.26865 7.14404 6.26865 6.70459 6.70811C6.26514 7.14756 6.26514 7.86123 6.70459 8.30068L10.4101 12.0026L6.70811 15.7081C6.26865 16.1476 6.26865 16.8612 6.70811 17.3007C7.14756 17.7401 7.86123 17.7401 8.30068 17.3007L12.0026 13.5952L15.7081 17.2972C16.1476 17.7366 16.8612 17.7366 17.3007 17.2972C17.7401 16.8577 17.7401 16.144 17.3007 15.7046L13.5952 12.0026L17.2972 8.29717Z" fill="#6B7280"/></svg></span>
+												</div>
+											</div>
+											<div class="catalog-dropdown-items">
+												<div class="catalog-dropdown-item" data-sort="action" data-param-sort="POPULARITY" data-param-order="desc" data-selected><div class="catalog-dropdown-item__text">По&nbsp;популярности</div></div>
+												<div class="catalog-dropdown-item" data-sort="action" data-param-sort="PRICE" data-param-order="asc"><div class="catalog-dropdown-item__text">Дешевле</div></div>
+												<div class="catalog-dropdown-item" data-sort="action" data-param-sort="PRICE" data-param-order="desc"><div class="catalog-dropdown-item__text">Дороже</div></div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex__el sm_flex__el_elastic">
+									<div class="catalog-filter" data-toggle="filter-parent">
+										<div class="catalog-filter-section">
+											<div class="catalog-filter-button" data-toggle="filter" data-disabled="1">
+												<div class="flex_nowrap flex_align-center">
+													<div class="catalog-filter-button__icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3.10735 4.50117C3.28782 4.11836 3.67063 3.875 4.09446 3.875H15.907C16.3308 3.875 16.7136 4.11836 16.8941 4.50117C17.0745 4.88398 17.0199 5.33516 16.7519 5.66328L11.7507 11.7746V15.25C11.7507 15.5809 11.5648 15.8844 11.2667 16.032C10.9687 16.1797 10.6159 16.1496 10.3507 15.95L8.60071 14.6375C8.37923 14.4734 8.25071 14.2137 8.25071 13.9375V11.7746L3.24681 5.66055C2.98157 5.33516 2.92415 4.88125 3.10735 4.50117Z" fill="#4B5563"/></svg></div>
+													<div class="catalog-filter-button__text">Фильтры</div>
+												</div>
+											</div>
+											<form name="catalogFilter_form" class="smartfilter">
+												<div class="catalog-overlay"></div>
+												<div class="catalog-filter-sections" data-toggle="filter-content">
+													<div class="catalog-filter__items">
+														<div class="catalog-filter-mobile">
+															<div class="catalog-filter-mobile__panel flex flex_column-gap_8 flex_space-between" data-toggle="close">
+																<div class="catalog-filter-mobile__title flex flex_align-center flex_column-gap_8 flex__el">
+																	<span class="catalog-filter-mobile__title__text flex__el">Фильтры</span>
+																	<span class="catalog-filter-mobile__title__count flex__el" data-filter="counter" data-hidden>0</span>
+																</div>
+																<span class="catalog-filter-mobile__close flex__el"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.2972 8.29717C17.7366 7.85771 17.7366 7.14404 17.2972 6.70459C16.8577 6.26514 16.144 6.26514 15.7046 6.70459L12.0026 10.4101L8.29717 6.70811C7.85771 6.26865 7.14404 6.26865 6.70459 6.70811C6.26514 7.14756 6.26514 7.86123 6.70459 8.30068L10.4101 12.0026L6.70811 15.7081C6.26865 16.1476 6.26865 16.8612 6.70811 17.3007C7.14756 17.7401 7.86123 17.7401 8.30068 17.3007L12.0026 13.5952L15.7081 17.2972C16.1476 17.7366 16.8612 17.7366 17.3007 17.2972C17.7401 16.8577 17.7401 16.144 17.3007 15.7046L13.5952 12.0026L17.2972 8.29717Z" fill="#6B7280"/></svg></span>
+															</div>
+															<div class="catalog-filter-mobile__sections" data-toggle="parent" data-property-code="sections" data-toggle-show="0">
+																<div class="catalog-filter-mobile__panel" data-toggle="action">
+																	<div class="catalog-filter-mobile__title flex flex_align-center flex_space-between flex_column-gap_8 flex__el">
+																		<span class="catalog-filter-mobile__title__text flex__el">Категории</span>
+																		<span class="catalog-filter-title__arrow" data-toggle="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.7612 10.7842C12.6181 10.9217 12.4263 10.9968 12.2278 10.9931C12.0294 10.9894 11.8405 10.9071 11.7028 10.7643L7.99834 6.83653L4.29391 10.7643C4.22657 10.8385 4.14502 10.8983 4.05409 10.9404C3.96315 10.9825 3.86469 11.006 3.76452 11.0093C3.66435 11.0127 3.56453 10.996 3.47096 10.9601C3.37739 10.9243 3.29197 10.87 3.21978 10.8006C3.14759 10.7311 3.09009 10.6479 3.05068 10.5558C3.01127 10.4638 2.99076 10.3648 2.99036 10.2647C2.98997 10.1646 3.00969 10.0654 3.04837 9.97303C3.08705 9.88067 3.14389 9.79701 3.21553 9.727L7.45915 5.23869C7.52901 5.16629 7.61276 5.10871 7.7054 5.06937C7.79804 5.03004 7.89767 5.00977 7.99834 5.00977C8.099 5.00977 8.19863 5.03004 8.29127 5.06937C8.38391 5.10871 8.46767 5.16629 8.53753 5.23869L12.7811 9.727C12.9188 9.86989 12.994 10.0615 12.9902 10.2598C12.9865 10.458 12.9041 10.6466 12.7612 10.7842Z" fill="#9CA3AF"/></svg></span>
+																	</div>
+																</div>
+																<div class="catalog-filter-mobile__sections-wrapper" data-toggle="content">
+																	<div class="menu-sections"><div class="menu-sections-items" data-demo-menu></div></div>
+																</div>
+															</div>
+														</div>
+														<div data-demo-filter></div>
+													</div>
+													<div class="catalog-filter-buttons grid grid-columns_2 column-gap_8">
+														<a class="btn btn_white" href="#" data-filter-selected="clear">Сбросить</a>
+														<span class="btn btn_default" data-toggle="close">Применить</span>
+													</div>
+												</div>
+											</form>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div id="catalog-filter-selected" class="catalog-filter-selected" data-filter-selected="parent">
+						<div class="flex flex_align-center gap_16">
+							<div class="catalog-filter-selected__title">Применено:</div>
+							<div class="flex gap_8">
+								<div class="catalog-filter-selected-items flex gap_8" data-filter-selected="items">
+									<a class="btn btn_xxs btn_transparent" href="#" data-filter-selected="clear">Очистить&nbsp;всё</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div id="ajax-container" data-section="list"></div>
+			</div>
+		</div>
+	</div>
+</div>
+</main>
+
+<!-- Футер сайта -->
+<!-- preview-only -->
+<footer class="preview-footer-stub" aria-hidden="true">
+	<div class="container">
+		<div class="preview-footer-stub__cols"><span></span><span></span><span></span><span></span></div>
+		<p>Футер сайта (заглушка для&nbsp;превью)</p>
+	</div>
+</footer>
+<!-- /preview-only -->
+
+<script src="data.js" defer></script>
+<script src="catalog-section.js" defer></script>
+<script src="../shared/js/z-fav.js" defer></script>
+<script src="../shared/js/z-form.js" defer></script>
+<!-- preview-only -->
+<!-- временная навигация по страницам макета -->
+<script src="../preview/nav.js" defer></script>
+<!-- /preview-only -->
+<script src="../shared/js/z-header.js" defer></script>
+</body>
+</html>

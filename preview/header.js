@@ -19,6 +19,13 @@
 	function all(sel) { return Array.prototype.slice.call(header.querySelectorAll(sel)); }
 	var slug = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).pop();
 
+	/* каталог есть в макете: корневая страница и одна на все разделы */
+	all('a[href^="/catalog/"]').forEach(function (a) {
+		var key = a.getAttribute('href').slice('/catalog/'.length).replace(/\/$/, '');
+		a.setAttribute('href', key ? '../catalog-section/?s=' + key : '../catalog/');
+	});
+	if (slug === 'catalog-section') header.querySelector('.z-header__link[href="../catalog/"]').setAttribute('aria-current', 'true');
+
 	/* страницы, которых нет в макете, открываем на действующем сайте */
 	all('a[href^="/"]').forEach(function (a) { a.href = 'https://zettahome.ru' + a.getAttribute('href'); });
 
