@@ -3053,7 +3053,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 /* =========================================================================
-   КАРТОЧКА ИНТЕРЬЕРА z-concept: фото с палитрой и «Избранным», название, подпись [, цена и категория бюджета]
+   КАРТОЧКА ИНТЕРЬЕРА z-concept: фото с «Избранным», название, подпись [, цена и категория бюджета], палитра
    ========================================================================= */
 
 .z-concept {
@@ -3090,17 +3090,6 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	gap: 12px;
 	padding-top: 12px;
 }
-/* палитра — сплошной полосой внизу фото */
-.z-concept__palette {
-	position: absolute;
-	z-index: 2;
-	left: 16px;
-	right: 16px;
-	bottom: 16px;
-	overflow: hidden;
-	border-radius: 999px; corner-shape: round;
-	pointer-events: none; /* клик по полосе — клик по карточке */
-}
 .z-palette {
 	display: flex;
 	gap: 4px;
@@ -3112,22 +3101,15 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	background: var(--c);
 	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05);
 }
-/* в карточке цвета делят ширину поровну, без промежутков и своих скруглений */
-.z-palette.z-concept__palette { gap: 0; }
+/* палитра в карточке — кружки внахлёст в самом низу, под подписью и ценой */
+.z-concept__info:has(> .z-concept__palette) { gap: 8px; }
+.z-palette.z-concept__palette { gap: 0; pointer-events: none; } /* клик по кружкам — клик по карточке */
 .z-concept__palette > * {
-	flex: 1 1 0;
-	width: auto;
+	width: 20px;
 	height: 20px;
-	border-radius: 0;
-	box-shadow: none;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08), 0 0 0 2px #fff; /* белое кольцо отделяет кружки друг от друга */
 }
-.z-concept__palette::after { /* светлый контур всей полосы; поверх цветов — иначе они его закроют */
-	content: '';
-	position: absolute;
-	inset: 0;
-	border-radius: inherit; corner-shape: round;
-	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
-}
+.z-page .z-concept__palette > * + * { margin-left: -6px; } /* нахлёст */
 .z-concept__text {
 	display: flex;
 	flex-direction: column;
