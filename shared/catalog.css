@@ -275,12 +275,12 @@
 		& .catalog-menu :is(.menu-sections-item__title, .menu-sections-children-item__title) a { padding: 8px 12px; }
 	}
 
-	/* ---------- Строка над товарами: поиск слева, сортировка и фильтр справа ---------- */
+	/* ---------- Строка над товарами: сортировка и фильтр слева, поиск справа (в разметке поиск первый, меняет order) ---------- */
 	& .catalog-top-actions { margin: 0 0 32px; padding: 0; border: 0; border-radius: 0; background: none; }
 	& .catalog-top-actions > .flex { row-gap: 24px; }
 	& .catalog-title + .flex__el { flex: 0 0 auto; width: 100%; }
 	& .catalog-title + .flex__el > .flex { flex-wrap: nowrap; gap: 24px; }
-	& .flex__el:has(> .catalog-search) { flex: 1 1 0; width: auto; min-width: 0; max-width: 560px; margin-right: auto; }
+	& .flex__el:has(> .catalog-search) { flex: 1 1 0; width: auto; min-width: 0; max-width: 560px; order: 1; margin-left: auto; }
 	& .flex__el:is(:has(> .catalog-sort), :has(> .catalog-filter)) { flex: 0 0 auto; }
 
 	& .catalog-search,
@@ -308,7 +308,7 @@
 		& .catalog-search__input input:hover:not(:focus) { border-color: var(--z-border-default); }
 	}
 
-	/* сортировка и фильтр — текст с шевроном без подложки, как z-filter и z-filter--sort в каталоге интерьеров */
+	/* сортировка и фильтр — текст с шевроном без подложки, одинаковые, как z-filter в каталоге интерьеров */
 	& :is(.catalog-sort, .catalog-filter) { width: auto; }
 	& :is(.catalog-sort-button, .catalog-filter-button) {
 		--ctl-color: var(--z-text-strong);
@@ -321,15 +321,14 @@
 		border-radius: 0;
 		background: none;
 	}
-	& .catalog-sort-button { --ctl-color: var(--z-text-medium); }
 	& .catalog-filter-button[data-disabled="1"] { --ctl-color: var(--z-text-weak); opacity: 1; }
 	& :is(.catalog-sort-button__text, .catalog-filter-button__text) {
 		font-size: 16px;
 		line-height: 24px;
+		font-weight: 500;
 		letter-spacing: normal;
 		white-space: nowrap;
 	}
-	& .catalog-filter-button__text { font-weight: 500; }
 	/* свои значки сайта (воронка, стрелка) заменены одним шевроном */
 	& .catalog-filter-button__icon,
 	& .flex__el:has(> .catalog-sort-button__arrow) { display: none; }
@@ -344,10 +343,8 @@
 		transition: rotate var(--z-dur-ui) var(--z-ease-out), background-color var(--z-dur-ui);
 	}
 	& [data-show] :is(.catalog-sort-button, .catalog-filter-button)::after { rotate: 180deg; }
-	& [data-show] .catalog-sort-button { --ctl-color: var(--z-text-strong); }
 	@media (hover: hover) {
-		& .catalog-sort-button:hover { --ctl-color: var(--z-text-strong); }
-		& .catalog-filter-button:not([data-disabled="1"]):hover { --ctl-color: var(--z-accent-text); }
+		& :is(.catalog-sort-button, .catalog-filter-button):not([data-disabled="1"]):hover { --ctl-color: var(--z-accent-text); }
 	}
 	/* состояния сайта (оранжевая заливка при открытии и наведении) гасим */
 	& :is(.catalog-sort-button, .catalog-filter-button),
@@ -366,11 +363,8 @@
 		box-shadow: 0 0 0 1px var(--z-border-weak), 0 1px 2px rgba(5, 30, 80, .06), 0 16px 40px -12px rgba(5, 30, 80, .3);
 		transition: opacity var(--z-dur-ui) var(--z-ease-out), visibility var(--z-dur-ui);
 	}
-	@media (min-width: 1024px) {
-		& .catalog-dropdown { left: auto; right: -16px; width: 240px; }
-		& .catalog-filter-sections { right: -16px; }
-	}
-	& .catalog-filter-sections { left: auto; width: 320px; max-height: min(480px, 70vh); overscroll-behavior: contain; scrollbar-width: thin; }
+	& .catalog-dropdown { left: -16px; right: auto; width: 240px; } /* текст в списке — по краю текста кнопки */
+	& .catalog-filter-sections { left: -16px; right: auto; width: 320px; max-height: min(480px, 70vh); overscroll-behavior: contain; scrollbar-width: thin; }
 	& .catalog-dropdown-item { padding: 10px 16px; transition: background-color var(--z-dur-ui); }
 	& .catalog-dropdown-item__text { font-size: 16px; line-height: 24px; letter-spacing: normal; color: var(--z-text-strong); }
 	& .catalog-dropdown-item[data-selected] .catalog-dropdown-item__text { font-weight: 500; color: var(--z-accent-text); }
@@ -460,6 +454,7 @@
 		& :is(.catalog-dropdown, .catalog-filter-sections) {
 			z-index: 1001;
 			left: 0;
+			right: 0;
 			width: auto;
 			margin: 0;
 			padding: 20px 0 0;
@@ -478,18 +473,27 @@
 		& .catalog-top-actions { margin: 0 0 24px; }
 		& .catalog-top-actions > .flex { row-gap: 16px; }
 		& .catalog-title + .flex__el > .flex { flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
-		& .flex__el:has(> .catalog-search) { flex: 0 0 100%; max-width: none; }
+		& .flex__el:has(> .catalog-search) { order: 0; flex: 0 0 100%; max-width: none; margin-left: 0; }
 		& .flex__el:is(:has(> .catalog-sort), :has(> .catalog-filter)) { flex: 0 0 auto; }
 		& :is(.catalog-sort-button, .catalog-filter-button) { height: 44px; }
 		& :is(.catalog-sort-button__text, .catalog-filter-button__text) { font-size: 14px; line-height: 20px; }
 	}
 
-	/* ---------- Товары: 6 / 4 / 3 / 2 в ряд по ширине колонки. На странице 12 товаров — ряды всегда полные ---------- */
+	/* ---------- Товары: 6 / 4 / 3 / 2 в ряд по ширине колонки. На странице 12 товаров — ряды всегда полные.
+	   С меню слева (от 1024 px) карточка не уже 260 px, на планшете — 167, на телефоне — две в ряд ---------- */
 	& .catalog-section-wrapper { container: z-catalog-list / inline-size; padding: 0; border-radius: 0; background: none; }
 	& .catalog-section.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
-	@container z-catalog-list (width >= 540px) { & .catalog-section.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; } }
-	@container z-catalog-list (width >= 880px) { & .catalog-section.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; } }
-	@container z-catalog-list (width >= 1480px) { & .catalog-section.grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+	@container z-catalog-list (width >= 540px) { & .catalog-section.grid { gap: 32px 20px; } }
+	@container z-catalog-list (width >= 880px) { & .catalog-section.grid { gap: 40px 24px; } }
+	@media (max-width: 1023px) {
+		@container z-catalog-list (width >= 540px) { & .catalog-section.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+		@container z-catalog-list (width >= 880px) { & .catalog-section.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+	}
+	@media (min-width: 1024px) {
+		@container z-catalog-list (width >= 828px) { & .catalog-section.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+		@container z-catalog-list (width >= 1112px) { & .catalog-section.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+		@container z-catalog-list (width >= 1680px) { & .catalog-section.grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+	}
 
 	/* пустой раздел или поиск без результата: на сайте под строкой поиска ничего нет */
 	& #ajax-container:not(:has(*))::before { content: 'Товары не найдены'; display: block; padding: 48px 0; font-size: 16px; line-height: 24px; color: var(--z-text-medium); }
