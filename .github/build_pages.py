@@ -5,7 +5,8 @@
 
 - рабочая версия страницы <стр>          → /<стр>/          (текущее состояние main)
 - этап <стр>-vN (аннотированный тег)     → /<стр>/vN/       → перенаправление на /v/<стр>-vN/<стр>/,
-  где лежат страница, shared и preview ровно такими, какими были в момент тега;
+  где лежат страница, shared и preview ровно такими, какими были в момент тега; ссылки оттуда на другие
+  страницы сайта (../<другая>/) ведут на их рабочие версии;
 - оглавление всех ссылок                 → /
 - во все HTML добавляется noindex, к локальным .css/.js — ?v=<хеш содержимого> (сброс кэша);
 - *.md и *.py не публикуются.
@@ -57,7 +58,7 @@ def page_title(path: Path, fallback):
         m = re.search(r'<title>(.*?)</title>', path.read_text('utf-8', errors='replace'), re.S | re.I)
     except OSError:
         return fallback
-    return re.sub(r'\s+', ' ', m.group(1)).strip().split(' — ')[0] if m else fallback
+    return re.sub(r'\s+', ' ', html.unescape(m.group(1))).strip().split(' — ')[0] if m else fallback
 
 
 def redirect(file: Path, to):
@@ -119,6 +120,9 @@ def main():
         with tarfile.open(fileobj=io.BytesIO(data)) as tar:
             members = [m for m in tar.getmembers() if publishable(m.name)]
             tar.extractall(dest, members=members, filter='data')
+        for other in page_names:  # в этапе одна страница: меню сайта не должно вести на 404
+            if other != page and not (dest / other).exists():
+                redirect(dest / other / 'index.html', f'../../../{other}/')
         redirect(OUT / page / f'v{n}' / 'index.html', f'../../v/{tag}/{page}/')
         subject = git('tag', '-l', '--format=%(contents:subject)', tag)
         date = git('tag', '-l', '--format=%(taggerdate:short)', tag)
