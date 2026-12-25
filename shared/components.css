@@ -3090,7 +3090,8 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	gap: 12px;
 	padding-top: 12px;
 }
-/* палитра — сплошной полосой под фото, над названием */
+/* палитра — сплошной полосой под фото, над названием; к фото ближе, чем к названию */
+.z-concept__info:has(> .z-concept__palette) { padding-top: 4px; }
 .z-concept__palette {
 	position: relative; /* для контура ::after */
 	overflow: hidden;
