@@ -3101,13 +3101,15 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	background: var(--c);
 	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05);
 }
-/* палитра в карточке — строка кружков в самом низу, под подписью и ценой */
-.z-concept__palette { pointer-events: none; } /* клик по кружкам — клик по карточке */
+/* палитра в карточке — кружки внахлёст в самом низу, под подписью и ценой */
+.z-concept__info:has(> .z-concept__palette) { gap: 4px; }
+.z-palette.z-concept__palette { gap: 0; pointer-events: none; } /* клик по кружкам — клик по карточке */
 .z-concept__palette > * {
 	width: 20px;
 	height: 20px;
-	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); /* светлые цвета не сливаются с белым фоном */
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08), 0 0 0 2px #fff; /* белое кольцо отделяет кружки друг от друга */
 }
+.z-page .z-concept__palette > * + * { margin-left: -10px; } /* нахлёст до середины кружка */
 .z-concept__text {
 	display: flex;
 	flex-direction: column;
