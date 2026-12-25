@@ -62,12 +62,12 @@
 		var t = esc(it[0]);
 		/* сердце и «Подробнее» в разметке есть, но скрыты в shared/components.css */
 		return '<div class="product-item-container" data-entity="item"><div class="product-item product-item_w-image" data-z-fav-card data-z-fav-kind="product">' +
-			'<a class="product-item-image-wrapper" href="#" title="' + t + '" data-entity="image-wrapper"><div class="product-item-image"><img src="images/' + it[2] + '.webp" alt="' + t + '" title="' + t + '" width="' + it[3] + '" height="' + it[4] + '"></div></a>' +
+			'<a class="product-item-image-wrapper" href="../catalog-item/" title="' + t + '" data-entity="image-wrapper"><div class="product-item-image"><img src="images/' + it[2] + '.webp" alt="' + t + '" title="' + t + '" width="' + it[3] + '" height="' + it[4] + '"></div></a>' +
 			'<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>' +
-			'<div class="product-item-info flex flex_column flex_row-gap_2 flex_space-between"><div class="product-item-info-top"><div class="flex flex_column"><div class="product-item-title"><a href="#">' + t + '</a></div></div></div>' +
+			'<div class="product-item-info flex flex_column flex_row-gap_2 flex_space-between"><div class="product-item-info-top"><div class="flex flex_column"><div class="product-item-title"><a href="../catalog-item/">' + t + '</a></div></div></div>' +
 			'<div class="product-item-info-bottom flex flex_column flex_row-gap_10 flex_align-stretch"><div class="product-item-info-container product-item-price-container" data-entity="price-block">' +
 			'<div class="product-item-price-current">от ' + it[1].replace(/ /g, '\u00a0') + '\u00a0<span class="product-item-measure">/\u00a0шт</span></div></div>' +
-			'<div class="product-item-info-container product-item-hidden" data-entity="buttons-block"><div class="product-item-button-container"><a class="btn btn_xs btn_stretch" href="#">Подробнее</a></div></div></div></div></div></div>';
+			'<div class="product-item-info-container product-item-hidden" data-entity="buttons-block"><div class="product-item-button-container"><a class="btn btn_xs btn_stretch" href="../catalog-item/">Подробнее</a></div></div></div></div></div></div>';
 	}
 	function pager(total) {
 		if (total < 2) return '';
@@ -118,7 +118,6 @@
 		}
 		if ((act = t.closest('[data-filter-control]'))) { document.getElementById(act.getAttribute('data-filter-control')).checked = false; return selected(); }
 		if (t.closest('[data-search="action"]')) return search();
-		if (t.closest('.product-item a')) return e.preventDefault(); /* карточки товара в макете нет */
 		if (!t.closest('.catalog-sort, .catalog-filter')) close();
 	});
 	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });

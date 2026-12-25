@@ -1,4 +1,4 @@
-/* ZETTA — общий слой: первый экран страницы интерьера (z-interior).
+/* ZETTA — общий слой: первый экран страницы интерьера (z-interior) и страницы товара (.detail-page-container__product).
    Залипает более короткая колонка. Если она выше окна (раскрыта смета), её верх и низ остаются доступны:
    при прокрутке вниз колонка едет со страницей, пока не покажется её низ, при прокрутке вверх — пока не покажется верх.
    Раскрытие сметы положение не меняет: строка, на которую нажали, остаётся на месте. Значение читает CSS: --z-interior-top */
@@ -6,7 +6,7 @@
 	'use strict';
 
 	var GAP = 16; // воздух под колонкой, когда залип её низ
-	var cols = Array.prototype.map.call(document.querySelectorAll('.z-interior__media, .z-interior__info'), function (el) {
+	var cols = Array.prototype.map.call(document.querySelectorAll('.z-interior__media, .z-interior__info, .detail-page-container__product > *'), function (el) {
 		return { el: el };
 	});
 	if (!cols.length || !window.ResizeObserver) return; // без скрипта колонка залипает верхом

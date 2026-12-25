@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru" class="z-intro-short">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Товар&nbsp;— ZETTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!-- просмотр фото на весь экран -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.css">
+<!-- preview-only -->
+<!-- база шаблона fresh-house и действующие стили каталога и товара с сайта: новый вид ложится поверх них; на сайт не переносятся -->
+<link rel="stylesheet" href="../preview/preview.css">
+<link rel="stylesheet" href="../preview/site-catalog.css">
+<link rel="stylesheet" href="../preview/site-product.css">
+<!-- /preview-only -->
+<!-- общий слой ZETTA; вид страницы товара — shared/catalog.css, галерея и карточка товара — shared/components.css -->
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="../shared/catalog.css">
+</head>
+<body>
+<!-- preview-only -->
+<!-- шапка сайта: разметка одна на все страницы — shared/header.html -->
+<script src="../preview/header.js"></script>
+<!-- /preview-only -->
+
+<!-- Хэдер сайта -->
+
+<!-- Разметка — как на сайте (catalog.element/catalog), меняется только CSS. Исключения: галерея — вместо слайдера сайта
+     z-photos; текст описания обёрнут в z-fold с кнопкой «Развернуть»:
+     <div class="z-fold" data-z-fold><div class="z-fold__body" id="…">текст</div><button type="button" class="z-fold__btn" aria-expanded="false" aria-controls="…" data-z-fold-btn="Свернуть">Развернуть</button></div>
+     Данные подставляет catalog-item.js из data.js: одна страница показывает разные товары, адрес — ?p=krovat-basic.
+     На сайте это делают сервер и скрипт компонента. -->
+<main id="z-content" tabindex="-1">
+<div class="content container">
+	<div class="mb_12">
+		<div class="flex flex_column-gap_12 flex_align-center" data-demo="crumbs"></div>
+	</div>
+	<div class="bx-catalog-element bx-blue" itemscope itemtype="http://schema.org/Product">
+		<div class="detail-page-container">
+			<div class="detail-page-container__product" data-section="product">
+				<div class="product-images-container">
+					<!-- Галерея. При выборе варианта скрипт компонента заменяет содержимое .z-photos__grid. Кадр — ссылка на полное фото:
+					     <a class="z-photos__item" href="полное.webp" style="--w:1200;--h:852" data-z-photos-thumb="миниатюра.webp"><img src="…" alt="…" width="1200" height="852"></a>
+					     --w и --h — размеры файла. Плашка «Ещё N» (z-photos__more) — в 4-м и 6-м кадре, если за ними есть фото -->
+					<div class="z-photos" data-z-photos>
+						<div class="z-photos__grid" role="group" aria-label="Фото товара" data-demo="photos"></div>
+						<span class="z-gallery__counter" aria-hidden="true"><span data-z-photos-current>1</span> / <span data-z-photos-total>1</span></span>
+					</div>
+				</div>
+				<div class="product-title-container">
+					<div class="product-item-title-section">
+						<div class="product-item-title-section__label">
+							<span class="title-section__brand-label" data-demo="brand"></span>
+							<span class="title-section__article-label">Артикул: <span class="label-value" data-demo="article"></span></span>
+						</div>
+						<h2 data-demo="name"></h2>
+						<div class="product-item-title-section__label product-item-title-section__label-bottom" data-demo="sample">
+							<span class="title-section__obrazets-label">Можно посмотреть модель в&nbsp;ТЦ&nbsp;/ шоуруме</span>
+						</div>
+					</div>
+					<div class="product-item-detail-info-container flex-row">
+						<div class="project-rating"><i class="fa fa-star-o" title="1"></i><i class="fa fa-star-o" title="2"></i><i class="fa fa-star-o" title="3"></i><i class="fa fa-star-o" title="4"></i><i class="fa fa-star-o" title="5"></i> <span class="rating-avg">0</span></div>
+					</div>
+					<div class="product-item-detail-info-section">
+						<div data-demo="tree"></div>
+					</div>
+					<div class="product-item-detail-pay-block">
+						<div class="product-item-detail-info-container">
+							<div class="product-item-detail-info-container__prices">
+								<div class="product-item-detail-price">
+									<span class="price-old" style="display: none;"></span>
+									<span class="price-base" data-demo="price"></span>
+									<span class="product-max-price" style="display: none;"></span>
+									<span class="price-unit">&nbsp;шт</span>
+								</div>
+							</div>
+							<span class="product-item-detail-info-container__label" data-demo="note"></span>
+							<span class="product-item-detail-delivery" data-demo="delivery"></span>
+						</div>
+						<div data-entity="main-button-container">
+							<div data-demo="buy">
+								<div class="product-item-detail-info-container">
+									<a class="product-item-detail-buy-button btn btn_default btn_no_transition" href="#" data-basket-text="В корзину" data-in-basket-text="В корзине">В&nbsp;корзину</a>
+								</div>
+							</div>
+							<div class="product-item-detail-info-container" data-demo="absent">
+								<a class="product-item-detail-buy-button btn btn_default disabled" href="#" rel="nofollow">Нет в&nbsp;наличии</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="detail-page-container__tabs" data-section="tabs" data-demo="tabs">
+				<div class="product-item-detail-tabs-block">
+					<div class="product-item-detail-tabs-container">
+						<ul class="product-item-detail-tabs-list"></ul>
+					</div>
+					<div class="product-item-detail-tabs-content"></div>
+				</div>
+			</div>
+			<div class="detail-page-container__collections" data-section="similar" data-demo="similar">
+				<div class="collections-container">
+					<div class="slider-container">
+						<h2 class="slider-title">Похожие товары</h2>
+						<div class="catalog-section-wrapper-slider">
+							<div class="catalog-section catalog-section-slider grid grid-cols_4 gap_16 lg_grid-cols_2 md_gap_16 xs_grid-cols_1"></div>
+						</div>
+						<div class="slider-pagination"></div>
+						<button class="slider-arrow slider-arrow__prev slider-arrow-position__top-right" aria-label="Назад" disabled><svg width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.293364 7.29365C-0.0972609 7.68428 -0.0972609 8.31865 0.293364 8.70928L6.29336 14.7093C6.68398 15.0999 7.31836 15.0999 7.70898 14.7093C8.09961 14.3187 8.09961 13.6843 7.70898 13.2937L2.41523 7.9999L7.70586 2.70615C8.09648 2.31553 8.09648 1.68115 7.70586 1.29053C7.31523 0.899902 6.68086 0.899902 6.29023 1.29053L0.290234 7.29053L0.293364 7.29365Z" fill="#1A1A1A"/></svg></button>
+						<button class="slider-arrow slider-arrow__next slider-arrow-position__top-right" aria-label="Вперёд"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.70664 7.29365C10.0973 7.68428 10.0973 8.31865 9.70664 8.70928L3.70664 14.7093C3.31602 15.0999 2.68164 15.0999 2.29102 14.7093C1.90039 14.3187 1.90039 13.6843 2.29102 13.2937L7.58477 7.9999L2.29414 2.70615C1.90352 2.31553 1.90352 1.68115 2.29414 1.29053C2.68477 0.899902 3.31914 0.899902 3.70977 1.29053L9.70977 7.29053L9.70664 7.29365Z" fill="#1A1A1A"/></svg></button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</main>
+
+<!-- Футер сайта -->
+<!-- preview-only -->
+<footer class="preview-footer-stub" aria-hidden="true">
+	<div class="container">
+		<div class="preview-footer-stub__cols"><span></span><span></span><span></span><span></span></div>
+		<p>Футер сайта (заглушка для&nbsp;превью)</p>
+	</div>
+</footer>
+<!-- /preview-only -->
+
+<script src="data.js" defer></script>
+<script src="catalog-item.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.15/dist/fancybox/fancybox.umd.js" defer></script>
+<script src="../shared/js/z-interior.js" defer></script>
+<script src="../shared/js/z-photos.js" defer></script>
+<script src="../shared/js/z-fold.js" defer></script>
+<script src="../shared/js/z-fav.js" defer></script>
+<script src="../shared/js/z-form.js" defer></script>
+<!-- preview-only -->
+<!-- временная навигация по страницам макета -->
+<script src="../preview/nav.js" defer></script>
+<!-- /preview-only -->
+<script src="../shared/js/z-header.js" defer></script>
+</body>
+</html>
