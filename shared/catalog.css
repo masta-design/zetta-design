@@ -595,7 +595,7 @@
 	& .product-item-title-section__label .title-section__article-label { min-width: 0; padding-left: 0; overflow-wrap: anywhere; }
 	& .product-item-title-section__label .title-section__article-label::before { content: none; }
 	& .product-item-title-section__label .label-value { color: inherit; }
-	& .product-item-title-section h2 {
+	& .product-item-title-section :is(h1, h2) {
 		font-family: inherit;
 		font-size: 24px;
 		line-height: 32px;
@@ -606,7 +606,7 @@
 		color: var(--z-text-strong);
 	}
 	@container z-product-info (width >= 480px) {
-		& .product-item-title-section h2 { font-size: 30px; line-height: 36px; letter-spacing: -0.035em; }
+		& .product-item-title-section :is(h1, h2) { font-size: 30px; line-height: 36px; letter-spacing: -0.035em; }
 	}
 	/* «Можно посмотреть модель в ТЦ / шоуруме» */
 	& .product-item-title-section__label.product-item-title-section__label-bottom { padding: 12px 0 0; }
