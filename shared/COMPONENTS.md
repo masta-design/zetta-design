@@ -381,7 +381,7 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
 ```
 Мебель и материалы — те же позиции, что в карточках товаров ниже; при одной штуке — «1 шт.» без цены. Единица — любая: м² пола, м² стен, точки, кг, л.
 
-**Товары проекта:** `div.z-products[id]` > `h3.z-h3.z-products__head` («Мебель и оснащение, » + `span.z-products__sum`) + `div.z-cards` > карточки (пропорции фото — как у карточек интерьеров, в ряд на одну больше: 6 / 5 / 4 / 3 / 2).
+**Товары проекта:** `div.z-products[id]` > `h3.z-h3.z-products__head` («Мебель и оснащение, » + `span.z-products__sum`) + `div.z-cards` > карточки (сетка и карточка — те же, что в каталоге товаров: 6 / 4 / 3 / 2 в ряд по ширине места, от 1024 px карточка не уже 260 px).
 ```html
 <!-- карточка — та же, что в каталоге товаров (catalog.item); полный образец с сердцем и кнопкой — design/estimates-item/index.html -->
 <div class="product-item-container" data-entity="item"><div class="product-item product-item_w-image">
@@ -396,6 +396,19 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
 </div></div>
 ```
 Сердце `z-fav` и кнопка «Подробнее» у товаров есть в разметке, но скрыты — одинаково здесь и в каталоге. Чтобы показать, убрать строку в блоке «СКРЫТО У ВСЕХ ТОВАРОВ» (`components.css`).
+
+**Замена товара в интерьере** `z-swap` (`js/z-swap.js` после `z-form.js`; полный образец — `design/estimates-item/index.html`):
+```html
+<div class="z-products" data-z-swap-group="goods">                        <!-- группа: её сумма — data-z-swap-sum="goods" в заголовке и в смете -->
+  <div class="product-item-container" data-z-swap="bed"> … после .product-item-price-container:
+    <button type="button" class="z-btn z-btn--neutral z-btn--sm z-swap__btn" aria-haspopup="dialog" data-z-swap-open>Заменить</button></div>
+</div>
+<li data-z-swap-row="bed">…</li>  <b data-z-swap-total>517 445 ₽</b>        <!-- строка сметы товара и общая стоимость -->
+<p class="z-visually-hidden" role="status" data-z-swap-status></p>
+<dialog class="z-page z-drawer z-swap" data-z-swap-panel>…</dialog>       <!-- одна на страницу, прямой потомок body -->
+<script type="application/json" data-z-swap-data>{ "bed": [{ "name", "sku", "url", "img", "w", "h", "price", "unit", "qty" }, …] }</script>
+```
+Первый товар в списке — исходный, остальные — замены. `qty` у каждой замены своё: единицы бывают разные. Замен нет — кнопку не выводить (скрипт её тоже скроет).
 
 **Каталог товаров сайта** (`catalog.css`, `.product-item`): разметку не меняем, она как у компонентов Битрикса — образец в `design/catalog/index.html` и `design/catalog-section/`. Единственное добавление в карточку, когда понадобится избранное: у `.product-item` — `data-z-fav-card data-z-fav-kind="product"`, после ссылки с фото — `<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>`.
 

@@ -55,13 +55,14 @@
 		dlg.addEventListener('click', function (e) { if (e.target === dlg && pressed === dlg) close(); });
 		/* срабатывает и при закрытии в обход close() (браузер, повторный Esc) */
 		dlg.addEventListener('close', function (e) {
-			if (e.target !== dlg) return;
+			if (e.target !== dlg || dlg.open) return; /* событие опоздало, панель уже открыли снова */
 			dlg.classList.remove('is-open');
 			lock(false);
 			if (onClose) onClose();
 		});
 		return { open: open, close: close };
 	}
+	window.zDrawer = drawer; /* той же панелью пользуется замена товара — z-swap.js */
 
 	/* Загрузка дизайн-проекта: клик или перетаскивание на зону; файлы — карточками под зоной, каждую можно убрать.
 	   Список держим в массиве и переносим в input через DataTransfer (демо, ничего не отправляется). */

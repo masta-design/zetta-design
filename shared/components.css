@@ -4528,16 +4528,32 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 .z-fav-btn[aria-pressed="false"] .z-fav-btn__on::before { scale: .8; }
 @media (prefers-reduced-motion: reduce) { .z-fav-btn__on::before { transition: none; } }
 
+/* ---------- Сетка товаров: одна на каталог и страницу интерьера ----------
+   6 / 4 / 3 / 2 в ряд — по ширине места, а не окна: в каталоге слева меню, на странице интерьера его нет.
+   Карточка не уже 260 px от 1024 px, 167 на планшете; на телефоне — две в ряд. Менять только здесь.
+   .catalog-section — разметка каталога сайта; #z-catalog поднимает вес до уровня id, чтобы перебить стили шаблона. */
+.z-products,
+.catalog-section-wrapper { container: z-goods / inline-size; }
+:is(.z-products .z-cards, .catalog-section-wrapper .catalog-section.grid, #z-catalog) {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px 12px;
+
+	@container z-goods (width >= 540px) { gap: 32px 20px; }
+	@container z-goods (width >= 880px) { gap: 40px 24px; }
+	@container z-goods (width >= 540px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	@container z-goods (width >= 880px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	/* десктоп задаёт всё заново: второго условия max-width нет, иначе при дробной ширине окна между 1023 и 1024 не сработает ни одно */
+	@media (min-width: 1024px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		@container z-goods (width >= 828px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		@container z-goods (width >= 1112px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+		@container z-goods (width >= 1680px) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+	}
+}
+
 /* ---------- Товары и материалы проекта ----------
-   Карточки — в сетке каталога z-cards, но на одну в ряд больше, чем интерьеров: 6 / 5 / 4 / 3 / 2 против 5 / 4 / 3 / 2 / 1.
-   Ширины экрана — те же, что у z-cards: меняются там — менять и здесь.
-   Сама карточка — общая с каталогом товаров, .product-item (ниже) */
+   Сетка (выше) и карточка .product-item (ниже) — общие с каталогом товаров */
 .z-products { scroll-margin-top: var(--z-sticky-top); }
-.z-products .z-cards { --z-cards-n: 5; }
-@media (min-width: 2200px) { .z-products .z-cards { --z-cards-n: 6; } }
-@media (max-width: 1439px) { .z-products .z-cards { --z-cards-n: 4; } }
-@media (max-width: 1023px) { .z-products .z-cards { --z-cards-n: 3; } }
-@media (max-width: 575px) { .z-products .z-cards { --z-cards-n: 2; gap: 24px 12px; } }
 .z-products + .z-products { margin-top: 96px; }
 @media (max-width: 1023px) { .z-products + .z-products { margin-top: 80px; } }
 @media (max-width: 767px) { .z-products + .z-products { margin-top: 64px; } }
@@ -4661,6 +4677,61 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
    В разметке остаются. Появится избранное или «В корзину» — убрать нужную строку, изменится и в каталоге, и на странице интерьера */
 .product-item .z-fav,
 .product-item [data-entity="buttons-block"] { display: none; }
+
+/* ---------- Замена товара в интерьере (js/z-swap.js) ----------
+   Кнопка .z-swap__btn «Заменить» — в карточке товара сразу под ценой и количеством. Панель — <dialog class="z-drawer z-swap">: каркас от z-drawer,
+   ширина как у z-pick; сверху .z-swap__now — что стоит сейчас, ниже .z-swap__list — замены теми же карточками .product-item */
+.z-swap__btn { align-self: flex-start; }
+.z-swap__btn[hidden] { display: none; }
+:is(.z-products, .z-swap__list, #z-catalog) .product-item .product-item-info-bottom {
+	display: flex;
+	flex-direction: column;
+	row-gap: 12px;
+}
+
+.z-swap { width: 864px; }
+.z-swap__now {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 24px;
+	padding: 12px;
+	border-radius: calc(12px * var(--z-rk, 1));
+	corner-shape: var(--z-corner);
+	background: var(--z-bg-gray);
+}
+.z-swap__now-img {
+	flex: none;
+	width: 96px;
+	height: 72px;
+	border-radius: calc(8px * var(--z-rk, 1));
+	corner-shape: var(--z-corner);
+	background: var(--z-surface-island);
+	object-fit: contain;
+}
+.z-swap__now-text { min-width: 0; }
+.z-swap__now-name { font-weight: 500; }
+.z-swap__list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 32px 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.z-swap__diff {
+	margin-top: -8px; /* ближе к цене, чем кнопка: 4 px вместо 12 */
+	font-size: 14px;
+	line-height: 20px;
+	font-variant-numeric: tabular-nums;
+	color: var(--z-text-medium);
+}
+@media (max-width: 1023px) { .z-swap { width: 600px; } }
+@media (max-width: 767px) {
+	.z-swap { width: 100%; }
+	.z-swap__now { margin-bottom: 20px; }
+	.z-swap__list { gap: 24px 12px; }
+}
 
 /* ---------- «Обсудить этот интерьер» в боковой форме: фото и название над полями (js/z-form.js) ---------- */
 .z-form__attach { display: contents; } /* обёртка блока выбора: поля остаются в сетке формы */

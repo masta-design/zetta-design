@@ -487,21 +487,8 @@
 		& :is(.catalog-sort-button__text, .catalog-filter-button__text) { font-size: 14px; line-height: 20px; }
 	}
 
-	/* ---------- Товары: 6 / 4 / 3 / 2 в ряд по ширине колонки. На странице 12 товаров — ряды всегда полные.
-	   С меню слева (от 1024 px) карточка не уже 260 px, на планшете — 167, на телефоне — две в ряд ---------- */
-	& .catalog-section-wrapper { container: z-catalog-list / inline-size; padding: 0; border-radius: 0; background: none; }
-	& .catalog-section.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
-	@container z-catalog-list (width >= 540px) { & .catalog-section.grid { gap: 32px 20px; } }
-	@container z-catalog-list (width >= 880px) { & .catalog-section.grid { gap: 40px 24px; } }
-	@media (max-width: 1023px) {
-		@container z-catalog-list (width >= 540px) { & .catalog-section.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-		@container z-catalog-list (width >= 880px) { & .catalog-section.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-	}
-	@media (min-width: 1024px) {
-		@container z-catalog-list (width >= 828px) { & .catalog-section.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-		@container z-catalog-list (width >= 1112px) { & .catalog-section.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-		@container z-catalog-list (width >= 1680px) { & .catalog-section.grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-	}
+	/* Сетка товаров (сколько в ряд, ширина карточки) — в components.css, «Сетка товаров»: общая со страницей интерьера */
+	& .catalog-section-wrapper { padding: 0; border-radius: 0; background: none; }
 
 	/* пустой раздел или поиск без результата: на сайте под строкой поиска ничего нет */
 	& #ajax-container:not(:has(*))::before { content: 'Товары не найдены'; display: block; padding: 48px 0; font-size: 16px; line-height: 24px; color: var(--z-text-medium); }
