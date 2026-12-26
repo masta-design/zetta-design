@@ -3959,24 +3959,28 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 }
 
 /* планировка карточкой: чертёж в сером квадрате, под ним подпись и справа значок «развернуть».
-   Белый фон чертежа растворяется в сером (multiply). Справа от характеристик — 152 или 200 px, под ними (телефон) — на всю ширину */
+   Квадрат белый, серым его делает вуаль поверх — без mix-blend-mode: с ним на телефоне чертёж мог не появиться. Справа от характеристик — 152 или 200 px, под ними (телефон) — на всю ширину */
 .z-plan--card { text-align: left; }
 .z-plan--card .z-plan__media {
-	isolation: isolate; /* чертёж смешивается только с цветом квадрата */
-	display: grid;
-	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-	place-items: center;
+	display: block;
 	aspect-ratio: 1;
-	padding: 12px;
-	background: var(--z-bg-gray);
+	background: #fff;
+}
+.z-plan--card .z-plan__media::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: var(--z-media-veil);
 }
 .z-plan--card img {
 	/* рамка img — по самому чертежу, без пустых полей: из неё он раскрывается на весь экран */
+	position: absolute;
+	inset: 0;
+	margin: auto;
 	width: auto;
 	height: auto;
-	max-width: 100%;
-	max-height: 100%;
-	mix-blend-mode: multiply;
+	max-width: calc(100% - 24px);
+	max-height: calc(100% - 24px);
 }
 .z-plan__label {
 	display: flex;
