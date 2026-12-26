@@ -24,7 +24,7 @@
 		var key = a.getAttribute('href').slice('/catalog/'.length).replace(/\/$/, '');
 		a.setAttribute('href', key ? '../catalog-section/?s=' + key : '../catalog/');
 	});
-	if (slug === 'catalog-section') header.querySelector('.z-header__link[href="../catalog/"]').setAttribute('aria-current', 'true');
+	if (slug === 'catalog-section' || slug === 'catalog-item') header.querySelector('.z-header__link[href="../catalog/"]').setAttribute('aria-current', 'true');
 
 	/* страницы, которых нет в макете, открываем на действующем сайте */
 	all('a[href^="/"]').forEach(function (a) { a.href = 'https://zettahome.ru' + a.getAttribute('href'); });

@@ -699,11 +699,12 @@
 	@media (max-width: 575px) { & .btn.product-item-detail-buy-button { width: 100%; } }
 
 	/* ---------- Описание и характеристики: на сайте вкладки, здесь оба блока видны сразу, каждый в обводке ----------
-	   Кнопки вкладок скрыты, заголовки выводит CSS. От 1024 px блоки рядом, поровну на всю ширину, уже — друг под другом.
-	   Нет одного из блоков — второй стоит один, скрытое скриптом сайта (style="display: none") остаётся скрытым */
+	   Заголовки выводит CSS. От 1024 px блоки рядом, поровну на всю ширину, уже — друг под другом. Нет одного из блоков — второй стоит один.
+	   Кнопки вкладок убраны с экрана без display: none: по их видимости скрипт сайта решает, есть ли что показывать,
+	   и при скрытых кнопках прячет весь блок. Характеристики он прячет как закрытую вкладку, поэтому у непустых display с !important */
 	& .detail-page-container__tabs { margin: var(--z-section) 0 0; }
 	& .product-item-detail-tabs-block { border-radius: 0; background: none; }
-	& .product-item-detail-tabs-container { display: none; }
+	& .product-item-detail-tabs-container { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; visibility: hidden; }
 	& .product-item-detail-tabs-content {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -721,6 +722,7 @@
 		color: var(--z-text-strong);
 	}
 	& .product-item-detail-tab-content[data-value="properties"] { container: z-product-props / inline-size; }
+	& .product-item-detail-tab-content[data-value="properties"]:has(.product-item-detail-property) { display: block !important; }
 	& .product-item-detail-tab-content[data-value="properties"]:not(:has(.product-item-detail-property)) { display: none; }
 	& :is(.description-container, .product-item-detail-properties)::before { display: block; margin-bottom: 24px; font-size: 24px; line-height: 32px; font-weight: 400; letter-spacing: -0.025em; }
 	& .description-container::before { content: 'Описание'; }

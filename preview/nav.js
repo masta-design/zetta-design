@@ -39,6 +39,7 @@
 		'.pv-nav__link:hover{background:rgba(5,30,80,.06)}' +
 		'.pv-nav__link[aria-current]{color:#e93f2b!important}' +
 		'.z-header-lock .pv-nav{display:none}' + /* не закрывать кнопки внизу мобильного меню */
+		'@media (max-width:1023px){html:has(.catalog-sort[data-show],.catalog-filter[data-show]) .pv-nav{display:none}}' + /* и в шторках каталога */
 		'@media (max-width:767px){.pv-nav{right:12px;bottom:12px}}';
 
 	var style = document.createElement('style');
