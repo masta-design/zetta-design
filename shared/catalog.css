@@ -2,7 +2,7 @@
    Меняется только CSS: классы, поиск, сортировка, фильтр, меню и пагинация — как на сайте, разметку не трогаем.
    Страница товара — в конце файла: там разметка тоже прежняя, кроме галереи — вместо слайдера сайта z-photos.
    Подключать на страницах каталога вместе с tokens.css и components.css, порядок относительно стилей шаблона не важен.
-   Карточка товара .product-item — в components.css, рядом с z-product: она общая со страницей интерьера.
+   Карточка товара .product-item — в components.css, рядом с z-products: она общая со страницей интерьера.
 
    :is(.content, #z-catalog) поднимает вес правил до уровня id, чтобы перебить вложенные стили шаблона;
    элемента с таким id нет. Брейкпоинты сайта: 1023 — меню сверху, фильтр и сортировка шторкой; 767; 575. */
@@ -365,7 +365,14 @@
 		transition: opacity var(--z-dur-ui) var(--z-ease-out), visibility var(--z-dur-ui);
 	}
 	& .catalog-dropdown { left: -16px; right: auto; width: 240px; } /* текст в списке — по краю текста кнопки */
-	& .catalog-filter-sections { left: -16px; right: auto; width: 320px; max-height: min(480px, 70vh); overscroll-behavior: contain; scrollbar-width: thin; }
+	& .catalog-filter-sections { left: -16px; right: auto; width: 320px; }
+	/* как у фильтров интерьеров (z-filter): панель обрезает по своим углам и подсветку пунктов, и полосу прокрутки,
+	   прокручивается список внутри неё */
+	@media (min-width: 1024px) {
+		& :is(.catalog-dropdown, .catalog-filter-sections) { overflow: hidden; }
+		& .catalog-filter-sections { max-height: none; padding: 0; }
+		& .catalog-filter__items { max-height: min(480px, 70vh); padding: 8px 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+	}
 	& .catalog-dropdown-item { padding: 10px 16px; transition: background-color var(--z-dur-ui); }
 	& .catalog-dropdown-item__text { font-size: 16px; line-height: 24px; letter-spacing: normal; color: var(--z-text-strong); }
 	& .catalog-dropdown-item[data-selected] .catalog-dropdown-item__text { font-weight: 500; color: var(--z-accent-text); }

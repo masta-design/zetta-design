@@ -383,14 +383,17 @@ N в плашке — все фото без 4 (в 6-м кадре — без 6)
 
 **Товары проекта:** `div.z-products[id]` > `h3.z-h3.z-products__head` («Мебель и оснащение, » + `span.z-products__sum`) + `div.z-cards` > карточки (пропорции фото — как у карточек интерьеров, в ряд на одну больше: 6 / 5 / 4 / 3 / 2).
 ```html
-<article class="z-concept z-product" data-z-fav-card data-z-fav-kind="product">
-  <div class="z-concept__media"><img class="z-concept__img" …><button class="z-fav" aria-pressed="false" data-z-fav …></button></div>   <!-- нет фото: класс z-ph и span.z-ph__label -->
-  <div class="z-product__text">
-    <h4 class="z-concept__title z-product__title"><a href="…">Название <span class="z-sku">артикул</span></a></h4>
-    <p class="z-product__price"><b>29 000 ₽</b> <span>2 шт. × 14 500 ₽</span></p>   <!-- сумма и расчёт; одна штука — «1 шт.» без цены -->
-    <a class="z-btn z-btn--neutral z-btn--sm z-product__btn" href="…">Подробнее</a>   <!-- скрыта, как и сердце -->
+<!-- карточка — та же, что в каталоге товаров (catalog.item); полный образец с сердцем и кнопкой — design/estimates-item/index.html -->
+<div class="product-item-container" data-entity="item"><div class="product-item product-item_w-image">
+  <a class="product-item-image-wrapper" href="…" title="…"><div class="product-item-image"><img src="…" alt="…"></div></a>
+  <div class="product-item-info">
+    <div class="product-item-info-top"><div class="product-item-title"><a href="…">Название <span class="z-sku">артикул</span></a></div></div>
+    <div class="product-item-info-bottom"><div class="product-item-price-container">
+      <div class="product-item-price-current">14 500 ₽ <span class="product-item-measure">/ шт</span></div>
+      <div class="product-item-count">2 шт. на 29 000 ₽</div>   <!-- только на странице интерьера; при количестве 1 строки нет -->
+    </div></div>
   </div>
-</article>
+</div></div>
 ```
 Сердце `z-fav` и кнопка «Подробнее» у товаров есть в разметке, но скрыты — одинаково здесь и в каталоге. Чтобы показать, убрать строку в блоке «СКРЫТО У ВСЕХ ТОВАРОВ» (`components.css`).
 

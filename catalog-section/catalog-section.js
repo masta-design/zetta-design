@@ -50,11 +50,11 @@
 			}).join('') + '</div></div></div></div>';
 	}).join('');
 
-	/* товары раздела: свои или по очереди из всех подразделов */
+	/* товары раздела: свои, у верхнего раздела — ещё и по очереди из всех подразделов */
 	function items() {
 		if (!isTop) return sec.items.slice();
-		var out = [], ch = children(key);
-		for (var n = 0; n < 2; n++) ch.forEach(function (c) { if (S[c].items[n]) out.push(S[c].items[n]); });
+		var out = sec.items.slice(), ch = children(key);
+		for (var n = 0; n < 4; n++) ch.forEach(function (c) { if (S[c].items[n]) out.push(S[c].items[n]); });
 		return out;
 	}
 	function price(it) { return parseInt(it[1].replace(/\D/g, ''), 10); }
@@ -66,7 +66,7 @@
 			'<button type="button" class="z-fav" aria-label="Добавить в избранное" aria-pressed="false" data-z-fav></button>' +
 			'<div class="product-item-info flex flex_column flex_row-gap_2 flex_space-between"><div class="product-item-info-top"><div class="flex flex_column"><div class="product-item-title"><a href="../catalog-item/">' + t + '</a></div></div></div>' +
 			'<div class="product-item-info-bottom flex flex_column flex_row-gap_10 flex_align-stretch"><div class="product-item-info-container product-item-price-container" data-entity="price-block">' +
-			'<div class="product-item-price-current">от ' + it[1].replace(/ /g, '\u00a0') + '\u00a0<span class="product-item-measure">/\u00a0шт</span></div></div>' +
+			'<div class="product-item-price-current">от ' + it[1].replace(/ /g, '\u00a0') + '\u00a0<span class="product-item-measure">/\u00a0' + (it[5] || 'шт') + '</span></div></div>' +
 			'<div class="product-item-info-container product-item-hidden" data-entity="buttons-block"><div class="product-item-button-container"><a class="btn btn_xs btn_stretch" href="../catalog-item/">Подробнее</a></div></div></div></div></div></div>';
 	}
 	function pager(total) {

@@ -4531,8 +4531,7 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 /* ---------- Товары и материалы проекта ----------
    Карточки — в сетке каталога z-cards, но на одну в ряд больше, чем интерьеров: 6 / 5 / 4 / 3 / 2 против 5 / 4 / 3 / 2 / 1.
    Ширины экрана — те же, что у z-cards: меняются там — менять и здесь.
-   Карточка z-product — на базе z-concept: фото с «Избранным», название-ссылка,
-   в строку — сумма и расчёт «2 шт. × 14 500 ₽»; не помещается — расчёт целиком переходит под сумму */
+   Сама карточка — общая с каталогом товаров, .product-item (ниже) */
 .z-products { scroll-margin-top: var(--z-sticky-top); }
 .z-products .z-cards { --z-cards-n: 5; }
 @media (min-width: 2200px) { .z-products .z-cards { --z-cards-n: 6; } }
@@ -4548,73 +4547,27 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	white-space: nowrap;
 	color: var(--z-text-medium);
 }
-/* вуаль поверх фото: товары снимают на белом, без неё край картинки теряется на белой странице. Сердце — выше неё */
-.z-product .z-concept__media:not(.z-ph)::before {
-	content: '';
-	position: absolute;
-	z-index: 1;
-	inset: 0;
-	background: var(--z-media-veil);
-	pointer-events: none;
-}
-/* узкая карточка (телефон, планшет): сердце на четверть меньше и ближе к углу. Зона нажатия — 48×48, сердце точно по её центру */
-.z-product { container: z-product / inline-size; }
-.z-product .z-concept__media { border-radius: calc(12px * var(--z-rk, 1)); } /* карточки товаров мельче интерьеров — и скругление меньше */
-@container z-product (width < 240px) {
-	.z-product .z-fav {
-		--z-fav-h: 26px;
-		--z-fav-o: 11px;
-		width: 48px;
-		height: 48px;
-	}
-	.z-product .z-fav:focus-visible { outline-offset: -4px; }
-	.z-product .z-concept__media::after { top: 24px; left: calc(100% - 24px); } /* центр волны — центр сердца */
-}
-.z-product .z-concept__media.z-ph .z-ph__label { font-size: 12px; line-height: 16px; padding: 4px 10px; }
-.z-product__text {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	padding-top: 12px;
-	font-size: 14px;
-	line-height: 20px;
-}
-.z-product__title {
-	margin: 0;
-	font-size: 14px;
-	line-height: 20px;
-	font-weight: 500;
-	letter-spacing: normal;
-	overflow-wrap: anywhere; /* длинные артикулы */
-}
 /* артикул не рвётся на дефисах; длиннее карточки — перенесётся внутри */
 .z-sku { display: inline-block; max-width: 100%; }
-.z-product__price {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 0 8px;
-	font-variant-numeric: tabular-nums;
-}
-.z-product__price b { /* кегль — как у названия, 14/20 от z-product__text */
-	font-weight: 500;
-	white-space: nowrap;
-}
-.z-product__price span { white-space: nowrap; color: var(--z-text-medium); }
-.z-product__btn { position: relative; z-index: 2; align-self: flex-start; margin-top: 8px; } /* выше ссылки на всю карточку */
 
-/* ---------- Товар из каталога сайта: разметка Битрикса .product-item (catalog.item), вид — как у z-product ----------
-   Меняем только CSS, разметка остаётся как на сайте. Карточка одна и та же в каталоге и на странице интерьера.
+/* ---------- Товар из каталога сайта: разметка Битрикса .product-item (catalog.item) ----------
+   Меняем только CSS, разметка остаётся как на сайте. Карточка одна и та же в каталоге и на странице интерьера: цена за единицу.
+   На странице интерьера под ценой ещё .product-item-count — «2 шт. на 29 000 ₽»; при количестве 1 строки нет.
+   Раскладка задана здесь целиком: карточка не зависит от того, подключены ли стили catalog.item.
    :is(…, #z-catalog) поднимает вес до уровня id, чтобы перебить вложенные правила шаблона при любом порядке
    подключения; элемента с таким id нет. */
 :is(.product-item, #z-catalog) {
 	position: relative;
+	display: flex;
+	flex-direction: column;
 	height: 100%;
 	border-radius: 0;
 	background: none;
 	overflow: visible;
 
 	& .product-item-image-wrapper {
+		display: block;
+		flex: 0 0 auto;
 		position: relative;
 		border-radius: calc(12px * var(--z-rk, 1));
 		corner-shape: var(--z-corner);
@@ -4632,10 +4585,12 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 	}
 	& .product-item-image-wrapper:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; }
 	& .product-item-image-wrapper:active { scale: .99; }
-	& .product-item-image-wrapper .product-item-image { aspect-ratio: 318 / 239; }
-	& .product-item-image img { scale: 1; transition: scale var(--z-dur-panel) var(--z-ease-out); }
+	& .product-item-image-wrapper .product-item-image { width: 100%; aspect-ratio: 318 / 239; overflow: hidden; }
+	& .product-item-image img { display: block; width: 100%; height: 100%; object-fit: contain; scale: 1; transition: scale var(--z-dur-panel) var(--z-ease-out); }
 
 	& .product-item-info {
+		display: flex;
+		flex-direction: column;
 		flex: 0 0 auto;
 		flex-wrap: nowrap;
 		justify-content: flex-start;
@@ -4672,6 +4627,13 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 		letter-spacing: normal;
 		color: var(--z-text-medium);
 	}
+	/* количество в интерьере и сумма за него */
+	& .product-item-count {
+		font-size: 14px;
+		line-height: 20px;
+		font-variant-numeric: tabular-nums;
+		color: var(--z-text-medium);
+	}
 	/* кнопка (сейчас скрыта, см. ниже): спокойная, цвет темы — при наведении */
 	& .product-item-button-container .btn {
 		width: auto;
@@ -4694,13 +4656,10 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 		&.product-item_w-image:hover .product-item-image-wrapper img { scale: 1.03; }
 	}
 }
-@media (hover: hover) { .z-product__btn:hover { --z-a: var(--z-accent-invert); background: var(--z-accent); } }
 
 /* СКРЫТО У ВСЕХ ТОВАРОВ (решение 2026-12-25): «Избранное» — на сайте его для товаров пока нет, «Подробнее» — ничего не даёт.
    В разметке остаются. Появится избранное или «В корзину» — убрать нужную строку, изменится и в каталоге, и на странице интерьера */
-.z-product .z-fav,
 .product-item .z-fav,
-.z-product .z-product__btn,
 .product-item [data-entity="buttons-block"] { display: none; }
 
 /* ---------- «Обсудить этот интерьер» в боковой форме: фото и название над полями (js/z-form.js) ---------- */
