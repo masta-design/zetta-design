@@ -3307,6 +3307,20 @@ html.z-pick-lock { overflow: hidden; padding-right: var(--z-sbw, 0px); }
 @media (max-width: 767px) {
 	.z-row--more > .z-concept { flex-basis: min(80%, 550px); }
 }
+/* z-row--grid рядом с z-row--more — без ленты и до 1023 px: видны две карточки (в ряд, уже 576 — одна под другой), остальные открывает кнопка */
+@media (max-width: 1023px) {
+	.z-row--grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: 32px;
+		margin: 0;
+		padding: 0;
+		overflow: visible;
+	}
+	.z-row--grid:not(.is-open) > :nth-child(n+3) { display: none; }
+	.z-row--grid:has(> :nth-child(3)):not(.is-open) + .z-row-more { display: block; }
+}
+@media (max-width: 575px) { .z-row--grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Ряд, где нужны все карточки: z-row z-row--all ----------
    От 1024 px — сетка без скрытых карточек, уже — как обычный z-row */

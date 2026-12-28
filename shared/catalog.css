@@ -806,3 +806,17 @@
 		& .slider-dot.slider-dot-active { width: 24px; background: var(--z-surface-secondary); }
 	}
 }
+
+/* =========================================================================
+   ЭТОТ ТОВАР В ИНТЕРЬЕРАХ: секция после блока товара. Карточки и «Показать ещё» — components.css; заголовок — как у «Похожих товаров»
+   ========================================================================= */
+.z-product-interiors { margin-top: var(--z-section); }
+.z-page > .z-product-interiors__title {
+	margin-bottom: 32px;
+	font-size: 40px;
+	line-height: 48px;
+	font-weight: 400;
+	letter-spacing: -0.04em;
+	color: var(--z-text-strong);
+}
+@media (max-width: 767px) { .z-page > .z-product-interiors__title { margin-bottom: 24px; font-size: 30px; line-height: 34px; } }

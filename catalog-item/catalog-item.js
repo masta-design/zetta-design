@@ -122,6 +122,11 @@
 	}).join('');
 	show(demo('similar'), P.sim.length);
 
+	/* интерьеры с этим товаром: карточки лежат в index.html, у примера остаются только его; ни одной — секции нет */
+	var rooms = $$('[data-demo-goods]').filter(function (card) { return card.getAttribute('data-demo-goods').split(' ').indexOf(slug) !== -1; });
+	$('.z-row', demo('interiors')).replaceChildren.apply($('.z-row', demo('interiors')), rooms);
+	show(demo('interiors'), rooms.length);
+
 	document.addEventListener('click', function (e) {
 		var t = e.target, el;
 		if ((el = t.closest('[data-treevalue]'))) {
